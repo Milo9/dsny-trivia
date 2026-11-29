@@ -122,8 +122,10 @@ Y (year)?" + ~35 "Who plays X in Y (year)?", many on obscure 1960s–70s live-ac
 films. Decide if that's the desired flavor; if not, stop generating more rather than
 retiring approved ones.
 
-**11. Explanations/sources shown on only 347 of 2,195 questions.** Ledger holds
-evidence for all; backfilling `explanation`/`source` is feasible. *Medium.*
+**11. Fun facts (explanations) shown on only 181 of 2,391 questions.** The
+2026-11-29 sweep deleted 366 that merely restated the answer. Backfilling genuine
+fun facts (something beyond the answer, with a source) is feasible, a film at a
+time. *Medium.*
 
 ## D. Verify before changing
 
