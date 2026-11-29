@@ -122,7 +122,7 @@ Y (year)?" + ~35 "Who plays X in Y (year)?", many on obscure 1960s–70s live-ac
 films. Decide if that's the desired flavor; if not, stop generating more rather than
 retiring approved ones.
 
-**11. Fun facts (explanations) shown on only 315 of 2,391 questions.** The
+**11. Fun facts (explanations) shown on only 322 of 2,391 questions.** The
 2026-11-29 sweep deleted 366 that merely restated the answer, and the same-day
 backfill added 112 sourced ones to questions that already show a `source` link
 (see its run notes for the rest of that group: unread, truncated or nothing worth adding). Next supply: the ~1,870
@@ -133,7 +133,10 @@ pages are mostly credits and plot points other questions already ask); see
 audit/runs/2026-11-29-fun-fact-backfill-2-notes.md. Round 3 (v1.69) sent 161 questions
 from 16 pixar.com film pages and added 10: Brave, WALL-E and Cars returned navigation only,
 Coco, Ratatouille and Monsters, Inc. only a synopsis, and Luca, Up and Toy Story truncated;
-see audit/runs/2026-11-29-fun-fact-backfill-3-notes.md. Remaining pool: 1,807. *Medium.*
+see audit/runs/2026-11-29-fun-fact-backfill-3-notes.md. Round 4 (v1.70) sent 61 questions
+from 15 more pixar.com pages and added 7: Finding Dory and Cars 3 were empty, Monsters University
+truncated after its synopsis, Toy Story 4 after Combat Carl; see audit/runs/2026-11-29-fun-fact-backfill-4-notes.md.
+Remaining pool: 1,800 (next: Wikipedia film pages for the films whose pixar.com page failed). *Medium.*
 
 ## D. Verify before changing
 

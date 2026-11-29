@@ -18258,14 +18258,143 @@
       }
     },
     "173": {
-      "history": [],
-      "hash": "e5a7130f6e976da7ed6fbae1de17cb5c57c1b0562edd42b86a46dd245e6f1b60",
+      "history": [
+        {
+          "hash": "e5a7130f6e976da7ed6fbae1de17cb5c57c1b0562edd42b86a46dd245e6f1b60",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 173,
+            "hash": "e5a7130f6e976da7ed6fbae1de17cb5c57c1b0562edd42b86a46dd245e6f1b60",
+            "questionSnapshot": {
+              "id": 173,
+              "question": "In Finding Nemo, where does Nemo end up after being captured?",
+              "answers": [
+                "A dentist's fish tank in Sydney, Australia",
+                "An aquarium in Tokyo, Japan",
+                "A pet store in London, England",
+                "A research lab in California"
+              ],
+              "difficulty": "easy",
+              "category": "pixar"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-06",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Read all four options, full matching topic digests and cross-bank comparisons; checked wording, category, editorial difficulty and main-film scope. Challenged research-lab confusion with the later Finding Dory institute. D23 explicitly states captured Nemo’s dentist tank overlooks Sydney harbor, so all three institution/country alternatives fail. Address question 479 adds street-number recall and is not a reverse destination question.",
+            "verification": {
+              "context": "In Finding Nemo, where does Nemo end up after being captured?",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "Official synopsis explicitly locates the captured Nemo in a Sydney dentist aquarium.",
+                "sources": [
+                  {
+                    "url": "https://d23.com/a-to-z/finding-nemo-film/",
+                    "locator": "Opening explicitly identifies Sydney harbor dentist tank and Dory as a Regal Blue Tang; cast list separates Nigel/Gill/Bloat."
+                  },
+                  {
+                    "url": "https://www.pixar.com/finding-nemo",
+                    "locator": "Synopsis and The Tank describe dentist aquarium; Nigel profile identifies friendly pelican; Gill and Tank Gang profiles distinguish fish."
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-06",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Challenged research-lab confusion with the later Finding Dory institute. D23 explicitly states captured Nemo’s dentist tank overlooks Sydney harbor, so all three institution/country alternatives fail. Address question 479 adds street-number recall and is not a reverse destination question."
+              },
+              "options": [
+                {
+                  "answer": "A dentist's fish tank in Sydney, Australia",
+                  "verdict": "correct",
+                  "basis": "direct",
+                  "reason": "Official synopsis explicitly locates the captured Nemo in a Sydney dentist aquarium.",
+                  "sources": [
+                    {
+                      "url": "https://d23.com/a-to-z/finding-nemo-film/",
+                      "locator": "Opening explicitly identifies Sydney harbor dentist tank and Dory as a Regal Blue Tang; cast list separates Nigel/Gill/Bloat."
+                    },
+                    {
+                      "url": "https://www.pixar.com/finding-nemo",
+                      "locator": "Synopsis and The Tank describe dentist aquarium; Nigel profile identifies friendly pelican; Gill and Tank Gang profiles distinguish fish."
+                    }
+                  ]
+                },
+                {
+                  "answer": "An aquarium in Tokyo, Japan",
+                  "verdict": "incorrect",
+                  "basis": "exclusive-inference",
+                  "reason": "Different institution and country from the stated capture destination.",
+                  "sources": [
+                    {
+                      "url": "https://d23.com/a-to-z/finding-nemo-film/",
+                      "locator": "Opening explicitly identifies Sydney harbor dentist tank and Dory as a Regal Blue Tang; cast list separates Nigel/Gill/Bloat."
+                    },
+                    {
+                      "url": "https://www.pixar.com/finding-nemo",
+                      "locator": "Synopsis and The Tank describe dentist aquarium; Nigel profile identifies friendly pelican; Gill and Tank Gang profiles distinguish fish."
+                    }
+                  ]
+                },
+                {
+                  "answer": "A pet store in London, England",
+                  "verdict": "incorrect",
+                  "basis": "exclusive-inference",
+                  "reason": "Different institution and country from the stated capture destination.",
+                  "sources": [
+                    {
+                      "url": "https://d23.com/a-to-z/finding-nemo-film/",
+                      "locator": "Opening explicitly identifies Sydney harbor dentist tank and Dory as a Regal Blue Tang; cast list separates Nigel/Gill/Bloat."
+                    },
+                    {
+                      "url": "https://www.pixar.com/finding-nemo",
+                      "locator": "Synopsis and The Tank describe dentist aquarium; Nigel profile identifies friendly pelican; Gill and Tank Gang profiles distinguish fish."
+                    }
+                  ]
+                },
+                {
+                  "answer": "A research lab in California",
+                  "verdict": "incorrect",
+                  "basis": "exclusive-inference",
+                  "reason": "Different institution and country from the stated capture destination.",
+                  "sources": [
+                    {
+                      "url": "https://d23.com/a-to-z/finding-nemo-film/",
+                      "locator": "Opening explicitly identifies Sydney harbor dentist tank and Dory as a Regal Blue Tang; cast list separates Nigel/Gill/Bloat."
+                    },
+                    {
+                      "url": "https://www.pixar.com/finding-nemo",
+                      "locator": "Synopsis and The Tank describe dentist aquarium; Nigel profile identifies friendly pelican; Gill and Tank Gang profiles distinguish fish."
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "hash": "7908f32fd7f9ecfdefb037989ac434d8920b496d64e2ca63d1f5b97cb884de74",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://www.pixar.com/finding-nemo",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 173,
-        "hash": "e5a7130f6e976da7ed6fbae1de17cb5c57c1b0562edd42b86a46dd245e6f1b60",
+        "hash": "7908f32fd7f9ecfdefb037989ac434d8920b496d64e2ca63d1f5b97cb884de74",
         "questionSnapshot": {
           "id": 173,
           "question": "In Finding Nemo, where does Nemo end up after being captured?",
@@ -18276,10 +18405,13 @@
             "A research lab in California"
           ],
           "difficulty": "easy",
-          "category": "pixar"
+          "category": "pixar",
+          "explanation": "To make the tank look fun yet like a glass prison, filmmakers filled it with garish kitsch plastic objects.",
+          "source": "https://www.pixar.com/finding-nemo",
+          "verifiedAt": "2026-11-29"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-06",
+        "reviewer": "Claude",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -18290,7 +18422,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Read all four options, full matching topic digests and cross-bank comparisons; checked wording, category, editorial difficulty and main-film scope. Challenged research-lab confusion with the later Finding Dory institute. D23 explicitly states captured Nemo’s dentist tank overlooks Sydney harbor, so all three institution/country alternatives fail. Address question 479 adds street-number recall and is not a reverse destination question.",
+        "notes": "Read all four options, full matching topic digests and cross-bank comparisons; checked wording, category, editorial difficulty and main-film scope. Challenged research-lab confusion with the later Finding Dory institute. D23 explicitly states captured Nemo’s dentist tank overlooks Sydney harbor, so all three institution/country alternatives fail. Address question 479 adds street-number recall and is not a reverse destination question. | 2026-11-29 explanation-only edit (fun fact added: \"To make the tank look fun yet like a glass prison, filmmakers filled it with garish kitsch plastic objects.\"; source read 2026-11-29: https://www.pixar.com/finding-nemo; supporting quote: \"Intended to amuse children visiting the dentist's office, the fish tank in Finding Nemo can also be viewed as a glass prison for its unlucky inhabitants. Looking to illustrate the odd dichotomy, the filmmakers found inspiration in the world of kitsch aquarium accessories and began filling the tank with garish plastic objects.\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-4-notes.md",
         "verification": {
           "context": "In Finding Nemo, where does Nemo end up after being captured?",
           "timeSensitive": false,
@@ -18309,11 +18441,11 @@
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-06",
+            "reviewer": "Claude",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Challenged research-lab confusion with the later Finding Dory institute. D23 explicitly states captured Nemo’s dentist tank overlooks Sydney harbor, so all three institution/country alternatives fail. Address question 479 adds street-number recall and is not a reverse destination question."
+            "notes": "Challenged research-lab confusion with the later Finding Dory institute. D23 explicitly states captured Nemo’s dentist tank overlooks Sydney harbor, so all three institution/country alternatives fail. Address question 479 adds street-number recall and is not a reverse destination question. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -182720,15 +182852,173 @@
               ]
             }
           }
+        },
+        {
+          "hash": "2fb92ba1f45d67042aa9099f6b1a10a41d8bb7df4ae042aa5ea4384c6722c480",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 1023,
+            "hash": "2fb92ba1f45d67042aa9099f6b1a10a41d8bb7df4ae042aa5ea4384c6722c480",
+            "questionSnapshot": {
+              "id": 1023,
+              "question": "In Toy Story 2, what fictional 1950s television show featured Woody?",
+              "answers": [
+                "Woody's Roundup",
+                "The Roundup Gang",
+                "Sheriff Woody Show",
+                "Cowboy Camp"
+              ],
+              "difficulty": "medium",
+              "category": "pixar"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-07",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Reviewed final wording and all four options. Read the complete union of all 32 packet topic digests (813 unique context questions), including music/Pixar categories and film-specific context, plus cross-bank named-entity matches. Retained facts differ from related character, production, song and location facts. Categories and recall difficulty fit the final version. No real-TV or unbounded-current-status trivia.",
+            "verification": {
+              "context": "Original English-language theatrical film named in the final question; historical released-film fact.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "Woody is a collectible from the fictional 1950s show Woody’s Roundup. Cowboy Camp is Andy’s destination; the two other offered titles are not the show’s name.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b19-1023",
+                    "url": "https://www.pixar.com/toy-story-2",
+                    "locator": "Opening synopsis: 1950s TV show and Roundup collectibles",
+                    "evidence": "Woody is a collectible from the fictional 1950s show Woody’s Roundup. Cowboy Camp is Andy’s destination; the two other offered titles are not the show’s name.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-07",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "topics": [
+                      "Batch 19"
+                    ],
+                    "limitations": "Text passage inspected; no film/audio playback claimed. Transcripts are third-party transcriptions; institutional material and corroboration are identified separately."
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-07",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "This tests a fictional program as part of a theatrical Toy Story 2 plot, not real television trivia. The actual program name excludes all alternate titles; the Shanghai attraction asks a separate location fact."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "Woody’s Roundup is explicitly named as the show.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b19-1023",
+                      "url": "https://www.pixar.com/toy-story-2",
+                      "locator": "Opening synopsis: 1950s TV show and Roundup collectibles",
+                      "evidence": "Woody is a collectible from the fictional 1950s show Woody’s Roundup. Cowboy Camp is Andy’s destination; the two other offered titles are not the show’s name.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 19"
+                      ],
+                      "limitations": "Text passage inspected; no film/audio playback claimed. Transcripts are third-party transcriptions; institutional material and corroboration are identified separately."
+                    }
+                  ],
+                  "answer": "Woody's Roundup",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "The Roundup Gang is not the identified title.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b19-1023",
+                      "url": "https://www.pixar.com/toy-story-2",
+                      "locator": "Opening synopsis: 1950s TV show and Roundup collectibles",
+                      "evidence": "Woody is a collectible from the fictional 1950s show Woody’s Roundup. Cowboy Camp is Andy’s destination; the two other offered titles are not the show’s name.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 19"
+                      ],
+                      "limitations": "Text passage inspected; no film/audio playback claimed. Transcripts are third-party transcriptions; institutional material and corroboration are identified separately."
+                    }
+                  ],
+                  "answer": "The Roundup Gang",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Sheriff Woody Show is not the identified title.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b19-1023",
+                      "url": "https://www.pixar.com/toy-story-2",
+                      "locator": "Opening synopsis: 1950s TV show and Roundup collectibles",
+                      "evidence": "Woody is a collectible from the fictional 1950s show Woody’s Roundup. Cowboy Camp is Andy’s destination; the two other offered titles are not the show’s name.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 19"
+                      ],
+                      "limitations": "Text passage inspected; no film/audio playback claimed. Transcripts are third-party transcriptions; institutional material and corroboration are identified separately."
+                    }
+                  ],
+                  "answer": "Sheriff Woody Show",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Cowboy Camp is Andy’s destination, not the program.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b19-1023",
+                      "url": "https://www.pixar.com/toy-story-2",
+                      "locator": "Opening synopsis: 1950s TV show and Roundup collectibles",
+                      "evidence": "Woody is a collectible from the fictional 1950s show Woody’s Roundup. Cowboy Camp is Andy’s destination; the two other offered titles are not the show’s name.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 19"
+                      ],
+                      "limitations": "Text passage inspected; no film/audio playback claimed. Transcripts are third-party transcriptions; institutional material and corroboration are identified separately."
+                    }
+                  ],
+                  "answer": "Cowboy Camp",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "2fb92ba1f45d67042aa9099f6b1a10a41d8bb7df4ae042aa5ea4384c6722c480",
+      "hash": "ea256c064001035082a1c60735e587d4e76091188a18fcbc5684374f830575ee",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://www.pixar.com/toy-story-2",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 1023,
-        "hash": "2fb92ba1f45d67042aa9099f6b1a10a41d8bb7df4ae042aa5ea4384c6722c480",
+        "hash": "ea256c064001035082a1c60735e587d4e76091188a18fcbc5684374f830575ee",
         "questionSnapshot": {
           "id": 1023,
           "question": "In Toy Story 2, what fictional 1950s television show featured Woody?",
@@ -182739,10 +183029,13 @@
             "Cowboy Camp"
           ],
           "difficulty": "medium",
-          "category": "pixar"
+          "category": "pixar",
+          "explanation": "CGI made the vintage TV footage look not only old but also like it had been stored in a garage.",
+          "source": "https://www.pixar.com/toy-story-2",
+          "verifiedAt": "2026-11-29"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-07",
+        "reviewer": "Claude",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -182753,7 +183046,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Reviewed final wording and all four options. Read the complete union of all 32 packet topic digests (813 unique context questions), including music/Pixar categories and film-specific context, plus cross-bank named-entity matches. Retained facts differ from related character, production, song and location facts. Categories and recall difficulty fit the final version. No real-TV or unbounded-current-status trivia.",
+        "notes": "Reviewed final wording and all four options. Read the complete union of all 32 packet topic digests (813 unique context questions), including music/Pixar categories and film-specific context, plus cross-bank named-entity matches. Retained facts differ from related character, production, song and location facts. Categories and recall difficulty fit the final version. No real-TV or unbounded-current-status trivia. | 2026-11-29 explanation-only edit (fun fact added: \"CGI made the vintage TV footage look not only old but also like it had been stored in a garage.\"; source read 2026-11-29: https://www.pixar.com/toy-story-2; supporting quote: \"the crew enlisted various CGI processes to make the vintage television footage look not only old but also like it had been stored in a garage.\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-4-notes.md",
         "verification": {
           "context": "Original English-language theatrical film named in the final question; historical released-film fact.",
           "timeSensitive": false,
@@ -182778,11 +183071,11 @@
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-07",
+            "reviewer": "Claude",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "This tests a fictional program as part of a theatrical Toy Story 2 plot, not real television trivia. The actual program name excludes all alternate titles; the Shanghai attraction asks a separate location fact."
+            "notes": "This tests a fictional program as part of a theatrical Toy Story 2 plot, not real television trivia. The actual program name excludes all alternate titles; the Shanghai attraction asks a separate location fact. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -186904,15 +187197,173 @@
               ]
             }
           }
+        },
+        {
+          "hash": "35f6d6d8526d65c76e8b2c306399aef28bc451bd4f45dd44cf010d95961fd54f",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 1035,
+            "hash": "35f6d6d8526d65c76e8b2c306399aef28bc451bd4f45dd44cf010d95961fd54f",
+            "questionSnapshot": {
+              "id": 1035,
+              "question": "In The Good Dinosaur, what kind of dinosaur is Arlo?",
+              "answers": [
+                "Apatosaurus",
+                "Tyrannosaurus",
+                "Triceratops",
+                "Stegosaurus"
+              ],
+              "difficulty": "medium",
+              "category": "pixar"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-07",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Reviewed final wording and all four options. Read the complete union of all 32 packet topic digests (813 unique context questions), including music/Pixar categories and film-specific context, plus cross-bank named-entity matches. Retained facts differ from related character, production, song and location facts. Categories and recall difficulty fit the final version. No real-TV or unbounded-current-status trivia.",
+            "verification": {
+              "context": "Original English-language theatrical film named in the final question; historical released-film fact.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "Pixar identifies Arlo as an Apatosaurus. The offered alternative genera are distinct from that identification.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b19-1035",
+                    "url": "https://www.pixar.com/the-good-dinosaur",
+                    "locator": "Opening synopsis and Arlo profile",
+                    "evidence": "Pixar identifies Arlo as an Apatosaurus. The offered alternative genera are distinct from that identification.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-07",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "topics": [
+                      "Batch 19"
+                    ],
+                    "limitations": "Text passage inspected; no film/audio playback claimed. Transcripts are third-party transcriptions; institutional material and corroboration are identified separately."
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-07",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Rechecked the literal final question against the cited passage. Arlo is an Apatosaurus. Tyrannosaurus is a different genus. Triceratops is a different genus. Stegosaurus is a different genus. The alternatives do not identify the same scene, entity, title or role."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "Arlo is an Apatosaurus.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b19-1035",
+                      "url": "https://www.pixar.com/the-good-dinosaur",
+                      "locator": "Opening synopsis and Arlo profile",
+                      "evidence": "Pixar identifies Arlo as an Apatosaurus. The offered alternative genera are distinct from that identification.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 19"
+                      ],
+                      "limitations": "Text passage inspected; no film/audio playback claimed. Transcripts are third-party transcriptions; institutional material and corroboration are identified separately."
+                    }
+                  ],
+                  "answer": "Apatosaurus",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Tyrannosaurus is a different genus.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b19-1035",
+                      "url": "https://www.pixar.com/the-good-dinosaur",
+                      "locator": "Opening synopsis and Arlo profile",
+                      "evidence": "Pixar identifies Arlo as an Apatosaurus. The offered alternative genera are distinct from that identification.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 19"
+                      ],
+                      "limitations": "Text passage inspected; no film/audio playback claimed. Transcripts are third-party transcriptions; institutional material and corroboration are identified separately."
+                    }
+                  ],
+                  "answer": "Tyrannosaurus",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Triceratops is a different genus.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b19-1035",
+                      "url": "https://www.pixar.com/the-good-dinosaur",
+                      "locator": "Opening synopsis and Arlo profile",
+                      "evidence": "Pixar identifies Arlo as an Apatosaurus. The offered alternative genera are distinct from that identification.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 19"
+                      ],
+                      "limitations": "Text passage inspected; no film/audio playback claimed. Transcripts are third-party transcriptions; institutional material and corroboration are identified separately."
+                    }
+                  ],
+                  "answer": "Triceratops",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Stegosaurus is a different genus.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b19-1035",
+                      "url": "https://www.pixar.com/the-good-dinosaur",
+                      "locator": "Opening synopsis and Arlo profile",
+                      "evidence": "Pixar identifies Arlo as an Apatosaurus. The offered alternative genera are distinct from that identification.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 19"
+                      ],
+                      "limitations": "Text passage inspected; no film/audio playback claimed. Transcripts are third-party transcriptions; institutional material and corroboration are identified separately."
+                    }
+                  ],
+                  "answer": "Stegosaurus",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "35f6d6d8526d65c76e8b2c306399aef28bc451bd4f45dd44cf010d95961fd54f",
+      "hash": "b5dddc562f6c104471a71cb616de93f8914d38a78728940ffbbf35d1b9c6477f",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://www.pixar.com/the-good-dinosaur",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 1035,
-        "hash": "35f6d6d8526d65c76e8b2c306399aef28bc451bd4f45dd44cf010d95961fd54f",
+        "hash": "b5dddc562f6c104471a71cb616de93f8914d38a78728940ffbbf35d1b9c6477f",
         "questionSnapshot": {
           "id": 1035,
           "question": "In The Good Dinosaur, what kind of dinosaur is Arlo?",
@@ -186923,10 +187374,13 @@
             "Stegosaurus"
           ],
           "difficulty": "medium",
-          "category": "pixar"
+          "category": "pixar",
+          "explanation": "The crew made a life-size printout of Arlo to help imagine his gigantic scale: he is 18 feet tall.",
+          "source": "https://www.pixar.com/the-good-dinosaur",
+          "verifiedAt": "2026-11-29"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-07",
+        "reviewer": "Claude",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -186937,7 +187391,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Reviewed final wording and all four options. Read the complete union of all 32 packet topic digests (813 unique context questions), including music/Pixar categories and film-specific context, plus cross-bank named-entity matches. Retained facts differ from related character, production, song and location facts. Categories and recall difficulty fit the final version. No real-TV or unbounded-current-status trivia.",
+        "notes": "Reviewed final wording and all four options. Read the complete union of all 32 packet topic digests (813 unique context questions), including music/Pixar categories and film-specific context, plus cross-bank named-entity matches. Retained facts differ from related character, production, song and location facts. Categories and recall difficulty fit the final version. No real-TV or unbounded-current-status trivia. | 2026-11-29 explanation-only edit (fun fact added: \"The crew made a life-size printout of Arlo to help imagine his gigantic scale: he is 18 feet tall.\"; source read 2026-11-29: https://www.pixar.com/the-good-dinosaur; supporting quote: \"We created a life-size printout of Arlo to help imagine his gigantic scale,\" ... \"Arlo is 18 feet tall and weighs about 6 tons\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-4-notes.md",
         "verification": {
           "context": "Original English-language theatrical film named in the final question; historical released-film fact.",
           "timeSensitive": false,
@@ -186962,11 +187416,11 @@
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-07",
+            "reviewer": "Claude",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Rechecked the literal final question against the cited passage. Arlo is an Apatosaurus. Tyrannosaurus is a different genus. Triceratops is a different genus. Stegosaurus is a different genus. The alternatives do not identify the same scene, entity, title or role."
+            "notes": "Rechecked the literal final question against the cited passage. Arlo is an Apatosaurus. Tyrannosaurus is a different genus. Triceratops is a different genus. Stegosaurus is a different genus. The alternatives do not identify the same scene, entity, title or role. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -268418,15 +268872,243 @@
               ]
             }
           }
+        },
+        {
+          "hash": "ca61d20184c4416503b0b850f4f9b65fb9955919135fcb6ffd1ea12492d990db",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 1281,
+            "hash": "ca61d20184c4416503b0b850f4f9b65fb9955919135fcb6ffd1ea12492d990db",
+            "questionSnapshot": {
+              "id": 1281,
+              "question": "In Toy Story 3, who receives Andy's toys at the end?",
+              "answers": [
+                "Bonnie",
+                "Molly",
+                "Sid",
+                "Daisy"
+              ],
+              "difficulty": "easy",
+              "category": "pixar"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-08",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Read all four options, full topic digests and cross-bank comparisons. Andy transfers his toys to a new child at the end of the third film.",
+            "verification": {
+              "context": "Original English-language theatrical film; named sequel where specified. Bounded scene or character/credit identity as stated.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "Andy transfers his toys to a new child at the end of the third film.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b24-bonnie",
+                    "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=toy-story-3",
+                    "locator": "Ending gift scene, lines 1693-1779",
+                    "evidence": "Andy gives the toy group to the child at Bonnie house and plays with her; the subsequent dialogue introduces Bonnie toys.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-08",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Secondary film transcription corroborated by Pixar Toy Story 4 Woody profile describing his new home with Bonnie.",
+                    "topics": [
+                      "bonnie"
+                    ]
+                  },
+                  {
+                    "sourceNoteId": "b10-toy4",
+                    "url": "https://www.pixar.com/toy-story-4",
+                    "locator": "Woody, Bo Peep, Forky profiles and opening synopsis",
+                    "evidence": "Woody unexpectedly reunites with Bo Peep after years apart. Buzz and Jessie remain with the toy gang; Forky is Bonnie's newly crafted spork toy.",
+                    "topics": [
+                      "Toy Story"
+                    ],
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-07",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Primary institutional text inspected; no film/video playback claimed."
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-08",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Separate final-wording challenge: Molly remains Andy sister, not the recipient of this gift. Sid is not the child receiving the box at Bonnie house. Daisy is not the recipient at Bonnie house. The cited scene/identity establishes the premise and only option 0 fits this bounded wording."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "Bonnie is the child receiving them.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b24-bonnie",
+                      "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=toy-story-3",
+                      "locator": "Ending gift scene, lines 1693-1779",
+                      "evidence": "Andy gives the toy group to the child at Bonnie house and plays with her; the subsequent dialogue introduces Bonnie toys.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Secondary film transcription corroborated by Pixar Toy Story 4 Woody profile describing his new home with Bonnie.",
+                      "topics": [
+                        "bonnie"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b10-toy4",
+                      "url": "https://www.pixar.com/toy-story-4",
+                      "locator": "Woody, Bo Peep, Forky profiles and opening synopsis",
+                      "evidence": "Woody unexpectedly reunites with Bo Peep after years apart. Buzz and Jessie remain with the toy gang; Forky is Bonnie's newly crafted spork toy.",
+                      "topics": [
+                        "Toy Story"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film/video playback claimed."
+                    }
+                  ],
+                  "answer": "Bonnie",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Molly remains Andy sister, not the recipient of this gift.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b24-bonnie",
+                      "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=toy-story-3",
+                      "locator": "Ending gift scene, lines 1693-1779",
+                      "evidence": "Andy gives the toy group to the child at Bonnie house and plays with her; the subsequent dialogue introduces Bonnie toys.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Secondary film transcription corroborated by Pixar Toy Story 4 Woody profile describing his new home with Bonnie.",
+                      "topics": [
+                        "bonnie"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b10-toy4",
+                      "url": "https://www.pixar.com/toy-story-4",
+                      "locator": "Woody, Bo Peep, Forky profiles and opening synopsis",
+                      "evidence": "Woody unexpectedly reunites with Bo Peep after years apart. Buzz and Jessie remain with the toy gang; Forky is Bonnie's newly crafted spork toy.",
+                      "topics": [
+                        "Toy Story"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film/video playback claimed."
+                    }
+                  ],
+                  "answer": "Molly",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Sid is not the child receiving the box at Bonnie house.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b24-bonnie",
+                      "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=toy-story-3",
+                      "locator": "Ending gift scene, lines 1693-1779",
+                      "evidence": "Andy gives the toy group to the child at Bonnie house and plays with her; the subsequent dialogue introduces Bonnie toys.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Secondary film transcription corroborated by Pixar Toy Story 4 Woody profile describing his new home with Bonnie.",
+                      "topics": [
+                        "bonnie"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b10-toy4",
+                      "url": "https://www.pixar.com/toy-story-4",
+                      "locator": "Woody, Bo Peep, Forky profiles and opening synopsis",
+                      "evidence": "Woody unexpectedly reunites with Bo Peep after years apart. Buzz and Jessie remain with the toy gang; Forky is Bonnie's newly crafted spork toy.",
+                      "topics": [
+                        "Toy Story"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film/video playback claimed."
+                    }
+                  ],
+                  "answer": "Sid",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Daisy is not the recipient at Bonnie house.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b24-bonnie",
+                      "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=toy-story-3",
+                      "locator": "Ending gift scene, lines 1693-1779",
+                      "evidence": "Andy gives the toy group to the child at Bonnie house and plays with her; the subsequent dialogue introduces Bonnie toys.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Secondary film transcription corroborated by Pixar Toy Story 4 Woody profile describing his new home with Bonnie.",
+                      "topics": [
+                        "bonnie"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b10-toy4",
+                      "url": "https://www.pixar.com/toy-story-4",
+                      "locator": "Woody, Bo Peep, Forky profiles and opening synopsis",
+                      "evidence": "Woody unexpectedly reunites with Bo Peep after years apart. Buzz and Jessie remain with the toy gang; Forky is Bonnie's newly crafted spork toy.",
+                      "topics": [
+                        "Toy Story"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film/video playback claimed."
+                    }
+                  ],
+                  "answer": "Daisy",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "ca61d20184c4416503b0b850f4f9b65fb9955919135fcb6ffd1ea12492d990db",
+      "hash": "384b8d2df7923f6827e7735c2be444e629b6b8d167706dc91389def73b4f9ef5",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://www.pixar.com/toy-story-3",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 1281,
-        "hash": "ca61d20184c4416503b0b850f4f9b65fb9955919135fcb6ffd1ea12492d990db",
+        "hash": "384b8d2df7923f6827e7735c2be444e629b6b8d167706dc91389def73b4f9ef5",
         "questionSnapshot": {
           "id": 1281,
           "question": "In Toy Story 3, who receives Andy's toys at the end?",
@@ -268437,10 +269119,13 @@
             "Daisy"
           ],
           "difficulty": "easy",
-          "category": "pixar"
+          "category": "pixar",
+          "explanation": "Her room was a major challenge: audiences had to like her right away without the film giving away the ending.",
+          "source": "https://www.pixar.com/toy-story-3",
+          "verifiedAt": "2026-11-29"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-08",
+        "reviewer": "Claude",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -268451,7 +269136,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Read all four options, full topic digests and cross-bank comparisons. Andy transfers his toys to a new child at the end of the third film.",
+        "notes": "Read all four options, full topic digests and cross-bank comparisons. Andy transfers his toys to a new child at the end of the third film. | 2026-11-29 explanation-only edit (fun fact added: \"Her room was a major challenge: audiences had to like her right away without the film giving away the ending.\"; source read 2026-11-29: https://www.pixar.com/toy-story-3; supporting quote: \"Bonnie's room presented a major challenge for the Pixar team. They needed the audience to immediately like the new little girl character\" ... \"And they had to do all this without giving away the ending.\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-4-notes.md",
         "verification": {
           "context": "Original English-language theatrical film; named sequel where specified. Bounded scene or character/credit identity as stated.",
           "timeSensitive": false,
@@ -268490,11 +269175,11 @@
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-08",
+            "reviewer": "Claude",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Separate final-wording challenge: Molly remains Andy sister, not the recipient of this gift. Sid is not the child receiving the box at Bonnie house. Daisy is not the recipient at Bonnie house. The cited scene/identity establishes the premise and only option 0 fits this bounded wording."
+            "notes": "Separate final-wording challenge: Molly remains Andy sister, not the recipient of this gift. Sid is not the child receiving the box at Bonnie house. Daisy is not the recipient at Bonnie house. The cited scene/identity establishes the premise and only option 0 fits this bounded wording. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -271264,15 +271949,173 @@
               ]
             }
           }
+        },
+        {
+          "hash": "5a99778a2692a74163cd5fb09a69a708849cd5a5cd63288669d584244178c910",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 1289,
+            "hash": "5a99778a2692a74163cd5fb09a69a708849cd5a5cd63288669d584244178c910",
+            "questionSnapshot": {
+              "id": 1289,
+              "question": "In Incredibles 2, who is the public-facing leader of DevTech?",
+              "answers": [
+                "Winston Deavor",
+                "Evelyn Deavor",
+                "Rick Dicker",
+                "Screenslaver"
+              ],
+              "difficulty": "medium",
+              "category": "pixar"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-08",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Read all four options, full topic digests and cross-bank comparisons. DevTech distinguishes public business leadership from technical invention.",
+            "verification": {
+              "context": "Original English-language theatrical film; named sequel where specified. Bounded scene or character/credit identity as stated.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "DevTech distinguishes public business leadership from technical invention.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b24-winston",
+                    "url": "https://www.pixar.com/incredibles-2",
+                    "locator": "Winston and Evelyn character sections; DevTech setting",
+                    "evidence": "Winston is the public leader and DevTech owner campaigning for Supers; Evelyn is the technological genius behind the company.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-08",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "",
+                    "topics": [
+                      "winston"
+                    ]
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-08",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Separate final-wording challenge: Evelyn is the technical genius behind her brother company, not that public-facing leader. Rick Dicker is not the named DevTech business leader. Screenslaver is the villain identity, not Winston public business role. The cited scene/identity establishes the premise and only option 0 fits this bounded wording."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "Winston is the public leader promoting Supers.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b24-winston",
+                      "url": "https://www.pixar.com/incredibles-2",
+                      "locator": "Winston and Evelyn character sections; DevTech setting",
+                      "evidence": "Winston is the public leader and DevTech owner campaigning for Supers; Evelyn is the technological genius behind the company.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "",
+                      "topics": [
+                        "winston"
+                      ]
+                    }
+                  ],
+                  "answer": "Winston Deavor",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Evelyn is the technical genius behind her brother company, not that public-facing leader.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b24-winston",
+                      "url": "https://www.pixar.com/incredibles-2",
+                      "locator": "Winston and Evelyn character sections; DevTech setting",
+                      "evidence": "Winston is the public leader and DevTech owner campaigning for Supers; Evelyn is the technological genius behind the company.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "",
+                      "topics": [
+                        "winston"
+                      ]
+                    }
+                  ],
+                  "answer": "Evelyn Deavor",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Rick Dicker is not the named DevTech business leader.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b24-winston",
+                      "url": "https://www.pixar.com/incredibles-2",
+                      "locator": "Winston and Evelyn character sections; DevTech setting",
+                      "evidence": "Winston is the public leader and DevTech owner campaigning for Supers; Evelyn is the technological genius behind the company.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "",
+                      "topics": [
+                        "winston"
+                      ]
+                    }
+                  ],
+                  "answer": "Rick Dicker",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Screenslaver is the villain identity, not Winston public business role.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b24-winston",
+                      "url": "https://www.pixar.com/incredibles-2",
+                      "locator": "Winston and Evelyn character sections; DevTech setting",
+                      "evidence": "Winston is the public leader and DevTech owner campaigning for Supers; Evelyn is the technological genius behind the company.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "",
+                      "topics": [
+                        "winston"
+                      ]
+                    }
+                  ],
+                  "answer": "Screenslaver",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "5a99778a2692a74163cd5fb09a69a708849cd5a5cd63288669d584244178c910",
+      "hash": "2114b9fe6d50974d3fe2209b575ce152ac11f7f654717067f493a5613386d24b",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://www.pixar.com/incredibles-2",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 1289,
-        "hash": "5a99778a2692a74163cd5fb09a69a708849cd5a5cd63288669d584244178c910",
+        "hash": "2114b9fe6d50974d3fe2209b575ce152ac11f7f654717067f493a5613386d24b",
         "questionSnapshot": {
           "id": 1289,
           "question": "In Incredibles 2, who is the public-facing leader of DevTech?",
@@ -271283,10 +272126,13 @@
             "Screenslaver"
           ],
           "difficulty": "medium",
-          "category": "pixar"
+          "category": "pixar",
+          "explanation": "The DevTech building looks like a stack of poker chips, representing the gamble of re-legalizing Supers.",
+          "source": "https://www.pixar.com/incredibles-2",
+          "verifiedAt": "2026-11-29"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-08",
+        "reviewer": "Claude",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -271297,7 +272143,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Read all four options, full topic digests and cross-bank comparisons. DevTech distinguishes public business leadership from technical invention.",
+        "notes": "Read all four options, full topic digests and cross-bank comparisons. DevTech distinguishes public business leadership from technical invention. | 2026-11-29 explanation-only edit (fun fact added: \"The DevTech building looks like a stack of poker chips, representing the gamble of re-legalizing Supers.\"; source read 2026-11-29: https://www.pixar.com/incredibles-2; supporting quote: \"The DevTech building was designed to look like a stack of poker chips, which represents the gamble its owner, Winston Deavor, is taking with a campaign to re-legalize Supers.\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-4-notes.md",
         "verification": {
           "context": "Original English-language theatrical film; named sequel where specified. Bounded scene or character/credit identity as stated.",
           "timeSensitive": false,
@@ -271322,11 +272168,11 @@
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-08",
+            "reviewer": "Claude",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Separate final-wording challenge: Evelyn is the technical genius behind her brother company, not that public-facing leader. Rick Dicker is not the named DevTech business leader. Screenslaver is the villain identity, not Winston public business role. The cited scene/identity establishes the premise and only option 0 fits this bounded wording."
+            "notes": "Separate final-wording challenge: Evelyn is the technical genius behind her brother company, not that public-facing leader. Rick Dicker is not the named DevTech business leader. Screenslaver is the villain identity, not Winston public business role. The cited scene/identity establishes the premise and only option 0 fits this bounded wording. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -307311,15 +308157,253 @@
         {
           "hash": "b62d4716de7b53de8949804cbe55792d5d4d38e5e20b8aced859bcf334562fa0",
           "mechanicalAt": "2026-11-08"
+        },
+        {
+          "hash": "f85610fcaa3b837c664a7bf58d1099f53c3b7e6779d164455e69a7b4e0d851de",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 1530,
+            "hash": "f85610fcaa3b837c664a7bf58d1099f53c3b7e6779d164455e69a7b4e0d851de",
+            "questionSnapshot": {
+              "id": 1530,
+              "question": "In Toy Story 3, which toy rules Sunnyside Daycare and secretly assigns new arrivals to its roughest playroom?",
+              "answers": [
+                "Lots-o'-Huggin' Bear",
+                "Big Baby",
+                "Ken",
+                "The Monkey"
+              ],
+              "difficulty": "medium",
+              "category": "characters"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-08",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Codex read final stem and all four options; complete packet topic catalog and additional cross-shard matches reviewed. Removed teddy-bear words that revealed the only Bear answer. Helpers’ participation in enforcement does not make them the authority who assigns arrivals.",
+            "verification": {
+              "context": "Toy Story 3 (2010), Sunnyside hierarchy.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "Lotso controls Sunnyside’s harsh hierarchy; others carry out subordinate roles.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b27-lotso",
+                    "url": "https://www.pixar.com/toy-story-3",
+                    "locator": "Lotso, Big Baby and Ken character profiles",
+                    "evidence": "Lotso is the strawberry-scented plush bear; Big Baby is a baby doll and Ken a fashion doll.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-08",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Institutional text inspected; no original film, audio or video playback claimed.",
+                    "topics": [
+                      "Batch 27",
+                      "lotso"
+                    ]
+                  },
+                  {
+                    "sourceNoteId": "b27-lotso-plot",
+                    "url": "https://en.wikipedia.org/wiki/Toy_Story_3",
+                    "locator": "Plot, Sunnyside assignment, Buzz reset and prison hierarchy",
+                    "evidence": "Lotso rules Sunnyside, keeps newcomers with destructive toddlers and uses Big Baby and the monitoring monkey to enforce his control. Ken is an ally, not the ruler.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-08",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Secondary plot identifies command roles; Pixar independently corroborates toy identities. No original film playback.",
+                    "topics": [
+                      "Batch 27",
+                      "lotso-plot"
+                    ]
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-08",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Removed teddy-bear words that revealed the only Bear answer. Helpers’ participation in enforcement does not make them the authority who assigns arrivals."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "Lots-o’-Huggin’ Bear, or Lotso, is the ruler.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b27-lotso",
+                      "url": "https://www.pixar.com/toy-story-3",
+                      "locator": "Lotso, Big Baby and Ken character profiles",
+                      "evidence": "Lotso is the strawberry-scented plush bear; Big Baby is a baby doll and Ken a fashion doll.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text inspected; no original film, audio or video playback claimed.",
+                      "topics": [
+                        "Batch 27",
+                        "lotso"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b27-lotso-plot",
+                      "url": "https://en.wikipedia.org/wiki/Toy_Story_3",
+                      "locator": "Plot, Sunnyside assignment, Buzz reset and prison hierarchy",
+                      "evidence": "Lotso rules Sunnyside, keeps newcomers with destructive toddlers and uses Big Baby and the monitoring monkey to enforce his control. Ken is an ally, not the ruler.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Secondary plot identifies command roles; Pixar independently corroborates toy identities. No original film playback.",
+                      "topics": [
+                        "Batch 27",
+                        "lotso-plot"
+                      ]
+                    }
+                  ],
+                  "answer": "Lots-o'-Huggin' Bear",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Big Baby is his enforcer, not the ruler.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b27-lotso",
+                      "url": "https://www.pixar.com/toy-story-3",
+                      "locator": "Lotso, Big Baby and Ken character profiles",
+                      "evidence": "Lotso is the strawberry-scented plush bear; Big Baby is a baby doll and Ken a fashion doll.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text inspected; no original film, audio or video playback claimed.",
+                      "topics": [
+                        "Batch 27",
+                        "lotso"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b27-lotso-plot",
+                      "url": "https://en.wikipedia.org/wiki/Toy_Story_3",
+                      "locator": "Plot, Sunnyside assignment, Buzz reset and prison hierarchy",
+                      "evidence": "Lotso rules Sunnyside, keeps newcomers with destructive toddlers and uses Big Baby and the monitoring monkey to enforce his control. Ken is an ally, not the ruler.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Secondary plot identifies command roles; Pixar independently corroborates toy identities. No original film playback.",
+                      "topics": [
+                        "Batch 27",
+                        "lotso-plot"
+                      ]
+                    }
+                  ],
+                  "answer": "Big Baby",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Ken cooperates but does not control assignment policy.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b27-lotso",
+                      "url": "https://www.pixar.com/toy-story-3",
+                      "locator": "Lotso, Big Baby and Ken character profiles",
+                      "evidence": "Lotso is the strawberry-scented plush bear; Big Baby is a baby doll and Ken a fashion doll.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text inspected; no original film, audio or video playback claimed.",
+                      "topics": [
+                        "Batch 27",
+                        "lotso"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b27-lotso-plot",
+                      "url": "https://en.wikipedia.org/wiki/Toy_Story_3",
+                      "locator": "Plot, Sunnyside assignment, Buzz reset and prison hierarchy",
+                      "evidence": "Lotso rules Sunnyside, keeps newcomers with destructive toddlers and uses Big Baby and the monitoring monkey to enforce his control. Ken is an ally, not the ruler.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Secondary plot identifies command roles; Pixar independently corroborates toy identities. No original film playback.",
+                      "topics": [
+                        "Batch 27",
+                        "lotso-plot"
+                      ]
+                    }
+                  ],
+                  "answer": "Ken",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "The Monkey monitors security rather than directing the system.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b27-lotso",
+                      "url": "https://www.pixar.com/toy-story-3",
+                      "locator": "Lotso, Big Baby and Ken character profiles",
+                      "evidence": "Lotso is the strawberry-scented plush bear; Big Baby is a baby doll and Ken a fashion doll.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text inspected; no original film, audio or video playback claimed.",
+                      "topics": [
+                        "Batch 27",
+                        "lotso"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b27-lotso-plot",
+                      "url": "https://en.wikipedia.org/wiki/Toy_Story_3",
+                      "locator": "Plot, Sunnyside assignment, Buzz reset and prison hierarchy",
+                      "evidence": "Lotso rules Sunnyside, keeps newcomers with destructive toddlers and uses Big Baby and the monitoring monkey to enforce his control. Ken is an ally, not the ruler.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Secondary plot identifies command roles; Pixar independently corroborates toy identities. No original film playback.",
+                      "topics": [
+                        "Batch 27",
+                        "lotso-plot"
+                      ]
+                    }
+                  ],
+                  "answer": "The Monkey",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "f85610fcaa3b837c664a7bf58d1099f53c3b7e6779d164455e69a7b4e0d851de",
+      "hash": "1692b3c477b18199d31dcb79b1eaa8ae46a77a78c130b199b5b36f0a023401e2",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://www.pixar.com/toy-story-3",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 1530,
-        "hash": "f85610fcaa3b837c664a7bf58d1099f53c3b7e6779d164455e69a7b4e0d851de",
+        "hash": "1692b3c477b18199d31dcb79b1eaa8ae46a77a78c130b199b5b36f0a023401e2",
         "questionSnapshot": {
           "id": 1530,
           "question": "In Toy Story 3, which toy rules Sunnyside Daycare and secretly assigns new arrivals to its roughest playroom?",
@@ -307330,10 +308414,13 @@
             "The Monkey"
           ],
           "difficulty": "medium",
-          "category": "characters"
+          "category": "characters",
+          "explanation": "Figuring a day care might feel like prison to a toy, the filmmakers took a research outing to Alcatraz.",
+          "source": "https://www.pixar.com/toy-story-3",
+          "verifiedAt": "2026-11-29"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-08",
+        "reviewer": "Claude",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -307344,7 +308431,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Codex read final stem and all four options; complete packet topic catalog and additional cross-shard matches reviewed. Removed teddy-bear words that revealed the only Bear answer. Helpers’ participation in enforcement does not make them the authority who assigns arrivals.",
+        "notes": "Codex read final stem and all four options; complete packet topic catalog and additional cross-shard matches reviewed. Removed teddy-bear words that revealed the only Bear answer. Helpers’ participation in enforcement does not make them the authority who assigns arrivals. | 2026-11-29 explanation-only edit (fun fact added: \"Figuring a day care might feel like prison to a toy, the filmmakers took a research outing to Alcatraz.\"; source read 2026-11-29: https://www.pixar.com/toy-story-3; supporting quote: \"Figuring that a day care center might feel like prison to a toy, they also took an outing to Alcatraz.\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-4-notes.md",
         "verification": {
           "context": "Toy Story 3 (2010), Sunnyside hierarchy.",
           "timeSensitive": false,
@@ -307385,11 +308472,11 @@
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-08",
+            "reviewer": "Claude",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Removed teddy-bear words that revealed the only Bear answer. Helpers’ participation in enforcement does not make them the authority who assigns arrivals."
+            "notes": "Removed teddy-bear words that revealed the only Bear answer. Helpers’ participation in enforcement does not make them the authority who assigns arrivals. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -313721,14 +314808,178 @@
       }
     },
     "1575": {
-      "history": [],
-      "hash": "8b527bae75fc5ed3ffcd3796d41600600aff74f9fddfa39f56460293592f6295",
+      "history": [
+        {
+          "hash": "8b527bae75fc5ed3ffcd3796d41600600aff74f9fddfa39f56460293592f6295",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 1575,
+            "hash": "8b527bae75fc5ed3ffcd3796d41600600aff74f9fddfa39f56460293592f6295",
+            "questionSnapshot": {
+              "id": 1575,
+              "question": "In Incredibles 2, what new vehicle does Elastigirl ride while investigating the Screenslaver case?",
+              "answers": [
+                "The Elasticycle",
+                "The Incredimobile",
+                "The Parr Racer",
+                "The Stretch Cycle"
+              ],
+              "difficulty": "medium",
+              "category": "pixar"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-08",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Different from #1576 yacht and #1159 park coaster name. Complete category/topic context and all four final options reviewed. Static theatrical-film/history fact; difficulty calibrated editorially.",
+            "verification": {
+              "context": "Elastigirl new motorcycle is called the Elasticycle.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "Elastigirl new motorcycle is called the Elasticycle.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b28-i2assets",
+                    "url": "https://www.pixar.com/incredibles-2",
+                    "locator": "Raccoon, Elasticycle and Hydroliner sections, lines 205-207,253-255,279-281",
+                    "evidence": "Jack-Jack battles a backyard raccoon. Elastigirl motorcycle is the Elasticycle. The climax boat design is a super yacht.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-08",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "topics": [
+                      "Batch 28",
+                      "i2assets"
+                    ],
+                    "limitations": "Institutional text inspected; no film, audio or video playback claimed."
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-08",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Checked motorcycle versus the family supercar; the similar invented Stretch Cycle is not the documented proper name."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "Elasticycle is Pixar heading for the motorcycle.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b28-i2assets",
+                      "url": "https://www.pixar.com/incredibles-2",
+                      "locator": "Raccoon, Elasticycle and Hydroliner sections, lines 205-207,253-255,279-281",
+                      "evidence": "Jack-Jack battles a backyard raccoon. Elastigirl motorcycle is the Elasticycle. The climax boat design is a super yacht.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 28",
+                        "i2assets"
+                      ],
+                      "limitations": "Institutional text inspected; no film, audio or video playback claimed."
+                    }
+                  ],
+                  "answer": "The Elasticycle",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "The Incredimobile is not the motorcycle name.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b28-i2assets",
+                      "url": "https://www.pixar.com/incredibles-2",
+                      "locator": "Raccoon, Elasticycle and Hydroliner sections, lines 205-207,253-255,279-281",
+                      "evidence": "Jack-Jack battles a backyard raccoon. Elastigirl motorcycle is the Elasticycle. The climax boat design is a super yacht.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 28",
+                        "i2assets"
+                      ],
+                      "limitations": "Institutional text inspected; no film, audio or video playback claimed."
+                    }
+                  ],
+                  "answer": "The Incredimobile",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Parr Racer is not its name.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b28-i2assets",
+                      "url": "https://www.pixar.com/incredibles-2",
+                      "locator": "Raccoon, Elasticycle and Hydroliner sections, lines 205-207,253-255,279-281",
+                      "evidence": "Jack-Jack battles a backyard raccoon. Elastigirl motorcycle is the Elasticycle. The climax boat design is a super yacht.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 28",
+                        "i2assets"
+                      ],
+                      "limitations": "Institutional text inspected; no film, audio or video playback claimed."
+                    }
+                  ],
+                  "answer": "The Parr Racer",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Stretch Cycle is not its official name.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b28-i2assets",
+                      "url": "https://www.pixar.com/incredibles-2",
+                      "locator": "Raccoon, Elasticycle and Hydroliner sections, lines 205-207,253-255,279-281",
+                      "evidence": "Jack-Jack battles a backyard raccoon. Elastigirl motorcycle is the Elasticycle. The climax boat design is a super yacht.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 28",
+                        "i2assets"
+                      ],
+                      "limitations": "Institutional text inspected; no film, audio or video playback claimed."
+                    }
+                  ],
+                  "answer": "The Stretch Cycle",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "hash": "e830c47030b3aaa157db2e1245546198d0d202bda651140dd3fa67e0b50bc215",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://www.pixar.com/incredibles-2",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 1575,
-        "hash": "8b527bae75fc5ed3ffcd3796d41600600aff74f9fddfa39f56460293592f6295",
+        "hash": "e830c47030b3aaa157db2e1245546198d0d202bda651140dd3fa67e0b50bc215",
         "questionSnapshot": {
           "id": 1575,
           "question": "In Incredibles 2, what new vehicle does Elastigirl ride while investigating the Screenslaver case?",
@@ -313739,10 +314990,13 @@
             "The Stretch Cycle"
           ],
           "difficulty": "medium",
-          "category": "pixar"
+          "category": "pixar",
+          "explanation": "Designers had to keep a 60's cafe racer motorcycle's clean styling while the bike splits and extends.",
+          "source": "https://www.pixar.com/incredibles-2",
+          "verifiedAt": "2026-11-29"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-08",
+        "reviewer": "Claude",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -313753,7 +315007,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Different from #1576 yacht and #1159 park coaster name. Complete category/topic context and all four final options reviewed. Static theatrical-film/history fact; difficulty calibrated editorially.",
+        "notes": "Different from #1576 yacht and #1159 park coaster name. Complete category/topic context and all four final options reviewed. Static theatrical-film/history fact; difficulty calibrated editorially. | 2026-11-29 explanation-only edit (fun fact added: \"Designers had to keep a 60's cafe racer motorcycle's clean styling while the bike splits and extends.\"; source read 2026-11-29: https://www.pixar.com/incredibles-2; supporting quote: \"One of the chief challenges for the Elasticycle designers was how to keep the super clean styling of a 60's era cafe racer motorcycle when the bike splits and extends\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-4-notes.md",
         "verification": {
           "context": "Elastigirl new motorcycle is called the Elasticycle.",
           "timeSensitive": false,
@@ -313779,11 +315033,11 @@
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-08",
+            "reviewer": "Claude",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Checked motorcycle versus the family supercar; the similar invented Stretch Cycle is not the documented proper name."
+            "notes": "Checked motorcycle versus the family supercar; the similar invented Stretch Cycle is not the documented proper name. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -736363,6 +737617,31 @@
       "reason": "Re-affirmed after explanation-only edit (stems/answers unchanged): Milo’s linguist/cartographer identity versus his expedition’s destination. The destination question omits its giveaway film title; these are separate person and geography facts.",
       "reference": "audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
       "history": []
+    },
+    "duplicate-2e314f9a86f32e2cd606": {
+      "signature": "2e314f9a86f32e2cd6064aab68f2defead59cdf087eed705cd74d5dc31da1f2b",
+      "questionIds": [
+        1023,
+        2523
+      ],
+      "status": "accepted",
+      "at": "2026-11-29",
+      "reviewer": "Claude",
+      "reason": "Re-affirmed after explanation-only edit (stems/answers unchanged): #1023 asks the fictional Toy Story 2 television show's name. Rewritten #2523 removes the TV clue and requires identifying Shanghai's pony-cart corral attraction; sharing the franchise name does not establish the ride mechanism/location.",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-4-notes.md",
+      "history": []
+    },
+    "scope-4e042a1bf29f219aa41d": {
+      "signature": "4e042a1bf29f219aa41de0b58ccb2d33112c0f2b3542d2a2e3e10b2f0266bdde",
+      "questionIds": [
+        1023
+      ],
+      "status": "accepted",
+      "at": "2026-11-29",
+      "reviewer": "Claude",
+      "reason": "Re-affirmed after explanation-only edit (stems/answers unchanged): This is an in-universe fictional television program appearing in the theatrical Toy Story 2 plot, not real television-show trivia.",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-4-notes.md",
+      "history": []
     }
   },
   "issues": {
@@ -745595,16 +746874,28 @@
       ]
     },
     "1023": {
-      "hash": "2fb92ba1f45d67042aa9099f6b1a10a41d8bb7df4ae042aa5ea4384c6722c480",
+      "hash": "ea256c064001035082a1c60735e587d4e76091188a18fcbc5684374f830575ee",
       "types": [
-        "clarification",
-        "scope"
+        "explanation",
+        "metadata"
       ],
-      "reason": "Explicitly identify a fictional program inside a theatrical film.",
-      "reviewer": "Codex",
-      "reference": "audit/runs/next-shard-0019-reviews.json",
-      "at": "2026-11-07",
-      "history": []
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-4-notes.md",
+      "at": "2026-11-29",
+      "history": [
+        {
+          "hash": "2fb92ba1f45d67042aa9099f6b1a10a41d8bb7df4ae042aa5ea4384c6722c480",
+          "types": [
+            "clarification",
+            "scope"
+          ],
+          "reason": "Explicitly identify a fictional program inside a theatrical film.",
+          "reviewer": "Codex",
+          "reference": "audit/runs/next-shard-0019-reviews.json",
+          "at": "2026-11-07"
+        }
+      ]
     },
     "1025": {
       "hash": "bcf19ac906ae6dc203287b20858c9d24a44e184c8297b3fa57c0431de945fd63",
@@ -748227,15 +749518,27 @@
       "history": []
     },
     "1530": {
-      "hash": "f85610fcaa3b837c664a7bf58d1099f53c3b7e6779d164455e69a7b4e0d851de",
+      "hash": "1692b3c477b18199d31dcb79b1eaa8ae46a77a78c130b199b5b36f0a023401e2",
       "types": [
-        "clarification"
+        "explanation",
+        "metadata"
       ],
-      "reason": "Remove teddy-bear answer echo; use Lotso’s specific command role.",
-      "reviewer": "Codex",
-      "reference": "audit/runs/next-shard-0027-reviewed-notes.json",
-      "at": "2026-11-08",
-      "history": []
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-4-notes.md",
+      "at": "2026-11-29",
+      "history": [
+        {
+          "hash": "f85610fcaa3b837c664a7bf58d1099f53c3b7e6779d164455e69a7b4e0d851de",
+          "types": [
+            "clarification"
+          ],
+          "reason": "Remove teddy-bear answer echo; use Lotso’s specific command role.",
+          "reviewer": "Codex",
+          "reference": "audit/runs/next-shard-0027-reviewed-notes.json",
+          "at": "2026-11-08"
+        }
+      ]
     },
     "1535": {
       "hash": "598c1d25f7bf488ad91bba9c6ad99fc2c30bd06d9f80e62c2794dba865af7ee7",
@@ -760523,6 +761826,66 @@
       "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
       "reviewer": "Claude",
       "reference": "audit/runs/2026-11-29-fun-fact-backfill-3-notes.md",
+      "at": "2026-11-29",
+      "history": []
+    },
+    "173": {
+      "hash": "7908f32fd7f9ecfdefb037989ac434d8920b496d64e2ca63d1f5b97cb884de74",
+      "types": [
+        "explanation",
+        "metadata"
+      ],
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-4-notes.md",
+      "at": "2026-11-29",
+      "history": []
+    },
+    "1035": {
+      "hash": "b5dddc562f6c104471a71cb616de93f8914d38a78728940ffbbf35d1b9c6477f",
+      "types": [
+        "explanation",
+        "metadata"
+      ],
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-4-notes.md",
+      "at": "2026-11-29",
+      "history": []
+    },
+    "1281": {
+      "hash": "384b8d2df7923f6827e7735c2be444e629b6b8d167706dc91389def73b4f9ef5",
+      "types": [
+        "explanation",
+        "metadata"
+      ],
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-4-notes.md",
+      "at": "2026-11-29",
+      "history": []
+    },
+    "1289": {
+      "hash": "2114b9fe6d50974d3fe2209b575ce152ac11f7f654717067f493a5613386d24b",
+      "types": [
+        "explanation",
+        "metadata"
+      ],
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-4-notes.md",
+      "at": "2026-11-29",
+      "history": []
+    },
+    "1575": {
+      "hash": "e830c47030b3aaa157db2e1245546198d0d202bda651140dd3fa67e0b50bc215",
+      "types": [
+        "explanation",
+        "metadata"
+      ],
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-4-notes.md",
       "at": "2026-11-29",
       "history": []
     }
