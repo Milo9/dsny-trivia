@@ -65,7 +65,8 @@ Home has two states (app.js `setHomeMode`, `renderHome`):
 - **Monthly standings** ("🏆 This Month" card, `renderStandings`) carry the rivalry
   numbers that used to sit on every player card: every player, ranked by
   `effectivePeriodPoints` (same as the leaderboard's This Month view), with streaks;
-  the logged-in player is highlighted. "Full leaderboard" opens the month view.
+  the logged-in player is highlighted. "Full leaderboard" opens the month view. It
+  sits below Today's and Yesterday's Challenge, which players check while they play.
 - The old unconfirmed `disney_last_user` is removed at load. Clearing site data, or
   Safari evicting storage of a non-installed tab, just logs the device out.
 - It prevents mis-taps only; it is not access control (SECURITY.md). Session-gated
