@@ -20943,15 +20943,123 @@
         {
           "hash": "1907581525f54e909ff7bef9a4f593054ffd777a3ce901b4a41e8daedf986603",
           "mechanicalAt": "2026-11-06"
+        },
+        {
+          "hash": "f4af63d55290cd5a380b15e0a3bbda9110beb5d6ecda3a387f6ec626fa4bc341",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 198,
+            "hash": "f4af63d55290cd5a380b15e0a3bbda9110beb5d6ecda3a387f6ec626fa4bc341",
+            "questionSnapshot": {
+              "id": 198,
+              "question": "In The Incredibles, what is the proper name of the island where Syndrome has his secret lair?",
+              "answers": [
+                "Nomanisan Island",
+                "Syndrome's Island",
+                "Omnidroid Base",
+                "Villain's Cove"
+              ],
+              "difficulty": "hard",
+              "category": "pixar"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-06",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Read all four options, full matching topic digests and cross-bank comparisons; checked wording, category, editorial difficulty and main-film scope. Challenged Syndrome’s Island as literally a true description. Final wording expressly asks the proper name, which Pixar labels Nomanisan. Omnidroid Base and Villain’s Cove are not that proper name.",
+            "verification": {
+              "context": "In The Incredibles, what is the proper name of the island where Syndrome has his secret lair?",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "The World section calls the island Nomanisan.",
+                "sources": [
+                  {
+                    "url": "https://www.pixar.com/the-incredibles",
+                    "locator": "Mr. Incredible and Elastigirl profiles give Bob Parr and Helen Parr; The World / Nomanisan names villain’s island, with Syndrome profile confirming island lair."
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-06",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Challenged Syndrome’s Island as literally a true description. Final wording expressly asks the proper name, which Pixar labels Nomanisan. Omnidroid Base and Villain’s Cove are not that proper name."
+              },
+              "options": [
+                {
+                  "answer": "Nomanisan Island",
+                  "verdict": "correct",
+                  "basis": "direct",
+                  "reason": "The World section calls the island Nomanisan.",
+                  "sources": [
+                    {
+                      "url": "https://www.pixar.com/the-incredibles",
+                      "locator": "Mr. Incredible and Elastigirl profiles give Bob Parr and Helen Parr; The World / Nomanisan names villain’s island, with Syndrome profile confirming island lair."
+                    }
+                  ]
+                },
+                {
+                  "answer": "Syndrome's Island",
+                  "verdict": "incorrect",
+                  "basis": "exclusive-inference",
+                  "reason": "A description of whose island it is, not the proper name now requested.",
+                  "sources": [
+                    {
+                      "url": "https://www.pixar.com/the-incredibles",
+                      "locator": "Mr. Incredible and Elastigirl profiles give Bob Parr and Helen Parr; The World / Nomanisan names villain’s island, with Syndrome profile confirming island lair."
+                    }
+                  ]
+                },
+                {
+                  "answer": "Omnidroid Base",
+                  "verdict": "incorrect",
+                  "basis": "exclusive-inference",
+                  "reason": "A base description, not the island’s proper name.",
+                  "sources": [
+                    {
+                      "url": "https://www.pixar.com/the-incredibles",
+                      "locator": "Mr. Incredible and Elastigirl profiles give Bob Parr and Helen Parr; The World / Nomanisan names villain’s island, with Syndrome profile confirming island lair."
+                    }
+                  ]
+                },
+                {
+                  "answer": "Villain's Cove",
+                  "verdict": "incorrect",
+                  "basis": "exclusive-inference",
+                  "reason": "Not the proper name given in Pixar’s island section.",
+                  "sources": [
+                    {
+                      "url": "https://www.pixar.com/the-incredibles",
+                      "locator": "Mr. Incredible and Elastigirl profiles give Bob Parr and Helen Parr; The World / Nomanisan names villain’s island, with Syndrome profile confirming island lair."
+                    }
+                  ]
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "f4af63d55290cd5a380b15e0a3bbda9110beb5d6ecda3a387f6ec626fa4bc341",
+      "hash": "71ecb1b670546abcb8e0ec19d9d568e8c849b4eab96a30fbe9ee8dc220a3a9be",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://www.pixar.com/the-incredibles",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 198,
-        "hash": "f4af63d55290cd5a380b15e0a3bbda9110beb5d6ecda3a387f6ec626fa4bc341",
+        "hash": "71ecb1b670546abcb8e0ec19d9d568e8c849b4eab96a30fbe9ee8dc220a3a9be",
         "questionSnapshot": {
           "id": 198,
           "question": "In The Incredibles, what is the proper name of the island where Syndrome has his secret lair?",
@@ -20962,10 +21070,13 @@
             "Villain's Cove"
           ],
           "difficulty": "hard",
-          "category": "pixar"
+          "category": "pixar",
+          "explanation": "The lair had to look like an island paradise at first, then slowly reveal its sinister side.",
+          "source": "https://www.pixar.com/the-incredibles",
+          "verifiedAt": "2026-11-29"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-06",
+        "reviewer": "Claude",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -20976,7 +21087,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Read all four options, full matching topic digests and cross-bank comparisons; checked wording, category, editorial difficulty and main-film scope. Challenged Syndrome’s Island as literally a true description. Final wording expressly asks the proper name, which Pixar labels Nomanisan. Omnidroid Base and Villain’s Cove are not that proper name.",
+        "notes": "Read all four options, full matching topic digests and cross-bank comparisons; checked wording, category, editorial difficulty and main-film scope. Challenged Syndrome’s Island as literally a true description. Final wording expressly asks the proper name, which Pixar labels Nomanisan. Omnidroid Base and Villain’s Cove are not that proper name. | 2026-11-29 explanation-only edit (fun fact added: \"The lair had to look like an island paradise at first, then slowly reveal its sinister side.\"; source read 2026-11-29: https://www.pixar.com/the-incredibles; supporting quote: \"At first glance it had to be an island paradise, then little by little reveal its sinister aspects.\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-3-notes.md",
         "verification": {
           "context": "In The Incredibles, what is the proper name of the island where Syndrome has his secret lair?",
           "timeSensitive": false,
@@ -20991,11 +21102,11 @@
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-06",
+            "reviewer": "Claude",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Challenged Syndrome’s Island as literally a true description. Final wording expressly asks the proper name, which Pixar labels Nomanisan. Omnidroid Base and Villain’s Cove are not that proper name."
+            "notes": "Challenged Syndrome’s Island as literally a true description. Final wording expressly asks the proper name, which Pixar labels Nomanisan. Omnidroid Base and Villain’s Cove are not that proper name. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -66519,15 +66630,173 @@
         {
           "hash": "0715f439bd918887d165402fbe8a664ba067ca57f6145021bf075fdff9a931c7",
           "mechanicalAt": "2026-11-07"
+        },
+        {
+          "hash": "ee686ee2f632258df40c1645cfb893cc187a828e7e244720c109eaf15057847c",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 499,
+            "hash": "ee686ee2f632258df40c1645cfb893cc187a828e7e244720c109eaf15057847c",
+            "questionSnapshot": {
+              "id": 499,
+              "question": "In A Bug's Life, what is the name of Flik's ant colony home?",
+              "answers": [
+                "Ant Island",
+                "Colony Alpha",
+                "Bug Haven",
+                "Grassland Colony"
+              ],
+              "difficulty": "medium",
+              "category": "pixar"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-07",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Medium location recall. q1272 asks royalty, not island name; the outside-scope Atta/Dot ambiguity is not resolved by this review.",
+            "verification": {
+              "context": "Flik's colony location name in the original theatrical A Bug's Life.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "Pixar's synopsis explicitly calls the threatened home Ant Island.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b10-bugs",
+                    "url": "https://www.pixar.com/a-bugs-life",
+                    "locator": "Opening synopsis; Princess Atta, Dot and Queen profiles",
+                    "evidence": "Flik aims to save Ant Island. Atta is the heir and Dot the Queen's younger daughter.",
+                    "topics": [
+                      "A Bug's Life"
+                    ],
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-07",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Primary institutional text inspected; no film/video playback claimed."
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-07",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Ant is a species but Ant Island is the actual place name; the other generic colony labels are not alternate names supplied by the source."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "Ant Island is the stated home.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b10-bugs",
+                      "url": "https://www.pixar.com/a-bugs-life",
+                      "locator": "Opening synopsis; Princess Atta, Dot and Queen profiles",
+                      "evidence": "Flik aims to save Ant Island. Atta is the heir and Dot the Queen's younger daughter.",
+                      "topics": [
+                        "A Bug's Life"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film/video playback claimed."
+                    }
+                  ],
+                  "answer": "Ant Island",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Colony Alpha is not its proper name.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b10-bugs",
+                      "url": "https://www.pixar.com/a-bugs-life",
+                      "locator": "Opening synopsis; Princess Atta, Dot and Queen profiles",
+                      "evidence": "Flik aims to save Ant Island. Atta is the heir and Dot the Queen's younger daughter.",
+                      "topics": [
+                        "A Bug's Life"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film/video playback claimed."
+                    }
+                  ],
+                  "answer": "Colony Alpha",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Bug Haven is not its proper name.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b10-bugs",
+                      "url": "https://www.pixar.com/a-bugs-life",
+                      "locator": "Opening synopsis; Princess Atta, Dot and Queen profiles",
+                      "evidence": "Flik aims to save Ant Island. Atta is the heir and Dot the Queen's younger daughter.",
+                      "topics": [
+                        "A Bug's Life"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film/video playback claimed."
+                    }
+                  ],
+                  "answer": "Bug Haven",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Grassland Colony is not its proper name.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b10-bugs",
+                      "url": "https://www.pixar.com/a-bugs-life",
+                      "locator": "Opening synopsis; Princess Atta, Dot and Queen profiles",
+                      "evidence": "Flik aims to save Ant Island. Atta is the heir and Dot the Queen's younger daughter.",
+                      "topics": [
+                        "A Bug's Life"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film/video playback claimed."
+                    }
+                  ],
+                  "answer": "Grassland Colony",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "ee686ee2f632258df40c1645cfb893cc187a828e7e244720c109eaf15057847c",
+      "hash": "95edffb5e2fb58a0c79b0872367778c8b9ff899be6603a07aec92fa97ee94688",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://www.pixar.com/a-bugs-life",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 499,
-        "hash": "ee686ee2f632258df40c1645cfb893cc187a828e7e244720c109eaf15057847c",
+        "hash": "95edffb5e2fb58a0c79b0872367778c8b9ff899be6603a07aec92fa97ee94688",
         "questionSnapshot": {
           "id": 499,
           "question": "In A Bug's Life, what is the name of Flik's ant colony home?",
@@ -66538,10 +66807,13 @@
             "Grassland Colony"
           ],
           "difficulty": "medium",
-          "category": "pixar"
+          "category": "pixar",
+          "explanation": "In a first for animated crowds, every ant in the film's 400 crowd scenes is unique and fully animated.",
+          "source": "https://www.pixar.com/a-bugs-life",
+          "verifiedAt": "2026-11-29"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-07",
+        "reviewer": "Claude",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -66552,7 +66824,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Medium location recall. q1272 asks royalty, not island name; the outside-scope Atta/Dot ambiguity is not resolved by this review.",
+        "notes": "Medium location recall. q1272 asks royalty, not island name; the outside-scope Atta/Dot ambiguity is not resolved by this review. | 2026-11-29 explanation-only edit (fun fact added: \"In a first for animated crowds, every ant in the film's 400 crowd scenes is unique and fully animated.\"; source read 2026-11-29: https://www.pixar.com/a-bugs-life; supporting quote: \"400 crowd scenes, ranging from 25 to 1000 ants in each shot. In a first for animated film crowds, each character is unique, fully animated\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-3-notes.md",
         "verification": {
           "context": "Flik's colony location name in the original theatrical A Bug's Life.",
           "timeSensitive": false,
@@ -66577,11 +66849,11 @@
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-07",
+            "reviewer": "Claude",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Ant is a species but Ant Island is the actual place name; the other generic colony labels are not alternate names supplied by the source."
+            "notes": "Ant is a species but Ant Island is the actual place name; the other generic colony labels are not alternate names supplied by the source. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -66685,15 +66957,173 @@
         {
           "hash": "b73f5a1594d2f2a55fbee2a2fa3d093df9cd1abdb057984f07999d342078fe47",
           "mechanicalAt": "2026-11-07"
+        },
+        {
+          "hash": "0650392c3f9f41a6c3e7bb1f65c766551fed89a8b9d36e14eac138a3b5571a3a",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 500,
+            "hash": "0650392c3f9f41a6c3e7bb1f65c766551fed89a8b9d36e14eac138a3b5571a3a",
+            "questionSnapshot": {
+              "id": 500,
+              "question": "In Soul, what realm gives new souls their personalities as they prepare for life on Earth?",
+              "answers": [
+                "The Great Before",
+                "The Great Beyond",
+                "The Soul World",
+                "Limbo"
+              ],
+              "difficulty": "medium",
+              "category": "pixar"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-07",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Medium central world-building recall; q1439 asks Terry's identity and q2165 the composers, distinct facts.",
+            "verification": {
+              "context": "The realm in Soul for forming new souls' personalities.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "Pixar's opening synopsis identifies the Great Before and its personality-forming purpose.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b10-soul",
+                    "url": "https://www.pixar.com/soul",
+                    "locator": "Opening synopsis; Joe Gardner; 22; Terry profiles",
+                    "evidence": "Jazz pianist Joe Gardner enters the Great Before. New souls acquire personalities there; Terry counts entrants to the distinct Great Beyond.",
+                    "topics": [
+                      "Soul"
+                    ],
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-07",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Primary institutional text inspected; no film/video playback claimed."
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-07",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "You Seminar is another designation used in the film but was removed from the sole parenthetical answer. Final stem avoids repeating before and all options are parallel place names."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "The Great Before is the realm with the stated purpose.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b10-soul",
+                      "url": "https://www.pixar.com/soul",
+                      "locator": "Opening synopsis; Joe Gardner; 22; Terry profiles",
+                      "evidence": "Jazz pianist Joe Gardner enters the Great Before. New souls acquire personalities there; Terry counts entrants to the distinct Great Beyond.",
+                      "topics": [
+                        "Soul"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film/video playback claimed."
+                    }
+                  ],
+                  "answer": "The Great Before",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "The Great Beyond is the distinct destination Terry counts entrants to, not this realm for new souls.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b10-soul",
+                      "url": "https://www.pixar.com/soul",
+                      "locator": "Opening synopsis; Joe Gardner; 22; Terry profiles",
+                      "evidence": "Jazz pianist Joe Gardner enters the Great Before. New souls acquire personalities there; Terry counts entrants to the distinct Great Beyond.",
+                      "topics": [
+                        "Soul"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film/video playback claimed."
+                    }
+                  ],
+                  "answer": "The Great Beyond",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "The Soul World is not the specified proper name.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b10-soul",
+                      "url": "https://www.pixar.com/soul",
+                      "locator": "Opening synopsis; Joe Gardner; 22; Terry profiles",
+                      "evidence": "Jazz pianist Joe Gardner enters the Great Before. New souls acquire personalities there; Terry counts entrants to the distinct Great Beyond.",
+                      "topics": [
+                        "Soul"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film/video playback claimed."
+                    }
+                  ],
+                  "answer": "The Soul World",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Limbo is not the specified proper name.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b10-soul",
+                      "url": "https://www.pixar.com/soul",
+                      "locator": "Opening synopsis; Joe Gardner; 22; Terry profiles",
+                      "evidence": "Jazz pianist Joe Gardner enters the Great Before. New souls acquire personalities there; Terry counts entrants to the distinct Great Beyond.",
+                      "topics": [
+                        "Soul"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film/video playback claimed."
+                    }
+                  ],
+                  "answer": "Limbo",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "0650392c3f9f41a6c3e7bb1f65c766551fed89a8b9d36e14eac138a3b5571a3a",
+      "hash": "dceb14477adfde477077da512472782dfd710e4e9d0fedba8e765686fb67bd60",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://www.pixar.com/soul",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 500,
-        "hash": "0650392c3f9f41a6c3e7bb1f65c766551fed89a8b9d36e14eac138a3b5571a3a",
+        "hash": "dceb14477adfde477077da512472782dfd710e4e9d0fedba8e765686fb67bd60",
         "questionSnapshot": {
           "id": 500,
           "question": "In Soul, what realm gives new souls their personalities as they prepare for life on Earth?",
@@ -66704,10 +67134,13 @@
             "Limbo"
           ],
           "difficulty": "medium",
-          "category": "pixar"
+          "category": "pixar",
+          "explanation": "Pete Docter says the idea for this world was 23 years in the making: his son had a personality from birth.",
+          "source": "https://www.pixar.com/soul",
+          "verifiedAt": "2026-11-29"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-07",
+        "reviewer": "Claude",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -66718,7 +67151,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Medium central world-building recall; q1439 asks Terry's identity and q2165 the composers, distinct facts.",
+        "notes": "Medium central world-building recall; q1439 asks Terry's identity and q2165 the composers, distinct facts. | 2026-11-29 explanation-only edit (fun fact added: \"Pete Docter says the idea for this world was 23 years in the making: his son had a personality from birth.\"; source read 2026-11-29: https://www.pixar.com/soul; supporting quote: \"the idea for this unique world was 23 years in the making. \"It started with my son ... the instant he was born, he already had a personality,\"\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-3-notes.md",
         "verification": {
           "context": "The realm in Soul for forming new souls' personalities.",
           "timeSensitive": false,
@@ -66743,11 +67176,11 @@
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-07",
+            "reviewer": "Claude",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "You Seminar is another designation used in the film but was removed from the sole parenthetical answer. Final stem avoids repeating before and all options are parallel place names."
+            "notes": "You Seminar is another designation used in the film but was removed from the sole parenthetical answer. Final stem avoids repeating before and all options are parallel place names. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -86495,14 +86928,173 @@
       }
     },
     "650": {
-      "history": [],
-      "hash": "5638ad8d5cac900eec8424450808b53d95ba5ba48bf39582ad48772d8e674c1d",
+      "history": [
+        {
+          "hash": "5638ad8d5cac900eec8424450808b53d95ba5ba48bf39582ad48772d8e674c1d",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 650,
+            "hash": "5638ad8d5cac900eec8424450808b53d95ba5ba48bf39582ad48772d8e674c1d",
+            "questionSnapshot": {
+              "id": 650,
+              "question": "In A Bug's Life, what type of insects are the villains who bully Flik's colony?",
+              "answers": [
+                "Grasshoppers",
+                "Beetles",
+                "Wasps",
+                "Hornets"
+              ],
+              "difficulty": "medium",
+              "category": "pixar"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-07",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "q197 names their leader Hopper; q491 asks the model bird. Group type and leader name require distinct recall. Final mobile wording, answer parallelism, category, editorial difficulty and theatrical scope checked.",
+            "verification": {
+              "context": "Exact original film/version or historical event as worded; current park location only where explicitly marked time-sensitive.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "The extorting gang has a defined insect type.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b12-bugs",
+                    "url": "https://www.pixar.com/a-bugs-life",
+                    "locator": "Opening story; Hopper character section",
+                    "evidence": "The antagonistic gang exploiting Flik's ant colony are grasshoppers, led by Hopper.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-07",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Primary institutional text inspected; no film playback claimed.",
+                    "topics": [
+                      "A Bug's Life"
+                    ]
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-07",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Circus insects and individual antagonists do not change the gang's identified species."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "Pixar identifies the gang as grasshoppers.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b12-bugs",
+                      "url": "https://www.pixar.com/a-bugs-life",
+                      "locator": "Opening story; Hopper character section",
+                      "evidence": "The antagonistic gang exploiting Flik's ant colony are grasshoppers, led by Hopper.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film playback claimed.",
+                      "topics": [
+                        "A Bug's Life"
+                      ]
+                    }
+                  ],
+                  "answer": "Grasshoppers",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Beetles are a different insect group.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b12-bugs",
+                      "url": "https://www.pixar.com/a-bugs-life",
+                      "locator": "Opening story; Hopper character section",
+                      "evidence": "The antagonistic gang exploiting Flik's ant colony are grasshoppers, led by Hopper.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film playback claimed.",
+                      "topics": [
+                        "A Bug's Life"
+                      ]
+                    }
+                  ],
+                  "answer": "Beetles",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Wasps are not the grasshopper gang.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b12-bugs",
+                      "url": "https://www.pixar.com/a-bugs-life",
+                      "locator": "Opening story; Hopper character section",
+                      "evidence": "The antagonistic gang exploiting Flik's ant colony are grasshoppers, led by Hopper.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film playback claimed.",
+                      "topics": [
+                        "A Bug's Life"
+                      ]
+                    }
+                  ],
+                  "answer": "Wasps",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Hornets are not the grasshopper gang.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b12-bugs",
+                      "url": "https://www.pixar.com/a-bugs-life",
+                      "locator": "Opening story; Hopper character section",
+                      "evidence": "The antagonistic gang exploiting Flik's ant colony are grasshoppers, led by Hopper.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film playback claimed.",
+                      "topics": [
+                        "A Bug's Life"
+                      ]
+                    }
+                  ],
+                  "answer": "Hornets",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "hash": "788739384a1de0fc5991595c384f76af98bda2852552045fca660fb4a57d29ad",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://www.pixar.com/a-bugs-life",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 650,
-        "hash": "5638ad8d5cac900eec8424450808b53d95ba5ba48bf39582ad48772d8e674c1d",
+        "hash": "788739384a1de0fc5991595c384f76af98bda2852552045fca660fb4a57d29ad",
         "questionSnapshot": {
           "id": 650,
           "question": "In A Bug's Life, what type of insects are the villains who bully Flik's colony?",
@@ -86513,10 +87105,13 @@
             "Hornets"
           ],
           "difficulty": "medium",
-          "category": "pixar"
+          "category": "pixar",
+          "explanation": "When they take to the sky, the sound design mixes motorcycle engines in with their flapping wings.",
+          "source": "https://www.pixar.com/a-bugs-life",
+          "verifiedAt": "2026-11-29"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-07",
+        "reviewer": "Claude",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -86527,7 +87122,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "q197 names their leader Hopper; q491 asks the model bird. Group type and leader name require distinct recall. Final mobile wording, answer parallelism, category, editorial difficulty and theatrical scope checked.",
+        "notes": "q197 names their leader Hopper; q491 asks the model bird. Group type and leader name require distinct recall. Final mobile wording, answer parallelism, category, editorial difficulty and theatrical scope checked. | 2026-11-29 explanation-only edit (fun fact added: \"When they take to the sky, the sound design mixes motorcycle engines in with their flapping wings.\"; source read 2026-11-29: https://www.pixar.com/a-bugs-life; supporting quote: \"When the grasshoppers take to the sky ... the sound design included motorcycle engines mixed in with the flapping wings.\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-3-notes.md",
         "verification": {
           "context": "Exact original film/version or historical event as worded; current park location only where explicitly marked time-sensitive.",
           "timeSensitive": false,
@@ -86552,11 +87147,11 @@
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-07",
+            "reviewer": "Claude",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Circus insects and individual antagonists do not change the gang's identified species."
+            "notes": "Circus insects and individual antagonists do not change the gang's identified species. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -181648,15 +182243,173 @@
               ]
             }
           }
+        },
+        {
+          "hash": "4691f1a4f88e38a0bb9219578ecfdb0a8d120fae1b9ebbb0a05f765333ec661c",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 1022,
+            "hash": "4691f1a4f88e38a0bb9219578ecfdb0a8d120fae1b9ebbb0a05f765333ec661c",
+            "questionSnapshot": {
+              "id": 1022,
+              "question": "In A Bug's Life, what is the actual occupation of the bugs Flik recruits as warriors?",
+              "answers": [
+                "Circus performers",
+                "Palace guards",
+                "Wandering merchants",
+                "Army deserters"
+              ],
+              "difficulty": "medium",
+              "category": "pixar"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-07",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Reviewed final wording and all four options. Read the complete union of all 32 packet topic digests (813 unique context questions), including music/Pixar categories and film-specific context, plus cross-bank named-entity matches. Retained facts differ from related character, production, song and location facts. Categories and recall difficulty fit the final version. No real-TV or unbounded-current-status trivia.",
+            "verification": {
+              "context": "Original English-language theatrical film named in the final question; historical released-film fact.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "Flik’s recruited warrior bugs are actually a circus troupe; they are entertainers, not palace guards, merchants or deserters.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b19-1022",
+                    "url": "https://www.pixar.com/a-bugs-life",
+                    "locator": "Born To Be Wild synopsis and Francis/circus character profiles",
+                    "evidence": "Flik’s recruited warrior bugs are actually a circus troupe; they are entertainers, not palace guards, merchants or deserters.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-07",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "topics": [
+                      "Batch 19"
+                    ],
+                    "limitations": "Text passage inspected; no film/audio playback claimed. Transcripts are third-party transcriptions; institutional material and corroboration are identified separately."
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-07",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Rechecked the literal final question against the cited passage. The recruited bugs are circus performers. The troupe is not employed as palace guards. Their occupation is performing, not trading goods. They are not deserters from an army. The alternatives do not identify the same scene, entity, title or role."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "The recruited bugs are circus performers.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b19-1022",
+                      "url": "https://www.pixar.com/a-bugs-life",
+                      "locator": "Born To Be Wild synopsis and Francis/circus character profiles",
+                      "evidence": "Flik’s recruited warrior bugs are actually a circus troupe; they are entertainers, not palace guards, merchants or deserters.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 19"
+                      ],
+                      "limitations": "Text passage inspected; no film/audio playback claimed. Transcripts are third-party transcriptions; institutional material and corroboration are identified separately."
+                    }
+                  ],
+                  "answer": "Circus performers",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "The troupe is not employed as palace guards.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b19-1022",
+                      "url": "https://www.pixar.com/a-bugs-life",
+                      "locator": "Born To Be Wild synopsis and Francis/circus character profiles",
+                      "evidence": "Flik’s recruited warrior bugs are actually a circus troupe; they are entertainers, not palace guards, merchants or deserters.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 19"
+                      ],
+                      "limitations": "Text passage inspected; no film/audio playback claimed. Transcripts are third-party transcriptions; institutional material and corroboration are identified separately."
+                    }
+                  ],
+                  "answer": "Palace guards",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Their occupation is performing, not trading goods.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b19-1022",
+                      "url": "https://www.pixar.com/a-bugs-life",
+                      "locator": "Born To Be Wild synopsis and Francis/circus character profiles",
+                      "evidence": "Flik’s recruited warrior bugs are actually a circus troupe; they are entertainers, not palace guards, merchants or deserters.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 19"
+                      ],
+                      "limitations": "Text passage inspected; no film/audio playback claimed. Transcripts are third-party transcriptions; institutional material and corroboration are identified separately."
+                    }
+                  ],
+                  "answer": "Wandering merchants",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "They are not deserters from an army.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b19-1022",
+                      "url": "https://www.pixar.com/a-bugs-life",
+                      "locator": "Born To Be Wild synopsis and Francis/circus character profiles",
+                      "evidence": "Flik’s recruited warrior bugs are actually a circus troupe; they are entertainers, not palace guards, merchants or deserters.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 19"
+                      ],
+                      "limitations": "Text passage inspected; no film/audio playback claimed. Transcripts are third-party transcriptions; institutional material and corroboration are identified separately."
+                    }
+                  ],
+                  "answer": "Army deserters",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "4691f1a4f88e38a0bb9219578ecfdb0a8d120fae1b9ebbb0a05f765333ec661c",
+      "hash": "09482bfe047bae68d725a73eaa6e782c167762b937c7c612547e1291cba51b0e",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://www.pixar.com/a-bugs-life",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 1022,
-        "hash": "4691f1a4f88e38a0bb9219578ecfdb0a8d120fae1b9ebbb0a05f765333ec661c",
+        "hash": "09482bfe047bae68d725a73eaa6e782c167762b937c7c612547e1291cba51b0e",
         "questionSnapshot": {
           "id": 1022,
           "question": "In A Bug's Life, what is the actual occupation of the bugs Flik recruits as warriors?",
@@ -181667,10 +182420,13 @@
             "Army deserters"
           ],
           "difficulty": "medium",
-          "category": "pixar"
+          "category": "pixar",
+          "explanation": "Artists built the bug-sized circus from trash: stacked egg cartons became a grandstand.",
+          "source": "https://www.pixar.com/a-bugs-life",
+          "verifiedAt": "2026-11-29"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-07",
+        "reviewer": "Claude",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -181681,7 +182437,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Reviewed final wording and all four options. Read the complete union of all 32 packet topic digests (813 unique context questions), including music/Pixar categories and film-specific context, plus cross-bank named-entity matches. Retained facts differ from related character, production, song and location facts. Categories and recall difficulty fit the final version. No real-TV or unbounded-current-status trivia.",
+        "notes": "Reviewed final wording and all four options. Read the complete union of all 32 packet topic digests (813 unique context questions), including music/Pixar categories and film-specific context, plus cross-bank named-entity matches. Retained facts differ from related character, production, song and location facts. Categories and recall difficulty fit the final version. No real-TV or unbounded-current-status trivia. | 2026-11-29 explanation-only edit (fun fact added: \"Artists built the bug-sized circus from trash: stacked egg cartons became a grandstand.\"; source read 2026-11-29: https://www.pixar.com/a-bugs-life; supporting quote: \"By rifling through trash, the artists transformed everyday objects into a miniature scaled version of a recognizable circus. Egg cartons stacked together looked like a grandstand.\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-3-notes.md",
         "verification": {
           "context": "Original English-language theatrical film named in the final question; historical released-film fact.",
           "timeSensitive": false,
@@ -181706,11 +182462,11 @@
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-07",
+            "reviewer": "Claude",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Rechecked the literal final question against the cited passage. The recruited bugs are circus performers. The troupe is not employed as palace guards. Their occupation is performing, not trading goods. They are not deserters from an army. The alternatives do not identify the same scene, entity, title or role."
+            "notes": "Rechecked the literal final question against the cited passage. The recruited bugs are circus performers. The troupe is not employed as palace guards. Their occupation is performing, not trading goods. They are not deserters from an army. The alternatives do not identify the same scene, entity, title or role. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -290586,14 +291342,173 @@
       }
     },
     "1411": {
-      "history": [],
-      "hash": "71829fd403245d1ba88924746d9496383d354534fe30d2dc484f7ad689a3c6ea",
+      "history": [
+        {
+          "hash": "71829fd403245d1ba88924746d9496383d354534fe30d2dc484f7ad689a3c6ea",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 1411,
+            "hash": "71829fd403245d1ba88924746d9496383d354534fe30d2dc484f7ad689a3c6ea",
+            "questionSnapshot": {
+              "id": 1411,
+              "question": "In Elemental, what is the name of the fire-elements neighborhood where Ember's immigrant family settled?",
+              "answers": [
+                "Firetown",
+                "Cinder District",
+                "The Hearth",
+                "Ember Borough"
+              ],
+              "difficulty": "easy",
+              "category": "pixar"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-08",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Read full topic context and all four final options; checked bank comparisons. Distinguished Firetown from the city name and Fireplace shop; no competing neighborhood name appears among options.",
+            "verification": {
+              "context": "Original English-language theatrical film; historical production/award facts where stated.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "The world section names the family's fire neighborhood.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b26-element-cast",
+                    "url": "https://www.pixar.com/elemental",
+                    "locator": "Bernie Lumen, Cinder Lumen, Gale and Firetown sections",
+                    "evidence": "Bernie is Ember's father and shopkeeper; Cinder is her mother. Gale, Wade's boss, is a Wind element. Their neighborhood is Firetown.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-08",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Primary institutional text inspected; no film or video playback claimed.",
+                    "topics": [
+                      "Batch 26"
+                    ]
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-08",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Distinguished Firetown from the city name and Fireplace shop; no competing neighborhood name appears among options."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "Firetown is the identified neighborhood.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b26-element-cast",
+                      "url": "https://www.pixar.com/elemental",
+                      "locator": "Bernie Lumen, Cinder Lumen, Gale and Firetown sections",
+                      "evidence": "Bernie is Ember's father and shopkeeper; Cinder is her mother. Gale, Wade's boss, is a Wind element. Their neighborhood is Firetown.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film or video playback claimed.",
+                      "topics": [
+                        "Batch 26"
+                      ]
+                    }
+                  ],
+                  "answer": "Firetown",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Cinder District is not its name.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b26-element-cast",
+                      "url": "https://www.pixar.com/elemental",
+                      "locator": "Bernie Lumen, Cinder Lumen, Gale and Firetown sections",
+                      "evidence": "Bernie is Ember's father and shopkeeper; Cinder is her mother. Gale, Wade's boss, is a Wind element. Their neighborhood is Firetown.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film or video playback claimed.",
+                      "topics": [
+                        "Batch 26"
+                      ]
+                    }
+                  ],
+                  "answer": "Cinder District",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "The Hearth is not its name.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b26-element-cast",
+                      "url": "https://www.pixar.com/elemental",
+                      "locator": "Bernie Lumen, Cinder Lumen, Gale and Firetown sections",
+                      "evidence": "Bernie is Ember's father and shopkeeper; Cinder is her mother. Gale, Wade's boss, is a Wind element. Their neighborhood is Firetown.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film or video playback claimed.",
+                      "topics": [
+                        "Batch 26"
+                      ]
+                    }
+                  ],
+                  "answer": "The Hearth",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Ember Borough is not its name.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b26-element-cast",
+                      "url": "https://www.pixar.com/elemental",
+                      "locator": "Bernie Lumen, Cinder Lumen, Gale and Firetown sections",
+                      "evidence": "Bernie is Ember's father and shopkeeper; Cinder is her mother. Gale, Wade's boss, is a Wind element. Their neighborhood is Firetown.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film or video playback claimed.",
+                      "topics": [
+                        "Batch 26"
+                      ]
+                    }
+                  ],
+                  "answer": "Ember Borough",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "hash": "abbf671a747bf6ac949658dfcca3e6264044541ee58c262553d284710013af18",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://www.pixar.com/elemental",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 1411,
-        "hash": "71829fd403245d1ba88924746d9496383d354534fe30d2dc484f7ad689a3c6ea",
+        "hash": "abbf671a747bf6ac949658dfcca3e6264044541ee58c262553d284710013af18",
         "questionSnapshot": {
           "id": 1411,
           "question": "In Elemental, what is the name of the fire-elements neighborhood where Ember's immigrant family settled?",
@@ -290604,10 +291519,13 @@
             "Ember Borough"
           ],
           "difficulty": "easy",
-          "category": "pixar"
+          "category": "pixar",
+          "explanation": "Firetown's textures were meant to look torched like a crème brûlée, without charring the whole thing.",
+          "source": "https://www.pixar.com/elemental",
+          "verifiedAt": "2026-11-29"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-08",
+        "reviewer": "Claude",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -290618,7 +291536,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Read full topic context and all four final options; checked bank comparisons. Distinguished Firetown from the city name and Fireplace shop; no competing neighborhood name appears among options.",
+        "notes": "Read full topic context and all four final options; checked bank comparisons. Distinguished Firetown from the city name and Fireplace shop; no competing neighborhood name appears among options. | 2026-11-29 explanation-only edit (fun fact added: \"Firetown's textures were meant to look torched like a crème brûlée, without charring the whole thing.\"; source read 2026-11-29: https://www.pixar.com/elemental; supporting quote: \"We didn't want to char the whole thing. But we liked textures that might come from torching it like a crème brûlée.\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-3-notes.md",
         "verification": {
           "context": "Original English-language theatrical film; historical production/award facts where stated.",
           "timeSensitive": false,
@@ -290643,11 +291561,11 @@
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-08",
+            "reviewer": "Claude",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Distinguished Firetown from the city name and Fireplace shop; no competing neighborhood name appears among options."
+            "notes": "Distinguished Firetown from the city name and Fireplace shop; no competing neighborhood name appears among options. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -309392,15 +310310,178 @@
         {
           "hash": "b7f5ee0cdcfc826237183651d9a3d43ff72df62765fe68c358e7d6d911ed947f",
           "mechanicalAt": "2026-11-08"
+        },
+        {
+          "hash": "21a4864f3108e79179e289c70ebf5584b70c1620b3e9ad261d567f14c8039af5",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 1558,
+            "hash": "21a4864f3108e79179e289c70ebf5584b70c1620b3e9ad261d567f14c8039af5",
+            "questionSnapshot": {
+              "id": 1558,
+              "question": "In A Bug's Life, who runs the traveling circus troupe Flik recruits?",
+              "answers": [
+                "P.T. Flea",
+                "Ringmaster Bob",
+                "Big Top Pete",
+                "Colonel Buzz"
+              ],
+              "difficulty": "medium",
+              "category": "characters"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-08",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Different from #1022 circus performers and #1557 Francis species. Complete category/topic context and all four final options reviewed. Static theatrical-film/history fact; difficulty calibrated editorially.",
+            "verification": {
+              "context": "P.T. Flea is the circus proprietor.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "P.T. Flea is the circus proprietor.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b28-bugcast",
+                    "url": "https://www.pixar.com/a-bugs-life",
+                    "locator": "Francis, Dim, Manny and Gypsy, Slim and P.T. Flea profiles, lines 117-197",
+                    "evidence": "Francis is the male ladybug; Manny a mantis, Dim a beetle, Slim a walking stick. P.T. Flea owns the circus.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-08",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "topics": [
+                      "Batch 28",
+                      "bugcast"
+                    ],
+                    "limitations": "Institutional text inspected; no film, audio or video playback claimed."
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-08",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Removed flea from the stem so species no longer singles out the correct option. Checked that this asks who runs the troupe, unlike what occupation it has."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "P.T. Flea owns the troupe.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b28-bugcast",
+                      "url": "https://www.pixar.com/a-bugs-life",
+                      "locator": "Francis, Dim, Manny and Gypsy, Slim and P.T. Flea profiles, lines 117-197",
+                      "evidence": "Francis is the male ladybug; Manny a mantis, Dim a beetle, Slim a walking stick. P.T. Flea owns the circus.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 28",
+                        "bugcast"
+                      ],
+                      "limitations": "Institutional text inspected; no film, audio or video playback claimed."
+                    }
+                  ],
+                  "answer": "P.T. Flea",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Ringmaster Bob is not its named proprietor.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b28-bugcast",
+                      "url": "https://www.pixar.com/a-bugs-life",
+                      "locator": "Francis, Dim, Manny and Gypsy, Slim and P.T. Flea profiles, lines 117-197",
+                      "evidence": "Francis is the male ladybug; Manny a mantis, Dim a beetle, Slim a walking stick. P.T. Flea owns the circus.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 28",
+                        "bugcast"
+                      ],
+                      "limitations": "Institutional text inspected; no film, audio or video playback claimed."
+                    }
+                  ],
+                  "answer": "Ringmaster Bob",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Big Top Pete is not its named proprietor.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b28-bugcast",
+                      "url": "https://www.pixar.com/a-bugs-life",
+                      "locator": "Francis, Dim, Manny and Gypsy, Slim and P.T. Flea profiles, lines 117-197",
+                      "evidence": "Francis is the male ladybug; Manny a mantis, Dim a beetle, Slim a walking stick. P.T. Flea owns the circus.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 28",
+                        "bugcast"
+                      ],
+                      "limitations": "Institutional text inspected; no film, audio or video playback claimed."
+                    }
+                  ],
+                  "answer": "Big Top Pete",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Colonel Buzz is not its named proprietor.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b28-bugcast",
+                      "url": "https://www.pixar.com/a-bugs-life",
+                      "locator": "Francis, Dim, Manny and Gypsy, Slim and P.T. Flea profiles, lines 117-197",
+                      "evidence": "Francis is the male ladybug; Manny a mantis, Dim a beetle, Slim a walking stick. P.T. Flea owns the circus.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 28",
+                        "bugcast"
+                      ],
+                      "limitations": "Institutional text inspected; no film, audio or video playback claimed."
+                    }
+                  ],
+                  "answer": "Colonel Buzz",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "21a4864f3108e79179e289c70ebf5584b70c1620b3e9ad261d567f14c8039af5",
+      "hash": "4a3227e65ae28fd97724d3dfdf297d9d1eb47afcd1abdda8ce1a7d7a1b8f5cc7",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://www.pixar.com/a-bugs-life",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 1558,
-        "hash": "21a4864f3108e79179e289c70ebf5584b70c1620b3e9ad261d567f14c8039af5",
+        "hash": "4a3227e65ae28fd97724d3dfdf297d9d1eb47afcd1abdda8ce1a7d7a1b8f5cc7",
         "questionSnapshot": {
           "id": 1558,
           "question": "In A Bug's Life, who runs the traveling circus troupe Flik recruits?",
@@ -309411,10 +310492,13 @@
             "Colonel Buzz"
           ],
           "difficulty": "medium",
-          "category": "characters"
+          "category": "characters",
+          "explanation": "Co-director Andrew Stanton said the flea circus idea \"was the first thing that really felt like us, felt like Pixar.\"",
+          "source": "https://www.pixar.com/a-bugs-life",
+          "verifiedAt": "2026-11-29"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-08",
+        "reviewer": "Claude",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -309425,7 +310509,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Different from #1022 circus performers and #1557 Francis species. Complete category/topic context and all four final options reviewed. Static theatrical-film/history fact; difficulty calibrated editorially.",
+        "notes": "Different from #1022 circus performers and #1557 Francis species. Complete category/topic context and all four final options reviewed. Static theatrical-film/history fact; difficulty calibrated editorially. | 2026-11-29 explanation-only edit (fun fact added: \"Co-director Andrew Stanton said the flea circus idea \"was the first thing that really felt like us, felt like Pixar.\"\"; source read 2026-11-29: https://www.pixar.com/a-bugs-life; supporting quote: \"According to Co-Director Andrew Stanton, the inspiration for a multinational flea circus \"was the first thing that really felt like us, felt like Pixar.\"\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-3-notes.md",
         "verification": {
           "context": "P.T. Flea is the circus proprietor.",
           "timeSensitive": false,
@@ -309451,11 +310535,11 @@
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-08",
+            "reviewer": "Claude",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Removed flea from the stem so species no longer singles out the correct option. Checked that this asks who runs the troupe, unlike what occupation it has."
+            "notes": "Removed flea from the stem so species no longer singles out the correct option. Checked that this asks who runs the troupe, unlike what occupation it has. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -368575,14 +369659,173 @@
       }
     },
     "2166": {
-      "history": [],
-      "hash": "bb6f1442e621916cfc5e0b49b120c24cc2fd40872cf820115cad4abd0d9fc033",
+      "history": [
+        {
+          "hash": "bb6f1442e621916cfc5e0b49b120c24cc2fd40872cf820115cad4abd0d9fc033",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 2166,
+            "hash": "bb6f1442e621916cfc5e0b49b120c24cc2fd40872cf820115cad4abd0d9fc033",
+            "questionSnapshot": {
+              "id": 2166,
+              "question": "What is the name of the suburban fantasy town where Ian and Barley Lightfoot live in Onward?",
+              "answers": [
+                "New Mushroomton",
+                "Elftown",
+                "Mysthaven",
+                "Willowbrook"
+              ],
+              "difficulty": "medium",
+              "category": "pixar"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-08",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Final question and four options reviewed; topic context and cross-bank fact distinctness checked.",
+            "verification": {
+              "context": "Onward 2020 modern suburban fantasy setting.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "Pixar world descriptions identify New Mushroomton and the Lightfoot home setting.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b32-onward",
+                    "url": "https://www.pixar.com/onward",
+                    "locator": "Unicorns lines 165-167; Homes lines 197-199",
+                    "evidence": "New Mushroomton is the suburban town; its unicorns scavenge in garbage bins, while dragons have become house pets.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-08",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Institutional text inspected; no film, audio, or video playback claimed.",
+                    "topics": [
+                      "Batch 32"
+                    ]
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-08",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Official homes and unicorn profiles both use New Mushroomton. Full Onward/category context contains other locations but no second active question asking the town name."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "New Mushroomton is the town name.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b32-onward",
+                      "url": "https://www.pixar.com/onward",
+                      "locator": "Unicorns lines 165-167; Homes lines 197-199",
+                      "evidence": "New Mushroomton is the suburban town; its unicorns scavenge in garbage bins, while dragons have become house pets.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text inspected; no film, audio, or video playback claimed.",
+                      "topics": [
+                        "Batch 32"
+                      ]
+                    }
+                  ],
+                  "answer": "New Mushroomton",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Elftown is not the named setting.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b32-onward",
+                      "url": "https://www.pixar.com/onward",
+                      "locator": "Unicorns lines 165-167; Homes lines 197-199",
+                      "evidence": "New Mushroomton is the suburban town; its unicorns scavenge in garbage bins, while dragons have become house pets.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text inspected; no film, audio, or video playback claimed.",
+                      "topics": [
+                        "Batch 32"
+                      ]
+                    }
+                  ],
+                  "answer": "Elftown",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Mysthaven is not the named setting.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b32-onward",
+                      "url": "https://www.pixar.com/onward",
+                      "locator": "Unicorns lines 165-167; Homes lines 197-199",
+                      "evidence": "New Mushroomton is the suburban town; its unicorns scavenge in garbage bins, while dragons have become house pets.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text inspected; no film, audio, or video playback claimed.",
+                      "topics": [
+                        "Batch 32"
+                      ]
+                    }
+                  ],
+                  "answer": "Mysthaven",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Willowbrook is not the named setting.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b32-onward",
+                      "url": "https://www.pixar.com/onward",
+                      "locator": "Unicorns lines 165-167; Homes lines 197-199",
+                      "evidence": "New Mushroomton is the suburban town; its unicorns scavenge in garbage bins, while dragons have become house pets.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text inspected; no film, audio, or video playback claimed.",
+                      "topics": [
+                        "Batch 32"
+                      ]
+                    }
+                  ],
+                  "answer": "Willowbrook",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "hash": "dfbdbc1a1c537b2466aa109196c261d59585fd0a1b59e4c54e4b0fec08d92c08",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://www.pixar.com/onward",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 2166,
-        "hash": "bb6f1442e621916cfc5e0b49b120c24cc2fd40872cf820115cad4abd0d9fc033",
+        "hash": "dfbdbc1a1c537b2466aa109196c261d59585fd0a1b59e4c54e4b0fec08d92c08",
         "questionSnapshot": {
           "id": 2166,
           "question": "What is the name of the suburban fantasy town where Ian and Barley Lightfoot live in Onward?",
@@ -368593,10 +369836,13 @@
             "Willowbrook"
           ],
           "difficulty": "medium",
-          "category": "pixar"
+          "category": "pixar",
+          "explanation": "Filmmakers took inspiration from the Los Angeles region for the fantasy suburb.",
+          "source": "https://www.pixar.com/onward",
+          "verifiedAt": "2026-11-29"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-08",
+        "reviewer": "Claude",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -368607,7 +369853,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Final question and four options reviewed; topic context and cross-bank fact distinctness checked.",
+        "notes": "Final question and four options reviewed; topic context and cross-bank fact distinctness checked. | 2026-11-29 explanation-only edit (fun fact added: \"Filmmakers took inspiration from the Los Angeles region for the fantasy suburb.\"; source read 2026-11-29: https://www.pixar.com/onward; supporting quote: \"Filmmakers were inspired by the Los Angeles region, ultimately deciding to locate their fantasy suburb in a fictional location\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-3-notes.md",
         "verification": {
           "context": "Onward 2020 modern suburban fantasy setting.",
           "timeSensitive": false,
@@ -368632,11 +369878,11 @@
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-08",
+            "reviewer": "Claude",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Official homes and unicorn profiles both use New Mushroomton. Full Onward/category context contains other locations but no second active question asking the town name."
+            "notes": "Official homes and unicorn profiles both use New Mushroomton. Full Onward/category context contains other locations but no second active question asking the town name. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -369384,15 +370630,173 @@
         {
           "hash": "544b85c276b2e43664341fd724f0720db9fba665f6fa9e0e28ba7f5ae74b90b1",
           "mechanicalAt": "2026-11-09"
+        },
+        {
+          "hash": "ffc276c49594d4a6b48ac59c30054ea8ca0d1acbc3b7d0890aadafa3b400edd7",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 2171,
+            "hash": "ffc276c49594d4a6b48ac59c30054ea8ca0d1acbc3b7d0890aadafa3b400edd7",
+            "questionSnapshot": {
+              "id": 2171,
+              "question": "Which loss from Dan Scanlon's childhood helped inspire the story of Onward?",
+              "answers": [
+                "His father's early death",
+                "His parents' divorce",
+                "A brother's death in an accident",
+                "Losing his childhood home in a fire"
+              ],
+              "difficulty": "medium",
+              "category": "pixar"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-09",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Different from in-world father visitation magic and plot questions. All four final options assessed; category and difficulty checked. Secondary films/shorts remain within the approximate 8–10-title soft cap where applicable.",
+            "verification": {
+              "context": "Dan Scanlon account of Onward development.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "Scanlon directly identifies his early loss of his father as the story inspiration.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b33-onfather",
+                    "url": "https://www.pixar.com/onward",
+                    "locator": "Opening filmmaker account, lines 53-55",
+                    "evidence": "Dan Scanlon identifies losing his father at about age one, and later hearing a recording of his voice, as the personal inspiration for the story.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-09",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Institutional text or studio-authored screenplay inspected; no film playback claimed.",
+                    "topics": [
+                      "Batch 33"
+                    ]
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-09",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "This is a specifically attributed inspiration, not a claim that no other childhood event occurred."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "He says his father died when he was about one.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b33-onfather",
+                      "url": "https://www.pixar.com/onward",
+                      "locator": "Opening filmmaker account, lines 53-55",
+                      "evidence": "Dan Scanlon identifies losing his father at about age one, and later hearing a recording of his voice, as the personal inspiration for the story.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text or studio-authored screenplay inspected; no film playback claimed.",
+                      "topics": [
+                        "Batch 33"
+                      ]
+                    }
+                  ],
+                  "answer": "His father's early death",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "The cited inspiration is bereavement, not parental divorce.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b33-onfather",
+                      "url": "https://www.pixar.com/onward",
+                      "locator": "Opening filmmaker account, lines 53-55",
+                      "evidence": "Dan Scanlon identifies losing his father at about age one, and later hearing a recording of his voice, as the personal inspiration for the story.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text or studio-authored screenplay inspected; no film playback claimed.",
+                      "topics": [
+                        "Batch 33"
+                      ]
+                    }
+                  ],
+                  "answer": "His parents' divorce",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "He describes his brother as alive and sharing the recording, not a brother death.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b33-onfather",
+                      "url": "https://www.pixar.com/onward",
+                      "locator": "Opening filmmaker account, lines 53-55",
+                      "evidence": "Dan Scanlon identifies losing his father at about age one, and later hearing a recording of his voice, as the personal inspiration for the story.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text or studio-authored screenplay inspected; no film playback claimed.",
+                      "topics": [
+                        "Batch 33"
+                      ]
+                    }
+                  ],
+                  "answer": "A brother's death in an accident",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "His stated formative loss is his father, not a house fire.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b33-onfather",
+                      "url": "https://www.pixar.com/onward",
+                      "locator": "Opening filmmaker account, lines 53-55",
+                      "evidence": "Dan Scanlon identifies losing his father at about age one, and later hearing a recording of his voice, as the personal inspiration for the story.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text or studio-authored screenplay inspected; no film playback claimed.",
+                      "topics": [
+                        "Batch 33"
+                      ]
+                    }
+                  ],
+                  "answer": "Losing his childhood home in a fire",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "ffc276c49594d4a6b48ac59c30054ea8ca0d1acbc3b7d0890aadafa3b400edd7",
+      "hash": "4ca0ac052cea239e49ab8e6bad55684d31d4c8d7ab4b8d69036961f0bcbb9cb2",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://www.pixar.com/onward",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 2171,
-        "hash": "ffc276c49594d4a6b48ac59c30054ea8ca0d1acbc3b7d0890aadafa3b400edd7",
+        "hash": "4ca0ac052cea239e49ab8e6bad55684d31d4c8d7ab4b8d69036961f0bcbb9cb2",
         "questionSnapshot": {
           "id": 2171,
           "question": "Which loss from Dan Scanlon's childhood helped inspire the story of Onward?",
@@ -369403,10 +370807,13 @@
             "Losing his childhood home in a fire"
           ],
           "difficulty": "medium",
-          "category": "pixar"
+          "category": "pixar",
+          "explanation": "A family member sent Dan Scanlon a tape of his father saying just two words: \"hello\" and \"goodbye.\"",
+          "source": "https://www.pixar.com/onward",
+          "verifiedAt": "2026-11-29"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-09",
+        "reviewer": "Claude",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -369417,7 +370824,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Different from in-world father visitation magic and plot questions. All four final options assessed; category and difficulty checked. Secondary films/shorts remain within the approximate 8–10-title soft cap where applicable.",
+        "notes": "Different from in-world father visitation magic and plot questions. All four final options assessed; category and difficulty checked. Secondary films/shorts remain within the approximate 8–10-title soft cap where applicable. | 2026-11-29 explanation-only edit (fun fact added: \"A family member sent Dan Scanlon a tape of his father saying just two words: \"hello\" and \"goodbye.\"\"; source read 2026-11-29: https://www.pixar.com/onward; supporting quote: \"A family member sent us a tape recording of him saying just two words: 'hello' and 'goodbye.'\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-3-notes.md",
         "verification": {
           "context": "Dan Scanlon account of Onward development.",
           "timeSensitive": false,
@@ -369442,11 +370849,11 @@
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-09",
+            "reviewer": "Claude",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "This is a specifically attributed inspiration, not a claim that no other childhood event occurred."
+            "notes": "This is a specifically attributed inspiration, not a claim that no other childhood event occurred. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -517225,15 +518632,173 @@
               ]
             }
           }
+        },
+        {
+          "hash": "3f42368b799ee758254287fe6e3f9bb03ace27a51c9b81d712edc8a0ecffb6d8",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 2589,
+            "hash": "3f42368b799ee758254287fe6e3f9bb03ace27a51c9b81d712edc8a0ecffb6d8",
+            "questionSnapshot": {
+              "id": 2589,
+              "question": "In Pixar's Elemental (2023), what is the name of the metropolis where fire, water, earth, and air residents live together?",
+              "answers": [
+                "Element City",
+                "Elementia",
+                "Element Bay",
+                "Elemental Heights"
+              ],
+              "difficulty": "easy",
+              "category": "pixar"
+            },
+            "reviewer": "Claude",
+            "at": "2026-11-12",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Distractors now all share the Element- stem, so \"Elemental\" in the stem no longer singles out the answer. Elemental digest read: #1411 asks Firetown (a borough), a different fact.",
+            "verification": {
+              "context": "Pixar's Elemental (2023) setting.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "Pixar's synopsis: set in Element City, where Fire, Water, Earth and Air residents live together.",
+                "sources": [
+                  {
+                    "sourceNoteId": "r152-elemental",
+                    "url": "https://www.pixar.com/elemental",
+                    "locator": "Opening synopsis",
+                    "evidence": "Elemental is set in Element City, where Fire-, Water-, Earth- and Air-residents live together.",
+                    "checkedBy": "Claude",
+                    "checkedAt": "2026-11-12",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Official Disney/Pixar page text inspected via fetch; no film viewing or in-person visit claimed.",
+                    "topics": [
+                      "pixar"
+                    ]
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Claude",
+                "at": "2026-11-12",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Checked Firetown (a district) is not among the options, so the city/district distinction cannot create a second answer."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "Element City is named in the synopsis.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "r152-elemental",
+                      "url": "https://www.pixar.com/elemental",
+                      "locator": "Opening synopsis",
+                      "evidence": "Elemental is set in Element City, where Fire-, Water-, Earth- and Air-residents live together.",
+                      "checkedBy": "Claude",
+                      "checkedAt": "2026-11-12",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Official Disney/Pixar page text inspected via fetch; no film viewing or in-person visit claimed.",
+                      "topics": [
+                        "pixar"
+                      ]
+                    }
+                  ],
+                  "answer": "Element City",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Elementia is not the city named by Pixar.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "r152-elemental",
+                      "url": "https://www.pixar.com/elemental",
+                      "locator": "Opening synopsis",
+                      "evidence": "Elemental is set in Element City, where Fire-, Water-, Earth- and Air-residents live together.",
+                      "checkedBy": "Claude",
+                      "checkedAt": "2026-11-12",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Official Disney/Pixar page text inspected via fetch; no film viewing or in-person visit claimed.",
+                      "topics": [
+                        "pixar"
+                      ]
+                    }
+                  ],
+                  "answer": "Elementia",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Element Bay is not the city named by Pixar.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "r152-elemental",
+                      "url": "https://www.pixar.com/elemental",
+                      "locator": "Opening synopsis",
+                      "evidence": "Elemental is set in Element City, where Fire-, Water-, Earth- and Air-residents live together.",
+                      "checkedBy": "Claude",
+                      "checkedAt": "2026-11-12",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Official Disney/Pixar page text inspected via fetch; no film viewing or in-person visit claimed.",
+                      "topics": [
+                        "pixar"
+                      ]
+                    }
+                  ],
+                  "answer": "Element Bay",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Elemental Heights is not the city named by Pixar.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "r152-elemental",
+                      "url": "https://www.pixar.com/elemental",
+                      "locator": "Opening synopsis",
+                      "evidence": "Elemental is set in Element City, where Fire-, Water-, Earth- and Air-residents live together.",
+                      "checkedBy": "Claude",
+                      "checkedAt": "2026-11-12",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Official Disney/Pixar page text inspected via fetch; no film viewing or in-person visit claimed.",
+                      "topics": [
+                        "pixar"
+                      ]
+                    }
+                  ],
+                  "answer": "Elemental Heights",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "3f42368b799ee758254287fe6e3f9bb03ace27a51c9b81d712edc8a0ecffb6d8",
+      "hash": "681f166b44de8a08d470520645c159b23a2b04e1b4c6df8530c93cdf9814f01a",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://www.pixar.com/elemental",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 2589,
-        "hash": "3f42368b799ee758254287fe6e3f9bb03ace27a51c9b81d712edc8a0ecffb6d8",
+        "hash": "681f166b44de8a08d470520645c159b23a2b04e1b4c6df8530c93cdf9814f01a",
         "questionSnapshot": {
           "id": 2589,
           "question": "In Pixar's Elemental (2023), what is the name of the metropolis where fire, water, earth, and air residents live together?",
@@ -517244,10 +518809,13 @@
             "Elemental Heights"
           ],
           "difficulty": "easy",
-          "category": "pixar"
+          "category": "pixar",
+          "explanation": "Designing the city, Don Shank's team studied canal cities like Venice and Amsterdam.",
+          "source": "https://www.pixar.com/elemental",
+          "verifiedAt": "2026-11-29"
         },
         "reviewer": "Claude",
-        "at": "2026-11-12",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -517258,7 +518826,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Distractors now all share the Element- stem, so \"Elemental\" in the stem no longer singles out the answer. Elemental digest read: #1411 asks Firetown (a borough), a different fact.",
+        "notes": "Distractors now all share the Element- stem, so \"Elemental\" in the stem no longer singles out the answer. Elemental digest read: #1411 asks Firetown (a borough), a different fact. | 2026-11-29 explanation-only edit (fun fact added: \"Designing the city, Don Shank's team studied canal cities like Venice and Amsterdam.\"; source read 2026-11-29: https://www.pixar.com/elemental; supporting quote: \"We were looking at big cities all over the world—in particular those based on canal systems like Venice and Amsterdam.\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-3-notes.md",
         "verification": {
           "context": "Pixar's Elemental (2023) setting.",
           "timeSensitive": false,
@@ -517284,10 +518852,10 @@
           },
           "challenge": {
             "reviewer": "Claude",
-            "at": "2026-11-12",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Checked Firetown (a district) is not among the options, so the city/district distinction cannot create a second answer."
+            "notes": "Checked Firetown (a district) is not among the options, so the city/district distinction cannot create a second answer. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -740212,15 +741780,27 @@
       "history": []
     },
     "198": {
-      "hash": "f4af63d55290cd5a380b15e0a3bbda9110beb5d6ecda3a387f6ec626fa4bc341",
+      "hash": "71ecb1b670546abcb8e0ec19d9d568e8c849b4eab96a30fbe9ee8dc220a3a9be",
       "types": [
-        "clarification"
+        "explanation",
+        "metadata"
       ],
-      "reason": "Requested the island proper name to exclude the literally descriptive Syndrome’s Island alternative.",
-      "reviewer": "Codex",
-      "reference": "audit/runs/next-shard-0004-reviews/198.json",
-      "at": "2026-11-06",
-      "history": []
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-3-notes.md",
+      "at": "2026-11-29",
+      "history": [
+        {
+          "hash": "f4af63d55290cd5a380b15e0a3bbda9110beb5d6ecda3a387f6ec626fa4bc341",
+          "types": [
+            "clarification"
+          ],
+          "reason": "Requested the island proper name to exclude the literally descriptive Syndrome’s Island alternative.",
+          "reviewer": "Codex",
+          "reference": "audit/runs/next-shard-0004-reviews/198.json",
+          "at": "2026-11-06"
+        }
+      ]
     },
     "199": {
       "hash": "56fde2ee4c31ba2b7dfda265e986e482fc95334c39323ebb973b099dff04eb7e",
@@ -741550,28 +743130,52 @@
       "history": []
     },
     "499": {
-      "hash": "ee686ee2f632258df40c1645cfb893cc187a828e7e244720c109eaf15057847c",
+      "hash": "95edffb5e2fb58a0c79b0872367778c8b9ff899be6603a07aec92fa97ee94688",
       "types": [
-        "difficulty"
+        "explanation",
+        "metadata"
       ],
-      "reason": "Calibrated the colony setting name to medium.",
-      "reviewer": "Codex",
-      "reference": "audit/runs/next-shard-0010-reviews.json",
-      "at": "2026-11-07",
-      "history": []
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-3-notes.md",
+      "at": "2026-11-29",
+      "history": [
+        {
+          "hash": "ee686ee2f632258df40c1645cfb893cc187a828e7e244720c109eaf15057847c",
+          "types": [
+            "difficulty"
+          ],
+          "reason": "Calibrated the colony setting name to medium.",
+          "reviewer": "Codex",
+          "reference": "audit/runs/next-shard-0010-reviews.json",
+          "at": "2026-11-07"
+        }
+      ]
     },
     "500": {
-      "hash": "0650392c3f9f41a6c3e7bb1f65c766551fed89a8b9d36e14eac138a3b5571a3a",
+      "hash": "dceb14477adfde477077da512472782dfd710e4e9d0fedba8e765686fb67bd60",
       "types": [
-        "clarification",
-        "difficulty",
-        "distractors"
+        "explanation",
+        "metadata"
       ],
-      "reason": "Removed before from the stem and unique parenthetical alias from the answer, used Great Beyond as a relevant distractor, and calibrated central realm recall to medium.",
-      "reviewer": "Codex",
-      "reference": "audit/runs/next-shard-0010-reviews.json",
-      "at": "2026-11-07",
-      "history": []
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-3-notes.md",
+      "at": "2026-11-29",
+      "history": [
+        {
+          "hash": "0650392c3f9f41a6c3e7bb1f65c766551fed89a8b9d36e14eac138a3b5571a3a",
+          "types": [
+            "clarification",
+            "difficulty",
+            "distractors"
+          ],
+          "reason": "Removed before from the stem and unique parenthetical alias from the answer, used Great Beyond as a relevant distractor, and calibrated central realm recall to medium.",
+          "reviewer": "Codex",
+          "reference": "audit/runs/next-shard-0010-reviews.json",
+          "at": "2026-11-07"
+        }
+      ]
     },
     "326": {
       "hash": "7594c4d77e5ca9b631d7104d5a0d490c60133094bcb5895223267f4c6457ece7",
@@ -743967,16 +745571,28 @@
       "history": []
     },
     "1022": {
-      "hash": "4691f1a4f88e38a0bb9219578ecfdb0a8d120fae1b9ebbb0a05f765333ec661c",
+      "hash": "09482bfe047bae68d725a73eaa6e782c167762b937c7c612547e1291cba51b0e",
       "types": [
-        "clarification",
-        "distractors"
+        "explanation",
+        "metadata"
       ],
-      "reason": "Use parallel occupations and avoid species-versus-occupation overlap.",
-      "reviewer": "Codex",
-      "reference": "audit/runs/next-shard-0019-reviews.json",
-      "at": "2026-11-07",
-      "history": []
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-3-notes.md",
+      "at": "2026-11-29",
+      "history": [
+        {
+          "hash": "4691f1a4f88e38a0bb9219578ecfdb0a8d120fae1b9ebbb0a05f765333ec661c",
+          "types": [
+            "clarification",
+            "distractors"
+          ],
+          "reason": "Use parallel occupations and avoid species-versus-occupation overlap.",
+          "reviewer": "Codex",
+          "reference": "audit/runs/next-shard-0019-reviews.json",
+          "at": "2026-11-07"
+        }
+      ]
     },
     "1023": {
       "hash": "2fb92ba1f45d67042aa9099f6b1a10a41d8bb7df4ae042aa5ea4384c6722c480",
@@ -746813,16 +748429,28 @@
       "history": []
     },
     "1558": {
-      "hash": "21a4864f3108e79179e289c70ebf5584b70c1620b3e9ad261d567f14c8039af5",
+      "hash": "4a3227e65ae28fd97724d3dfdf297d9d1eb47afcd1abdda8ce1a7d7a1b8f5cc7",
       "types": [
-        "clarification",
-        "difficulty"
+        "explanation",
+        "metadata"
       ],
-      "reason": "Removed flea from the stem so species no longer singles out the correct option. Checked that this asks who runs the troupe, unlike what occupation it has.",
-      "reviewer": "Codex",
-      "reference": "audit/runs/next-shard-0028-reviews.json",
-      "at": "2026-11-08",
-      "history": []
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-3-notes.md",
+      "at": "2026-11-29",
+      "history": [
+        {
+          "hash": "21a4864f3108e79179e289c70ebf5584b70c1620b3e9ad261d567f14c8039af5",
+          "types": [
+            "clarification",
+            "difficulty"
+          ],
+          "reason": "Removed flea from the stem so species no longer singles out the correct option. Checked that this asks who runs the troupe, unlike what occupation it has.",
+          "reviewer": "Codex",
+          "reference": "audit/runs/next-shard-0028-reviews.json",
+          "at": "2026-11-08"
+        }
+      ]
     },
     "1561": {
       "hash": "34a2c10067056d9fd560d3f2413fa29246dc9b9810485e9bc6f22e90b0059965",
@@ -748548,16 +750176,28 @@
       "history": []
     },
     "2171": {
-      "hash": "ffc276c49594d4a6b48ac59c30054ea8ca0d1acbc3b7d0890aadafa3b400edd7",
+      "hash": "4ca0ac052cea239e49ab8e6bad55684d31d4c8d7ab4b8d69036961f0bcbb9cb2",
       "types": [
-        "clarification",
-        "difficulty"
+        "explanation",
+        "metadata"
       ],
-      "reason": "Asked directly about the filmmaker account and calibrated recognition difficulty.",
-      "reviewer": "Codex",
-      "reference": "audit/runs/next-shard-0033-reviews.json",
-      "at": "2026-11-09",
-      "history": []
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-3-notes.md",
+      "at": "2026-11-29",
+      "history": [
+        {
+          "hash": "ffc276c49594d4a6b48ac59c30054ea8ca0d1acbc3b7d0890aadafa3b400edd7",
+          "types": [
+            "clarification",
+            "difficulty"
+          ],
+          "reason": "Asked directly about the filmmaker account and calibrated recognition difficulty.",
+          "reviewer": "Codex",
+          "reference": "audit/runs/next-shard-0033-reviews.json",
+          "at": "2026-11-09"
+        }
+      ]
     },
     "2174": {
       "hash": "a20bde1e61d24e868b3b939620d3dd31d50ae3214cb59b943ad17f6d264880f1",
@@ -752581,16 +754221,28 @@
       "history": []
     },
     "2589": {
-      "hash": "3f42368b799ee758254287fe6e3f9bb03ace27a51c9b81d712edc8a0ecffb6d8",
+      "hash": "681f166b44de8a08d470520645c159b23a2b04e1b4c6df8530c93cdf9814f01a",
       "types": [
-        "clarification",
-        "distractors"
+        "explanation",
+        "metadata"
       ],
-      "reason": "Backlog #6: removed answer-in-question giveaway / implausible distractors; facts rechecked with four-option evidence.",
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
       "reviewer": "Claude",
-      "reference": "audit/runs/release-1.52-flag-followup-reviews.json",
-      "at": "2026-11-12",
-      "history": []
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-3-notes.md",
+      "at": "2026-11-29",
+      "history": [
+        {
+          "hash": "3f42368b799ee758254287fe6e3f9bb03ace27a51c9b81d712edc8a0ecffb6d8",
+          "types": [
+            "clarification",
+            "distractors"
+          ],
+          "reason": "Backlog #6: removed answer-in-question giveaway / implausible distractors; facts rechecked with four-option evidence.",
+          "reviewer": "Claude",
+          "reference": "audit/runs/release-1.52-flag-followup-reviews.json",
+          "at": "2026-11-12"
+        }
+      ]
     },
     "518": {
       "hash": "9226ed6dc409787b238c9ebd6660f2f98259ce41b49d6980c43aa33f71b254da",
@@ -758835,6 +760487,42 @@
       "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
       "reviewer": "Claude",
       "reference": "audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
+      "at": "2026-11-29",
+      "history": []
+    },
+    "650": {
+      "hash": "788739384a1de0fc5991595c384f76af98bda2852552045fca660fb4a57d29ad",
+      "types": [
+        "explanation",
+        "metadata"
+      ],
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-3-notes.md",
+      "at": "2026-11-29",
+      "history": []
+    },
+    "1411": {
+      "hash": "abbf671a747bf6ac949658dfcca3e6264044541ee58c262553d284710013af18",
+      "types": [
+        "explanation",
+        "metadata"
+      ],
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-3-notes.md",
+      "at": "2026-11-29",
+      "history": []
+    },
+    "2166": {
+      "hash": "dfbdbc1a1c537b2466aa109196c261d59585fd0a1b59e4c54e4b0fec08d92c08",
+      "types": [
+        "explanation",
+        "metadata"
+      ],
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-3-notes.md",
       "at": "2026-11-29",
       "history": []
     }
