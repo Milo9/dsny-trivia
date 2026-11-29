@@ -281,7 +281,8 @@ per player (4 players, disjoint, at each mix's easy share, from unpinned questio
 which regular play serves first): 2/5/3 at 150 days still 0 short days, but 3/4/3 at
 150 days falls short on 98 days from 2027-04. The mix also drives regular games.
 **Recommendation: hold at 2/5/3.** Revisit after ~150-200 more easy questions (or
-relabelled headline mediums from the 2026-12-15 review), then rerun this simulation.
+relabelled headline mediums from the 2026-12-15 review), then rerun this simulation:
+`scripts/simulate_daily_mix.cjs` (read-only; `HD=150`, `SYN=100 PLAYERS=4` for the stress case).
 
 **26. ⏸ DEFERRED 2026-11-29 (owner: low risk, later). Admin "Undo reset" restores the latest backup, which isn't always a pre-reset
 one.** Undo and file restores also write backups, so a second "Undo reset" reverts the

@@ -119,7 +119,8 @@ wins over a later one, so freshness beats mix.
   medium stands in for a missing easy or hard, then limits relax in order.
   Player filters always win: a single-difficulty or single-category pool is not
   balanced against itself. Easy is capped at 20% because the bank had 396 easy
-  (596 since the v1.60 easy round; the share has not been revisited)
+  (596 since the v1.60 easy round; on 2026-11-29 3/4/3 was simulated and held off,
+  backlog #25, rerun with `scripts/simulate_daily_mix.cjs`)
   questions and the daily excludes 180 days of pins; a 500-day simulation from real
   2026-11-24 data gave no repeats and 2/5/3 on every day but one (1/6/3 in 2028-02;
   easy stock bottoms out at 36 fresh). Relabelling or retiring more easy questions
