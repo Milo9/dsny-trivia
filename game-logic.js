@@ -28,8 +28,8 @@ function capSeenIds(seen, newIds, max = SEEN_MAX) {
 // --- Round mix -----------------------------------------------------------------
 
 // Difficulty shares for a round whose pool has more than one difficulty:
-// 2 easy / 5 medium / 3 hard per 10. Easy stays at 20% because the bank has only
-// ~400 easy questions and the daily keeps 180 days of pins out of play.
+// 2 easy / 5 medium / 3 hard per 10. Easy was held at 20% when the bank had only
+// ~400 easy questions (596 since v1.60) and the daily keeps 180 days of pins out of play.
 const MIX_SHARES = { easy: 0.2, medium: 0.5, hard: 0.3 };
 // No category fills more than 30% of a round (3 of 10), unless too few
 // categories are in play for that to be possible.
@@ -157,6 +157,34 @@ function nextDailyStreak(lastDailyDate, currentStreak, today) {
   return computeDaysDiff(lastDailyDate, today) === 1 ? (currentStreak || 0) + 1 : 1;
 }
 
+// The streak to show today. The stored dailyStreak is only rewritten when a
+// daily is saved, so after a missed day it still holds the old run; it is alive
+// only while the last daily was today or yesterday (today's can still extend it).
+function liveDailyStreak(user, today) {
+  const streak = Math.max(0, Number(user?.dailyStreak) || 0);
+  const last = user?.lastDailyDate;   // untyped in the rules: never let bad data throw on home
+  const gap = typeof last === 'string' ? computeDaysDiff(last, today) : Infinity;
+  return gap === 0 || gap === 1 ? streak : 0;
+}
+
+// Dates the player has a saved daily for (the server's record, any device).
+function completedDailySet(user) {
+  return new Set([...(user?.completedDailyDates || []), user?.lastDailyDate, user?.prevDailyDate].filter(Boolean));
+}
+
+// Earlier days' challenges started on this device that still need finishing,
+// oldest first. `entries` is the local archive ({dateKey: progress}). Skips
+// today's (resumed from the Daily Challenge button), entries from before a score
+// reset, and days the player already completed (e.g. finished on another device),
+// which would otherwise be offered forever for no points.
+function unfinishedDailies(entries, user, today) {
+  const done = completedDailySet(user);
+  return Object.values(entries || {})
+    .filter(p => p?.dateKey && p.dateKey !== today && p.answers?.length && !done.has(p.dateKey)
+      && (p.resetRevision || 0) === (user?.resetRevision || 0))
+    .sort((a, b) => a.dateKey.localeCompare(b.dateKey));
+}
+
 // Same 8h-shift trick as dayKey(): rolls over at 08:00 UTC = 3am EST / 4am EDT.
 // Returns the date key ("YYYY-MM-DD") of the most recent Thursday at/after that boundary,
 // i.e. the identifier for the current homework week.
@@ -233,7 +261,7 @@ function pickDailyQuestions(pool, dateKeyStr, count = 10, excludeIds = new Set()
 
 // How far back past daily pins are excluded when picking a new day. A rolling
 // window, not all-time: 10 pins/day for 180 days keeps ~1,800 IDs out of play,
-// safely under the ~2,200-question bank, and far longer than anyone remembers
+// safely under the ~2,400-question bank, and far longer than anyone remembers
 // a specific daily.
 const DAILY_HISTORY_DAYS = 180;
 
@@ -476,6 +504,7 @@ if (typeof module !== 'undefined' && module.exports) {
     shuffle, SEEN_MAX, capSeenIds, pickRegularQuestions,
     MIX_SHARES, CATEGORY_CAP_SHARE, MIN_ROUND_CATEGORIES, difficultyTargets, roundMix, pickBalanced,
     dayKey, todayKey, monthKey, prevMonthKey, computeDaysDiff, nextDailyStreak, homeworkWeekKey,
+    liveDailyStreak, completedDailySet, unfinishedDailies,
     seededShuffle, dateToSeed, NEW_QUESTION_MIN_ID, NEW_QUESTION_MAX_ID, MAX_NEW_PER_DAILY, withReplacements, pickDailyQuestions, pickMovie,
     DAILY_HISTORY_DAYS, addDays, mergeDailyHistory, missingHistoryDates, unplayedDays, dailyHistoryIds,
     SCORING, scoreBreakdown, buildCatStats, validQuestion,

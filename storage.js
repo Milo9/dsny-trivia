@@ -89,6 +89,8 @@ function sortLeaderboard(users, period) {
     || a.name.localeCompare(b.name));
 }
 
+const WRITE_WAIT = {attempts:1, timeoutMs:15000};
+
 class FirebaseAdapter {
   constructor() { this.initialization=null; }
   async _initialize() {
@@ -134,15 +136,19 @@ class FirebaseAdapter {
       return (await this.db.collection('users').get()).docs.map(d=>d.data());
     });
   }
+  // One-shot writes below are bounded too (WRITE_WAIT), so a stalled connection
+  // ends in an error the player sees instead of a button that never re-enables.
+  // A timed-out write may still land later; each is safe if it does.
   async saveUser(user) {
-    await this._ready();
     // A normalized name claim prevents simultaneous devices creating duplicates.
-    const claim=this.db.collection('playerNames').doc(encodeURIComponent(user.name.trim().toLowerCase()));
-    await this.db.runTransaction(async tx=>{
-      const s=await tx.get(claim);
-      if(s.exists) throw new Error('Player already exists.');
-      tx.set(claim,{userId:user.id}); tx.set(this.db.collection('users').doc(user.id),user);
-    }); return user;
+    await this._withTimeout(()=>{
+      const claim=this.db.collection('playerNames').doc(encodeURIComponent(user.name.trim().toLowerCase()));
+      return this.db.runTransaction(async tx=>{
+        const s=await tx.get(claim);
+        if(s.exists) throw new Error('Player already exists.');
+        tx.set(claim,{userId:user.id}); tx.set(this.db.collection('users').doc(user.id),user);
+      });
+    },WRITE_WAIT); return user;
   }
   async updateStats(userId, answered, correct, points, daily, cats, recent, period, log, op) {
     await this._ready();
@@ -244,15 +250,16 @@ class FirebaseAdapter {
     return this._withTimeout(async()=>{const s=await this.db.collection('weeklyHomework').doc('state').get();return s.exists?s.data():null;});
   }
   async updateHomework(action,movies,week,at) {
-    await this._ready();
-    return this.db.runTransaction(async tx=>{
+    return this._withTimeout(()=>this.db.runTransaction(async tx=>{
       const ref=this.db.collection('weeklyHomework').doc('state'),s=await tx.get(ref);
       const old=s.exists?s.data():null, next=mutateHomework(old,action,movies,week,at);
       if(JSON.stringify(old)!==JSON.stringify(next)) tx.set(ref,next);
       return next;
-    });
+    }),WRITE_WAIT);
   }
-  async flagReport(report) { await this._ready(); await this.db.collection('flags').add(report); }
+  // Offline, add() only settles once the server acknowledges it, which kept
+  // "Send Report" disabled for the rest of the session.
+  async flagReport(report) { await this._withTimeout(()=>this.db.collection('flags').add(report),WRITE_WAIT); }
   async getFlags() { return this._withTimeout(async()=>(await this.db.collection('flags').get()).docs.map(d=>({_id:d.id,...d.data()}))); }
   async getLeaderboard(period=null) {return sortLeaderboard(await this.getUsers(),period);}
   _effectivePeriodPoints(u,k) {return effectivePeriodPoints(u,k);}

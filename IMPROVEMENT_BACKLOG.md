@@ -214,3 +214,55 @@ under the greeting, with "Not X? Log out" (confirmed) in place of the other play
 cards and the "Switch to" confirm. Points/streaks moved off the cards into a
 "🏆 This Month" standings card shown in both states. Add Player shows only when logged
 out. See DEVELOPMENT.md → Remembered player per device.
+
+## E. Bug audit of 2026-11-29 (v1.63)
+
+Code, admin page, rules and docs reviewed. All gates were green before and after.
+Live data read only (all four players' streaks were current, so #21a hadn't shown yet).
+
+**21. ✅ DONE 2026-11-29 (v1.64) — Fixes with a clear solution.**
+- a. Broken streaks kept showing ("🔥 32 day streak · keep it going" after a missed
+  day) on home, standings, settings and admin: `dailyStreak` is only rewritten on a
+  saved daily. Now `liveDailyStreak` (game-logic.js).
+- b. Spoiler: the results screen's "Review All Questions" always opened *today's*
+  challenge. After finishing an earlier day late, or past the 08:00 UTC reset, it
+  showed answers to a daily the player hadn't played. It now opens the day played.
+- c. A daily started on one device and finished on another was offered forever on the
+  first ("Finish your challenge?"), replaying for 0 points. Now `unfinishedDailies`
+  skips completed days. The settings button also named a random pending date (raw
+  key) while opening the oldest; now both use the oldest, shown as a friendly date.
+- d. "Mark watched" re-enabled itself after a successful watch.
+- e. Boot could hang forever on a mid-file stall (timeout covered headers only);
+  `fetchJson` also bounds the body and checks the HTTP status.
+- f. Flag reports, Add Player and homework writes had no time bound. Offline, a flag
+  left "Send Report" disabled for the rest of the session.
+- g. Admin page put the untyped `dailyStreak` into `innerHTML` unescaped.
+- h. Smaller: daily review no longer writes into a screen the player has left, and it
+  lists players who completed older days as played; stale counts in comments and
+  the DEVELOPMENT.md header.
+
+**22. Unfinished dailies never expire and can't be dismissed.** Any started daily can
+be finished days later for full points, the daily bonus and a repaired streak. With
+home's "Yesterday's Challenge → View Questions" (open to everyone), a player who
+started yesterday's can read the answers, then finish it. Options: hide yesterday's
+review for a player with yesterday unfinished on this device; allow late finishing
+only within N days; and/or add "Discard" to the "Finish your challenge?" prompt.
+
+**23. "Practice missed questions" never clears the missed list.** Practice saves
+nothing, so answering a missed question right in practice keeps it there. Only a
+correct answer in a scored game removes it. Decide whether practice-correct should
+clear it (a small non-scoring write, online only).
+
+**24. Home subtitle still says "⛴️ Disney Cruise Edition"**, though the app is now
+general Disney trivia (#8). Keep, reword or drop?
+
+**25. Easy share is still 20% (2 per 10)** though easy grew from 396 to 596 in v1.60
+(#18). A 3/4/3 mix would need a fresh daily simulation; check it with the
+2026-12-15 easy-accuracy review.
+
+**26. Admin "Undo reset" restores the latest backup, which isn't always a pre-reset
+one.** Undo and file restores also write backups, so a second "Undo reset" reverts the
+first undo, and "Undo" after a file restore reverts the restore. Labelling backups
+(`kind: 'reset'|'undo'|'restore'`) needs a `firestore.rules` change (backups allow only
+`at`/`user`), which the owner deploys. Low priority: admin-only, and every step is
+itself backed up.

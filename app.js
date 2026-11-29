@@ -1,4 +1,4 @@
-const APP_VERSION = '1.63';
+const APP_VERSION = '1.64';
 
 const _localMemory = new Map();
 let _localDurable = true;
@@ -697,7 +697,7 @@ async function renderHome() {
     const card       = document.createElement('button');
     card.type='button';
     card.className   = remembered ? 'user-card user-card-me' : 'user-card';
-    const streak     = Math.max(0,Number(user.dailyStreak)||0);
+    const streak     = liveDailyStreak(user, today);
     card.innerHTML = remembered ? `
       <div class="user-avatar">${disneyAvatar(user.name)}</div>
       <div class="user-info">
@@ -852,7 +852,7 @@ function renderStandings(users, me, curMonth) {
   users.map(u => ({u, pts: Number(effectivePeriodPoints(u, curMonth)) || 0}))
     .sort((a, b) => b.pts - a.pts || a.u.name.localeCompare(b.u.name))
     .forEach(({u, pts}, i) => {
-      const streak = Math.max(0, Number(u.dailyStreak) || 0);
+      const streak = liveDailyStreak(u, todayKey());
       const row = document.createElement('div');
       row.className = 'daily-cmp-row' + (me && u.id === me.id ? ' standings-me' : '');
       row.innerHTML = `
@@ -887,8 +887,7 @@ async function offerUnfinishedDaily(user) {
   if(ok===true && currentUser?.id===user.id && _currentScreen==='screen-settings') startDaily(pending.dateKey,pending);
 }
 function oldestPendingDaily(userId) {
-  return Object.values(pendingDailies(userId)).filter(p=>p.dateKey!==todayKey() && p.answers?.length && (p.resetRevision||0)===(currentUser.resetRevision||0))
-    .sort((a,b)=>a.dateKey.localeCompare(b.dateKey))[0] || null;
+  return unfinishedDailies(pendingDailies(userId),currentUser,todayKey())[0] || null;
 }
 
 // Add player
@@ -1171,9 +1170,9 @@ function renderSettings() {
   document.getElementById('btn-practice-missed').disabled=!(currentUser.missedQuestionIds || []).some(id=>QUESTIONS.some(q=>q.id===id));
   document.getElementById('btn-practice-weakest').disabled=!Object.values(currentUser.categoryStats || {}).some(s=>s.answered>0);
   document.querySelector('.practice-actions').classList.toggle('hidden',document.getElementById('btn-practice-missed').disabled && document.getElementById('btn-practice-weakest').disabled);
-  const pending=Object.values(pendingDailies(currentUser.id)).filter(p=>p.dateKey!==todayKey() && p.answers?.length && (p.resetRevision||0)===(currentUser.resetRevision||0));
-  document.getElementById('btn-pending-daily').classList.toggle('hidden',!pending.length);
-  document.getElementById('btn-pending-daily').textContent=pending.length ? 'Resume unsaved challenge from '+pending[0].dateKey : '';
+  const pending=oldestPendingDaily(currentUser.id);   // the one the button opens
+  document.getElementById('btn-pending-daily').classList.toggle('hidden',!pending);
+  document.getElementById('btn-pending-daily').textContent=pending ? 'Resume unsaved challenge from '+friendlyDate(pending.dateKey) : '';
   document.getElementById('btn-daily-challenge').disabled=_offlinePractice;
   updateResetClock();
   document.getElementById('settings-user-name').textContent = currentUser.name;
@@ -1181,7 +1180,7 @@ function renderSettings() {
   updateAvailableHint();
 
   const today    = todayKey();
-  const streak   = currentUser.dailyStreak || 0;
+  const streak   = liveDailyStreak(currentUser, today);
   const played   = currentUser.lastDailyDate === today;
   const statusEl = document.getElementById('daily-status');
   const btn      = document.getElementById('btn-daily-challenge');
@@ -1218,7 +1217,7 @@ document.getElementById('btn-settings-back').addEventListener('click', renderHom
 
 async function startDaily(date=todayKey(),pending=null) {
   if(_startInFlight || _offlinePractice) return;
-  if(!pending && currentUser.lastDailyDate===date) { renderDailyReview('settings',0); return; }
+  if(!pending && currentUser.lastDailyDate===date) { renderDailyReview('settings',date); return; }
   _startInFlight=true;
   const owner=currentUser, epoch=_navigationEpoch;
   const btn=document.getElementById('btn-daily-challenge'); btn.disabled=true;
@@ -1879,8 +1878,11 @@ document.getElementById('btn-review-missed').addEventListener('click', () => {
     : 'Hide Missed Questions';
 });
 
-document.getElementById('btn-review-daily').addEventListener('click', () => renderDailyReview('results', 0));
-document.getElementById('btn-view-yesterday').addEventListener('click', () => renderDailyReview('home', 1));
+// The challenge just played. It is not today's when an earlier day was finished
+// late or the daily reset passed mid-game, and reviewing today's set instead would
+// show its answers before the player has played it.
+document.getElementById('btn-review-daily').addEventListener('click', () => renderDailyReview('results', gameState.dateKey || todayKey()));
+document.getElementById('btn-view-yesterday').addEventListener('click', () => renderDailyReview('home', dayKey(1)));
 document.getElementById('btn-daily-review-back').addEventListener('click', () => {
   if (_dailyReviewBack === 'results') renderResults();
   else if (_dailyReviewBack === 'home') renderHome();
@@ -1890,15 +1892,17 @@ document.getElementById('btn-daily-review-back').addEventListener('click', () =>
 let _dailyReviewBack = 'settings';
 
 // backTarget: 'results' | 'settings' | 'home'
-// daysAgo: 0 = today, 1 = yesterday
-async function renderDailyReview(backTarget = 'settings', daysAgo = 0) {
+// targetDate: the challenge's "YYYY-MM-DD"
+async function renderDailyReview(backTarget = 'settings', targetDate = todayKey()) {
   _dailyReviewBack = backTarget;
   showScreen('screen-daily-review');
+  const today = todayKey();
   document.getElementById('daily-review-title').textContent =
-    daysAgo === 0 ? '📅 Today\'s Review' : '📅 Yesterday\'s Review';
+    targetDate === today ? '📅 Today\'s Review'
+      : targetDate === addDays(today, -1) ? '📅 Yesterday\'s Review'
+      : `📅 ${friendlyDate(targetDate)} Review`;
 
   const reviewEpoch=_navigationEpoch;
-  const targetDate = dayKey(daysAgo);
   const list = document.getElementById('daily-review-list');
   list.innerHTML = '<p class="dr-loading">Loading…</p>';
 
@@ -1906,7 +1910,8 @@ async function renderDailyReview(backTarget = 'settings', daysAgo = 0) {
   try {
     users = await storage.getUsers();
   } catch(e) {
-    list.innerHTML = `<p class="load-error">Couldn't load player data.<br><a href="" onclick="location.reload()">Tap to retry</a></p>`;
+    if(reviewEpoch===_navigationEpoch && _currentScreen==='screen-daily-review')
+      list.innerHTML = `<p class="load-error">Couldn't load player data.<br><a href="" onclick="location.reload()">Tap to retry</a></p>`;
     return;
   }
 
@@ -1956,7 +1961,7 @@ async function renderDailyReview(backTarget = 'settings', daysAgo = 0) {
 
   // Classify players for the footer of each question card.
   // "played — details unavailable": lastDailyDate matches but no stored answers.
-  const hasPlayedDate = u => u.lastDailyDate === targetDate || u.prevDailyDate === targetDate;
+  const hasPlayedDate = u => completedDailySet(u).has(targetDate);
   const playedNoDetailUsers = users.filter(u => !getUserAnswers(u) && hasPlayedDate(u));
   const notPlayedUsers      = users.filter(u => !getUserAnswers(u) && !hasPlayedDate(u));
 
@@ -2042,12 +2047,27 @@ function fetchWithTimeout(url, opts = {}, timeoutMs = 10000) {
   return fetch(url, { ...opts, signal: controller.signal }).finally(() => clearTimeout(timer));
 }
 
+// fetch() resolves on the headers, so the body gets its own bound: a connection
+// that stalls mid-file would otherwise hang boot on .json() forever. The body
+// bound is generous so slow (not stalled) ship wifi still loads.
+async function fetchJson(url, headerMs = 10000, bodyMs = 30000) {
+  const controller = new AbortController();
+  let timer = setTimeout(() => controller.abort(), headerMs);
+  try {
+    const res = await fetch(url, { cache: 'no-cache', signal: controller.signal });
+    if (!res.ok) throw new Error(`${url} returned ${res.status}`);
+    clearTimeout(timer);
+    timer = setTimeout(() => controller.abort(), bodyMs);
+    return await res.json();
+  } finally { clearTimeout(timer); }
+}
+
 async function loadQuestions() {
-  const manifest = await fetchWithTimeout('questions/manifest.json', { cache: 'no-cache' }).then(r => r.json());
-  const shards = await Promise.all(manifest.shards.map(s => fetchWithTimeout(s, { cache: 'no-cache' }).then(r => r.json())));
+  const manifest = await fetchJson('questions/manifest.json');
+  const shards = await Promise.all(manifest.shards.map(s => fetchJson(s)));
   const active = shards.flat();
   if(!active.length || !active.every(validQuestion)) throw new Error('Question data could not be verified.');
-  if(manifest.retired) RETIRED_QUESTIONS=await fetchWithTimeout(manifest.retired,{cache:'no-cache'}).then(r=>r.json());
+  if(manifest.retired) RETIRED_QUESTIONS=await fetchJson(manifest.retired);
   // Publish only once loading is complete: the static "Practice without saving"
   // button checks QUESTIONS.length, and on slow wifi a tap during the retired.json
   // fetch would open settings only for init()'s renderHome() to send it back home.
@@ -2055,7 +2075,7 @@ async function loadQuestions() {
 }
 
 async function loadMovies() {
-  const data = await fetchWithTimeout('movies.json', { cache: 'no-cache' }).then(r => r.json());
+  const data = await fetchJson('movies.json');
   MOVIES = data.movies;
 }
 
@@ -2140,9 +2160,9 @@ document.getElementById('btn-retry-save').addEventListener('click',()=>endGame()
 document.getElementById('homework-load-status').addEventListener('click',()=>loadOptionalHomework());
 document.getElementById('btn-mark-watched').addEventListener('click',async()=>{
   const btn=document.getElementById('btn-mark-watched');btn.disabled=true;
-  try {await changeHomework({type:'watch'});renderHomeworkCard();}
+  try {await changeHomework({type:'watch'});}
   catch {await showAlert("Couldn't save homework",'The watch history is unchanged. Please try again.');}
-  finally {btn.disabled=false;}
+  finally {btn.disabled=false;renderHomeworkCard();}   // stays disabled once this week's pick is watched
 });
 document.getElementById('btn-practice-missed').addEventListener('click',()=>{
   const ids=new Set(currentUser.missedQuestionIds||[]);startRegularGame(QUESTIONS.filter(q=>ids.has(q.id)));

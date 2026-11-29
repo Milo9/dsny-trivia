@@ -177,6 +177,13 @@ def run_regressions(browser, base, check, stop_origin, set_stall=None):
     page.wait_for_function("document.getElementById('save-status').textContent==='Saved ✓'")
     check.ok(page.evaluate("storage._load().users.cara.lastDailyDate") == '2026-10-31'
              and page.evaluate("storage._load().users.cara.monthlyKey") == '2026-10', 'past daily saves under its challenge date and month')
+    # Its review must be that day's set: today's would reveal answers not yet played.
+    page.click('#btn-review-daily')
+    page.wait_for_selector('#daily-review-list .dr-question')
+    check.ok(page.locator('#daily-review-list .dr-question').first.inner_text() == page.evaluate('gameState.questions[0].question')
+             and 'Yesterday' in page.inner_text('#daily-review-title'), "reviewing a late-finished challenge shows that day, not today's")
+    page.click('#btn-daily-review-back')
+    page.wait_for_selector('#screen-results:not(.hidden)')
     page.click('#btn-play-again')
     check.ok('Review' not in page.inner_text('#btn-daily-challenge'), 'saving yesterday does not block the new daily')
 
@@ -247,6 +254,7 @@ def run_regressions(browser, base, check, stop_origin, set_stall=None):
     page.click('#btn-mark-watched')
     page.wait_for_function("document.getElementById('btn-mark-watched').textContent.includes('Watched')")
     check.ok(page.evaluate('homeworkState.watched.some(w=>w.id===homeworkState.movieId)'), 'watching a movie is explicitly confirmed and saved')
+    check.ok(page.is_disabled('#btn-mark-watched'), 'a watched pick stays marked instead of re-enabling')
     page.evaluate("() => {const d=storage._load();d.weeklyHomework.watched=[];storage._save(d);refreshDayState();}")
     page.wait_for_function('homeworkState.watched.length===0')
     check.ok(not page.is_disabled('#btn-mark-watched'), 'foreground refresh picks up same-week homework changes from another device')

@@ -1,4 +1,4 @@
-# Development and release notes — v1.50
+# Development and release notes
 
 This remains a static app. There is no build step. npm dependencies are for
 verification only; production uses the Firebase compat CDN scripts.
@@ -21,8 +21,16 @@ tests. Both the local adapter and actual Firebase transactions are exercised.
   ID, start-day date, question snapshots, answers, and player `resetRevision`.
 - Daily games use `daily_YYYY-MM-DD`; the date belongs to the challenge, even if
   completed after a reset. Pending daily games are archived by date and can be
-  resumed from settings on a later day. An old single-slot checkpoint migrates
+  resumed from settings on a later day (`unfinishedDailies`, oldest first). A day
+  the player already completed, e.g. finished on another device, is not offered
+  again: it would replay for no points. An old single-slot checkpoint migrates
   automatically.
+- The results screen's "Review All Questions" opens the challenge just played
+  (`gameState.dateKey`), not today's: after finishing an earlier day late, or past
+  the daily reset, today's set would show answers the player hasn't played yet.
+- Streaks shown on home, standings, settings and the admin page use
+  `liveDailyStreak`: the stored `dailyStreak` is only rewritten when a daily is
+  saved, so it counts only while the last daily was today or yesterday.
 - A transaction reads the player and `users/{id}/games/{revision_gameId}` receipt
   before applying stats. A retry returns the saved receipt. Concurrent devices
   completing the same daily share one receipt and one score award. Daily bonus
@@ -101,7 +109,8 @@ wins over a later one, so freshness beats mix.
   touches at least 5 categories when 5 are available. When a tier runs dry, a
   medium stands in for a missing easy or hard, then limits relax in order.
   Player filters always win: a single-difficulty or single-category pool is not
-  balanced against itself. Easy is capped at 20% because the bank has 396 easy
+  balanced against itself. Easy is capped at 20% because the bank had 396 easy
+  (596 since the v1.60 easy round; the share has not been revisited)
   questions and the daily excludes 180 days of pins; a 500-day simulation from real
   2026-11-24 data gave no repeats and 2/5/3 on every day but one (1/6/3 in 2028-02;
   easy stock bottoms out at 36 fresh). Relabelling or retiring more easy questions
@@ -151,7 +160,11 @@ Requests are network-first, but a request that gets no answer within 4 s (stalle
 wifi) is served from the cache while the network request finishes in the background;
 for 30 s after a stall, later requests wait only 300 ms. `loadQuestions()` publishes
 `QUESTIONS` only after every file loads, so the static practice button cannot open
-settings mid-boot. The isolated browser suite serves the test copy through
+settings mid-boot. Its `fetchJson` bounds the headers (10 s) and, separately and
+more generously for slow wifi, the body (30 s): a mid-file stall used to hang boot.
+Firestore writes that once had no bound (add player, homework, flag reports) now
+fail after 15 s (`WRITE_WAIT` in storage.js) instead of leaving a button disabled; a
+late-landing write is harmless (at worst a duplicate flag). The isolated browser suite serves the test copy through
 `scripts/stall_server.py` and checks a stalled-wifi reload in both browsers, plus a
 stall with the real FirebaseAdapter and a never-answering Firebase CDN/Firestore
 (practice must start and stay running past bootstrap's CDN time limits).

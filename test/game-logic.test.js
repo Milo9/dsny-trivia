@@ -51,6 +51,27 @@ test('nextDailyStreak continues only from yesterday', () => {
   assert.equal(L.nextDailyStreak(undefined, 0, '2026-10-05'), 1);
 });
 
+test('liveDailyStreak shows a stored streak only while it is unbroken', () => {
+  const u = { dailyStreak: 6, lastDailyDate: '2026-10-04' };
+  assert.equal(L.liveDailyStreak(u, '2026-10-04'), 6);   // played today
+  assert.equal(L.liveDailyStreak(u, '2026-10-05'), 6);   // today's can still extend it
+  assert.equal(L.liveDailyStreak(u, '2026-10-06'), 0);   // a day was missed
+  assert.equal(L.liveDailyStreak({ dailyStreak: 3 }, '2026-10-06'), 0);
+  assert.equal(L.liveDailyStreak({ dailyStreak: '<b>', lastDailyDate: '2026-10-06' }, '2026-10-06'), 0);
+  assert.equal(L.liveDailyStreak(null, '2026-10-06'), 0);
+  assert.equal(L.liveDailyStreak({ dailyStreak: 4, lastDailyDate: 20261006 }, '2026-10-06'), 0);
+});
+
+test('unfinishedDailies skips today, empty, reset and already-completed days, oldest first', () => {
+  const p = (dateKey, n = 3, resetRevision = 0) => ({ dateKey, answers: Array(n).fill({}), resetRevision });
+  const entries = { a: p('2026-10-03'), b: p('2026-10-01'), c: p('2026-10-05'), d: p('2026-10-02', 0),
+    e: p('2026-09-30', 3, 1), f: p('2026-09-29'), g: p('2026-09-28') };
+  const user = { completedDailyDates: ['2026-09-29'], lastDailyDate: '2026-10-04', prevDailyDate: '2026-09-28' };
+  assert.deepEqual(L.unfinishedDailies(entries, user, '2026-10-05').map(x => x.dateKey), ['2026-10-01', '2026-10-03']);
+  assert.deepEqual(L.unfinishedDailies(entries, { ...user, resetRevision: 1 }, '2026-10-05').map(x => x.dateKey), ['2026-09-30']);
+  assert.deepEqual(L.unfinishedDailies({}, null, '2026-10-05'), []);
+});
+
 test('homeworkWeekKey returns the most recent Thursday, rolling at 08:00 UTC', () => {
   // 2026-10-08 is a Thursday.
   assert.equal(L.homeworkWeekKey(utc(2026, 9, 8, 7, 59)), '2026-10-01');

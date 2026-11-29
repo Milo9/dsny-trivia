@@ -96,8 +96,8 @@
 <!-- Firebase compat SDK (same version as storage.js) -->
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
-<script src="game-logic.js?v=1.63"></script>
-<script src="data-logic.js?v=1.63"></script>
+<script src="game-logic.js?v=1.64"></script>
+<script src="data-logic.js?v=1.64"></script>
 <script>
 firebase.initializeApp({
   apiKey:            "AIzaSyC_keHyGc1Z46rzqB9wNKJ36wZgHscfGrQ",
@@ -395,13 +395,14 @@ async function loadUsers() {
   users.forEach((u, i) => {
     const pct = u.totalAnswered ? Math.round(u.totalCorrect / u.totalAnswered * 100) + '%' : '—';
     const pts = (u.totalPoints || 0).toLocaleString();
+    const streak = liveDailyStreak(u, todayKey());   // a number: dailyStreak itself is untyped in the rules
     html += `<tr>
       <td style="color:#fff;font-weight:bold">${esc(u.name)}</td>
       <td>${u.gamesPlayed || 0}</td>
       <td>${u.totalAnswered || 0}</td>
       <td>${pct}</td>
       <td style="color:#ffd700">${pts}</td>
-      <td>${u.dailyStreak ? '🔥 ' + u.dailyStreak : '—'}</td>
+      <td>${streak ? '🔥 ' + streak : '—'}</td>
       <td style="color:#888;font-size:11px">${esc(u.lastDailyDate || '—')}</td>
       <td><button class="danger" onclick="resetUser(${i})">Reset</button> <button onclick="restoreLastReset(${i})">Undo reset</button></td>
     </tr>`;
