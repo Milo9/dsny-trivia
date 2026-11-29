@@ -25701,15 +25701,123 @@
               ]
             }
           }
+        },
+        {
+          "hash": "0223db5825b59a5c9be8b7f2305c87bc6b6e1b59a22bda2dcc005ed47f00d511",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 226,
+            "hash": "0223db5825b59a5c9be8b7f2305c87bc6b6e1b59a22bda2dcc005ed47f00d511",
+            "questionSnapshot": {
+              "id": 226,
+              "question": "In 101 Dalmatians, who is the main villain who wants the puppies for their fur?",
+              "answers": [
+                "Cruella de Vil",
+                "Lady Tremaine",
+                "Maleficent",
+                "Ursula"
+              ],
+              "difficulty": "easy",
+              "category": "movies"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-06",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Read all four answers and relevant full topic digests/category context; checked cross-bank matches, wording, scope, category and editorial difficulty. Tested the three other Disney villains against this exact motive and film. Cruella’s identifying role does not by itself establish the film’s musical song credit; q999 asks an additional song-film association.",
+            "verification": {
+              "context": "In 101 Dalmatians, who is the main villain who wants the puppies for their fur?",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "D23 explicitly assigns puppy kidnapping and fur-coat motive to Cruella.",
+                "sources": [
+                  {
+                    "url": "https://d23.com/a-to-z/one-hundred-and-one-dalmatians-film/",
+                    "locator": "Opening: Perdita produces 15 puppies; Cruella kidnaps them for fur coat. Next paragraphs distinguish 99 rescued puppies and 101 dogs including parents."
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-06",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Tested the three other Disney villains against this exact motive and film. Cruella’s identifying role does not by itself establish the film’s musical song credit; q999 asks an additional song-film association."
+              },
+              "options": [
+                {
+                  "answer": "Cruella de Vil",
+                  "verdict": "correct",
+                  "basis": "direct",
+                  "reason": "D23 explicitly assigns puppy kidnapping and fur-coat motive to Cruella.",
+                  "sources": [
+                    {
+                      "url": "https://d23.com/a-to-z/one-hundred-and-one-dalmatians-film/",
+                      "locator": "Opening: Perdita produces 15 puppies; Cruella kidnaps them for fur coat. Next paragraphs distinguish 99 rescued puppies and 101 dogs including parents."
+                    }
+                  ]
+                },
+                {
+                  "answer": "Lady Tremaine",
+                  "verdict": "incorrect",
+                  "basis": "exclusive-inference",
+                  "reason": "Not the villain identified for the kidnapping/fur plot.",
+                  "sources": [
+                    {
+                      "url": "https://d23.com/a-to-z/one-hundred-and-one-dalmatians-film/",
+                      "locator": "Opening: Perdita produces 15 puppies; Cruella kidnaps them for fur coat. Next paragraphs distinguish 99 rescued puppies and 101 dogs including parents."
+                    }
+                  ]
+                },
+                {
+                  "answer": "Maleficent",
+                  "verdict": "incorrect",
+                  "basis": "exclusive-inference",
+                  "reason": "Not the villain identified for the kidnapping/fur plot.",
+                  "sources": [
+                    {
+                      "url": "https://d23.com/a-to-z/one-hundred-and-one-dalmatians-film/",
+                      "locator": "Opening: Perdita produces 15 puppies; Cruella kidnaps them for fur coat. Next paragraphs distinguish 99 rescued puppies and 101 dogs including parents."
+                    }
+                  ]
+                },
+                {
+                  "answer": "Ursula",
+                  "verdict": "incorrect",
+                  "basis": "exclusive-inference",
+                  "reason": "Not the villain identified for the kidnapping/fur plot.",
+                  "sources": [
+                    {
+                      "url": "https://d23.com/a-to-z/one-hundred-and-one-dalmatians-film/",
+                      "locator": "Opening: Perdita produces 15 puppies; Cruella kidnaps them for fur coat. Next paragraphs distinguish 99 rescued puppies and 101 dogs including parents."
+                    }
+                  ]
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "0223db5825b59a5c9be8b7f2305c87bc6b6e1b59a22bda2dcc005ed47f00d511",
+      "hash": "507c986df548fff23beff196fe65e5724c46f7caa9287c23828a53fedc05e91b",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://d23.com/a-to-z/one-hundred-and-one-dalmatians-film/",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 226,
-        "hash": "0223db5825b59a5c9be8b7f2305c87bc6b6e1b59a22bda2dcc005ed47f00d511",
+        "hash": "507c986df548fff23beff196fe65e5724c46f7caa9287c23828a53fedc05e91b",
         "questionSnapshot": {
           "id": 226,
           "question": "In 101 Dalmatians, who is the main villain who wants the puppies for their fur?",
@@ -25720,10 +25828,13 @@
             "Ursula"
           ],
           "difficulty": "easy",
-          "category": "movies"
+          "category": "movies",
+          "explanation": "\"Dalmatians\" is probably the most-misspelled Disney word; many people write \"Dalmations.\"",
+          "source": "https://d23.com/a-to-z/one-hundred-and-one-dalmatians-film/",
+          "verifiedAt": "2026-11-29"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-06",
+        "reviewer": "Claude",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -25734,7 +25845,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Read all four answers and relevant full topic digests/category context; checked cross-bank matches, wording, scope, category and editorial difficulty. Tested the three other Disney villains against this exact motive and film. Cruella’s identifying role does not by itself establish the film’s musical song credit; q999 asks an additional song-film association.",
+        "notes": "Read all four answers and relevant full topic digests/category context; checked cross-bank matches, wording, scope, category and editorial difficulty. Tested the three other Disney villains against this exact motive and film. Cruella’s identifying role does not by itself establish the film’s musical song credit; q999 asks an additional song-film association. | 2026-11-29 explanation-only edit (fun fact added: \"\"Dalmatians\" is probably the most-misspelled Disney word; many people write \"Dalmations.\"\"; source read 2026-11-29: https://d23.com/a-to-z/one-hundred-and-one-dalmatians-film/; supporting quote: \"This word is probably the most-misspelled Disney word, with most people misspelling it “Dalmations.”\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
         "verification": {
           "context": "In 101 Dalmatians, who is the main villain who wants the puppies for their fur?",
           "timeSensitive": false,
@@ -25749,11 +25860,11 @@
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-06",
+            "reviewer": "Claude",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Tested the three other Disney villains against this exact motive and film. Cruella’s identifying role does not by itself establish the film’s musical song credit; q999 asks an additional song-film association."
+            "notes": "Tested the three other Disney villains against this exact motive and film. Cruella’s identifying role does not by itself establish the film’s musical song credit; q999 asks an additional song-film association. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -30235,15 +30346,123 @@
               ]
             }
           }
+        },
+        {
+          "hash": "3cb744300fd0a47a3618c9085f6c493c84f5401717658046bc26373701654da1",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 249,
+            "hash": "3cb744300fd0a47a3618c9085f6c493c84f5401717658046bc26373701654da1",
+            "questionSnapshot": {
+              "id": 249,
+              "question": "In the 2001 animated film starring Milo Thatch, which lost civilization does his expedition seek?",
+              "answers": [
+                "Atlantis",
+                "El Dorado",
+                "Avalon",
+                "Shangri-La"
+              ],
+              "difficulty": "easy",
+              "category": "movies"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-06",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Read all four answers and relevant full topic digests/category context; checked cross-bank matches, wording, scope, category and editorial difficulty. Removed film title from stem because it supplied the answer. Milo/year retain adequate context; other lost civilizations are mutually distinct destinations. Easy difficulty suits the title association.",
+            "verification": {
+              "context": "In the 2001 animated film starring Milo Thatch, which lost civilization does his expedition seek?",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "The expedition explicitly seeks Atlantis.",
+                "sources": [
+                  {
+                    "url": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
+                    "locator": "Opening, explicitly 2001 feature: Milo’s expedition seeks legendary lost empire Atlantis; later paragraphs identify crystal-powered city."
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-06",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Removed film title from stem because it supplied the answer. Milo/year retain adequate context; other lost civilizations are mutually distinct destinations. Easy difficulty suits the title association."
+              },
+              "options": [
+                {
+                  "answer": "Atlantis",
+                  "verdict": "correct",
+                  "basis": "direct",
+                  "reason": "The expedition explicitly seeks Atlantis.",
+                  "sources": [
+                    {
+                      "url": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
+                      "locator": "Opening, explicitly 2001 feature: Milo’s expedition seeks legendary lost empire Atlantis; later paragraphs identify crystal-powered city."
+                    }
+                  ]
+                },
+                {
+                  "answer": "El Dorado",
+                  "verdict": "incorrect",
+                  "basis": "exclusive-inference",
+                  "reason": "Different legendary destination from the one explicitly named.",
+                  "sources": [
+                    {
+                      "url": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
+                      "locator": "Opening, explicitly 2001 feature: Milo’s expedition seeks legendary lost empire Atlantis; later paragraphs identify crystal-powered city."
+                    }
+                  ]
+                },
+                {
+                  "answer": "Avalon",
+                  "verdict": "incorrect",
+                  "basis": "exclusive-inference",
+                  "reason": "Different legendary destination from the one explicitly named.",
+                  "sources": [
+                    {
+                      "url": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
+                      "locator": "Opening, explicitly 2001 feature: Milo’s expedition seeks legendary lost empire Atlantis; later paragraphs identify crystal-powered city."
+                    }
+                  ]
+                },
+                {
+                  "answer": "Shangri-La",
+                  "verdict": "incorrect",
+                  "basis": "exclusive-inference",
+                  "reason": "Different legendary destination from the one explicitly named.",
+                  "sources": [
+                    {
+                      "url": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
+                      "locator": "Opening, explicitly 2001 feature: Milo’s expedition seeks legendary lost empire Atlantis; later paragraphs identify crystal-powered city."
+                    }
+                  ]
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "3cb744300fd0a47a3618c9085f6c493c84f5401717658046bc26373701654da1",
+      "hash": "660e7ddfc6455a09759544c35793a0019664ce037c225ce29d37d40a1244feb2",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 249,
-        "hash": "3cb744300fd0a47a3618c9085f6c493c84f5401717658046bc26373701654da1",
+        "hash": "660e7ddfc6455a09759544c35793a0019664ce037c225ce29d37d40a1244feb2",
         "questionSnapshot": {
           "id": 249,
           "question": "In the 2001 animated film starring Milo Thatch, which lost civilization does his expedition seek?",
@@ -30254,10 +30473,13 @@
             "Shangri-La"
           ],
           "difficulty": "easy",
-          "category": "movies"
+          "category": "movies",
+          "explanation": "The directors based the film's design on the style of cult comic book artist Mike Mignola.",
+          "source": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
+          "verifiedAt": "2026-11-29"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-06",
+        "reviewer": "Claude",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -30268,7 +30490,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Read all four answers and relevant full topic digests/category context; checked cross-bank matches, wording, scope, category and editorial difficulty. Removed film title from stem because it supplied the answer. Milo/year retain adequate context; other lost civilizations are mutually distinct destinations. Easy difficulty suits the title association.",
+        "notes": "Read all four answers and relevant full topic digests/category context; checked cross-bank matches, wording, scope, category and editorial difficulty. Removed film title from stem because it supplied the answer. Milo/year retain adequate context; other lost civilizations are mutually distinct destinations. Easy difficulty suits the title association. | 2026-11-29 explanation-only edit (fun fact added: \"The directors based the film's design on the style of cult comic book artist Mike Mignola.\"; source read 2026-11-29: https://d23.com/a-to-z/atlantis-the-lost-empire-film/; supporting quote: \"The directors based the design on the style of cult comic book artist, Mike Mignola\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
         "verification": {
           "context": "In the 2001 animated film starring Milo Thatch, which lost civilization does his expedition seek?",
           "timeSensitive": false,
@@ -30283,11 +30505,11 @@
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-06",
+            "reviewer": "Claude",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Removed film title from stem because it supplied the answer. Milo/year retain adequate context; other lost civilizations are mutually distinct destinations. Easy difficulty suits the title association."
+            "notes": "Removed film title from stem because it supplied the answer. Milo/year retain adequate context; other lost civilizations are mutually distinct destinations. Easy difficulty suits the title association. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -32483,15 +32705,123 @@
         {
           "hash": "d1c91d86d5d1ccf124e542a6437af2e5f9de6e8aecfd52e2b354c27a2a42c7aa",
           "mechanicalAt": "2026-11-06"
+        },
+        {
+          "hash": "166a57cff86d077f7e6a387f7270008fcfdf7b5655cb0292a6d224d760a4183b",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 264,
+            "hash": "166a57cff86d077f7e6a387f7270008fcfdf7b5655cb0292a6d224d760a4183b",
+            "questionSnapshot": {
+              "id": 264,
+              "question": "In The Aristocats, what European city does the story take place in?",
+              "answers": [
+                "Paris, France",
+                "London, England",
+                "Rome, Italy",
+                "Vienna, Austria"
+              ],
+              "difficulty": "medium",
+              "category": "movies"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-06",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Read final stem/all options; checked full topic/category digests, cross-bank candidate stems and options, category, scope, giveaways and editorial difficulty. The countryside abandonment does not make another listed city the principal setting. All options use city/country pairs. Geography recall is medium rather than obscure hard detail.",
+            "verification": {
+              "context": "In The Aristocats, what European city does the story take place in?",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "The cats return to their home in Paris.",
+                "sources": [
+                  {
+                    "url": "https://d23.com/a-to-z/aristocats-the-film/",
+                    "locator": "Synopsis: cats return to Paris; feature dates and cast. City is story home, not the countryside where abandoned."
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-06",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "The countryside abandonment does not make another listed city the principal setting. All options use city/country pairs. Geography recall is medium rather than obscure hard detail."
+              },
+              "options": [
+                {
+                  "answer": "Paris, France",
+                  "verdict": "correct",
+                  "basis": "direct",
+                  "reason": "The cats return to their home in Paris.",
+                  "sources": [
+                    {
+                      "url": "https://d23.com/a-to-z/aristocats-the-film/",
+                      "locator": "Synopsis: cats return to Paris; feature dates and cast. City is story home, not the countryside where abandoned."
+                    }
+                  ]
+                },
+                {
+                  "answer": "London, England",
+                  "verdict": "incorrect",
+                  "basis": "exclusive-inference",
+                  "reason": "London is not the specified French home city.",
+                  "sources": [
+                    {
+                      "url": "https://d23.com/a-to-z/aristocats-the-film/",
+                      "locator": "Synopsis: cats return to Paris; feature dates and cast. City is story home, not the countryside where abandoned."
+                    }
+                  ]
+                },
+                {
+                  "answer": "Rome, Italy",
+                  "verdict": "incorrect",
+                  "basis": "exclusive-inference",
+                  "reason": "Rome is not the specified home city.",
+                  "sources": [
+                    {
+                      "url": "https://d23.com/a-to-z/aristocats-the-film/",
+                      "locator": "Synopsis: cats return to Paris; feature dates and cast. City is story home, not the countryside where abandoned."
+                    }
+                  ]
+                },
+                {
+                  "answer": "Vienna, Austria",
+                  "verdict": "incorrect",
+                  "basis": "exclusive-inference",
+                  "reason": "Vienna is not the specified home city.",
+                  "sources": [
+                    {
+                      "url": "https://d23.com/a-to-z/aristocats-the-film/",
+                      "locator": "Synopsis: cats return to Paris; feature dates and cast. City is story home, not the countryside where abandoned."
+                    }
+                  ]
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "166a57cff86d077f7e6a387f7270008fcfdf7b5655cb0292a6d224d760a4183b",
+      "hash": "12ad10e8af1bc828ff4f6766a03812543e73cef20ff9b532bc1aa00f392fd2b7",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://d23.com/a-to-z/aristocats-the-film/",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 264,
-        "hash": "166a57cff86d077f7e6a387f7270008fcfdf7b5655cb0292a6d224d760a4183b",
+        "hash": "12ad10e8af1bc828ff4f6766a03812543e73cef20ff9b532bc1aa00f392fd2b7",
         "questionSnapshot": {
           "id": 264,
           "question": "In The Aristocats, what European city does the story take place in?",
@@ -32502,10 +32832,13 @@
             "Vienna, Austria"
           ],
           "difficulty": "medium",
-          "category": "movies"
+          "category": "movies",
+          "explanation": "Maurice Chevalier sang the film's title song.",
+          "source": "https://d23.com/a-to-z/aristocats-the-film/",
+          "verifiedAt": "2026-11-29"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-06",
+        "reviewer": "Claude",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -32516,7 +32849,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Read final stem/all options; checked full topic/category digests, cross-bank candidate stems and options, category, scope, giveaways and editorial difficulty. The countryside abandonment does not make another listed city the principal setting. All options use city/country pairs. Geography recall is medium rather than obscure hard detail.",
+        "notes": "Read final stem/all options; checked full topic/category digests, cross-bank candidate stems and options, category, scope, giveaways and editorial difficulty. The countryside abandonment does not make another listed city the principal setting. All options use city/country pairs. Geography recall is medium rather than obscure hard detail. | 2026-11-29 explanation-only edit (fun fact added: \"Maurice Chevalier sang the film's title song.\"; source read 2026-11-29: https://d23.com/a-to-z/aristocats-the-film/; supporting quote: \"Maurice Chevalier, who sang the title tune.\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
         "verification": {
           "context": "In The Aristocats, what European city does the story take place in?",
           "timeSensitive": false,
@@ -32531,11 +32864,11 @@
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-06",
+            "reviewer": "Claude",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "The countryside abandonment does not make another listed city the principal setting. All options use city/country pairs. Geography recall is medium rather than obscure hard detail."
+            "notes": "The countryside abandonment does not make another listed city the principal setting. All options use city/country pairs. Geography recall is medium rather than obscure hard detail. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -59755,15 +60088,173 @@
         {
           "hash": "018e6fe2a2ebeab74ded031439a0b2a2c307dc9589f34511dc996e1aefe38006",
           "mechanicalAt": "2026-11-07"
+        },
+        {
+          "hash": "b35ea26e0cecd55d0d1039a9d27d795cbb474386ca3d868fac0cfa8b5ba5a294",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 459,
+            "hash": "b35ea26e0cecd55d0d1039a9d27d795cbb474386ca3d868fac0cfa8b5ba5a294",
+            "questionSnapshot": {
+              "id": 459,
+              "question": "Who sings 'Beauty and the Beast' during the ballroom scene in the original 1991 animated film?",
+              "answers": [
+                "Mrs. Potts",
+                "Belle",
+                "Lumiere",
+                "The Beast"
+              ],
+              "difficulty": "medium",
+              "category": "music"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-07",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "2538 asks the pop duet; the in-film singer is a separate performance fact. Parallel character-only answers remove the actor parenthesis clue.",
+            "verification": {
+              "context": "Original 1991 in-story ballroom rendition; not the end-credits duet or remake.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "The archive distinguishes Lansbury’s in-story title song from the pop duet and maps her to Mrs. Potts.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b9-beautysinger",
+                    "url": "https://d23.com/a-to-z/beauty-and-the-beast-film/",
+                    "locator": "Voice cast and title-song paragraph",
+                    "evidence": "Angela Lansbury voices Mrs. Potts and sings the title song in the story; Celine Dion and Peabo Bryson sing the separate end-credits rendition.",
+                    "topics": [
+                      "Beauty and the Beast"
+                    ],
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-07",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Primary institutional text inspected; no film or video playback claimed."
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-07",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "The two dancing characters can be mistaken for the singers. The original film and in-story scope excludes the duet and later Emma Thompson rendition."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "Mrs. Potts is the singer voiced by Lansbury.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b9-beautysinger",
+                      "url": "https://d23.com/a-to-z/beauty-and-the-beast-film/",
+                      "locator": "Voice cast and title-song paragraph",
+                      "evidence": "Angela Lansbury voices Mrs. Potts and sings the title song in the story; Celine Dion and Peabo Bryson sing the separate end-credits rendition.",
+                      "topics": [
+                        "Beauty and the Beast"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film or video playback claimed."
+                    }
+                  ],
+                  "answer": "Mrs. Potts",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Belle dances but does not perform this ballroom rendition.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b9-beautysinger",
+                      "url": "https://d23.com/a-to-z/beauty-and-the-beast-film/",
+                      "locator": "Voice cast and title-song paragraph",
+                      "evidence": "Angela Lansbury voices Mrs. Potts and sings the title song in the story; Celine Dion and Peabo Bryson sing the separate end-credits rendition.",
+                      "topics": [
+                        "Beauty and the Beast"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film or video playback claimed."
+                    }
+                  ],
+                  "answer": "Belle",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Lumiere’s voice credit is Jerry Orbach, not the identified singer.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b9-beautysinger",
+                      "url": "https://d23.com/a-to-z/beauty-and-the-beast-film/",
+                      "locator": "Voice cast and title-song paragraph",
+                      "evidence": "Angela Lansbury voices Mrs. Potts and sings the title song in the story; Celine Dion and Peabo Bryson sing the separate end-credits rendition.",
+                      "topics": [
+                        "Beauty and the Beast"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film or video playback claimed."
+                    }
+                  ],
+                  "answer": "Lumiere",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "The Beast dances but is not the identified title-song vocalist.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b9-beautysinger",
+                      "url": "https://d23.com/a-to-z/beauty-and-the-beast-film/",
+                      "locator": "Voice cast and title-song paragraph",
+                      "evidence": "Angela Lansbury voices Mrs. Potts and sings the title song in the story; Celine Dion and Peabo Bryson sing the separate end-credits rendition.",
+                      "topics": [
+                        "Beauty and the Beast"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film or video playback claimed."
+                    }
+                  ],
+                  "answer": "The Beast",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "b35ea26e0cecd55d0d1039a9d27d795cbb474386ca3d868fac0cfa8b5ba5a294",
+      "hash": "de9b48353c050b6ca1d2454453152d4f94d7c7572dd40cc1330fb10229b6c532",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://d23.com/a-to-z/beauty-and-the-beast-film/",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 459,
-        "hash": "b35ea26e0cecd55d0d1039a9d27d795cbb474386ca3d868fac0cfa8b5ba5a294",
+        "hash": "de9b48353c050b6ca1d2454453152d4f94d7c7572dd40cc1330fb10229b6c532",
         "questionSnapshot": {
           "id": 459,
           "question": "Who sings 'Beauty and the Beast' during the ballroom scene in the original 1991 animated film?",
@@ -59774,10 +60265,13 @@
             "The Beast"
           ],
           "difficulty": "medium",
-          "category": "music"
+          "category": "music",
+          "explanation": "The ballroom's background was a striking three-dimensional creation that allowed dramatic camera moves.",
+          "source": "https://d23.com/a-to-z/beauty-and-the-beast-film/",
+          "verifiedAt": "2026-11-29"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-07",
+        "reviewer": "Claude",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -59788,7 +60282,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "2538 asks the pop duet; the in-film singer is a separate performance fact. Parallel character-only answers remove the actor parenthesis clue.",
+        "notes": "2538 asks the pop duet; the in-film singer is a separate performance fact. Parallel character-only answers remove the actor parenthesis clue. | 2026-11-29 explanation-only edit (fun fact added: \"The ballroom's background was a striking three-dimensional creation that allowed dramatic camera moves.\"; source read 2026-11-29: https://d23.com/a-to-z/beauty-and-the-beast-film/; supporting quote: \"a striking three-dimensional ballroom background, allowing dramatic camera moves\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
         "verification": {
           "context": "Original 1991 in-story ballroom rendition; not the end-credits duet or remake.",
           "timeSensitive": false,
@@ -59813,11 +60307,11 @@
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-07",
+            "reviewer": "Claude",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "The two dancing characters can be mistaken for the singers. The original film and in-story scope excludes the duet and later Emma Thompson rendition."
+            "notes": "The two dancing characters can be mistaken for the singers. The original film and in-story scope excludes the duet and later Emma Thompson rendition. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -60381,15 +60875,243 @@
         {
           "hash": "210f80479b0ca3febde4291c7d39ce833a1d7419213c9a7168a155ac7f27542f",
           "mechanicalAt": "2026-11-07"
+        },
+        {
+          "hash": "c0702ede7912666deb04ae076ada49d518eb07eed1672b1a7f06587cd145f77f",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 462,
+            "hash": "c0702ede7912666deb04ae076ada49d518eb07eed1672b1a7f06587cd145f77f",
+            "questionSnapshot": {
+              "id": 462,
+              "question": "What Academy Award did Phil Collins' 'You'll Be in My Heart' from Tarzan win at the 2000 ceremony?",
+              "answers": [
+                "Best Original Song",
+                "Best Original Score",
+                "Best Sound",
+                "Best Animated Short Film"
+              ],
+              "difficulty": "medium",
+              "category": "music"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-07",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Different song/event from 466; sharing an award category does not repeat a fact.",
+            "verification": {
+              "context": "2000 ceremony award to the 1999 Tarzan song.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "The Academy lists Tarzan’s only nomination/win as Original Song for Collins’s song.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b9-oscars2000",
+                    "url": "https://www.oscars.org/oscars/ceremonies/2000",
+                    "locator": "Tarzan entry; Original Song and Original Score results",
+                    "evidence": "Tarzan’s sole nomination and win was You’ll Be in My Heart, music and lyrics by Phil Collins, for Original Song; Original Score went to The Red Violin.",
+                    "topics": [
+                      "Tarzan"
+                    ],
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-07",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Primary institutional text inspected; no film or video playback claimed."
+                  },
+                  {
+                    "sourceNoteId": "b9-tarzan",
+                    "url": "https://d23.com/a-to-z/tarzan-film/",
+                    "locator": "Music/voice cast paragraph and following award sentence",
+                    "evidence": "Tarzan features five Collins songs, four sung by him in the film, and Mark Mancina’s score; You’ll Be in My Heart won the Song Oscar.",
+                    "topics": [
+                      "Tarzan"
+                    ],
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-07",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Primary institutional text inspected; no film or video playback claimed."
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-07",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "The film’s award list is exhaustive; soundtrack albums and pop song awards are not Oscar categories. Replaced those invented choices with real categories and set medium."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "Original Song is the recorded award.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b9-oscars2000",
+                      "url": "https://www.oscars.org/oscars/ceremonies/2000",
+                      "locator": "Tarzan entry; Original Song and Original Score results",
+                      "evidence": "Tarzan’s sole nomination and win was You’ll Be in My Heart, music and lyrics by Phil Collins, for Original Song; Original Score went to The Red Violin.",
+                      "topics": [
+                        "Tarzan"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film or video playback claimed."
+                    },
+                    {
+                      "sourceNoteId": "b9-tarzan",
+                      "url": "https://d23.com/a-to-z/tarzan-film/",
+                      "locator": "Music/voice cast paragraph and following award sentence",
+                      "evidence": "Tarzan features five Collins songs, four sung by him in the film, and Mark Mancina’s score; You’ll Be in My Heart won the Song Oscar.",
+                      "topics": [
+                        "Tarzan"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film or video playback claimed."
+                    }
+                  ],
+                  "answer": "Best Original Song",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Original Score went to The Red Violin, not this song.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b9-oscars2000",
+                      "url": "https://www.oscars.org/oscars/ceremonies/2000",
+                      "locator": "Tarzan entry; Original Song and Original Score results",
+                      "evidence": "Tarzan’s sole nomination and win was You’ll Be in My Heart, music and lyrics by Phil Collins, for Original Song; Original Score went to The Red Violin.",
+                      "topics": [
+                        "Tarzan"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film or video playback claimed."
+                    },
+                    {
+                      "sourceNoteId": "b9-tarzan",
+                      "url": "https://d23.com/a-to-z/tarzan-film/",
+                      "locator": "Music/voice cast paragraph and following award sentence",
+                      "evidence": "Tarzan features five Collins songs, four sung by him in the film, and Mark Mancina’s score; You’ll Be in My Heart won the Song Oscar.",
+                      "topics": [
+                        "Tarzan"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film or video playback claimed."
+                    }
+                  ],
+                  "answer": "Best Original Score",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Sound is not the category of Tarzan’s sole win.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b9-oscars2000",
+                      "url": "https://www.oscars.org/oscars/ceremonies/2000",
+                      "locator": "Tarzan entry; Original Song and Original Score results",
+                      "evidence": "Tarzan’s sole nomination and win was You’ll Be in My Heart, music and lyrics by Phil Collins, for Original Song; Original Score went to The Red Violin.",
+                      "topics": [
+                        "Tarzan"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film or video playback claimed."
+                    },
+                    {
+                      "sourceNoteId": "b9-tarzan",
+                      "url": "https://d23.com/a-to-z/tarzan-film/",
+                      "locator": "Music/voice cast paragraph and following award sentence",
+                      "evidence": "Tarzan features five Collins songs, four sung by him in the film, and Mark Mancina’s score; You’ll Be in My Heart won the Song Oscar.",
+                      "topics": [
+                        "Tarzan"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film or video playback claimed."
+                    }
+                  ],
+                  "answer": "Best Sound",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Animated Short is not the category of this song’s win.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b9-oscars2000",
+                      "url": "https://www.oscars.org/oscars/ceremonies/2000",
+                      "locator": "Tarzan entry; Original Song and Original Score results",
+                      "evidence": "Tarzan’s sole nomination and win was You’ll Be in My Heart, music and lyrics by Phil Collins, for Original Song; Original Score went to The Red Violin.",
+                      "topics": [
+                        "Tarzan"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film or video playback claimed."
+                    },
+                    {
+                      "sourceNoteId": "b9-tarzan",
+                      "url": "https://d23.com/a-to-z/tarzan-film/",
+                      "locator": "Music/voice cast paragraph and following award sentence",
+                      "evidence": "Tarzan features five Collins songs, four sung by him in the film, and Mark Mancina’s score; You’ll Be in My Heart won the Song Oscar.",
+                      "topics": [
+                        "Tarzan"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film or video playback claimed."
+                    }
+                  ],
+                  "answer": "Best Animated Short Film",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "c0702ede7912666deb04ae076ada49d518eb07eed1672b1a7f06587cd145f77f",
+      "hash": "7141bb803af04e673649bfc760db04e19e6dbe3fe72cfe257e57b061ee9e5fee",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://d23.com/a-to-z/tarzan-film/",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 462,
-        "hash": "c0702ede7912666deb04ae076ada49d518eb07eed1672b1a7f06587cd145f77f",
+        "hash": "7141bb803af04e673649bfc760db04e19e6dbe3fe72cfe257e57b061ee9e5fee",
         "questionSnapshot": {
           "id": 462,
           "question": "What Academy Award did Phil Collins' 'You'll Be in My Heart' from Tarzan win at the 2000 ceremony?",
@@ -60400,10 +61122,13 @@
             "Best Animated Short Film"
           ],
           "difficulty": "medium",
-          "category": "music"
+          "category": "music",
+          "explanation": "Disney also won a 2003 Academy Award for Deep Canvas, the software behind the film's dimensional effects.",
+          "source": "https://d23.com/a-to-z/tarzan-film/",
+          "verifiedAt": "2026-11-29"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-07",
+        "reviewer": "Claude",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -60414,7 +61139,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Different song/event from 466; sharing an award category does not repeat a fact.",
+        "notes": "Different song/event from 466; sharing an award category does not repeat a fact. | 2026-11-29 explanation-only edit (fun fact added: \"Disney also won a 2003 Academy Award for Deep Canvas, the software behind the film's dimensional effects.\"; source read 2026-11-29: https://d23.com/a-to-z/tarzan-film/; supporting quote: \"Disney also received an Academy Award in 2003 for the Deep Canvas software that enabled dimensional effects.\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
         "verification": {
           "context": "2000 ceremony award to the 1999 Tarzan song.",
           "timeSensitive": false,
@@ -60453,11 +61178,11 @@
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-07",
+            "reviewer": "Claude",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "The film’s award list is exhaustive; soundtrack albums and pop song awards are not Oscar categories. Replaced those invented choices with real categories and set medium."
+            "notes": "The film’s award list is exhaustive; soundtrack albums and pop song awards are not Oscar categories. Replaced those invented choices with real categories and set medium. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -67613,14 +68338,173 @@
       }
     },
     "318": {
-      "history": [],
-      "hash": "4ee5b14035bdfa1cecde9799dd642ec8a73938f067fd6e4d91dc81ce3aa9aa69",
+      "history": [
+        {
+          "hash": "4ee5b14035bdfa1cecde9799dd642ec8a73938f067fd6e4d91dc81ce3aa9aa69",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 318,
+            "hash": "4ee5b14035bdfa1cecde9799dd642ec8a73938f067fd6e4d91dc81ce3aa9aa69",
+            "questionSnapshot": {
+              "id": 318,
+              "question": "In The Great Mouse Detective, which London landmark is the setting for Basil and Ratigan's final fight?",
+              "answers": [
+                "Big Ben",
+                "Tower Bridge",
+                "Buckingham Palace",
+                "Westminster Abbey"
+              ],
+              "difficulty": "hard",
+              "category": "movies"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-07",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Hard final-scene location recall; distinct from q1332 Basil's home address and q325 Ratigan's species.",
+            "verification": {
+              "context": "Final Basil-Ratigan confrontation in the 1986 film.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "D23 explicitly places the climactic gearworks fight in Big Ben.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b10-bigben",
+                    "url": "https://d23.com/a-to-z/great-mouse-detective-the-film/",
+                    "locator": "Final production paragraph; cast and opening plot",
+                    "evidence": "The final Basil-Ratigan confrontation occurs inside Big Ben's gearworks. Olivia is Flaversham's daughter; Dawson aids Basil.",
+                    "topics": [
+                      "The Great Mouse Detective"
+                    ],
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-07",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Primary institutional text inspected; no film/video playback claimed."
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-07",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Distinguish the palace plot from the later climax. Big Ben is the familiar landmark name used by Disney for the clock-tower sequence."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "Big Ben is the named location.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b10-bigben",
+                      "url": "https://d23.com/a-to-z/great-mouse-detective-the-film/",
+                      "locator": "Final production paragraph; cast and opening plot",
+                      "evidence": "The final Basil-Ratigan confrontation occurs inside Big Ben's gearworks. Olivia is Flaversham's daughter; Dawson aids Basil.",
+                      "topics": [
+                        "The Great Mouse Detective"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film/video playback claimed."
+                    }
+                  ],
+                  "answer": "Big Ben",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Tower Bridge is not the documented clockwork fight location.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b10-bigben",
+                      "url": "https://d23.com/a-to-z/great-mouse-detective-the-film/",
+                      "locator": "Final production paragraph; cast and opening plot",
+                      "evidence": "The final Basil-Ratigan confrontation occurs inside Big Ben's gearworks. Olivia is Flaversham's daughter; Dawson aids Basil.",
+                      "topics": [
+                        "The Great Mouse Detective"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film/video playback claimed."
+                    }
+                  ],
+                  "answer": "Tower Bridge",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Buckingham Palace is part of the royal plot but not the final clockwork duel.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b10-bigben",
+                      "url": "https://d23.com/a-to-z/great-mouse-detective-the-film/",
+                      "locator": "Final production paragraph; cast and opening plot",
+                      "evidence": "The final Basil-Ratigan confrontation occurs inside Big Ben's gearworks. Olivia is Flaversham's daughter; Dawson aids Basil.",
+                      "topics": [
+                        "The Great Mouse Detective"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film/video playback claimed."
+                    }
+                  ],
+                  "answer": "Buckingham Palace",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Westminster Abbey is not the final fight location.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b10-bigben",
+                      "url": "https://d23.com/a-to-z/great-mouse-detective-the-film/",
+                      "locator": "Final production paragraph; cast and opening plot",
+                      "evidence": "The final Basil-Ratigan confrontation occurs inside Big Ben's gearworks. Olivia is Flaversham's daughter; Dawson aids Basil.",
+                      "topics": [
+                        "The Great Mouse Detective"
+                      ],
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film/video playback claimed."
+                    }
+                  ],
+                  "answer": "Westminster Abbey",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "hash": "8a98e3579da4adee8e8c603389a100e1f04b2aedb51c52c23988da44dac4bd0f",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://d23.com/a-to-z/great-mouse-detective-the-film/",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 318,
-        "hash": "4ee5b14035bdfa1cecde9799dd642ec8a73938f067fd6e4d91dc81ce3aa9aa69",
+        "hash": "8a98e3579da4adee8e8c603389a100e1f04b2aedb51c52c23988da44dac4bd0f",
         "questionSnapshot": {
           "id": 318,
           "question": "In The Great Mouse Detective, which London landmark is the setting for Basil and Ratigan's final fight?",
@@ -67631,10 +68515,13 @@
             "Westminster Abbey"
           ],
           "difficulty": "hard",
-          "category": "movies"
+          "category": "movies",
+          "explanation": "The climax's 54 moving gears, winches, ratchets, beams and pulleys were literally drawn by the computer.",
+          "source": "https://d23.com/a-to-z/great-mouse-detective-the-film/",
+          "verifiedAt": "2026-11-29"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-07",
+        "reviewer": "Claude",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -67645,7 +68532,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Hard final-scene location recall; distinct from q1332 Basil's home address and q325 Ratigan's species.",
+        "notes": "Hard final-scene location recall; distinct from q1332 Basil's home address and q325 Ratigan's species. | 2026-11-29 explanation-only edit (fun fact added: \"The climax's 54 moving gears, winches, ratchets, beams and pulleys were literally drawn by the computer.\"; source read 2026-11-29: https://d23.com/a-to-z/great-mouse-detective-the-film/; supporting quote: \"The 54 moving gears, winches, ratchets, beams, and pulleys were literally drawn by the computer\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
         "verification": {
           "context": "Final Basil-Ratigan confrontation in the 1986 film.",
           "timeSensitive": false,
@@ -67670,11 +68557,11 @@
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-07",
+            "reviewer": "Claude",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Distinguish the palace plot from the later climax. Big Ben is the familiar landmark name used by Disney for the clock-tower sequence."
+            "notes": "Distinguish the palace plot from the later climax. Big Ben is the familiar landmark name used by Disney for the clock-tower sequence. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -73284,15 +74171,173 @@
               ]
             }
           }
+        },
+        {
+          "hash": "f0b65c0ff65e8d10b5029b639509cba4140e9b2f1cd5f5311d0e112ea4d83633",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 521,
+            "hash": "f0b65c0ff65e8d10b5029b639509cba4140e9b2f1cd5f5311d0e112ea4d83633",
+            "questionSnapshot": {
+              "id": 521,
+              "question": "Which Disney animated feature reimagines a Robert Louis Stevenson novel?",
+              "answers": [
+                "Treasure Planet",
+                "The Jungle Book",
+                "Pinocchio",
+                "The Hunchback of Notre Dame"
+              ],
+              "difficulty": "medium",
+              "category": "movies"
+            },
+            "reviewer": "Claude",
+            "at": "2026-11-12",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Inverted: the stem names Stevenson, so the film title no longer echoes \"Treasure Island\". Treasure Planet digest read; #404/#2861-2865 concern the live-action 1950 Treasure Island, excluded by \"animated\".",
+            "verification": {
+              "context": "Source novels of Disney animated features.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "Treasure Planet is built on Stevenson's Treasure Island.",
+                "sources": [
+                  {
+                    "sourceNoteId": "r152-treasure-d23",
+                    "url": "https://d23.com/a-to-z/treasure-planet-film/",
+                    "locator": "Complete entry, first sentence",
+                    "evidence": "Treasure Planet is made with a nod to Robert Louis Stevenson's Treasure Island.",
+                    "checkedBy": "Claude",
+                    "checkedAt": "2026-11-12",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Official Disney/Pixar page text inspected via fetch; no film viewing or in-person visit claimed.",
+                    "topics": [
+                      "movies"
+                    ]
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Claude",
+                "at": "2026-11-12",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Checked the live-action Treasure Island (1950) is excluded by \"animated feature\" and is not an option. Each distractor has a different, named literary source."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "D23: a nod to Stevenson's Treasure Island.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "r152-treasure-d23",
+                      "url": "https://d23.com/a-to-z/treasure-planet-film/",
+                      "locator": "Complete entry, first sentence",
+                      "evidence": "Treasure Planet is made with a nod to Robert Louis Stevenson's Treasure Island.",
+                      "checkedBy": "Claude",
+                      "checkedAt": "2026-11-12",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Official Disney/Pixar page text inspected via fetch; no film viewing or in-person visit claimed.",
+                      "topics": [
+                        "movies"
+                      ]
+                    }
+                  ],
+                  "answer": "Treasure Planet",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "contradiction",
+                  "reason": "Based on Kipling's Jungle Book stories.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "r152-jungle-wiki",
+                      "url": "https://en.wikipedia.org/wiki/The_Jungle_Book_(1967_film)",
+                      "locator": "Lead paragraph",
+                      "evidence": "The Jungle Book (1967) is based on the Mowgli stories from Rudyard Kipling's 1894 book.",
+                      "checkedBy": "Claude",
+                      "checkedAt": "2026-11-12",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Encyclopedia lead inspected; corroborates widely documented production facts. No film viewing claimed.",
+                      "topics": [
+                        "movies"
+                      ]
+                    }
+                  ],
+                  "answer": "The Jungle Book",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "contradiction",
+                  "reason": "Based on Collodi's novel.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "r152-pinocchio-wiki",
+                      "url": "https://en.wikipedia.org/wiki/Pinocchio_(1940_film)",
+                      "locator": "Lead paragraph",
+                      "evidence": "Pinocchio (1940) is loosely based on Carlo Collodi's 1883 novel The Adventures of Pinocchio.",
+                      "checkedBy": "Claude",
+                      "checkedAt": "2026-11-12",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Encyclopedia lead inspected; corroborates widely documented production facts. No film viewing claimed.",
+                      "topics": [
+                        "movies"
+                      ]
+                    }
+                  ],
+                  "answer": "Pinocchio",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "contradiction",
+                  "reason": "Based on Victor Hugo's novel.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "r152-hunchback-wiki",
+                      "url": "https://en.wikipedia.org/wiki/The_Hunchback_of_Notre_Dame_(1996_film)",
+                      "locator": "Lead paragraph",
+                      "evidence": "The Hunchback of Notre Dame (1996) is loosely based on the 1831 novel by Victor Hugo.",
+                      "checkedBy": "Claude",
+                      "checkedAt": "2026-11-12",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Encyclopedia lead inspected; corroborates widely documented production facts. No film viewing claimed.",
+                      "topics": [
+                        "movies"
+                      ]
+                    }
+                  ],
+                  "answer": "The Hunchback of Notre Dame",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "f0b65c0ff65e8d10b5029b639509cba4140e9b2f1cd5f5311d0e112ea4d83633",
+      "hash": "3782151bf3dd0d027faf9e3429498a98cd445e0d3094096cf241d0364f74c67a",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://d23.com/a-to-z/treasure-planet-film/",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 521,
-        "hash": "f0b65c0ff65e8d10b5029b639509cba4140e9b2f1cd5f5311d0e112ea4d83633",
+        "hash": "3782151bf3dd0d027faf9e3429498a98cd445e0d3094096cf241d0364f74c67a",
         "questionSnapshot": {
           "id": 521,
           "question": "Which Disney animated feature reimagines a Robert Louis Stevenson novel?",
@@ -73303,10 +74348,13 @@
             "The Hunchback of Notre Dame"
           ],
           "difficulty": "medium",
-          "category": "movies"
+          "category": "movies",
+          "explanation": "Treasure Planet was the first animated feature whose backgrounds were all painted in the computer.",
+          "source": "https://d23.com/a-to-z/treasure-planet-film/",
+          "verifiedAt": "2026-11-29"
         },
         "reviewer": "Claude",
-        "at": "2026-11-12",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -73317,7 +74365,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Inverted: the stem names Stevenson, so the film title no longer echoes \"Treasure Island\". Treasure Planet digest read; #404/#2861-2865 concern the live-action 1950 Treasure Island, excluded by \"animated\".",
+        "notes": "Inverted: the stem names Stevenson, so the film title no longer echoes \"Treasure Island\". Treasure Planet digest read; #404/#2861-2865 concern the live-action 1950 Treasure Island, excluded by \"animated\". | 2026-11-29 explanation-only edit (fun fact added: \"Treasure Planet was the first animated feature whose backgrounds were all painted in the computer.\"; source read 2026-11-29: https://d23.com/a-to-z/treasure-planet-film/; supporting quote: \"This was the first animated feature where the backgrounds were all painted in the computer.\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
         "verification": {
           "context": "Source novels of Disney animated features.",
           "timeSensitive": false,
@@ -73343,10 +74391,10 @@
           },
           "challenge": {
             "reviewer": "Claude",
-            "at": "2026-11-12",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Checked the live-action Treasure Island (1950) is excluded by \"animated feature\" and is not an option. Each distractor has a different, named literary source."
+            "notes": "Checked the live-action Treasure Island (1950) is excluded by \"animated feature\" and is not an option. Each distractor has a different, named literary source. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -159829,15 +160877,318 @@
         {
           "hash": "89b316269688229d3c2a6e68bb027f6d39e8d28878e401b8ee4c7dd71cc48362",
           "mechanicalAt": "2026-11-07"
+        },
+        {
+          "hash": "2e533c83112b1a9e8ace8789708f8495ca9fe642b8dd9e17e9b2c4934d7b3dbc",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 951,
+            "hash": "2e533c83112b1a9e8ace8789708f8495ca9fe642b8dd9e17e9b2c4934d7b3dbc",
+            "questionSnapshot": {
+              "id": 951,
+              "question": "Which Disney animated feature was the first to use xerography throughout to transfer animators' drawings onto cels?",
+              "answers": [
+                "101 Dalmatians",
+                "Sleeping Beauty",
+                "The Jungle Book",
+                "The Aristocats"
+              ],
+              "difficulty": "hard",
+              "category": "walt"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-07",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Sleeping Beauty was a defensible distractor under introduced. Goliath II used it throughout but is a short, not a feature. Final wording narrows the precise first claim and D23 corroborates it.",
+            "verification": {
+              "context": "Reviewed original theatrical-film history or the specifically named park, not television episodes, remakes or an assumed worldwide attraction configuration. Full parks/walt and matching film digests read; ranked comparisons and additional cross-bank relationships inspected.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "101 Dalmatians was the first feature to use xerography throughout for transferring animation drawings to cels.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b17-951",
+                    "url": "https://www.waltdisney.org/blog/making-101-dalmatians",
+                    "locator": "New Xerox Technology For Hand-Drawn Animation",
+                    "evidence": "101 Dalmatians was the first feature to use xerography throughout for transferring animation drawings to cels.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-07",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "topics": [
+                      "Batch 17",
+                      "walt"
+                    ],
+                    "limitations": "Institutional text inspected; no film or video viewing claimed. Location questions describe the reviewed park configuration; a dated map is supplemented by current material where needed."
+                  },
+                  {
+                    "sourceNoteId": "b17-dalmatians",
+                    "url": "https://d23.com/a-to-z/one-hundred-and-one-dalmatians-film/",
+                    "locator": "Xerox paragraph",
+                    "evidence": "101 Dalmatians was the first feature to use Xerox throughout to transfer drawings to cels, in 1961.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-07",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "topics": [
+                      "Batch 17"
+                    ],
+                    "limitations": "Inspected institutional text or evaluated narrowly matching reusable passage; no film playback claimed. Historic source claims retain their stated date."
+                  },
+                  {
+                    "sourceNoteId": "b17-animation",
+                    "url": "https://www.disneyanimation.com/films/",
+                    "locator": "Chronological catalogue 1937-1973",
+                    "evidence": "Snow White 1937; Pinocchio then Fantasia 1940; Dumbo 1941; Bambi 1942; Make Mine Music 1946; Fun and Fancy Free 1947; Melody Time 1948; Ichabod/Toad 1949; Cinderella 1950; Alice 1951; Peter Pan 1953; Lady 1955; Sleeping Beauty 1959; Dalmatians 1961; Sword 1963; Jungle Book 1967; Aristocats 1970; Robin Hood 1973.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-07",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "topics": [
+                      "Batch 17"
+                    ],
+                    "limitations": "Inspected institutional text or evaluated narrowly matching reusable passage; no film playback claimed. Historic source claims retain their stated date."
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-07",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Sleeping Beauty was a defensible distractor under introduced. Goliath II used it throughout but is a short, not a feature. Final wording narrows the precise first claim and D23 corroborates it."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "101 Dalmatians was the first feature to use xerography throughout for transferring animation drawings to cels.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b17-951",
+                      "url": "https://www.waltdisney.org/blog/making-101-dalmatians",
+                      "locator": "New Xerox Technology For Hand-Drawn Animation",
+                      "evidence": "101 Dalmatians was the first feature to use xerography throughout for transferring animation drawings to cels.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 17",
+                        "walt"
+                      ],
+                      "limitations": "Institutional text inspected; no film or video viewing claimed. Location questions describe the reviewed park configuration; a dated map is supplemented by current material where needed."
+                    },
+                    {
+                      "sourceNoteId": "b17-dalmatians",
+                      "url": "https://d23.com/a-to-z/one-hundred-and-one-dalmatians-film/",
+                      "locator": "Xerox paragraph",
+                      "evidence": "101 Dalmatians was the first feature to use Xerox throughout to transfer drawings to cels, in 1961.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 17"
+                      ],
+                      "limitations": "Inspected institutional text or evaluated narrowly matching reusable passage; no film playback claimed. Historic source claims retain their stated date."
+                    },
+                    {
+                      "sourceNoteId": "b17-animation",
+                      "url": "https://www.disneyanimation.com/films/",
+                      "locator": "Chronological catalogue 1937-1973",
+                      "evidence": "Snow White 1937; Pinocchio then Fantasia 1940; Dumbo 1941; Bambi 1942; Make Mine Music 1946; Fun and Fancy Free 1947; Melody Time 1948; Ichabod/Toad 1949; Cinderella 1950; Alice 1951; Peter Pan 1953; Lady 1955; Sleeping Beauty 1959; Dalmatians 1961; Sword 1963; Jungle Book 1967; Aristocats 1970; Robin Hood 1973.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 17"
+                      ],
+                      "limitations": "Inspected institutional text or evaluated narrowly matching reusable passage; no film playback claimed. Historic source claims retain their stated date."
+                    }
+                  ],
+                  "answer": "101 Dalmatians",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "contradiction",
+                  "reason": "Sleeping Beauty used the process only in a few test scenes, not throughout.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b17-951",
+                      "url": "https://www.waltdisney.org/blog/making-101-dalmatians",
+                      "locator": "New Xerox Technology For Hand-Drawn Animation",
+                      "evidence": "101 Dalmatians was the first feature to use xerography throughout for transferring animation drawings to cels.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 17",
+                        "walt"
+                      ],
+                      "limitations": "Institutional text inspected; no film or video viewing claimed. Location questions describe the reviewed park configuration; a dated map is supplemented by current material where needed."
+                    },
+                    {
+                      "sourceNoteId": "b17-dalmatians",
+                      "url": "https://d23.com/a-to-z/one-hundred-and-one-dalmatians-film/",
+                      "locator": "Xerox paragraph",
+                      "evidence": "101 Dalmatians was the first feature to use Xerox throughout to transfer drawings to cels, in 1961.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 17"
+                      ],
+                      "limitations": "Inspected institutional text or evaluated narrowly matching reusable passage; no film playback claimed. Historic source claims retain their stated date."
+                    },
+                    {
+                      "sourceNoteId": "b17-animation",
+                      "url": "https://www.disneyanimation.com/films/",
+                      "locator": "Chronological catalogue 1937-1973",
+                      "evidence": "Snow White 1937; Pinocchio then Fantasia 1940; Dumbo 1941; Bambi 1942; Make Mine Music 1946; Fun and Fancy Free 1947; Melody Time 1948; Ichabod/Toad 1949; Cinderella 1950; Alice 1951; Peter Pan 1953; Lady 1955; Sleeping Beauty 1959; Dalmatians 1961; Sword 1963; Jungle Book 1967; Aristocats 1970; Robin Hood 1973.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 17"
+                      ],
+                      "limitations": "Inspected institutional text or evaluated narrowly matching reusable passage; no film playback claimed. Historic source claims retain their stated date."
+                    }
+                  ],
+                  "answer": "Sleeping Beauty",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "The Jungle Book is later than the 1961 first feature-wide use.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b17-951",
+                      "url": "https://www.waltdisney.org/blog/making-101-dalmatians",
+                      "locator": "New Xerox Technology For Hand-Drawn Animation",
+                      "evidence": "101 Dalmatians was the first feature to use xerography throughout for transferring animation drawings to cels.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 17",
+                        "walt"
+                      ],
+                      "limitations": "Institutional text inspected; no film or video viewing claimed. Location questions describe the reviewed park configuration; a dated map is supplemented by current material where needed."
+                    },
+                    {
+                      "sourceNoteId": "b17-dalmatians",
+                      "url": "https://d23.com/a-to-z/one-hundred-and-one-dalmatians-film/",
+                      "locator": "Xerox paragraph",
+                      "evidence": "101 Dalmatians was the first feature to use Xerox throughout to transfer drawings to cels, in 1961.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 17"
+                      ],
+                      "limitations": "Inspected institutional text or evaluated narrowly matching reusable passage; no film playback claimed. Historic source claims retain their stated date."
+                    },
+                    {
+                      "sourceNoteId": "b17-animation",
+                      "url": "https://www.disneyanimation.com/films/",
+                      "locator": "Chronological catalogue 1937-1973",
+                      "evidence": "Snow White 1937; Pinocchio then Fantasia 1940; Dumbo 1941; Bambi 1942; Make Mine Music 1946; Fun and Fancy Free 1947; Melody Time 1948; Ichabod/Toad 1949; Cinderella 1950; Alice 1951; Peter Pan 1953; Lady 1955; Sleeping Beauty 1959; Dalmatians 1961; Sword 1963; Jungle Book 1967; Aristocats 1970; Robin Hood 1973.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 17"
+                      ],
+                      "limitations": "Inspected institutional text or evaluated narrowly matching reusable passage; no film playback claimed. Historic source claims retain their stated date."
+                    }
+                  ],
+                  "answer": "The Jungle Book",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "The Aristocats is later than the 1961 first feature-wide use.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b17-951",
+                      "url": "https://www.waltdisney.org/blog/making-101-dalmatians",
+                      "locator": "New Xerox Technology For Hand-Drawn Animation",
+                      "evidence": "101 Dalmatians was the first feature to use xerography throughout for transferring animation drawings to cels.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 17",
+                        "walt"
+                      ],
+                      "limitations": "Institutional text inspected; no film or video viewing claimed. Location questions describe the reviewed park configuration; a dated map is supplemented by current material where needed."
+                    },
+                    {
+                      "sourceNoteId": "b17-dalmatians",
+                      "url": "https://d23.com/a-to-z/one-hundred-and-one-dalmatians-film/",
+                      "locator": "Xerox paragraph",
+                      "evidence": "101 Dalmatians was the first feature to use Xerox throughout to transfer drawings to cels, in 1961.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 17"
+                      ],
+                      "limitations": "Inspected institutional text or evaluated narrowly matching reusable passage; no film playback claimed. Historic source claims retain their stated date."
+                    },
+                    {
+                      "sourceNoteId": "b17-animation",
+                      "url": "https://www.disneyanimation.com/films/",
+                      "locator": "Chronological catalogue 1937-1973",
+                      "evidence": "Snow White 1937; Pinocchio then Fantasia 1940; Dumbo 1941; Bambi 1942; Make Mine Music 1946; Fun and Fancy Free 1947; Melody Time 1948; Ichabod/Toad 1949; Cinderella 1950; Alice 1951; Peter Pan 1953; Lady 1955; Sleeping Beauty 1959; Dalmatians 1961; Sword 1963; Jungle Book 1967; Aristocats 1970; Robin Hood 1973.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 17"
+                      ],
+                      "limitations": "Inspected institutional text or evaluated narrowly matching reusable passage; no film playback claimed. Historic source claims retain their stated date."
+                    }
+                  ],
+                  "answer": "The Aristocats",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "2e533c83112b1a9e8ace8789708f8495ca9fe642b8dd9e17e9b2c4934d7b3dbc",
+      "hash": "d8041135edb05b3617ab2d1daa87af6ccdefdaaf23799771be2d9ea69fa57937",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://d23.com/a-to-z/one-hundred-and-one-dalmatians-film/",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 951,
-        "hash": "2e533c83112b1a9e8ace8789708f8495ca9fe642b8dd9e17e9b2c4934d7b3dbc",
+        "hash": "d8041135edb05b3617ab2d1daa87af6ccdefdaaf23799771be2d9ea69fa57937",
         "questionSnapshot": {
           "id": 951,
           "question": "Which Disney animated feature was the first to use xerography throughout to transfer animators' drawings onto cels?",
@@ -159848,10 +161199,13 @@
             "The Aristocats"
           ],
           "difficulty": "hard",
-          "category": "walt"
+          "category": "walt",
+          "explanation": "Before xerography, every animator's drawing had to be hand-traced in ink onto a cel.",
+          "source": "https://d23.com/a-to-z/one-hundred-and-one-dalmatians-film/",
+          "verifiedAt": "2026-11-29"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-07",
+        "reviewer": "Claude",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -159862,7 +161216,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Sleeping Beauty was a defensible distractor under introduced. Goliath II used it throughout but is a short, not a feature. Final wording narrows the precise first claim and D23 corroborates it.",
+        "notes": "Sleeping Beauty was a defensible distractor under introduced. Goliath II used it throughout but is a short, not a feature. Final wording narrows the precise first claim and D23 corroborates it. | 2026-11-29 explanation-only edit (fun fact added: \"Before xerography, every animator's drawing had to be hand-traced in ink onto a cel.\"; source read 2026-11-29: https://d23.com/a-to-z/one-hundred-and-one-dalmatians-film/; supporting quote: \"Prior to this, each one of the animators’ drawings had to be hand traced in ink onto a cel.\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
         "verification": {
           "context": "Reviewed original theatrical-film history or the specifically named park, not television episodes, remakes or an assumed worldwide attraction configuration. Full parks/walt and matching film digests read; ranked comparisons and additional cross-bank relationships inspected.",
           "timeSensitive": false,
@@ -159916,11 +161270,11 @@
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-07",
+            "reviewer": "Claude",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Sleeping Beauty was a defensible distractor under introduced. Goliath II used it throughout but is a short, not a feature. Final wording narrows the precise first claim and D23 corroborates it."
+            "notes": "Sleeping Beauty was a defensible distractor under introduced. Goliath II used it throughout but is a short, not a feature. Final wording narrows the precise first claim and D23 corroborates it. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -198949,15 +200303,173 @@
               ]
             }
           }
+        },
+        {
+          "hash": "3242b8dd8090c0b1b9742f8b8619275f6da0720ea0a31f9dde758bb62ec4f936",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 1074,
+            "hash": "3242b8dd8090c0b1b9742f8b8619275f6da0720ea0a31f9dde758bb62ec4f936",
+            "questionSnapshot": {
+              "id": 1074,
+              "question": "In Pocahontas (1995), what treasure is Governor Ratcliffe obsessed with finding?",
+              "answers": [
+                "Gold",
+                "Diamonds",
+                "Silver",
+                "Pearls"
+              ],
+              "difficulty": "easy",
+              "category": "movies"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-07",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Reviewed final stem and all four options, complete topic digests and additional cross-shard matches. This is his depicted obsession, not a claim that he would refuse all other valuables. The film date also distinguishes fictional plot from historical claims about the real governor.",
+            "verification": {
+              "context": "In Pocahontas (1995), what treasure is Governor Ratcliffe obsessed with finding? Stable theatrical-film content; source limitations retained.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "Ratcliffe leads settlers searching for gold and believes the Powhatan are hiding it.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b20-1074",
+                    "url": "https://d23.com/a-to-z/pocahontas-film/",
+                    "locator": "Settlers led by Ratcliffe intent on finding gold paragraph",
+                    "evidence": "Ratcliffe leads settlers searching for gold and believes the Powhatan are hiding it.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-07",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "topics": [
+                      "Batch 20"
+                    ],
+                    "limitations": "Text inspected; no film/video playback claimed. Wikipedia is secondary and SS is a third-party dialogue transcription. Where official summaries omit the detail, the detailed plot/dialogue passage is the evidence; general context is not claimed to prove it."
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-07",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "This is his depicted obsession, not a claim that he would refuse all other valuables. The film date also distinguishes fictional plot from historical claims about the real governor."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "Gold is the stated object of Ratcliffe’s search.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b20-1074",
+                      "url": "https://d23.com/a-to-z/pocahontas-film/",
+                      "locator": "Settlers led by Ratcliffe intent on finding gold paragraph",
+                      "evidence": "Ratcliffe leads settlers searching for gold and believes the Powhatan are hiding it.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 20"
+                      ],
+                      "limitations": "Text inspected; no film/video playback claimed. Wikipedia is secondary and SS is a third-party dialogue transcription. Where official summaries omit the detail, the detailed plot/dialogue passage is the evidence; general context is not claimed to prove it."
+                    }
+                  ],
+                  "answer": "Gold",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Diamonds are not the treasure specified for his digging campaign.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b20-1074",
+                      "url": "https://d23.com/a-to-z/pocahontas-film/",
+                      "locator": "Settlers led by Ratcliffe intent on finding gold paragraph",
+                      "evidence": "Ratcliffe leads settlers searching for gold and believes the Powhatan are hiding it.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 20"
+                      ],
+                      "limitations": "Text inspected; no film/video playback claimed. Wikipedia is secondary and SS is a third-party dialogue transcription. Where official summaries omit the detail, the detailed plot/dialogue passage is the evidence; general context is not claimed to prove it."
+                    }
+                  ],
+                  "answer": "Diamonds",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Silver is not the treasure specified for his digging campaign.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b20-1074",
+                      "url": "https://d23.com/a-to-z/pocahontas-film/",
+                      "locator": "Settlers led by Ratcliffe intent on finding gold paragraph",
+                      "evidence": "Ratcliffe leads settlers searching for gold and believes the Powhatan are hiding it.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 20"
+                      ],
+                      "limitations": "Text inspected; no film/video playback claimed. Wikipedia is secondary and SS is a third-party dialogue transcription. Where official summaries omit the detail, the detailed plot/dialogue passage is the evidence; general context is not claimed to prove it."
+                    }
+                  ],
+                  "answer": "Silver",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Pearls are not the treasure specified for his digging campaign.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b20-1074",
+                      "url": "https://d23.com/a-to-z/pocahontas-film/",
+                      "locator": "Settlers led by Ratcliffe intent on finding gold paragraph",
+                      "evidence": "Ratcliffe leads settlers searching for gold and believes the Powhatan are hiding it.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 20"
+                      ],
+                      "limitations": "Text inspected; no film/video playback claimed. Wikipedia is secondary and SS is a third-party dialogue transcription. Where official summaries omit the detail, the detailed plot/dialogue passage is the evidence; general context is not claimed to prove it."
+                    }
+                  ],
+                  "answer": "Pearls",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "3242b8dd8090c0b1b9742f8b8619275f6da0720ea0a31f9dde758bb62ec4f936",
+      "hash": "86fc640d24b3453d46cff7a5028d385fbfddb60ddf81f75ca6f9a689c93157ca",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://d23.com/a-to-z/pocahontas-film/",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 1074,
-        "hash": "3242b8dd8090c0b1b9742f8b8619275f6da0720ea0a31f9dde758bb62ec4f936",
+        "hash": "86fc640d24b3453d46cff7a5028d385fbfddb60ddf81f75ca6f9a689c93157ca",
         "questionSnapshot": {
           "id": 1074,
           "question": "In Pocahontas (1995), what treasure is Governor Ratcliffe obsessed with finding?",
@@ -198968,10 +200480,13 @@
             "Pearls"
           ],
           "difficulty": "easy",
-          "category": "movies"
+          "category": "movies",
+          "explanation": "Pocahontas was the first Disney animated feature based on historical fact.",
+          "source": "https://d23.com/a-to-z/pocahontas-film/",
+          "verifiedAt": "2026-11-29"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-07",
+        "reviewer": "Claude",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -198982,7 +200497,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Reviewed final stem and all four options, complete topic digests and additional cross-shard matches. This is his depicted obsession, not a claim that he would refuse all other valuables. The film date also distinguishes fictional plot from historical claims about the real governor.",
+        "notes": "Reviewed final stem and all four options, complete topic digests and additional cross-shard matches. This is his depicted obsession, not a claim that he would refuse all other valuables. The film date also distinguishes fictional plot from historical claims about the real governor. | 2026-11-29 explanation-only edit (fun fact added: \"Pocahontas was the first Disney animated feature based on historical fact.\"; source read 2026-11-29: https://d23.com/a-to-z/pocahontas-film/; supporting quote: \"The first Disney animated feature based on historical fact\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
         "verification": {
           "context": "In Pocahontas (1995), what treasure is Governor Ratcliffe obsessed with finding? Stable theatrical-film content; source limitations retained.",
           "timeSensitive": false,
@@ -199007,11 +200522,11 @@
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-07",
+            "reviewer": "Claude",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "This is his depicted obsession, not a claim that he would refuse all other valuables. The film date also distinguishes fictional plot from historical claims about the real governor."
+            "notes": "This is his depicted obsession, not a claim that he would refuse all other valuables. The film date also distinguishes fictional plot from historical claims about the real governor. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -227695,14 +229210,243 @@
       }
     },
     "1188": {
-      "history": [],
-      "hash": "da83393d98d2f411098340cb7bbd168fbcf67fdbe2e8b79eb92cfb3d6a6ba4e8",
+      "history": [
+        {
+          "hash": "da83393d98d2f411098340cb7bbd168fbcf67fdbe2e8b79eb92cfb3d6a6ba4e8",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 1188,
+            "hash": "da83393d98d2f411098340cb7bbd168fbcf67fdbe2e8b79eb92cfb3d6a6ba4e8",
+            "questionSnapshot": {
+              "id": 1188,
+              "question": "Which 1950 animated feature marked Disney's return to single-story animated features after the wartime package films?",
+              "answers": [
+                "Cinderella",
+                "Alice in Wonderland",
+                "Peter Pan",
+                "Lady and the Tramp"
+              ],
+              "difficulty": "medium",
+              "category": "walt"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-08",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Complete topic digests and all four comparison options read; scope is parks or theatrical/production Disney history. The return means Disney theatrical animated single-story features after the package era, not every animated production. The live-action Cinderella paired with Frozen Fever in #2205 is a different film and distribution event.",
+            "verification": {
+              "context": "Cinderella was released in 1950 after years of package films, returning to a feature telling a single story.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "Cinderella was released in 1950 after years of package films, returning to a feature telling a single story.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b22-1188-0",
+                    "url": "https://d23.com/a-to-z/cinderella-film/",
+                    "locator": "1950 release and postwar package-film financing paragraphs",
+                    "evidence": "Cinderella was released in 1950 after years of package films, returning to a feature telling a single story.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-08",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "topics": [
+                      "Batch 22"
+                    ],
+                    "limitations": "Institutional text and identified archival/catalog records inspected. No original film/audio/video viewing claimed. Cached chronology and route notes evaluated for the stated comparison; no generic page or search snippet is treated as scene proof. Museum and AFI historical interpretations are identified as such; no exact uncorroborated financial loss or disputed bell-provenance claim is approved."
+                  },
+                  {
+                    "sourceNoteId": "b17-animation",
+                    "url": "https://www.disneyanimation.com/films/",
+                    "locator": "Chronological catalogue 1937-1973",
+                    "evidence": "Snow White 1937; Pinocchio then Fantasia 1940; Dumbo 1941; Bambi 1942; Make Mine Music 1946; Fun and Fancy Free 1947; Melody Time 1948; Ichabod/Toad 1949; Cinderella 1950; Alice 1951; Peter Pan 1953; Lady 1955; Sleeping Beauty 1959; Dalmatians 1961; Sword 1963; Jungle Book 1967; Aristocats 1970; Robin Hood 1973.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-07",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "topics": [
+                      "Batch 17"
+                    ],
+                    "limitations": "Inspected institutional text or evaluated narrowly matching reusable passage; no film playback claimed. Historic source claims retain their stated date."
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-08",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "The return means Disney theatrical animated single-story features after the package era, not every animated production. The live-action Cinderella paired with Frozen Fever in #2205 is a different film and distribution event."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "Cinderella is the 1950 single-story return identified here.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b22-1188-0",
+                      "url": "https://d23.com/a-to-z/cinderella-film/",
+                      "locator": "1950 release and postwar package-film financing paragraphs",
+                      "evidence": "Cinderella was released in 1950 after years of package films, returning to a feature telling a single story.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 22"
+                      ],
+                      "limitations": "Institutional text and identified archival/catalog records inspected. No original film/audio/video viewing claimed. Cached chronology and route notes evaluated for the stated comparison; no generic page or search snippet is treated as scene proof. Museum and AFI historical interpretations are identified as such; no exact uncorroborated financial loss or disputed bell-provenance claim is approved."
+                    },
+                    {
+                      "sourceNoteId": "b17-animation",
+                      "url": "https://www.disneyanimation.com/films/",
+                      "locator": "Chronological catalogue 1937-1973",
+                      "evidence": "Snow White 1937; Pinocchio then Fantasia 1940; Dumbo 1941; Bambi 1942; Make Mine Music 1946; Fun and Fancy Free 1947; Melody Time 1948; Ichabod/Toad 1949; Cinderella 1950; Alice 1951; Peter Pan 1953; Lady 1955; Sleeping Beauty 1959; Dalmatians 1961; Sword 1963; Jungle Book 1967; Aristocats 1970; Robin Hood 1973.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 17"
+                      ],
+                      "limitations": "Inspected institutional text or evaluated narrowly matching reusable passage; no film playback claimed. Historic source claims retain their stated date."
+                    }
+                  ],
+                  "answer": "Cinderella",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Alice in Wonderland followed in 1951, not the 1950 return.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b22-1188-0",
+                      "url": "https://d23.com/a-to-z/cinderella-film/",
+                      "locator": "1950 release and postwar package-film financing paragraphs",
+                      "evidence": "Cinderella was released in 1950 after years of package films, returning to a feature telling a single story.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 22"
+                      ],
+                      "limitations": "Institutional text and identified archival/catalog records inspected. No original film/audio/video viewing claimed. Cached chronology and route notes evaluated for the stated comparison; no generic page or search snippet is treated as scene proof. Museum and AFI historical interpretations are identified as such; no exact uncorroborated financial loss or disputed bell-provenance claim is approved."
+                    },
+                    {
+                      "sourceNoteId": "b17-animation",
+                      "url": "https://www.disneyanimation.com/films/",
+                      "locator": "Chronological catalogue 1937-1973",
+                      "evidence": "Snow White 1937; Pinocchio then Fantasia 1940; Dumbo 1941; Bambi 1942; Make Mine Music 1946; Fun and Fancy Free 1947; Melody Time 1948; Ichabod/Toad 1949; Cinderella 1950; Alice 1951; Peter Pan 1953; Lady 1955; Sleeping Beauty 1959; Dalmatians 1961; Sword 1963; Jungle Book 1967; Aristocats 1970; Robin Hood 1973.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 17"
+                      ],
+                      "limitations": "Inspected institutional text or evaluated narrowly matching reusable passage; no film playback claimed. Historic source claims retain their stated date."
+                    }
+                  ],
+                  "answer": "Alice in Wonderland",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Peter Pan followed in 1953, not the asked 1950 film.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b22-1188-0",
+                      "url": "https://d23.com/a-to-z/cinderella-film/",
+                      "locator": "1950 release and postwar package-film financing paragraphs",
+                      "evidence": "Cinderella was released in 1950 after years of package films, returning to a feature telling a single story.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 22"
+                      ],
+                      "limitations": "Institutional text and identified archival/catalog records inspected. No original film/audio/video viewing claimed. Cached chronology and route notes evaluated for the stated comparison; no generic page or search snippet is treated as scene proof. Museum and AFI historical interpretations are identified as such; no exact uncorroborated financial loss or disputed bell-provenance claim is approved."
+                    },
+                    {
+                      "sourceNoteId": "b17-animation",
+                      "url": "https://www.disneyanimation.com/films/",
+                      "locator": "Chronological catalogue 1937-1973",
+                      "evidence": "Snow White 1937; Pinocchio then Fantasia 1940; Dumbo 1941; Bambi 1942; Make Mine Music 1946; Fun and Fancy Free 1947; Melody Time 1948; Ichabod/Toad 1949; Cinderella 1950; Alice 1951; Peter Pan 1953; Lady 1955; Sleeping Beauty 1959; Dalmatians 1961; Sword 1963; Jungle Book 1967; Aristocats 1970; Robin Hood 1973.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 17"
+                      ],
+                      "limitations": "Inspected institutional text or evaluated narrowly matching reusable passage; no film playback claimed. Historic source claims retain their stated date."
+                    }
+                  ],
+                  "answer": "Peter Pan",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Lady and the Tramp followed in 1955, not the 1950 return.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b22-1188-0",
+                      "url": "https://d23.com/a-to-z/cinderella-film/",
+                      "locator": "1950 release and postwar package-film financing paragraphs",
+                      "evidence": "Cinderella was released in 1950 after years of package films, returning to a feature telling a single story.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 22"
+                      ],
+                      "limitations": "Institutional text and identified archival/catalog records inspected. No original film/audio/video viewing claimed. Cached chronology and route notes evaluated for the stated comparison; no generic page or search snippet is treated as scene proof. Museum and AFI historical interpretations are identified as such; no exact uncorroborated financial loss or disputed bell-provenance claim is approved."
+                    },
+                    {
+                      "sourceNoteId": "b17-animation",
+                      "url": "https://www.disneyanimation.com/films/",
+                      "locator": "Chronological catalogue 1937-1973",
+                      "evidence": "Snow White 1937; Pinocchio then Fantasia 1940; Dumbo 1941; Bambi 1942; Make Mine Music 1946; Fun and Fancy Free 1947; Melody Time 1948; Ichabod/Toad 1949; Cinderella 1950; Alice 1951; Peter Pan 1953; Lady 1955; Sleeping Beauty 1959; Dalmatians 1961; Sword 1963; Jungle Book 1967; Aristocats 1970; Robin Hood 1973.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 17"
+                      ],
+                      "limitations": "Inspected institutional text or evaluated narrowly matching reusable passage; no film playback claimed. Historic source claims retain their stated date."
+                    }
+                  ],
+                  "answer": "Lady and the Tramp",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "hash": "64f2352759d20fd36ce60fa7c05868a29ec3ecad7738c002234f736a91737235",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://d23.com/a-to-z/cinderella-film/",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 1188,
-        "hash": "da83393d98d2f411098340cb7bbd168fbcf67fdbe2e8b79eb92cfb3d6a6ba4e8",
+        "hash": "64f2352759d20fd36ce60fa7c05868a29ec3ecad7738c002234f736a91737235",
         "questionSnapshot": {
           "id": 1188,
           "question": "Which 1950 animated feature marked Disney's return to single-story animated features after the wartime package films?",
@@ -227713,10 +229457,13 @@
             "Lady and the Tramp"
           ],
           "difficulty": "medium",
-          "category": "walt"
+          "category": "walt",
+          "explanation": "Had it failed, the film would probably have sounded the death knell for animation at the Studio.",
+          "source": "https://d23.com/a-to-z/cinderella-film/",
+          "verifiedAt": "2026-11-29"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-08",
+        "reviewer": "Claude",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -227727,7 +229474,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Complete topic digests and all four comparison options read; scope is parks or theatrical/production Disney history. The return means Disney theatrical animated single-story features after the package era, not every animated production. The live-action Cinderella paired with Frozen Fever in #2205 is a different film and distribution event.",
+        "notes": "Complete topic digests and all four comparison options read; scope is parks or theatrical/production Disney history. The return means Disney theatrical animated single-story features after the package era, not every animated production. The live-action Cinderella paired with Frozen Fever in #2205 is a different film and distribution event. | 2026-11-29 explanation-only edit (fun fact added: \"Had it failed, the film would probably have sounded the death knell for animation at the Studio.\"; source read 2026-11-29: https://d23.com/a-to-z/cinderella-film/; supporting quote: \"if it had been unsuccessful, it probably would have sounded the death knell for animation at the Studio\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
         "verification": {
           "context": "Cinderella was released in 1950 after years of package films, returning to a feature telling a single story.",
           "timeSensitive": false,
@@ -227766,11 +229513,11 @@
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-08",
+            "reviewer": "Claude",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "The return means Disney theatrical animated single-story features after the package era, not every animated production. The live-action Cinderella paired with Frozen Fever in #2205 is a different film and distribution event."
+            "notes": "The return means Disney theatrical animated single-story features after the package era, not every animated production. The live-action Cinderella paired with Frozen Fever in #2205 is a different film and distribution event. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -364457,14 +366204,173 @@
       }
     },
     "2154": {
-      "history": [],
-      "hash": "e025d08be606127f145425d1dc0e56e642f1654c46879a4418f2976611429a64",
+      "history": [
+        {
+          "hash": "e025d08be606127f145425d1dc0e56e642f1654c46879a4418f2976611429a64",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 2154,
+            "hash": "e025d08be606127f145425d1dc0e56e642f1654c46879a4418f2976611429a64",
+            "questionSnapshot": {
+              "id": 2154,
+              "question": "Production on The Fox and the Hound was delayed after several young animators left Disney to join the new studio of which rival animator?",
+              "answers": [
+                "Don Bluth",
+                "Ralph Bakshi",
+                "Richard Williams",
+                "Bill Melendez"
+              ],
+              "difficulty": "hard",
+              "category": "movies"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-08",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Final question and four options reviewed; topic context and cross-bank fact distinctness checked.",
+            "verification": {
+              "context": "The Fox and the Hound production delay, 1979 departure.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "Disney production history names Don Bluth and his departing team.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b32-fox-production",
+                    "url": "https://d23.com/a-to-z/fox-and-the-hound-the-film/",
+                    "locator": "Production history lines 91-93; synopsis line 88",
+                    "evidence": "Don Bluth and fellow animators left to establish a studio, delaying production. Vixey is the female fox Tod falls in love with at the preserve.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-08",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Institutional text inspected; no film, audio, or video playback claimed.",
+                    "topics": [
+                      "Batch 32"
+                    ]
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-08",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Checked that this is the documented staff departure, not merely any rival studio existing at the time. Other listed animators do not fit this specific departure."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "Don Bluth is the animator whose departure caused the delay.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b32-fox-production",
+                      "url": "https://d23.com/a-to-z/fox-and-the-hound-the-film/",
+                      "locator": "Production history lines 91-93; synopsis line 88",
+                      "evidence": "Don Bluth and fellow animators left to establish a studio, delaying production. Vixey is the female fox Tod falls in love with at the preserve.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text inspected; no film, audio, or video playback claimed.",
+                      "topics": [
+                        "Batch 32"
+                      ]
+                    }
+                  ],
+                  "answer": "Don Bluth",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Ralph Bakshi is not the departing Disney team leader named.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b32-fox-production",
+                      "url": "https://d23.com/a-to-z/fox-and-the-hound-the-film/",
+                      "locator": "Production history lines 91-93; synopsis line 88",
+                      "evidence": "Don Bluth and fellow animators left to establish a studio, delaying production. Vixey is the female fox Tod falls in love with at the preserve.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text inspected; no film, audio, or video playback claimed.",
+                      "topics": [
+                        "Batch 32"
+                      ]
+                    }
+                  ],
+                  "answer": "Ralph Bakshi",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Richard Williams is not that departing team leader.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b32-fox-production",
+                      "url": "https://d23.com/a-to-z/fox-and-the-hound-the-film/",
+                      "locator": "Production history lines 91-93; synopsis line 88",
+                      "evidence": "Don Bluth and fellow animators left to establish a studio, delaying production. Vixey is the female fox Tod falls in love with at the preserve.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text inspected; no film, audio, or video playback claimed.",
+                      "topics": [
+                        "Batch 32"
+                      ]
+                    }
+                  ],
+                  "answer": "Richard Williams",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Bill Melendez is not that departing team leader.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b32-fox-production",
+                      "url": "https://d23.com/a-to-z/fox-and-the-hound-the-film/",
+                      "locator": "Production history lines 91-93; synopsis line 88",
+                      "evidence": "Don Bluth and fellow animators left to establish a studio, delaying production. Vixey is the female fox Tod falls in love with at the preserve.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text inspected; no film, audio, or video playback claimed.",
+                      "topics": [
+                        "Batch 32"
+                      ]
+                    }
+                  ],
+                  "answer": "Bill Melendez",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "hash": "1e9f15b3a3161d3638ce9b53d77da0d6feaa784767dd71e18153c19b76f9378d",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://d23.com/a-to-z/fox-and-the-hound-the-film/",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 2154,
-        "hash": "e025d08be606127f145425d1dc0e56e642f1654c46879a4418f2976611429a64",
+        "hash": "1e9f15b3a3161d3638ce9b53d77da0d6feaa784767dd71e18153c19b76f9378d",
         "questionSnapshot": {
           "id": 2154,
           "question": "Production on The Fox and the Hound was delayed after several young animators left Disney to join the new studio of which rival animator?",
@@ -364475,10 +366381,13 @@
             "Bill Melendez"
           ],
           "difficulty": "hard",
-          "category": "movies"
+          "category": "movies",
+          "explanation": "The film required approximately 360,000 drawings.",
+          "source": "https://d23.com/a-to-z/fox-and-the-hound-the-film/",
+          "verifiedAt": "2026-11-29"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-08",
+        "reviewer": "Claude",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -364489,7 +366398,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Final question and four options reviewed; topic context and cross-bank fact distinctness checked.",
+        "notes": "Final question and four options reviewed; topic context and cross-bank fact distinctness checked. | 2026-11-29 explanation-only edit (fun fact added: \"The film required approximately 360,000 drawings.\"; source read 2026-11-29: https://d23.com/a-to-z/fox-and-the-hound-the-film/; supporting quote: \"would require approximately 360,000 drawings\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
         "verification": {
           "context": "The Fox and the Hound production delay, 1979 departure.",
           "timeSensitive": false,
@@ -364514,11 +366423,11 @@
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-08",
+            "reviewer": "Claude",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Checked that this is the documented staff departure, not merely any rival studio existing at the time. Other listed animators do not fit this specific departure."
+            "notes": "Checked that this is the documented staff departure, not merely any rival studio existing at the time. Other listed animators do not fit this specific departure. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -517163,14 +519072,383 @@
       }
     },
     "2597": {
-      "history": [],
-      "hash": "4d77f1f9c31c0162bc69680bfce27ed49c0ea4b5953d08c361a1dc8a6670f1e3",
+      "history": [
+        {
+          "hash": "4d77f1f9c31c0162bc69680bfce27ed49c0ea4b5953d08c361a1dc8a6670f1e3",
+          "mechanicalAt": "2026-11-29",
+          "review": {
+            "schema": 2,
+            "questionId": 2597,
+            "hash": "4d77f1f9c31c0162bc69680bfce27ed49c0ea4b5953d08c361a1dc8a6670f1e3",
+            "questionSnapshot": {
+              "id": 2597,
+              "question": "The fictional Atlantean language spoken in Atlantis: The Lost Empire was created by the same linguist who invented which other famous fictional language?",
+              "answers": [
+                "Klingon (Star Trek)",
+                "Elvish (Lord of the Rings)",
+                "Dothraki (Game of Thrones)",
+                "Na'vi (Avatar)"
+              ],
+              "difficulty": "hard",
+              "category": "movies"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-10",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Full topic catalog and four answers checked; distinct fact retained. Mobile wording, parallel answer form, category, difficulty and theatrical scope reviewed.",
+            "verification": {
+              "context": "The fictional Atlantean language spoken in Atlantis: The Lost Empire was created by the same linguist who invented which other famous fictional language? Original English-language theatrical feature/credits where a voice is asked; park and company history as specified.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "Disney names Marc Okrand as Atlantean creator; his interview connects him to Klingon, while the university identifies the other modern language creators.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b41-atlantis",
+                    "url": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
+                    "locator": "Expedition, cast and language paragraphs, lines 89-92",
+                    "evidence": "Ulysses is the expedition submarine. Michael J. Fox voices Milo, James Garner Rourke, Jim Varney Cookie and Leonard Nimoy the King. Marc Okrand devised the Atlantean language.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-10",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Primary institutional text inspected; no film, audio, video or ride playback claimed.",
+                    "topics": [
+                      "Batch 41"
+                    ]
+                  },
+                  {
+                    "sourceNoteId": "b41-okrand",
+                    "url": "https://sixbyeightpress.com/interview-marc-okrand/",
+                    "locator": "Interview introduction and About Marc Okrand, lines 73 and 208-212",
+                    "evidence": "The interview identifies Okrand as creator of Klingon and Atlantean and lists his Klingon books and film dialogue work.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-10",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Primary institutional text inspected; no film, audio, video or ride playback claimed.",
+                    "topics": [
+                      "Batch 41"
+                    ]
+                  },
+                  {
+                    "sourceNoteId": "b41-languages",
+                    "url": "https://today.ucsd.edu/story/language_crafters",
+                    "locator": "Linguistics Goes to Hollywood attendee report, line 18",
+                    "evidence": "The university names event participants as creators of Klingon (Okrand), Na’vi (Frommer) and Dothraki (Peterson).",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-10",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Primary institutional text inspected; no film, audio, video or ride playback claimed.",
+                    "topics": [
+                      "Batch 41"
+                    ]
+                  },
+                  {
+                    "sourceNoteId": "b41-tolkien",
+                    "url": "https://www.pbs.org/video/the-constructed-languages-of-jrr-tolkien-xawjet/",
+                    "locator": "Published transcript, Tolkien’s development of Elvish languages",
+                    "evidence": "Tolkien developed his Elvish languages before and alongside his Middle-earth books; they were not invented by Okrand.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-10",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Published educational transcript inspected; no video playback claimed.",
+                    "topics": [
+                      "Batch 41"
+                    ]
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-10",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Checked all four creator attributions rather than accepting a Klingon association alone. References to other franchises provide language provenance within a Disney-film production question, not television plot trivia."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "Klingon is the other language attributed to Okrand.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b41-atlantis",
+                      "url": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
+                      "locator": "Expedition, cast and language paragraphs, lines 89-92",
+                      "evidence": "Ulysses is the expedition submarine. Michael J. Fox voices Milo, James Garner Rourke, Jim Varney Cookie and Leonard Nimoy the King. Marc Okrand devised the Atlantean language.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-10",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film, audio, video or ride playback claimed.",
+                      "topics": [
+                        "Batch 41"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b41-okrand",
+                      "url": "https://sixbyeightpress.com/interview-marc-okrand/",
+                      "locator": "Interview introduction and About Marc Okrand, lines 73 and 208-212",
+                      "evidence": "The interview identifies Okrand as creator of Klingon and Atlantean and lists his Klingon books and film dialogue work.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-10",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film, audio, video or ride playback claimed.",
+                      "topics": [
+                        "Batch 41"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b41-languages",
+                      "url": "https://today.ucsd.edu/story/language_crafters",
+                      "locator": "Linguistics Goes to Hollywood attendee report, line 18",
+                      "evidence": "The university names event participants as creators of Klingon (Okrand), Na’vi (Frommer) and Dothraki (Peterson).",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-10",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film, audio, video or ride playback claimed.",
+                      "topics": [
+                        "Batch 41"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b41-tolkien",
+                      "url": "https://www.pbs.org/video/the-constructed-languages-of-jrr-tolkien-xawjet/",
+                      "locator": "Published transcript, Tolkien’s development of Elvish languages",
+                      "evidence": "Tolkien developed his Elvish languages before and alongside his Middle-earth books; they were not invented by Okrand.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-10",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Published educational transcript inspected; no video playback claimed.",
+                      "topics": [
+                        "Batch 41"
+                      ]
+                    }
+                  ],
+                  "answer": "Klingon (Star Trek)",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Elvish languages were devised by J.R.R. Tolkien, not Okrand.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b41-atlantis",
+                      "url": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
+                      "locator": "Expedition, cast and language paragraphs, lines 89-92",
+                      "evidence": "Ulysses is the expedition submarine. Michael J. Fox voices Milo, James Garner Rourke, Jim Varney Cookie and Leonard Nimoy the King. Marc Okrand devised the Atlantean language.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-10",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film, audio, video or ride playback claimed.",
+                      "topics": [
+                        "Batch 41"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b41-okrand",
+                      "url": "https://sixbyeightpress.com/interview-marc-okrand/",
+                      "locator": "Interview introduction and About Marc Okrand, lines 73 and 208-212",
+                      "evidence": "The interview identifies Okrand as creator of Klingon and Atlantean and lists his Klingon books and film dialogue work.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-10",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film, audio, video or ride playback claimed.",
+                      "topics": [
+                        "Batch 41"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b41-languages",
+                      "url": "https://today.ucsd.edu/story/language_crafters",
+                      "locator": "Linguistics Goes to Hollywood attendee report, line 18",
+                      "evidence": "The university names event participants as creators of Klingon (Okrand), Na’vi (Frommer) and Dothraki (Peterson).",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-10",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film, audio, video or ride playback claimed.",
+                      "topics": [
+                        "Batch 41"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b41-tolkien",
+                      "url": "https://www.pbs.org/video/the-constructed-languages-of-jrr-tolkien-xawjet/",
+                      "locator": "Published transcript, Tolkien’s development of Elvish languages",
+                      "evidence": "Tolkien developed his Elvish languages before and alongside his Middle-earth books; they were not invented by Okrand.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-10",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Published educational transcript inspected; no video playback claimed.",
+                      "topics": [
+                        "Batch 41"
+                      ]
+                    }
+                  ],
+                  "answer": "Elvish (Lord of the Rings)",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Dothraki was developed by David Peterson, not Okrand.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b41-atlantis",
+                      "url": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
+                      "locator": "Expedition, cast and language paragraphs, lines 89-92",
+                      "evidence": "Ulysses is the expedition submarine. Michael J. Fox voices Milo, James Garner Rourke, Jim Varney Cookie and Leonard Nimoy the King. Marc Okrand devised the Atlantean language.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-10",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film, audio, video or ride playback claimed.",
+                      "topics": [
+                        "Batch 41"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b41-okrand",
+                      "url": "https://sixbyeightpress.com/interview-marc-okrand/",
+                      "locator": "Interview introduction and About Marc Okrand, lines 73 and 208-212",
+                      "evidence": "The interview identifies Okrand as creator of Klingon and Atlantean and lists his Klingon books and film dialogue work.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-10",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film, audio, video or ride playback claimed.",
+                      "topics": [
+                        "Batch 41"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b41-languages",
+                      "url": "https://today.ucsd.edu/story/language_crafters",
+                      "locator": "Linguistics Goes to Hollywood attendee report, line 18",
+                      "evidence": "The university names event participants as creators of Klingon (Okrand), Na’vi (Frommer) and Dothraki (Peterson).",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-10",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film, audio, video or ride playback claimed.",
+                      "topics": [
+                        "Batch 41"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b41-tolkien",
+                      "url": "https://www.pbs.org/video/the-constructed-languages-of-jrr-tolkien-xawjet/",
+                      "locator": "Published transcript, Tolkien’s development of Elvish languages",
+                      "evidence": "Tolkien developed his Elvish languages before and alongside his Middle-earth books; they were not invented by Okrand.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-10",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Published educational transcript inspected; no video playback claimed.",
+                      "topics": [
+                        "Batch 41"
+                      ]
+                    }
+                  ],
+                  "answer": "Dothraki (Game of Thrones)",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Na’vi was developed by Paul Frommer, not Okrand.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b41-atlantis",
+                      "url": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
+                      "locator": "Expedition, cast and language paragraphs, lines 89-92",
+                      "evidence": "Ulysses is the expedition submarine. Michael J. Fox voices Milo, James Garner Rourke, Jim Varney Cookie and Leonard Nimoy the King. Marc Okrand devised the Atlantean language.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-10",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film, audio, video or ride playback claimed.",
+                      "topics": [
+                        "Batch 41"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b41-okrand",
+                      "url": "https://sixbyeightpress.com/interview-marc-okrand/",
+                      "locator": "Interview introduction and About Marc Okrand, lines 73 and 208-212",
+                      "evidence": "The interview identifies Okrand as creator of Klingon and Atlantean and lists his Klingon books and film dialogue work.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-10",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film, audio, video or ride playback claimed.",
+                      "topics": [
+                        "Batch 41"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b41-languages",
+                      "url": "https://today.ucsd.edu/story/language_crafters",
+                      "locator": "Linguistics Goes to Hollywood attendee report, line 18",
+                      "evidence": "The university names event participants as creators of Klingon (Okrand), Na’vi (Frommer) and Dothraki (Peterson).",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-10",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text inspected; no film, audio, video or ride playback claimed.",
+                      "topics": [
+                        "Batch 41"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b41-tolkien",
+                      "url": "https://www.pbs.org/video/the-constructed-languages-of-jrr-tolkien-xawjet/",
+                      "locator": "Published transcript, Tolkien’s development of Elvish languages",
+                      "evidence": "Tolkien developed his Elvish languages before and alongside his Middle-earth books; they were not invented by Okrand.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-10",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Published educational transcript inspected; no video playback claimed.",
+                      "topics": [
+                        "Batch 41"
+                      ]
+                    }
+                  ],
+                  "answer": "Na'vi (Avatar)",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "hash": "5b3db204abd6e2933bf431d67ddfc6153d0da0e8562b861598b383d42e9b6dea",
       "mechanicalAt": "2026-11-29",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
+        "verifiedAt": "2026-11-29"
+      },
       "review": {
         "schema": 2,
         "questionId": 2597,
-        "hash": "4d77f1f9c31c0162bc69680bfce27ed49c0ea4b5953d08c361a1dc8a6670f1e3",
+        "hash": "5b3db204abd6e2933bf431d67ddfc6153d0da0e8562b861598b383d42e9b6dea",
         "questionSnapshot": {
           "id": 2597,
           "question": "The fictional Atlantean language spoken in Atlantis: The Lost Empire was created by the same linguist who invented which other famous fictional language?",
@@ -517181,10 +519459,13 @@
             "Na'vi (Avatar)"
           ],
           "difficulty": "hard",
-          "category": "movies"
+          "category": "movies",
+          "explanation": "The film's Atlantean language was created by linguist Marc Okrand.",
+          "source": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
+          "verifiedAt": "2026-11-29"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-10",
+        "reviewer": "Claude",
+        "at": "2026-11-29",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -517195,7 +519476,7 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Full topic catalog and four answers checked; distinct fact retained. Mobile wording, parallel answer form, category, difficulty and theatrical scope reviewed.",
+        "notes": "Full topic catalog and four answers checked; distinct fact retained. Mobile wording, parallel answer form, category, difficulty and theatrical scope reviewed. | 2026-11-29 explanation-only edit (fun fact added: \"The film's Atlantean language was created by linguist Marc Okrand.\"; source read 2026-11-29: https://d23.com/a-to-z/atlantis-the-lost-empire-film/; supporting quote: \"an original readable, speakable language was created by linguistics expect Marc Okrand.\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
         "verification": {
           "context": "The fictional Atlantean language spoken in Atlantis: The Lost Empire was created by the same linguist who invented which other famous fictional language? Original English-language theatrical feature/credits where a voice is asked; park and company history as specified.",
           "timeSensitive": false,
@@ -517262,11 +519543,11 @@
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-10",
+            "reviewer": "Claude",
+            "at": "2026-11-29",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Checked all four creator attributions rather than accepting a Klingon association alone. References to other franchises provide language provenance within a Disney-film production question, not television plot trivia."
+            "notes": "Checked all four creator attributions rather than accepting a Klingon association alone. References to other franchises provide language provenance within a Disney-film production question, not television plot trivia. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
           },
           "options": [
             {
@@ -732462,6 +734743,58 @@
       "reason": "Re-affirmed after explanation-only edit (stems/answers unchanged): Re-affirmed after explanation-only edit (stems/answers unchanged): Read both in full. The sequel's plot action versus the 1967 song's singer. #2451 asks: In The Jungle Book 2, who sneaks into the Man-Village to lure Mowgli back into the jungle? (Baloo). #3149 asks: Which character sings 'The Bare Necessities' to Mowgli in The Jungle Book (1967)? (Baloo). Knowing one does not supply the other.",
       "reference": "audit/runs/2026-11-29-fun-fact-backfill-notes.md",
       "history": []
+    },
+    "duplicate-6b8cd676e1bd36cf038e": {
+      "signature": "6b8cd676e1bd36cf038e5ab6099320958e1ee1a850965250d8710e00e0a805b5",
+      "questionIds": [
+        17,
+        459
+      ],
+      "status": "accepted",
+      "at": "2026-11-29",
+      "reviewer": "Claude",
+      "reason": "Re-affirmed after explanation-only edit (stems/answers unchanged): Object transformation versus ballroom vocal performance. Mrs. Potts being a teapot does not establish that she sings the title song.",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
+      "history": []
+    },
+    "duplicate-70fc96cc3f84d7ef9a9a": {
+      "signature": "70fc96cc3f84d7ef9a9a9fb21743ba3fc99a24e403824f638018d8b41583aed7",
+      "questionIds": [
+        462,
+        466
+      ],
+      "status": "accepted",
+      "at": "2026-11-29",
+      "reviewer": "Claude",
+      "reason": "Re-affirmed after explanation-only edit (stems/answers unchanged): Separate Academy events: the 2000 Tarzan song win versus the 2014 Frozen song win. The same category label is not a duplicate fact.",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
+      "history": []
+    },
+    "duplicate-d24bffa9441de8dccd67": {
+      "signature": "d24bffa9441de8dccd67ca9bc35a4df924fa30e16c96cbd9367d9e9be65dfb60",
+      "questionIds": [
+        1188,
+        2205
+      ],
+      "status": "accepted",
+      "at": "2026-11-29",
+      "reviewer": "Claude",
+      "reason": "Re-affirmed after explanation-only edit (stems/answers unchanged): Different works and facts: Cinderella 1950 animation production history versus the live-action Cinderella 2015 theatrical pairing with Frozen Fever. The shared short title does not establish the pairing.",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
+      "history": []
+    },
+    "duplicate-fc423ca331dd2ba2a9db": {
+      "signature": "fc423ca331dd2ba2a9db1f5d2be2977f1ec697516dc4cfb16b1c219c08cf152f",
+      "questionIds": [
+        84,
+        249
+      ],
+      "status": "accepted",
+      "at": "2026-11-29",
+      "reviewer": "Claude",
+      "reason": "Re-affirmed after explanation-only edit (stems/answers unchanged): Milo’s linguist/cartographer identity versus his expedition’s destination. The destination question omits its giveaway film title; these are separate person and geography facts.",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
+      "history": []
     }
   },
   "issues": {
@@ -738052,16 +740385,28 @@
       "history": []
     },
     "249": {
-      "hash": "3cb744300fd0a47a3618c9085f6c493c84f5401717658046bc26373701654da1",
+      "hash": "660e7ddfc6455a09759544c35793a0019664ce037c225ce29d37d40a1244feb2",
       "types": [
-        "clarification",
-        "difficulty"
+        "explanation",
+        "metadata"
       ],
-      "reason": "Remove answer Atlantis from film title in stem and calibrate basic title/destination association to easy.",
-      "reviewer": "Codex",
-      "reference": "audit/runs/next-shard-0005-reviews/249.json",
-      "at": "2026-11-06",
-      "history": []
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
+      "at": "2026-11-29",
+      "history": [
+        {
+          "hash": "3cb744300fd0a47a3618c9085f6c493c84f5401717658046bc26373701654da1",
+          "types": [
+            "clarification",
+            "difficulty"
+          ],
+          "reason": "Remove answer Atlantis from film title in stem and calibrate basic title/destination association to easy.",
+          "reviewer": "Codex",
+          "reference": "audit/runs/next-shard-0005-reviews/249.json",
+          "at": "2026-11-06"
+        }
+      ]
     },
     "250": {
       "hash": "4029b2a33d2c1463478099a8796ae878435f7bec26b8ddae6fc5527d6fb6c4cc",
@@ -738170,15 +740515,27 @@
       "history": []
     },
     "264": {
-      "hash": "166a57cff86d077f7e6a387f7270008fcfdf7b5655cb0292a6d224d760a4183b",
+      "hash": "12ad10e8af1bc828ff4f6766a03812543e73cef20ff9b532bc1aa00f392fd2b7",
       "types": [
-        "difficulty"
+        "explanation",
+        "metadata"
       ],
-      "reason": "Calibrate main story city recall from hard to medium.",
-      "reviewer": "Codex",
-      "reference": "audit/runs/next-shard-0006-reviews/264.json",
-      "at": "2026-11-06",
-      "history": []
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
+      "at": "2026-11-29",
+      "history": [
+        {
+          "hash": "166a57cff86d077f7e6a387f7270008fcfdf7b5655cb0292a6d224d760a4183b",
+          "types": [
+            "difficulty"
+          ],
+          "reason": "Calibrate main story city recall from hard to medium.",
+          "reviewer": "Codex",
+          "reference": "audit/runs/next-shard-0006-reviews/264.json",
+          "at": "2026-11-06"
+        }
+      ]
     },
     "266": {
       "hash": "d61e7b0d062b9f0127aeffc684d30ce5407f59380712975d7bd11434737bf7ac",
@@ -738946,15 +741303,27 @@
       "history": []
     },
     "459": {
-      "hash": "b35ea26e0cecd55d0d1039a9d27d795cbb474386ca3d868fac0cfa8b5ba5a294",
+      "hash": "de9b48353c050b6ca1d2454453152d4f94d7c7572dd40cc1330fb10229b6c532",
       "types": [
-        "distractors"
+        "explanation",
+        "metadata"
       ],
-      "reason": "Removed actor-only parenthesis from the correct answer to make all four choices parallel character names.",
-      "reviewer": "Codex",
-      "reference": "audit/runs/next-shard-0009-reviews.json",
-      "at": "2026-11-07",
-      "history": []
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
+      "at": "2026-11-29",
+      "history": [
+        {
+          "hash": "b35ea26e0cecd55d0d1039a9d27d795cbb474386ca3d868fac0cfa8b5ba5a294",
+          "types": [
+            "distractors"
+          ],
+          "reason": "Removed actor-only parenthesis from the correct answer to make all four choices parallel character names.",
+          "reviewer": "Codex",
+          "reference": "audit/runs/next-shard-0009-reviews.json",
+          "at": "2026-11-07"
+        }
+      ]
     },
     "460": {
       "hash": "584118354d080643df480010a884b801b65978fe54bc48dbfa5a2af2ff1342ad",
@@ -738981,16 +741350,28 @@
       "history": []
     },
     "462": {
-      "hash": "c0702ede7912666deb04ae076ada49d518eb07eed1672b1a7f06587cd145f77f",
+      "hash": "7141bb803af04e673649bfc760db04e19e6dbe3fe72cfe257e57b061ee9e5fee",
       "types": [
-        "difficulty",
-        "distractors"
+        "explanation",
+        "metadata"
       ],
-      "reason": "Replaced invented Oscar categories with real award categories and calibrated recognition to medium.",
-      "reviewer": "Codex",
-      "reference": "audit/runs/next-shard-0009-reviews.json",
-      "at": "2026-11-07",
-      "history": []
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
+      "at": "2026-11-29",
+      "history": [
+        {
+          "hash": "c0702ede7912666deb04ae076ada49d518eb07eed1672b1a7f06587cd145f77f",
+          "types": [
+            "difficulty",
+            "distractors"
+          ],
+          "reason": "Replaced invented Oscar categories with real award categories and calibrated recognition to medium.",
+          "reviewer": "Codex",
+          "reference": "audit/runs/next-shard-0009-reviews.json",
+          "at": "2026-11-07"
+        }
+      ]
     },
     "466": {
       "hash": "c9c0788c6b3a35da112157ef4800635f5e68ce713f9634d0efe05dc34c9c62ed",
@@ -741140,16 +743521,28 @@
       "history": []
     },
     "951": {
-      "hash": "2e533c83112b1a9e8ace8789708f8495ca9fe642b8dd9e17e9b2c4934d7b3dbc",
+      "hash": "d8041135edb05b3617ab2d1daa87af6ccdefdaaf23799771be2d9ea69fa57937",
       "types": [
-        "clarification",
-        "factual"
+        "explanation",
+        "metadata"
       ],
-      "reason": "Corrected introduced to first feature-wide use because Sleeping Beauty already tested xerography.",
-      "reviewer": "Codex",
-      "reference": "audit/runs/next-shard-0017-reviews.json",
-      "at": "2026-11-07",
-      "history": []
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
+      "at": "2026-11-29",
+      "history": [
+        {
+          "hash": "2e533c83112b1a9e8ace8789708f8495ca9fe642b8dd9e17e9b2c4934d7b3dbc",
+          "types": [
+            "clarification",
+            "factual"
+          ],
+          "reason": "Corrected introduced to first feature-wide use because Sleeping Beauty already tested xerography.",
+          "reviewer": "Codex",
+          "reference": "audit/runs/next-shard-0017-reviews.json",
+          "at": "2026-11-07"
+        }
+      ]
     },
     "952": {
       "hash": "c761333097f089972425e3f39ae5f2e9a5619a5860e8bdfcb544514c40541791",
@@ -741908,15 +744301,27 @@
       "history": []
     },
     "1074": {
-      "hash": "3242b8dd8090c0b1b9742f8b8619275f6da0720ea0a31f9dde758bb62ec4f936",
+      "hash": "86fc640d24b3453d46cff7a5028d385fbfddb60ddf81f75ca6f9a689c93157ca",
       "types": [
-        "clarification"
+        "explanation",
+        "metadata"
       ],
-      "reason": "Specified film/scene context or improved precision, alternatives and difficulty; no incorrect correct-answer identity found.",
-      "reviewer": "Codex",
-      "reference": "audit/runs/next-shard-0020-reviews.json",
-      "at": "2026-11-07",
-      "history": []
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
+      "at": "2026-11-29",
+      "history": [
+        {
+          "hash": "3242b8dd8090c0b1b9742f8b8619275f6da0720ea0a31f9dde758bb62ec4f936",
+          "types": [
+            "clarification"
+          ],
+          "reason": "Specified film/scene context or improved precision, alternatives and difficulty; no incorrect correct-answer identity found.",
+          "reviewer": "Codex",
+          "reference": "audit/runs/next-shard-0020-reviews.json",
+          "at": "2026-11-07"
+        }
+      ]
     },
     "1077": {
       "hash": "e787728d0a016f4840d74d8d8f4ce4311fda11436ef4957d3b6d323826362ed7",
@@ -750200,16 +752605,28 @@
       "history": []
     },
     "521": {
-      "hash": "f0b65c0ff65e8d10b5029b639509cba4140e9b2f1cd5f5311d0e112ea4d83633",
+      "hash": "3782151bf3dd0d027faf9e3429498a98cd445e0d3094096cf241d0364f74c67a",
       "types": [
-        "clarification",
-        "distractors"
+        "explanation",
+        "metadata"
       ],
-      "reason": "Backlog #6: removed answer-in-question giveaway / implausible distractors; facts rechecked with four-option evidence.",
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
       "reviewer": "Claude",
-      "reference": "audit/runs/release-1.52-flag-followup-reviews.json",
-      "at": "2026-11-12",
-      "history": []
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
+      "at": "2026-11-29",
+      "history": [
+        {
+          "hash": "f0b65c0ff65e8d10b5029b639509cba4140e9b2f1cd5f5311d0e112ea4d83633",
+          "types": [
+            "clarification",
+            "distractors"
+          ],
+          "reason": "Backlog #6: removed answer-in-question giveaway / implausible distractors; facts rechecked with four-option evidence.",
+          "reviewer": "Claude",
+          "reference": "audit/runs/release-1.52-flag-followup-reviews.json",
+          "at": "2026-11-12"
+        }
+      ]
     },
     "2657": {
       "hash": "ae1f11e40331ed96221b584f5bbc1928ecc960148d8474ecb8deb67eee74ef82",
@@ -756358,6 +758775,66 @@
       "reason": "Fun-fact sweep: removed a restating explanation or reworded it.",
       "reviewer": "Claude",
       "reference": "audit/runs/2026-11-29-fun-fact-sweep-notes.md",
+      "at": "2026-11-29",
+      "history": []
+    },
+    "226": {
+      "hash": "507c986df548fff23beff196fe65e5724c46f7caa9287c23828a53fedc05e91b",
+      "types": [
+        "explanation",
+        "metadata"
+      ],
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
+      "at": "2026-11-29",
+      "history": []
+    },
+    "318": {
+      "hash": "8a98e3579da4adee8e8c603389a100e1f04b2aedb51c52c23988da44dac4bd0f",
+      "types": [
+        "explanation",
+        "metadata"
+      ],
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
+      "at": "2026-11-29",
+      "history": []
+    },
+    "1188": {
+      "hash": "64f2352759d20fd36ce60fa7c05868a29ec3ecad7738c002234f736a91737235",
+      "types": [
+        "explanation",
+        "metadata"
+      ],
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
+      "at": "2026-11-29",
+      "history": []
+    },
+    "2154": {
+      "hash": "1e9f15b3a3161d3638ce9b53d77da0d6feaa784767dd71e18153c19b76f9378d",
+      "types": [
+        "explanation",
+        "metadata"
+      ],
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
+      "at": "2026-11-29",
+      "history": []
+    },
+    "2597": {
+      "hash": "5b3db204abd6e2933bf431d67ddfc6153d0da0e8562b861598b383d42e9b6dea",
+      "types": [
+        "explanation",
+        "metadata"
+      ],
+      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
       "at": "2026-11-29",
       "history": []
     }
