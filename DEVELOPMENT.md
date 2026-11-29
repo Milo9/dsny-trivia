@@ -49,22 +49,31 @@ tests. Both the local adapter and actual Firebase transactions are exercised.
 
 ## Remembered player per device
 
-- The first player picked on a device gets a "Play as X?" confirm; on Yes the id is
-  stored in localStorage `disney_device_user` (app.js `pickPlayer`). Cancel or
-  dismissing remembers nobody.
-- Home then shows "Hi, X 👋" with a "Not you? Switch player" link (clears the key),
-  lists X's card first and highlighted, and puts everyone else under "Other players".
-  Tapping X goes straight in; tapping anyone else asks "Switch to Y?" and, on Yes,
-  remembers Y instead. An id that is no longer a player falls back to the plain list.
-- The old unconfirmed `disney_last_user` (set on every tap, only used for a border)
-  is removed at load. Clearing site data, or Safari evicting storage of a non-installed
-  tab, just brings the first-pick confirm back.
+Home has two states (app.js `setHomeMode`, `renderHome`):
+
+- **Logged out** (no `disney_device_user` in localStorage, or an id that is no longer
+  a player): "Who's playing?" with name-only cards and Add Player. Tapping a name asks
+  "Play as X?"; Yes stores the id (`pickPlayer`), Cancel or dismissing stores nothing.
+- **Logged in:** "Hi, X 👋", only X's own card ("Let's play!", streak), and a
+  "Not X? Log out" link below it. No other players and no Add Player: switching
+  players means logging out. Log out asks first ("Stay" / "Log out"), then clears the
+  key and `currentUser` and shows the picker. Scores, streaks and unfinished games are
+  per player and untouched (`syncUnsavedGames` still saves every player's games).
+- The id and name (`disney_device_user_name`, refreshed on each load to follow a
+  rename) set the mode at startup, before questions or players load, so a logged-in
+  player is greeted at once and never sees the picker label. The label ships hidden.
+- **Monthly standings** ("🏆 This Month" card, `renderStandings`) carry the rivalry
+  numbers that used to sit on every player card: every player, ranked by
+  `effectivePeriodPoints` (same as the leaderboard's This Month view), with streaks;
+  the logged-in player is highlighted. "Full leaderboard" opens the month view.
+- The old unconfirmed `disney_last_user` is removed at load. Clearing site data, or
+  Safari evicting storage of a non-installed tab, just logs the device out.
 - It prevents mis-taps only; it is not access control (SECURITY.md). Session-gated
-  features such as Kristen's homework shuffle still key off `currentUser`, i.e. a tap
-  this session, never off the remembered id.
-- `scripts/visual_check.py` ("Remembered player") covers the flow; the shared
-  `confirm_player` helper in `browser_regressions.py` accepts the identity confirm
-  for every other scripted pick.
+  features such as Kristen's homework shuffle key off `currentUser` (a tap this
+  session), never off the remembered id.
+- Browser checks: `visual_check.py` ("Remembered player"); every other scripted pick
+  goes through `pick_player` in `browser_regressions.py`, which logs out first when
+  the device is logged in as someone else.
 
 ## Daily questions and dates
 

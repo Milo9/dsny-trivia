@@ -207,3 +207,10 @@ remembers X (`disney_device_user`), home greets "Hi, X 👋" with a "Not you? Sw
 player" link, X's card comes first, and tapping anyone else asks "Switch to Y?".
 Replaces the unconfirmed `disney_last_user` border. Not access control, matching the
 no-accounts choice. See DEVELOPMENT.md → Remembered player per device.
+
+**20. ✅ DONE 2026-11-28 (v1.62) — Logged-in home and a real log out.** Owner follow-up
+to #19: once a device is logged in, home shows only that player's card ("Let's play!")
+under the greeting, with "Not X? Log out" (confirmed) in place of the other players'
+cards and the "Switch to" confirm. Points/streaks moved off the cards into a
+"🏆 This Month" standings card shown in both states. Add Player shows only when logged
+out. See DEVELOPMENT.md → Remembered player per device.

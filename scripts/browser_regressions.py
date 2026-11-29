@@ -3,13 +3,36 @@ import time
 
 
 def confirm_player(page):
-    """After a player-card tap: the first pick on a device asks "Play as X?" and
-    picking someone other than the remembered player asks "Switch to X?". Accept
-    either, then wait for settings (a resume prompt may follow; it's left alone)."""
+    """After a player-card tap: on the logged-out picker, the pick asks "Play as X?".
+    Accept it, then wait for settings (a resume prompt may follow; it's left alone)."""
     page.wait_for_selector('#screen-settings:not(.hidden), #confirm-overlay:not(.hidden)')
-    if page.is_visible('#confirm-overlay') and page.inner_text('#confirm-title').startswith(('Play as', 'Switch to')):
+    if page.is_visible('#confirm-overlay') and page.inner_text('#confirm-title').startswith('Play as'):
         page.click('#confirm-ok')
     page.wait_for_selector('#screen-settings:not(.hidden)')
+
+
+def log_out(page):
+    """Home, logged in: "Not X? Log out", confirm, back to the picker."""
+    page.click('#btn-logout')
+    page.wait_for_selector('#confirm-overlay:not(.hidden)')
+    page.click('#confirm-ok')
+    page.wait_for_selector('#players-label:not(.hidden)')
+    page.wait_for_selector('#screen-home:not(.hidden) .user-card')
+
+
+def pick_player(page, name):
+    """From home, open `name`'s settings the way a player would. Logged in as them:
+    tap their card. Logged in as someone else: log out first. On the picker: tap
+    the name and accept "Play as X?"."""
+    page.wait_for_selector('#screen-home:not(.hidden) .user-card')
+    if page.is_visible('#btn-logout'):
+        if page.inner_text('#greeting-name') == name:
+            page.click('.user-card')
+            page.wait_for_selector('#screen-settings:not(.hidden)')
+            return
+        log_out(page)
+    page.locator('.user-card', has_text=name).first.click()
+    confirm_player(page)
 
 
 def run_regressions(browser, base, check, stop_origin, set_stall=None):
@@ -27,8 +50,7 @@ def run_regressions(browser, base, check, stop_origin, set_stall=None):
         page.wait_for_selector('.user-card')
 
     def select(name="Kristen"):
-        page.locator('.user-card', has_text=name).click()
-        confirm_player(page)
+        pick_player(page, name)
 
     def play(n):
         for _ in range(n):

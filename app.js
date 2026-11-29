@@ -1,4 +1,4 @@
-const APP_VERSION = '1.61';
+const APP_VERSION = '1.62';
 
 const _localMemory = new Map();
 let _localDurable = true;
@@ -278,10 +278,6 @@ function buildDailyGameState(questions, today) {
   gs.gameId='daily_'+today; gs.dateKey=today; gs.userId=currentUser.id; gs.resetRevision=currentUser.resetRevision||0;
   gs.resumed = gs.answers.length > 0;
   return gs;
-}
-
-function pct(correct, total) {
-  return total ? Math.round((correct / total) * 100) + '%' : '—';
 }
 
 // Escapes user-entered text (player names) before innerHTML interpolation.
@@ -666,8 +662,13 @@ async function renderHome() {
   document.getElementById('new-user-input').value = '';
   document.getElementById('add-user-error').classList.add('hidden');
 
+  // Decide the mode from the stored player before loading, so a logged-in player
+  // is greeted at once and never sees "Who's playing?" while the list loads.
+  const stored = storedDevicePlayer();
+  const rememberedId = stored?.id || null;
+  setHomeMode(stored);
   const list = document.getElementById('user-list');
-  list.innerHTML = '<p class="load-status">Loading players…</p>';
+  list.innerHTML = '<p class="load-status">Loading…</p>';
   const epoch=_navigationEpoch;
 
   let users;
@@ -684,48 +685,38 @@ async function renderHome() {
   _lastUsers = users;
   list.innerHTML = '';
 
-  // The confirmed player for this device leads the list under a greeting; a stale
-  // id (player removed) falls back to the plain list.
-  const remembered = users.find(u => u.id === deviceUserId()) || null;
-  document.getElementById('home-greeting').classList.toggle('hidden', !remembered);
-  document.getElementById('players-label').classList.toggle('hidden', !!remembered);
-  if (remembered) document.getElementById('greeting-name').textContent = remembered.name;
-  const ordered = remembered ? [remembered, ...users.filter(u => u !== remembered)] : users;
+  // Logged in (a confirmed player for this device): greeting plus only their own
+  // card. Logged out, or a stale id (player removed): the name-only picker.
+  const remembered = users.find(u => u.id === rememberedId) || null;
+  if (remembered) safeLocal.setItem(DEVICE_USER_NAME_KEY, remembered.name);   // follows a rename
+  setHomeMode(remembered);
   const today  = todayKey();
   const curMonth = monthKey();
 
-  ordered.forEach((user, i) => {
-    if (remembered && i === 1) {
-      const label = document.createElement('div');
-      label.className = 'section-label';
-      label.textContent = 'Other players';
-      list.appendChild(label);
-    }
+  (remembered ? [remembered] : users).forEach(user => {
     const card       = document.createElement('button');
     card.type='button';
-    card.className   = 'user-card';
+    card.className   = remembered ? 'user-card user-card-me' : 'user-card';
     const streak     = Math.max(0,Number(user.dailyStreak)||0);
-    const streakText = streak > 0 ? ` · 🔥 ${streak}` : '';
-    // Home-card points mirror the leaderboard's "This Month" view (not
-    // totalPoints) so this rivalry-facing number is the one that's always
-    // winnable — see DEVELOPMENT.md (Saved games: monthlyTotals).
-    const pts        = Number(effectivePeriodPoints(user,curMonth))||0;
-    const stat       = user.totalAnswered
-      ? `${pts.toLocaleString()} pts this month · ${pct(user.totalCorrect, user.totalAnswered)} correct${streakText}`
-      : streak > 0 ? `🔥 ${streak} day streak` : 'No games yet';
-    card.innerHTML = `
+    card.innerHTML = remembered ? `
       <div class="user-avatar">${disneyAvatar(user.name)}</div>
       <div class="user-info">
-        <div class="user-name">${esc(user.name)}</div>
-        <div class="user-stats">${stat}</div>
+        <div class="user-name">Let's play!</div>
+        <div class="user-stats">${streak > 0 ? `🔥 ${streak} day streak · keep it going` : 'Daily Challenge, quick games and practice'}</div>
         ${streak > 0 ? `<div class="streak-stars" aria-hidden="true">${streakStars(streak)}</div>` : ''}
       </div>
       <span class="user-arrow">›</span>
+    ` : `
+      <div class="user-avatar">${disneyAvatar(user.name)}</div>
+      <div class="user-info"><div class="user-name">${esc(user.name)}</div></div>
+      <span class="user-arrow">›</span>
     `;
+    if (remembered) card.setAttribute('aria-label', `Play as ${user.name}`);
     card.addEventListener('click', () => pickPlayer(user, remembered));
-    if (user === remembered) card.classList.add('user-card-me');
     list.appendChild(card);
   });
+
+  renderStandings(users, remembered, curMonth);
 
   // Dated, so a card rolling over at the daily reset never looks like a lost score.
   document.getElementById('daily-card-date').textContent = friendlyDate(today);
@@ -792,37 +783,86 @@ async function renderHome() {
 }
 
 // Remembered player (owner request 2026-11-28): the first pick on a device asks
-// "Play as X?"; once confirmed, the device greets that player at the top of home
-// and lists them first, and picking anyone else asks before switching. This
-// prevents mis-taps; it is not access control (anyone can tap "Not you?"), in
-// keeping with the no-accounts choice (SECURITY.md).
+// "Play as X?"; once confirmed, the device is "logged in" as X: home greets them
+// and shows only their card until they log out. This prevents mis-taps; it is not
+// access control (anyone can log out), in keeping with the no-accounts choice
+// (SECURITY.md).
 const DEVICE_USER_KEY = 'disney_device_user';
+const DEVICE_USER_NAME_KEY = 'disney_device_user_name';   // greeting before the list loads
 safeLocal.removeItem('disney_last_user'); // superseded: was set on every tap, unconfirmed
-function deviceUserId() { return safeLocal.getItem(DEVICE_USER_KEY); }
+function storedDevicePlayer() {
+  const id = safeLocal.getItem(DEVICE_USER_KEY);
+  return id ? {id, name: safeLocal.getItem(DEVICE_USER_NAME_KEY) || ''} : null;
+}
 
 async function pickPlayer(user, remembered) {
-  if (remembered && user.id === remembered.id) { selectUser(user); return; }
-  const ok = await showConfirm(remembered ? {
-    title: `Switch to ${user.name}?`,
-    message: `This device is set to ${remembered.name}. From now on it will greet ${user.name} instead.`,
-    confirmText: `Switch to ${user.name}`, cancelText: 'Cancel'
-  } : {
+  if (remembered) { selectUser(user); return; }   // logged in: only their own card is shown
+  const ok = await showConfirm({
     title: `Play as ${user.name}?`,
     message: `This device will remember you and say hello next time. Not ${user.name}? Tap Cancel and pick your own name.`,
     confirmText: "Yes, that's me", cancelText: 'Cancel'
   });
   if (ok !== true || _currentScreen !== 'screen-home') return;
   safeLocal.setItem(DEVICE_USER_KEY, user.id);
+  safeLocal.setItem(DEVICE_USER_NAME_KEY, user.name);
   selectUser(user);
 }
 
-document.getElementById('btn-not-you').addEventListener('click', () => {
+// Home's two states. Logged in: greeting, own card, "Not X? Log out"; no picker
+// label and no Add Player. Logged out: "Who's playing?" picker with Add Player.
+// A remembered player whose name isn't loaded yet keeps the greeting hidden.
+function setHomeMode(player) {
+  const name = player?.name || '';
+  document.getElementById('players-label').classList.toggle('hidden', !!player);
+  document.getElementById('add-user-section').classList.toggle('hidden', !!player);
+  document.getElementById('home-greeting').classList.toggle('hidden', !name);
+  document.getElementById('btn-logout').classList.toggle('hidden', !name);
+  document.getElementById('greeting-name').textContent = name;
+  document.getElementById('logout-name').textContent = name;
+}
+
+document.getElementById('btn-logout').addEventListener('click', async () => {
+  const name = document.getElementById('logout-name').textContent;
+  const ok = await showConfirm({
+    title: `Log out ${name}?`,
+    message: 'This device will forget you and show the player list. Your scores, streak and any unfinished games stay saved.',
+    confirmText: 'Log out', cancelText: 'Stay'
+  });
+  if (ok !== true || _currentScreen !== 'screen-home') return;
   safeLocal.removeItem(DEVICE_USER_KEY);
-  // Hide the greeting now: renderHome stops early if the player list fails to load.
-  document.getElementById('home-greeting').classList.add('hidden');
-  document.getElementById('players-label').classList.remove('hidden');
+  safeLocal.removeItem(DEVICE_USER_NAME_KEY);
+  currentUser = null;   // a real logout: session-gated extras (homework shuffle) go too
+  setHomeMode(null);    // now, in case the reload below can't reach the server
+  renderHomeworkCard();
   renderHome();
 });
+
+// Monthly standings: the rivalry numbers that used to sit on every player card.
+// Same points as the leaderboard's "This Month" view (effectivePeriodPoints).
+function renderStandings(users, me, curMonth) {
+  const card = document.getElementById('standings-card');
+  const body = document.getElementById('standings-body');
+  body.innerHTML = '';
+  card.classList.toggle('hidden', users.length === 0);
+  // Named from curMonth (08:00 UTC rollover), not the local clock, so the label
+  // always matches the points.
+  document.getElementById('standings-month').textContent =
+    new Date(curMonth + '-15T12:00:00Z').toLocaleDateString('en-US', {month: 'long', timeZone: 'UTC'});
+  const medals = ['🥇', '🥈', '🥉'];
+  users.map(u => ({u, pts: Number(effectivePeriodPoints(u, curMonth)) || 0}))
+    .sort((a, b) => b.pts - a.pts || a.u.name.localeCompare(b.u.name))
+    .forEach(({u, pts}, i) => {
+      const streak = Math.max(0, Number(u.dailyStreak) || 0);
+      const row = document.createElement('div');
+      row.className = 'daily-cmp-row' + (me && u.id === me.id ? ' standings-me' : '');
+      row.innerHTML = `
+        <span class="dcmp-name">${pts > 0 ? (medals[i] || `${i + 1}.`) : '·'} ${disneyAvatar(u.name)} ${esc(u.name)}</span>
+        <span class="standings-stat">${streak > 0 ? `🔥 ${streak} · ` : ''}<strong>${pts.toLocaleString()} pts</strong></span>
+      `;
+      body.appendChild(row);
+    });
+}
+document.getElementById('btn-standings-leaderboard').addEventListener('click', () => renderLeaderboard('month'));
 
 async function selectUser(user) {
   currentUser = user; _offlinePractice=false;
@@ -2050,6 +2090,7 @@ function stopBootQuotes() {
 }
 
 async function init() {
+  setHomeMode(storedDevicePlayer());   // greeting or picker label, before questions load
   startBootQuotes();
   try {
     await loadQuestions();

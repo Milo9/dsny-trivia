@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=1.61">
+  <link rel="stylesheet" href="style.css?v=1.62">
 </head>
 <body>
 <div id="stars" aria-hidden="true"></div>
@@ -73,21 +73,24 @@
       </div>
     </div>
     <p class="magic-welcome">A tale as old as time&#8230; a new adventure every round.</p>
-    <div id="home-greeting" class="home-greeting hidden">
-      <p class="greeting-text">Hi, <span id="greeting-name"></span> 👋</p>
-      <button type="button" class="btn-not-you" id="btn-not-you">Not you? Switch player</button>
-    </div>
-    <div class="section-label" id="players-label">Who's playing?</div>
+    <p id="home-greeting" class="greeting-text hidden">Hi, <span id="greeting-name"></span> 👋</p>
+    <div class="section-label hidden" id="players-label">Who's playing?</div>
     <div id="user-list" class="user-list">
       <div class="boot-loading">
         <div class="boot-star" aria-hidden="true">⭐</div>
         <p id="boot-quote">Wishing on a star…</p>
       </div>
     </div>
+    <button type="button" class="btn-logout hidden" id="btn-logout">Not <span id="logout-name"></span>? Log out</button>
     <div id="daily-card" class="daily-card hidden">
       <div class="daily-card-title">📅 Today's Challenge <span id="daily-card-date" class="daily-card-date"></span></div>
       <div id="daily-card-body"></div>
       <p id="daily-reset-clock" class="hint-text"></p>
+    </div>
+    <div id="standings-card" class="daily-card hidden">
+      <div class="daily-card-title">🏆 This Month <span id="standings-month" class="daily-card-date"></span></div>
+      <div id="standings-body"></div>
+      <button class="btn-review-link" id="btn-standings-leaderboard">Full leaderboard →</button>
     </div>
     <div id="yesterday-card" class="daily-card hidden">
       <div class="daily-card-title">📅 Yesterday's Challenge <span id="yesterday-card-date" class="daily-card-date"></span></div>
@@ -325,6 +328,6 @@
   </div>
 </div>
 
-<script src="bootstrap.js?v=1.61" defer></script>
+<script src="bootstrap.js?v=1.62" defer></script>
 </body>
 </html>

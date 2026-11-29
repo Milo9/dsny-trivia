@@ -1873,12 +1873,15 @@ body { background: radial-gradient(ellipse at 50% 0%, #343451, transparent 55%),
 .sync-status { text-align: center; color: var(--muted); font-size: 14px; margin: 8px 0; }
 .sync-status:empty { display: none; }
 
-/* ===== REMEMBERED PLAYER (home greeting) ===== */
-.home-greeting { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; }
-.greeting-text { margin: 0; font-size: 21px; font-weight: 800; color: var(--gold); }
-.btn-not-you {
-  background: transparent; border: none; padding: 6px 0; cursor: pointer;
-  color: var(--primary); font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 700;
+/* ===== REMEMBERED PLAYER (home greeting, logout, monthly standings) ===== */
+.greeting-text { margin: 0 0 -8px; font-size: 24px; font-weight: 800; color: var(--gold); }
+.user-card.user-card-me { border-color: var(--primary); padding: 20px 18px; }
+.user-card.user-card-me .user-name { font-size: 19px; }
+.btn-logout {
+  align-self: center; margin-top: -10px;
+  background: transparent; border: none; padding: 8px 12px; cursor: pointer;
+  color: var(--muted); font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 700;
 }
-.btn-not-you:hover { text-decoration: underline; }
-.user-card.user-card-me { border-color: var(--primary); }
+.btn-logout:hover { color: var(--primary); text-decoration: underline; }
+.standings-stat { color: var(--text); font-size: 13px; white-space: nowrap; }
+.standings-me .dcmp-name, .standings-me .standings-stat strong { color: var(--gold); font-weight: 800; }

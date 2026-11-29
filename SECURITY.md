@@ -6,8 +6,8 @@ published daily snapshots and game receipts from replacement, and prevent deleti
 players or reset backups. They do not authenticate players or administrators.
 Someone with the public app configuration can still submit valid-looking scores,
 read player data, reset stats, and manage flags. A hidden review URL is not access control.
-The remembered player per device (DEVELOPMENT.md) and its "Play as" / "Switch to"
-confirms only guard against tapping the wrong name; anyone can tap "Not you?".
+The remembered player per device (DEVELOPMENT.md), its "Play as" confirm and the
+logged-in home only guard against tapping the wrong name; anyone can log out.
 
 Rules in this checkout have no effect until deployed. Check the Firebase console's
 Rules tab for the currently deployed policy. No authenticated Firebase session was
