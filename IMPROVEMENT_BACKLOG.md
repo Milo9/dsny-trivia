@@ -200,3 +200,10 @@ dailies take 0.9-1.3 of the new questions a day (at most 2) with no repeats. The
 and cruise shares are small because most famous facts there were already asked. The
 "famous title, few easy" table in the brief is mostly used up; next easy supply should
 come from relabelling headline mediums. Check accuracy around 2026-12-15 (see the brief).
+
+**19. ✅ DONE 2026-11-28 (v1.61) — Players tapping someone else's name.** Owner request
+(from his wife). The first pick on a device asks "Play as X?"; once confirmed the device
+remembers X (`disney_device_user`), home greets "Hi, X 👋" with a "Not you? Switch
+player" link, X's card comes first, and tapping anyone else asks "Switch to Y?".
+Replaces the unconfirmed `disney_last_user` border. Not access control, matching the
+no-accounts choice. See DEVELOPMENT.md → Remembered player per device.

@@ -1,4 +1,4 @@
-const APP_VERSION = '1.60';
+const APP_VERSION = '1.61';
 
 const _localMemory = new Map();
 let _localDurable = true;
@@ -684,11 +684,23 @@ async function renderHome() {
   _lastUsers = users;
   list.innerHTML = '';
 
-  const lastId = safeLocal.getItem('disney_last_user');
+  // The confirmed player for this device leads the list under a greeting; a stale
+  // id (player removed) falls back to the plain list.
+  const remembered = users.find(u => u.id === deviceUserId()) || null;
+  document.getElementById('home-greeting').classList.toggle('hidden', !remembered);
+  document.getElementById('players-label').classList.toggle('hidden', !!remembered);
+  if (remembered) document.getElementById('greeting-name').textContent = remembered.name;
+  const ordered = remembered ? [remembered, ...users.filter(u => u !== remembered)] : users;
   const today  = todayKey();
   const curMonth = monthKey();
 
-  users.forEach(user => {
+  ordered.forEach((user, i) => {
+    if (remembered && i === 1) {
+      const label = document.createElement('div');
+      label.className = 'section-label';
+      label.textContent = 'Other players';
+      list.appendChild(label);
+    }
     const card       = document.createElement('button');
     card.type='button';
     card.className   = 'user-card';
@@ -710,9 +722,9 @@ async function renderHome() {
       </div>
       <span class="user-arrow">›</span>
     `;
-    card.addEventListener('click', () => selectUser(user));
+    card.addEventListener('click', () => pickPlayer(user, remembered));
+    if (user === remembered) card.classList.add('user-card-me');
     list.appendChild(card);
-    if (user.id === lastId) card.style.borderColor = 'var(--primary)';
   });
 
   // Dated, so a card rolling over at the daily reset never looks like a lost score.
@@ -779,9 +791,41 @@ async function renderHome() {
   renderSyncStatus(_syncTimer ? 1 : 0);
 }
 
+// Remembered player (owner request 2026-11-28): the first pick on a device asks
+// "Play as X?"; once confirmed, the device greets that player at the top of home
+// and lists them first, and picking anyone else asks before switching. This
+// prevents mis-taps; it is not access control (anyone can tap "Not you?"), in
+// keeping with the no-accounts choice (SECURITY.md).
+const DEVICE_USER_KEY = 'disney_device_user';
+safeLocal.removeItem('disney_last_user'); // superseded: was set on every tap, unconfirmed
+function deviceUserId() { return safeLocal.getItem(DEVICE_USER_KEY); }
+
+async function pickPlayer(user, remembered) {
+  if (remembered && user.id === remembered.id) { selectUser(user); return; }
+  const ok = await showConfirm(remembered ? {
+    title: `Switch to ${user.name}?`,
+    message: `This device is set to ${remembered.name}. From now on it will greet ${user.name} instead.`,
+    confirmText: `Switch to ${user.name}`, cancelText: 'Cancel'
+  } : {
+    title: `Play as ${user.name}?`,
+    message: `This device will remember you and say hello next time. Not ${user.name}? Tap Cancel and pick your own name.`,
+    confirmText: "Yes, that's me", cancelText: 'Cancel'
+  });
+  if (ok !== true || _currentScreen !== 'screen-home') return;
+  safeLocal.setItem(DEVICE_USER_KEY, user.id);
+  selectUser(user);
+}
+
+document.getElementById('btn-not-you').addEventListener('click', () => {
+  safeLocal.removeItem(DEVICE_USER_KEY);
+  // Hide the greeting now: renderHome stops early if the player list fails to load.
+  document.getElementById('home-greeting').classList.add('hidden');
+  document.getElementById('players-label').classList.remove('hidden');
+  renderHome();
+});
+
 async function selectUser(user) {
   currentUser = user; _offlinePractice=false;
-  safeLocal.setItem('disney_last_user', user.id);
   renderSettings();
   const hadCheckpoint = !!getGameCheckpoint(user.id);
   await offerGameResume('select');
@@ -968,11 +1012,11 @@ function renderHomeworkCard() {
   card.classList.remove('hidden');
   document.getElementById('homework-movie-title').textContent = `${movie.title} (${movie.year})`;
 
-  // Gated on currentUser (this session's actual login), not the localStorage
-  // "last user" — that persists across sessions on a shared device, so anyone
-  // opening the app after Kristen last used it would see the button before
-  // ever selecting a player. Requiring a real selectUser() call this session
-  // means the button only appears once Kristen has actually logged in.
+  // Gated on currentUser (this session's actual login), not the remembered
+  // device player (disney_device_user) — that persists across sessions on a
+  // shared device, so anyone opening the app after Kristen last used it would
+  // see the button before ever selecting a player. Requiring a real selectUser()
+  // call this session means the button only appears once Kristen has tapped in.
   const isKristen = currentUser && currentUser.id === 'kristen';
   document.getElementById('btn-shuffle-homework').classList.toggle('hidden', !isKristen);
 

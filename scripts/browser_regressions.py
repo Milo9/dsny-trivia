@@ -1,6 +1,17 @@
 """Adversarial UI checks on the same isolated LocalStorageAdapter test site."""
 import time
 
+
+def confirm_player(page):
+    """After a player-card tap: the first pick on a device asks "Play as X?" and
+    picking someone other than the remembered player asks "Switch to X?". Accept
+    either, then wait for settings (a resume prompt may follow; it's left alone)."""
+    page.wait_for_selector('#screen-settings:not(.hidden), #confirm-overlay:not(.hidden)')
+    if page.is_visible('#confirm-overlay') and page.inner_text('#confirm-title').startswith(('Play as', 'Switch to')):
+        page.click('#confirm-ok')
+    page.wait_for_selector('#screen-settings:not(.hidden)')
+
+
 def run_regressions(browser, base, check, stop_origin, set_stall=None):
     ctx = browser.new_context(viewport={"width": 375, "height": 667}, service_workers="block")
     ctx.route("**/firestore.googleapis.com/**", lambda r: r.abort())
@@ -17,7 +28,7 @@ def run_regressions(browser, base, check, stop_origin, set_stall=None):
 
     def select(name="Kristen"):
         page.locator('.user-card', has_text=name).click()
-        page.wait_for_selector('#screen-settings:not(.hidden)')
+        confirm_player(page)
 
     def play(n):
         for _ in range(n):
@@ -31,7 +42,11 @@ def run_regressions(browser, base, check, stop_origin, set_stall=None):
     boot()
     page.locator('.user-card').first.focus()
     page.keyboard.press('Enter')
-    check.ok(page.is_visible('#screen-settings'), 'keyboard activates a player')
+    page.wait_for_selector('#confirm-overlay:not(.hidden)')
+    page.keyboard.press('Tab')  # Cancel has focus; Tab moves to "Yes, that's me"
+    page.keyboard.press('Enter')
+    page.wait_for_selector('#screen-settings:not(.hidden)')
+    check.ok(page.is_visible('#screen-settings'), 'keyboard activates a player (including the "Play as" confirm)')
     checkbox = page.locator('#category-grid input').first
     checkbox.focus()
     page.keyboard.press('Space')
@@ -287,7 +302,7 @@ def run_regressions(browser, base, check, stop_origin, set_stall=None):
             check.ok(response.from_service_worker and elapsed < 15,
                      f'stalled-wifi reload boots from the cache ({elapsed:.1f}s, limit 15s)')
             page.click('.user-card >> nth=0')
-            page.wait_for_selector('#screen-settings:not(.hidden)')
+            confirm_player(page)
             page.click('#btn-start-game')
             page.wait_for_selector('.answer-btn', timeout=15000)
             check.ok(True, 'stalled-wifi boot can start a game from cached questions')

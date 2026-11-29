@@ -1872,3 +1872,13 @@ body { background: radial-gradient(ellipse at 50% 0%, #343451, transparent 55%),
 .daily-card-date { color: var(--muted); font-weight: 700; letter-spacing: 0.04em; margin-left: 4px; }
 .sync-status { text-align: center; color: var(--muted); font-size: 14px; margin: 8px 0; }
 .sync-status:empty { display: none; }
+
+/* ===== REMEMBERED PLAYER (home greeting) ===== */
+.home-greeting { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; }
+.greeting-text { margin: 0; font-size: 21px; font-weight: 800; color: var(--gold); }
+.btn-not-you {
+  background: transparent; border: none; padding: 6px 0; cursor: pointer;
+  color: var(--primary); font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 700;
+}
+.btn-not-you:hover { text-decoration: underline; }
+.user-card.user-card-me { border-color: var(--primary); }

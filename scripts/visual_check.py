@@ -10,7 +10,8 @@ uncaught page error or console error. The working tree is never modified.
 Scenarios: full regular game -> results -> all three leaderboard modes; kill
 (reload) mid-game and resume; the phone Back button mid-game opening the exit
 sheet; "Start new" committing a leftover checkpoint; kill and resume a daily,
-finish it, and open the daily review; the update-available toast.
+finish it, and open the daily review; the remembered-player greeting
+("Play as" / "Switch to" confirms, "Not you?"); the update-available toast.
 
 Screenshots land in --out (default: a fresh temp dir, printed at the end).
 LOOK at them (Read tool) — a clean exit code doesn't prove the layout is right.
@@ -31,7 +32,7 @@ import time
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
-from browser_regressions import run_regressions
+from browser_regressions import run_regressions, confirm_player
 from browser_admin_checks import run_admin_checks
 
 sys.stdout.reconfigure(encoding="utf-8")  # labels can include ✓ etc.; Windows' cp1252 console can't encode them
@@ -171,7 +172,7 @@ def main():
 
             def pick_player(name):
                 page.locator(".user-card", has_text=name).first.click()
-                page.wait_for_selector("#screen-settings:not(.hidden)")
+                confirm_player(page)
 
             def answer(n):
                 for _ in range(n):
@@ -206,6 +207,68 @@ def main():
                 b = page.evaluate("() => [...document.querySelectorAll('.user-card')].map(u => Math.round(u.getBoundingClientRect().bottom))")
                 print(f"  INFO  375x{h}: player card bottoms {b[:2]}")
             page.set_viewport_size({"width": 375, "height": 667})
+
+            print("Remembered player")
+            device_user = lambda: page.evaluate("localStorage.getItem('disney_device_user')")
+            back_home = lambda: (page.click("#btn-settings-back"), page.wait_for_selector("#screen-home:not(.hidden) .user-card"))
+            c.ok(not c.visible("#home-greeting") and c.visible("#players-label"), "new device: no greeting, plain 'Who's playing?' list")
+            page.locator(".user-card", has_text="Kristen").first.click()
+            page.wait_for_selector("#confirm-overlay:not(.hidden)")
+            c.ok(page.inner_text("#confirm-title") == "Play as Kristen?", "first pick asks 'Play as Kristen?'")
+            c.shot("play-as-confirm")
+            page.click("#confirm-cancel")
+            page.wait_for_timeout(200)
+            c.ok(c.visible("#screen-home") and device_user() is None, "Cancel stays home and remembers nobody")
+            page.locator(".user-card", has_text="Kristen").first.click()
+            page.wait_for_selector("#confirm-overlay:not(.hidden)")
+            page.click("#confirm-ok")
+            page.wait_for_selector("#screen-settings:not(.hidden)")
+            c.ok(device_user() == "kristen", "confirming remembers Kristen on this device")
+            page.reload()
+            boot()
+            c.ok(c.visible("#home-greeting") and "Kristen" in page.inner_text("#greeting-name")
+                 and not c.visible("#players-label"), "reopening greets Kristen")
+            c.ok("Kristen" in page.locator(".user-card").first.inner_text()
+                 and page.locator(".user-card").first.get_attribute("class").count("user-card-me") == 1,
+                 "Kristen's card is first and highlighted")
+            c.ok("hidden" in (page.get_attribute("#btn-shuffle-homework", "class") or ""),
+                 "being remembered does not unlock Kristen's shuffle before she taps in")
+            page.mouse.move(0, 0)  # no :hover border on a card in the screenshot
+            c.shot("home-greeting")
+            b = page.evaluate("() => [...document.querySelectorAll('.user-card')].map(u => Math.round(u.getBoundingClientRect().bottom))")
+            print(f"  INFO  greeting at 375x667: player card bottoms {b[:2]}")
+            page.locator(".user-card", has_text="Kristen").first.click()
+            page.wait_for_selector("#screen-settings:not(.hidden)")
+            c.ok(not c.visible("#confirm-overlay"), "remembered player goes straight in (no confirm)")
+            back_home()
+            page.locator(".user-card", has_text="Cara").first.click()
+            page.wait_for_selector("#confirm-overlay:not(.hidden)")
+            c.ok(page.inner_text("#confirm-title") == "Switch to Cara?", "tapping another player asks 'Switch to Cara?'")
+            c.shot("switch-confirm")
+            page.click("#confirm-cancel")
+            page.wait_for_timeout(200)
+            c.ok(c.visible("#screen-home") and device_user() == "kristen", "cancelling a switch keeps Kristen")
+            page.click("#btn-not-you")
+            page.wait_for_selector("#screen-home:not(.hidden) .user-card")
+            page.wait_for_timeout(200)
+            c.ok(device_user() is None and not c.visible("#home-greeting") and c.visible("#players-label"),
+                 "'Not you?' forgets the player and shows the plain list")
+            pick_player("Kristen")
+            back_home()
+            page.locator(".user-card", has_text="Cara").first.click()
+            page.wait_for_selector("#confirm-overlay:not(.hidden)")
+            page.click("#confirm-ok")
+            page.wait_for_selector("#screen-settings:not(.hidden)")
+            back_home()
+            page.wait_for_timeout(200)
+            c.ok(device_user() == "cara" and "Cara" in page.inner_text("#greeting-name"),
+                 "accepting a switch remembers and greets Cara")
+            page.evaluate("localStorage.setItem('disney_device_user', 'no-such-player')")
+            page.reload()
+            boot()
+            c.ok(not c.visible("#home-greeting") and c.visible("#players-label"),
+                 "a remembered id that is no longer a player falls back to the plain list")
+
             pick_player("Kristen")
             c.ok(not c.visible("#confirm-overlay"), "no resume prompt with no checkpoint")
             c.shot("settings")

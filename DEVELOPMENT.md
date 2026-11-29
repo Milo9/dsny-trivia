@@ -47,6 +47,25 @@ tests. Both the local adapter and actual Firebase transactions are exercised.
   `monthlyTotals` preserves older buckets, so a delayed save cannot roll newer
   totals backward. Legacy current/previous monthly slots are migrated on write.
 
+## Remembered player per device
+
+- The first player picked on a device gets a "Play as X?" confirm; on Yes the id is
+  stored in localStorage `disney_device_user` (app.js `pickPlayer`). Cancel or
+  dismissing remembers nobody.
+- Home then shows "Hi, X 👋" with a "Not you? Switch player" link (clears the key),
+  lists X's card first and highlighted, and puts everyone else under "Other players".
+  Tapping X goes straight in; tapping anyone else asks "Switch to Y?" and, on Yes,
+  remembers Y instead. An id that is no longer a player falls back to the plain list.
+- The old unconfirmed `disney_last_user` (set on every tap, only used for a border)
+  is removed at load. Clearing site data, or Safari evicting storage of a non-installed
+  tab, just brings the first-pick confirm back.
+- It prevents mis-taps only; it is not access control (SECURITY.md). Session-gated
+  features such as Kristen's homework shuffle still key off `currentUser`, i.e. a tap
+  this session, never off the remembered id.
+- `scripts/visual_check.py` ("Remembered player") covers the flow; the shared
+  `confirm_player` helper in `browser_regressions.py` accepts the identity confirm
+  for every other scripted pick.
+
 ## Daily questions and dates
 
 The shared reset is **08:00 UTC year-round**, displayed in the player's local
