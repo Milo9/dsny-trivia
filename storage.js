@@ -42,6 +42,10 @@ class LocalStorageAdapter {
     if (log) u.gameLog = appendGameLog(u.gameLog, log);
     this._save(d);
   }
+  async clearMissed(userId, ids) {
+    const d = this._load(), u = d.users[userId], next = u && withoutMissed(u, ids);
+    if (next) { u.missedQuestionIds = next; this._save(d); }
+  }
   async getDailyPins(date) {
     const entry = this._load().dailies?.[date];
     return Array.isArray(entry) ? entry : entry?.questionIds || null;
@@ -181,6 +185,14 @@ class FirebaseAdapter {
       if(log) patch.gameLog=appendGameLog(u.gameLog,log);
       tx.update(ref,patch);
     });
+  }
+  // Practice: writes only missedQuestionIds, never scores (see withoutMissed).
+  async clearMissed(userId,ids) {
+    await this._withTimeout(()=>this.db.runTransaction(async tx=>{
+      const ref=this.db.collection('users').doc(userId),snap=await tx.get(ref);
+      const next=snap.exists && withoutMissed(snap.data(),ids);
+      if(next) tx.update(ref,{missedQuestionIds:next});
+    }),WRITE_WAIT);
   }
   async getDailyPins(date) {
     return this._withTimeout(async()=>{const s=await this.db.collection('dailies').doc(date).get();return s.exists?s.data().questionIds:null;});

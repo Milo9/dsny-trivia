@@ -241,26 +241,49 @@ Live data read only (all four players' streaks were current, so #21a hadn't show
   lists players who completed older days as played; stale counts in comments and
   the DEVELOPMENT.md header.
 
-**22. Unfinished dailies never expire and can't be dismissed.** Any started daily can
+**22. ✅ DONE 2026-11-29 (v1.65) — owner: "paused games can be finished, but do not
+count".** After the reset an unfinished daily plays as practice and saves nothing;
+the prompt offers "Finish for practice" / "Discard". Same check at each answer, so a
+game left open (or straddling 08:00 UTC) can't score after the reset. Fully answered
+games with a failed save still count. See DEVELOPMENT.md → Saved games. Original item:
+Unfinished dailies never expire and can't be dismissed. Any started daily can
 be finished days later for full points, the daily bonus and a repaired streak. With
 home's "Yesterday's Challenge → View Questions" (open to everyone), a player who
 started yesterday's can read the answers, then finish it. Options: hide yesterday's
 review for a player with yesterday unfinished on this device; allow late finishing
 only within N days; and/or add "Discard" to the "Finish your challenge?" prompt.
 
-**23. "Practice missed questions" never clears the missed list.** Practice saves
+**23. ✅ DONE 2026-11-29 (v1.65) — owner: a correct answer removes it.** Any practice
+game (missed, weakest, closed daily) clears a correctly answered question from
+`missedQuestionIds` and writes nothing else; existing rules allow it (emulator test).
+Original item: "Practice missed questions" never clears the missed list. Practice saves
 nothing, so answering a missed question right in practice keeps it there. Only a
 correct answer in a scored game removes it. Decide whether practice-correct should
 clear it (a small non-scoring write, online only).
 
-**24. Home subtitle still says "⛴️ Disney Cruise Edition"**, though the app is now
-general Disney trivia (#8). Keep, reword or drop?
+**24. ✅ DONE 2026-11-29 (v1.65) — owner: remove it, "it's just Disney Trivia now".**
+Subtitle and its CSS removed; web manifest renamed "Disney Trivia" with a general
+description. The "Cruise Line" category is unchanged.
 
 **25. Easy share is still 20% (2 per 10)** though easy grew from 396 to 596 in v1.60
-(#18). A 3/4/3 mix would need a fresh daily simulation; check it with the
-2026-12-15 easy-accuracy review.
+(#18). Owner asked whether to go to 3. 500-day simulation from 2026-11-29 (real
+`pickDailyQuestions`, live 181-day pin history, players' 388 recent IDs held fixed):
 
-**26. Admin "Undo reset" restores the latest backup, which isn't always a pre-reset
+| Mix | Repeat window | Days short of the easy target | Fewest fresh easy | Repeats |
+|---|---:|---:|---:|---:|
+| 2/5/3 (now) | 180 | 0 | 77 | 0 |
+| 3/4/3 | 180 | 53 (from 2027-05, some 0/7/3) | 11 | 0 |
+| 3/4/3 | 165 | 10 | 28 | 0 |
+| 3/4/3 | 150 | 0 | 73 | 0 |
+
+A short day comes out *harder*, not repeated. Stress rerun adding 100 regular-game IDs
+per player (4 players, disjoint, at each mix's easy share, from unpinned questions,
+which regular play serves first): 2/5/3 at 150 days still 0 short days, but 3/4/3 at
+150 days falls short on 98 days from 2027-04. The mix also drives regular games.
+**Recommendation: hold at 2/5/3.** Revisit after ~150-200 more easy questions (or
+relabelled headline mediums from the 2026-12-15 review), then rerun this simulation.
+
+**26. ⏸ DEFERRED 2026-11-29 (owner: low risk, later). Admin "Undo reset" restores the latest backup, which isn't always a pre-reset
 one.** Undo and file restores also write backups, so a second "Undo reset" reverts the
 first undo, and "Undo" after a file restore reverts the restore. Labelling backups
 (`kind: 'reset'|'undo'|'restore'`) needs a `firestore.rules` change (backups allow only

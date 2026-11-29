@@ -99,3 +99,15 @@ test('a Firebase load that failed at start-up is retried, never cached as perman
   assert.equal(loads,2);
   assert.ok(context.storage.db);
 });
+test('a correct practice answer clears only that missed question and nothing else',async()=>{
+  const {withoutMissed}=require('../data-logic.js');
+  assert.deepEqual(withoutMissed({missedQuestionIds:[1,2,3]},[2]),[1,3]);
+  assert.equal(withoutMissed({missedQuestionIds:[1]},[9]),null);
+  assert.equal(withoutMissed({},[1]),null);
+  const s=adapter();await submit(s,{correct:false});
+  const before=JSON.stringify({...(await s.getUsers()).find(u=>u.id==='kristen'),missedQuestionIds:[]});
+  await s.clearMissed('kristen',[10]);await s.clearMissed('nobody',[10]);
+  const after=(await s.getUsers()).find(u=>u.id==='kristen');
+  assert.deepEqual(Array.from(after.missedQuestionIds),[]);
+  assert.equal(JSON.stringify(after),before);   // counters, stats and points untouched
+});

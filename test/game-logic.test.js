@@ -62,6 +62,16 @@ test('liveDailyStreak shows a stored streak only while it is unbroken', () => {
   assert.equal(L.liveDailyStreak({ dailyStreak: 4, lastDailyDate: 20261006 }, '2026-10-06'), 0);
 });
 
+test('isLateDaily: an unfinished daily past its day is late; a fully answered one still saves', () => {
+  const d = (dateKey, answered, extra = {}) => ({ isDaily: true, dateKey, questions: Array(10).fill({}), answers: Array(answered).fill({}), ...extra });
+  assert.equal(L.isLateDaily(d('2026-10-04', 3), '2026-10-05'), true);
+  assert.equal(L.isLateDaily(d('2026-10-04', 0), '2026-10-05'), true);    // opened before, first tap after the reset
+  assert.equal(L.isLateDaily(d('2026-10-04', 10), '2026-10-05'), false);  // finished on its day; a failed save still counts
+  assert.equal(L.isLateDaily(d('2026-10-05', 3), '2026-10-05'), false);
+  assert.equal(L.isLateDaily(d('2026-10-04', 3, { isDaily: false }), '2026-10-05'), false);
+  assert.equal(L.isLateDaily(null, '2026-10-05'), false);
+});
+
 test('unfinishedDailies skips today, empty, reset and already-completed days, oldest first', () => {
   const p = (dateKey, n = 3, resetRevision = 0) => ({ dateKey, answers: Array(n).fill({}), resetRevision });
   const entries = { a: p('2026-10-03'), b: p('2026-10-01'), c: p('2026-10-05'), d: p('2026-10-02', 0),

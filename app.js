@@ -1,4 +1,4 @@
-const APP_VERSION = '1.64';
+const APP_VERSION = '1.65';
 
 const _localMemory = new Map();
 let _localDurable = true;
@@ -277,7 +277,30 @@ function buildDailyGameState(questions, today) {
   const gs = reconcileDailyProgress(questions, valid, today);
   gs.gameId='daily_'+today; gs.dateKey=today; gs.userId=currentUser.id; gs.resetRevision=currentUser.resetRevision||0;
   gs.resumed = gs.answers.length > 0;
+  markIfLateDaily(gs);
   return gs;
+}
+
+// A daily whose day has reset plays on as practice (isLateDaily, game-logic.js):
+// isPractice brings every no-save guard with it, so it never reaches updateStats,
+// and its late answers are never checkpointed (a fully answered archive entry
+// would be auto-saved for points).
+function markIfLateDaily(state) {
+  if(state.isPractice || !isLateDaily(state,todayKey())) return false;
+  state.isPractice=true; state.lateDaily=true;
+  return true;
+}
+function renderPracticeIndicator() {
+  const el=document.getElementById('practice-indicator');
+  el.textContent=gameState.lateDaily ? 'This challenge has closed · practice, no points' : 'Practice · no leaderboard points';
+  el.classList.toggle('hidden',!gameState.isPractice);
+}
+// Owner decision (backlog #23): a correct practice answer takes the question off
+// the missed list. Best effort; offline practice has no player to update.
+function clearPracticedMiss(questionId) {
+  if(_offlinePractice || !currentUser || !(currentUser.missedQuestionIds||[]).includes(questionId)) return;
+  currentUser.missedQuestionIds=currentUser.missedQuestionIds.filter(id=>id!==questionId);
+  storage.clearMissed(currentUser.id,[questionId]).catch(()=>{});
 }
 
 // Escapes user-entered text (player names) before innerHTML interpolation.
@@ -879,12 +902,16 @@ async function offerUnfinishedDaily(user) {
   if(!pending || currentUser?.id!==user.id || _currentScreen!=='screen-settings') return;
   const left=pending.questions?.length ? pending.questions.length-pending.answers.length : null;
   if(left===0) return;   // fully answered: syncUnsavedGames saves it without asking
+  // Its day has reset, so it can only be finished as practice (backlog #22).
+  // Discard ends the question for good; dismissing just asks again next time.
   const ok=await showConfirm({
     title:'Finish your challenge?',
-    message:`You started the Daily Challenge from ${friendlyDate(pending.dateKey)}${left ? ` and have ${left} question${left!==1?'s':''} left` : ''}. Finish it now so it counts?`,
-    confirmText:'Finish it', cancelText:'Not now'
+    message:`You started the Daily Challenge from ${friendlyDate(pending.dateKey)}${left ? ` and have ${left} question${left!==1?'s':''} left` : ''}. That day has ended, so it won't count toward scores, but you can still finish it for practice.`,
+    confirmText:'Finish for practice', cancelText:'Discard'
   });
-  if(ok===true && currentUser?.id===user.id && _currentScreen==='screen-settings') startDaily(pending.dateKey,pending);
+  if(currentUser?.id!==user.id || _currentScreen!=='screen-settings') return;
+  if(ok===true) startDaily(pending.dateKey,pending);
+  else if(ok===false) { clearDailyProgress(user.id,pending.dateKey); renderSettings(); }
 }
 function oldestPendingDaily(userId) {
   return unfinishedDailies(pendingDailies(userId),currentUser,todayKey())[0] || null;
@@ -1172,7 +1199,11 @@ function renderSettings() {
   document.querySelector('.practice-actions').classList.toggle('hidden',document.getElementById('btn-practice-missed').disabled && document.getElementById('btn-practice-weakest').disabled);
   const pending=oldestPendingDaily(currentUser.id);   // the one the button opens
   document.getElementById('btn-pending-daily').classList.toggle('hidden',!pending);
-  document.getElementById('btn-pending-daily').textContent=pending ? 'Resume unsaved challenge from '+friendlyDate(pending.dateKey) : '';
+  // Fully answered: a real unsaved game that still counts. Otherwise: practice only.
+  const pendingDone=pending && pending.questions?.length && pending.answers.length>=pending.questions.length;
+  document.getElementById('btn-pending-daily').textContent=!pending ? ''
+    : pendingDone ? 'Save your challenge from '+friendlyDate(pending.dateKey)
+    : 'Finish the challenge from '+friendlyDate(pending.dateKey)+' · practice';
   document.getElementById('btn-daily-challenge').disabled=_offlinePractice;
   updateResetClock();
   document.getElementById('settings-user-name').textContent = currentUser.name;
@@ -1394,7 +1425,7 @@ function renderGameQuestion() {
   muteBtn.classList.toggle('muted', sounds.muted);
 
   document.getElementById('answer-explanation').classList.add('hidden');
-  document.getElementById('practice-indicator').classList.toggle('hidden',!gameState.isPractice);
+  renderPracticeIndicator();
   document.getElementById('feedback-area').classList.add('hidden');
   document.getElementById('flag-form').classList.add('hidden');
   document.getElementById('flag-thanks').classList.add('hidden');
@@ -1410,6 +1441,7 @@ function renderGameQuestion() {
 
 function handleAnswer(selectedIdx) {
   if(_exitInFlight || gameState.answers.length>gameState.currentIndex || gameState.ended) return;
+  if(markIfLateDaily(gameState)) renderPracticeIndicator();   // the reset passed while this game was open
   const q         = gameState.questions[gameState.currentIndex];
   const chosen    = shuffledOpts[selectedIdx];
   const isCorrect = chosen.originalIndex === 0;
@@ -1457,6 +1489,10 @@ function handleAnswer(selectedIdx) {
   }
 
   gameState.answers.push({ question: q, selectedText: chosen.text, correct: isCorrect });
+  if (isCorrect && gameState.isPractice) clearPracticedMiss(q.id);
+  // A late daily, now finished, is done with: drop its archived answers so it
+  // isn't offered again (Exit on a finished practice game skips endGame).
+  if (gameState.lateDaily && gameState.answers.length === gameState.questions.length) clearDailyProgress(gameState.userId || currentUser.id, gameState.dateKey);
   checkpointGame();
   // Save the moment the last answer is in, not on "See Results": closing the app
   // on the final answer must not lose the game.
@@ -1495,6 +1531,7 @@ let _exitInFlight = false;
 
 async function exitGameFlow() {
   if (gameState.ended || _exitInFlight) return;
+  markIfLateDaily(gameState);   // closed while open: leave it like any practice game
   // Every question answered: the save is already under way (handleAnswer), so
   // leaving just shows the results instead of a "come back later" prompt.
   if (!gameState.isPractice && gameState.answers.length >= gameState.questions.length) { endGame(); return; }
@@ -1781,7 +1818,8 @@ function renderResults() {
   if(!gameState.fanfarePlayed) {sounds.fanfare();gameState.fanfarePlayed=true;}
 
   const status=document.getElementById('save-status');
-  status.textContent=gameState.isPractice ? 'Practice complete · leaderboard unchanged' : gameState.saving ? 'Saving…' : gameState.resetInvalid ? (gameState.saveError || 'Scores were reset. Start a new game.') : gameState.saveFailed ? 'Not saved yet · it will save by itself when the connection is back' : gameState.alreadySaved ? 'Already saved · counted once' : 'Saved ✓';
+  status.textContent=gameState.lateDaily ? 'Finished after its day ended · practice, nothing saved'
+    : gameState.isPractice ? 'Practice complete · leaderboard unchanged' : gameState.saving ? 'Saving…' : gameState.resetInvalid ? (gameState.saveError || 'Scores were reset. Start a new game.') : gameState.saveFailed ? 'Not saved yet · it will save by itself when the connection is back' : gameState.alreadySaved ? 'Already saved · counted once' : 'Saved ✓';
   document.getElementById('btn-retry-save').classList.toggle('hidden',!gameState.saveFailed || !!gameState.resetInvalid);
   document.getElementById('btn-retry-save').disabled=!!gameState.saving;
   const total      = gameState.questions.length;

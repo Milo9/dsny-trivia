@@ -172,6 +172,16 @@ function completedDailySet(user) {
   return new Set([...(user?.completedDailyDates || []), user?.lastDailyDate, user?.prevDailyDate].filter(Boolean));
 }
 
+// Owner rule (2026-11-29, backlog #22): once its day has reset, an unfinished
+// daily can still be finished, but as practice, and nothing about it is saved. Checked
+// on resume and again at every answer, so a game left open across the reset can't
+// score either. A game fully answered on its own day is not late: if its save
+// failed it still saves later for full points (backlog #15).
+function isLateDaily(state, today) {
+  return !!state?.isDaily && !!state.dateKey && state.dateKey < today
+    && (state.answers?.length || 0) < (state.questions?.length || 0);
+}
+
 // Earlier days' challenges started on this device that still need finishing,
 // oldest first. `entries` is the local archive ({dateKey: progress}). Skips
 // today's (resumed from the Daily Challenge button), entries from before a score
@@ -504,7 +514,7 @@ if (typeof module !== 'undefined' && module.exports) {
     shuffle, SEEN_MAX, capSeenIds, pickRegularQuestions,
     MIX_SHARES, CATEGORY_CAP_SHARE, MIN_ROUND_CATEGORIES, difficultyTargets, roundMix, pickBalanced,
     dayKey, todayKey, monthKey, prevMonthKey, computeDaysDiff, nextDailyStreak, homeworkWeekKey,
-    liveDailyStreak, completedDailySet, unfinishedDailies,
+    liveDailyStreak, completedDailySet, unfinishedDailies, isLateDaily,
     seededShuffle, dateToSeed, NEW_QUESTION_MIN_ID, NEW_QUESTION_MAX_ID, MAX_NEW_PER_DAILY, withReplacements, pickDailyQuestions, pickMovie,
     DAILY_HISTORY_DAYS, addDays, mergeDailyHistory, missingHistoryDates, unplayedDays, dailyHistoryIds,
     SCORING, scoreBreakdown, buildCatStats, validQuestion,

@@ -158,3 +158,14 @@ test('flag resolutions retain immutable reasons and require an atomic parent dec
   assert.equal((await flag.collection('resolutions').get()).size,2);
   await assertSucceeds(save('accept',{...fixed,outcome:'accepted',reason:'Distinct facts after review.',reference:'https://example.org'}));
 });
+test('practice clears a missed question under the deployed rules without touching scores',async()=>{
+  const answers=[{question,correct:false,selectedText:'B'}];
+  await adapter.updateStats('kristen',1,0,0,null,L.buildCatStats(answers),[1],'2026-10',{mode:'regular',status:'complete',points:0},
+    {gameId:'miss',resetRevision:0,dateKey:'2026-10-29',answers,complete:true});
+  const ref=db.collection('users').doc('kristen'),before=(await ref.get()).data();
+  assert.deepEqual(before.missedQuestionIds,[1]);
+  await adapter.clearMissed('kristen',[1]);
+  const after=(await ref.get()).data();
+  assert.deepEqual(after.missedQuestionIds,[]);
+  assert.deepEqual({...after,missedQuestionIds:[1]},before);
+});

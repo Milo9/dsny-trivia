@@ -20,11 +20,20 @@ tests. Both the local adapter and actual Firebase transactions are exercised.
 - Regular games receive a random persistent `gameId`. Checkpoints preserve the
   ID, start-day date, question snapshots, answers, and player `resetRevision`.
 - Daily games use `daily_YYYY-MM-DD`; the date belongs to the challenge, even if
-  completed after a reset. Pending daily games are archived by date and can be
-  resumed from settings on a later day (`unfinishedDailies`, oldest first). A day
-  the player already completed, e.g. finished on another device, is not offered
-  again: it would replay for no points. An old single-slot checkpoint migrates
-  automatically.
+  completed after a reset. Pending daily games are archived by date. An old
+  single-slot checkpoint migrates automatically.
+- **Closed dailies are practice** (owner rule 2026-11-29, backlog #22). Once its day
+  has reset (08:00 UTC), an unfinished daily can still be finished, but as practice:
+  no points, bonus, streak, stats or "played" record, nothing saved (`isLateDaily`,
+  `markIfLateDaily`). It is checked on resume and at every answer, so a game left
+  open across the reset turns into practice at its next answer (one straddling
+  08:00 UTC also stops counting). A game *fully answered* on its own day is not late:
+  if its save failed it still saves later for full points. Late answers are never
+  archived, and the entry is dropped when the game is finished. Picking a player
+  offers the oldest one (`unfinishedDailies`, skipping days already completed on any
+  device) with "Finish for practice" / "Discard"; settings shows "Finish the
+  challenge from … · practice", or "Save your challenge from …" for an unsaved
+  finished one.
 - The results screen's "Review All Questions" opens the challenge just played
   (`gameState.dateKey`), not today's: after finishing an earlier day late, or past
   the daily reset, today's set would show answers the player hasn't played yet.
@@ -153,7 +162,9 @@ AGENTS.md defines the shortcut; `question_audit.py status` is read-only.
 
 Missed-question and weakest-category practice are available from player settings
 after there is relevant history. Practice does not award competitive points or
-update competitive accuracy. The separate home-screen practice entry also works
+update competitive accuracy. Its one write: a correct practice answer takes that
+question off `missedQuestionIds` (`clearMissed`, `withoutMissed`; owner decision
+2026-11-29, backlog #23), best effort and never in offline practice. The separate home-screen practice entry also works
 offline after an initial online visit and cache installation. `sw.js` caches only
 same-origin app assets and questions; database requests remain network-only.
 Requests are network-first, but a request that gets no answer within 4 s (stalled

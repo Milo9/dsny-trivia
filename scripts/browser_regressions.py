@@ -207,6 +207,49 @@ def run_regressions(browser, base, check, stop_origin, set_stall=None):
     check.ok('2026-11-01' in streak['dates'] and streak['streak'] == 3 and streak['bonus'] == streak['want'],
              'unsaved earlier daily saves first, so the next daily earns the full streak bonus')
 
+    # A paused daily finished after its day reset plays as practice and saves nothing (#22).
+    page.evaluate("todayKey=()=> '2026-11-03'")
+    page.click('#btn-play-again')
+    page.click('#btn-daily-challenge')
+    page.wait_for_selector('.answer-btn')
+    play(3)
+    page.click('#btn-exit-game')
+    page.click('#confirm-ok')
+    page.wait_for_selector('#screen-home:not(.hidden)')
+    page.wait_for_function("storage._load().users.cara.gameLog[0].status==='exited'")
+    page.evaluate("todayKey=()=> '2026-11-04'")
+    cara_json = "(({missedQuestionIds, ...u}) => JSON.stringify(u))(storage._load().users.cara)"
+    cara_saved = page.evaluate(cara_json)
+    page.evaluate("() => { selectUser(currentUser); }")
+    page.wait_for_selector('#confirm-overlay:not(.hidden)')
+    check.ok("won't count" in page.inner_text('#confirm-message'), 'a paused daily from a closed day is offered as practice only')
+    page.click('#confirm-ok')
+    page.wait_for_selector('.answer-btn')
+    check.ok(page.is_visible('#practice-indicator') and page.inner_text('#game-progress') == 'Q 4 of 10',
+             'it resumes where it was paused, labelled practice')
+    play(7)
+    page.wait_for_selector('#screen-results:not(.hidden)')
+    check.ok(page.evaluate(cara_json) == cara_saved and 'nothing saved' in page.inner_text('#save-status'),
+             'finishing a closed daily changes no scores, streak or stats')
+    check.ok('2026-11-03' not in page.evaluate("pendingDailies('cara')"), 'a finished closed daily is not offered again')
+
+    # Left open on the game screen across the reset: the next answer turns it to practice.
+    page.evaluate("todayKey=()=> '2026-11-05'")
+    page.click('#btn-play-again')
+    page.click('#btn-daily-challenge')
+    page.wait_for_selector('.answer-btn')
+    play(3)
+    cara_saved = page.evaluate(cara_json)
+    page.evaluate("todayKey=()=> '2026-11-06'")
+    page.locator('.answer-btn').first.click()
+    check.ok(page.is_visible('#practice-indicator'), 'a daily left open across the reset turns to practice at the next answer')
+    page.click('#btn-next')
+    play(6)
+    page.wait_for_selector('#screen-results:not(.hidden)')
+    check.ok(page.evaluate(cara_json) == cara_saved and 'nothing saved' in page.inner_text('#save-status')
+             and '2026-11-05' not in page.evaluate("pendingDailies('cara')"),
+             'finishing it after the reset saves nothing and leaves nothing to resume')
+
     # Closing the app on the final answer, offline, never tapping "See Results":
     # reopening saves it with no taps, under its own challenge date.
     boot()
@@ -261,10 +304,16 @@ def run_regressions(browser, base, check, stop_origin, set_stall=None):
 
     select()
     # Explicitly seed one missed item, then ensure practice never reaches score writes.
-    page.evaluate("() => {currentUser.missedQuestionIds=[QUESTIONS[0].id];renderSettings();storage.updateStats=()=>{throw Error('Practice attempted a score write');};}")
+    page.evaluate("""() => {const id=QUESTIONS[0].id, d=storage._load();d.users.kristen.missedQuestionIds=[id];storage._save(d);
+      currentUser.missedQuestionIds=[id];renderSettings();storage.updateStats=()=>{throw Error('Practice attempted a score write');};}""")
     before = answered()
     page.click('#btn-practice-missed')
-    play(1)
+    page.wait_for_selector('.answer-btn')
+    correct_idx = page.evaluate('shuffledOpts.findIndex(o => o.originalIndex === 0)')
+    page.click(f".answer-btn[data-idx='{correct_idx}']")
+    page.wait_for_function("(storage._load().users.kristen.missedQuestionIds || []).length === 0")
+    check.ok(True, 'a correct practice answer takes the question off the missed list')
+    page.click('#btn-next')
     page.wait_for_selector('#screen-results:not(.hidden)')
     check.ok(answered() == before and 'Practice complete' in page.inner_text('#save-status'), 'missed-question practice does not change competitive scores')
     page.click('#btn-results-home')

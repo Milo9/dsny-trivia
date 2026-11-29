@@ -114,6 +114,14 @@ function prepareStatsUpdate(user, args, op) {
     answers: op ? serializeAnswers(op.answers) : null };
 }
 
+// A correct practice answer takes a question off the missed list (owner decision
+// 2026-11-29, backlog #23). Touches nothing else: practice never scores. Returns
+// the new list, or null when none of `ids` was on it (no write needed).
+function withoutMissed(user, ids) {
+  const drop = new Set(ids), missed = user?.missedQuestionIds || [];
+  return missed.some(id => drop.has(id)) ? missed.filter(id => !drop.has(id)) : null;
+}
+
 function mutateHomework(current, action, movies, week, at, rng = Math.random) {
   let state = current ? JSON.parse(JSON.stringify(current)) : null;
   if (state && !state.watched) {
@@ -141,5 +149,5 @@ function mutateHomework(current, action, movies, week, at, rng = Math.random) {
 
 if (typeof module !== 'undefined' && module.exports) {
   Object.assign(globalThis, require('./game-logic.js'));
-  module.exports = { prepareStatsUpdate, scoreReset, effectivePeriodPoints, mutateHomework, validPlayerBackup };
+  module.exports = { prepareStatsUpdate, scoreReset, effectivePeriodPoints, mutateHomework, validPlayerBackup, withoutMissed };
 }
