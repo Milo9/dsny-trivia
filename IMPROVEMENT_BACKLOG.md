@@ -136,7 +136,10 @@ Coco, Ratatouille and Monsters, Inc. only a synopsis, and Luca, Up and Toy Story
 see audit/runs/2026-11-29-fun-fact-backfill-3-notes.md. Round 4 (v1.70) sent 61 questions
 from 15 more pixar.com pages and added 7: Finding Dory and Cars 3 were empty, Monsters University
 truncated after its synopsis, Toy Story 4 after Combat Carl; see audit/runs/2026-11-29-fun-fact-backfill-4-notes.md.
-Remaining pool: 1,800 (next: Wikipedia film pages for the films whose pixar.com page failed). *Medium.*
+Remaining pool: 1,800 (next: Wikipedia film pages for the films whose pixar.com page failed).
+Helpers (usage in each docstring): `scripts/fun_fact_pool.py` lists eligible questions by
+evidence page and builds agent prompt blocks; `scripts/fun_fact_tool.py` checks, applies and
+renews ledger reviews for a round's facts TSV. *Medium.*
 
 ## D. Verify before changing
 
