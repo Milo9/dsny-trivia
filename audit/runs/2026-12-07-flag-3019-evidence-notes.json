@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "reviewer": "Claude",
+  "at": "2026-12-07",
+  "sourcesChecked": [
+    "f3019-plot",
+    "f3019-necklace"
+  ],
+  "reviews": [
+    {
+      "questionId": 3019,
+      "hash": "a3f8e733b2858b134c72b3e1aa7a308c77c52f7174d327296d9b77ea3f84d7e1",
+      "checks": [
+        "singleAnswer",
+        "context",
+        "wording",
+        "noGiveaway",
+        "distinctFact",
+        "category",
+        "difficulty",
+        "scope"
+      ],
+      "notes": "Player flag (Kristen, 2026-12-07): 'It was kind of a locket seashell'. Valid: the shell hangs on Ursula's necklace, so 'A locket' was defensible. Replaced with 'A treasure chest'; explanation now mentions the necklace. Little Mermaid digest read: #24 asks what Ariel trades (her voice), #2320 has the sequel locket as answer; no other question asks the container.",
+      "context": "The Little Mermaid (1989) animated film.",
+      "timeSensitive": false,
+      "nextReviewAt": null,
+      "premise": {
+        "reason": "Ursula puts Ariel's voice in a nautilus shell, worn on her necklace; breaking it restores the voice.",
+        "sources": [
+          "f3019-plot",
+          "f3019-necklace"
+        ]
+      },
+      "options": [
+        {
+          "basis": "direct",
+          "reason": "The voice is kept in a nautilus shell.",
+          "sources": [
+            "f3019-plot",
+            "f3019-necklace"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "The voice is in the nautilus shell, not one of the potion bottles in her lair; breaking the shell, not a bottle, frees it.",
+          "sources": [
+            "f3019-plot",
+            "f3019-necklace"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "The voice is in the shell; Ursula watches Ariel through magic, but no crystal ball holds the voice.",
+          "sources": [
+            "f3019-plot",
+            "f3019-necklace"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "The voice is in the shell she wears; no chest is involved.",
+          "sources": [
+            "f3019-plot",
+            "f3019-necklace"
+          ]
+        }
+      ],
+      "challenge": {
+        "reviewer": "Claude",
+        "at": "2026-12-07",
+        "premiseChecked": true,
+        "alternativesExcluded": true,
+        "notes": "Re-tested the literal wording after the flag: the old 'A locket' could describe a shell worn on a necklace, so it was removed. 'A bottle' (potion bottles in the lair) and 'A crystal ball' checked: the cited passages tie the voice only to the shell. 'A treasure chest' is unrelated to Ursula and not jewellery or shell-like. Exactly one option fits."
+      }
+    }
+  ]
+}

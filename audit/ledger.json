@@ -689134,17 +689134,178 @@
       }
     },
     "3019": {
-      "history": [],
-      "hash": "f01004870ddbbcf4a3eb29cdf96fbc5e8da5b8804772697932521dc39e4ebe79",
+      "history": [
+        {
+          "hash": "f01004870ddbbcf4a3eb29cdf96fbc5e8da5b8804772697932521dc39e4ebe79",
+          "mechanicalAt": "2026-12-07",
+          "review": {
+            "schema": 2,
+            "questionId": 3019,
+            "hash": "f01004870ddbbcf4a3eb29cdf96fbc5e8da5b8804772697932521dc39e4ebe79",
+            "questionSnapshot": {
+              "id": 3019,
+              "question": "In The Little Mermaid (1989), what does Ursula keep Ariel's voice in?",
+              "answers": [
+                "A seashell",
+                "A bottle",
+                "A crystal ball",
+                "A locket"
+              ],
+              "difficulty": "easy",
+              "category": "movies",
+              "factId": "the-little-mermaid.voice-shell",
+              "film": "The Little Mermaid",
+              "explanation": "Ursula puts Ariel's voice in a nautilus shell.",
+              "source": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(1989_film)",
+              "verifiedAt": "2026-11-25"
+            },
+            "reviewer": "Claude",
+            "at": "2026-11-25",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Easy headline fact for The Little Mermaid; all active and retired stems and answers were read before drafting and no question asks this fact. Options are parallel and the stem does not state the answer.",
+            "verification": {
+              "context": "The Little Mermaid",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "Ursula puts Ariel's voice in a nautilus shell.",
+                "sources": [
+                  {
+                    "sourceNoteId": "gen5-3019",
+                    "url": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(1989_film)",
+                    "locator": "Plot section, Ursula's deal",
+                    "evidence": "Ursula puts Ariel's voice in a nautilus shell.",
+                    "checkedBy": "Claude",
+                    "checkedAt": "2026-11-25",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Secondary summary of the work or place; page text read in full context around the passage.",
+                    "topics": [
+                      "The Little Mermaid"
+                    ]
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Claude",
+                "at": "2026-11-25",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Reread Plot section, Ursula's deal. Ursula puts Ariel's voice in a nautilus shell. Tried each alternative under the literal wording: A bottle: The voice goes into the shell, not a bottle. A crystal ball: The voice goes into the shell. A locket: The voice goes into the shell; a locket belongs to the sequel's Melody."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "Ursula puts Ariel's voice in a nautilus shell.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "gen5-3019",
+                      "url": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(1989_film)",
+                      "locator": "Plot section, Ursula's deal",
+                      "evidence": "Ursula puts Ariel's voice in a nautilus shell.",
+                      "checkedBy": "Claude",
+                      "checkedAt": "2026-11-25",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Secondary summary of the work or place; page text read in full context around the passage.",
+                      "topics": [
+                        "The Little Mermaid"
+                      ]
+                    }
+                  ],
+                  "answer": "A seashell",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "The voice goes into the shell, not a bottle.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "gen5-3019",
+                      "url": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(1989_film)",
+                      "locator": "Plot section, Ursula's deal",
+                      "evidence": "Ursula puts Ariel's voice in a nautilus shell.",
+                      "checkedBy": "Claude",
+                      "checkedAt": "2026-11-25",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Secondary summary of the work or place; page text read in full context around the passage.",
+                      "topics": [
+                        "The Little Mermaid"
+                      ]
+                    }
+                  ],
+                  "answer": "A bottle",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "The voice goes into the shell.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "gen5-3019",
+                      "url": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(1989_film)",
+                      "locator": "Plot section, Ursula's deal",
+                      "evidence": "Ursula puts Ariel's voice in a nautilus shell.",
+                      "checkedBy": "Claude",
+                      "checkedAt": "2026-11-25",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Secondary summary of the work or place; page text read in full context around the passage.",
+                      "topics": [
+                        "The Little Mermaid"
+                      ]
+                    }
+                  ],
+                  "answer": "A crystal ball",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "The voice goes into the shell; a locket belongs to the sequel's Melody.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "gen5-3019",
+                      "url": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(1989_film)",
+                      "locator": "Plot section, Ursula's deal",
+                      "evidence": "Ursula puts Ariel's voice in a nautilus shell.",
+                      "checkedBy": "Claude",
+                      "checkedAt": "2026-11-25",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Secondary summary of the work or place; page text read in full context around the passage.",
+                      "topics": [
+                        "The Little Mermaid"
+                      ]
+                    }
+                  ],
+                  "answer": "A locket",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "hash": "a3f8e733b2858b134c72b3e1aa7a308c77c52f7174d327296d9b77ea3f84d7e1",
       "mechanicalAt": "2026-12-07",
       "legacyEvidence": {
         "source": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(1989_film)",
-        "verifiedAt": "2026-11-25"
+        "verifiedAt": "2026-12-07"
       },
       "review": {
         "schema": 2,
         "questionId": 3019,
-        "hash": "f01004870ddbbcf4a3eb29cdf96fbc5e8da5b8804772697932521dc39e4ebe79",
+        "hash": "a3f8e733b2858b134c72b3e1aa7a308c77c52f7174d327296d9b77ea3f84d7e1",
         "questionSnapshot": {
           "id": 3019,
           "question": "In The Little Mermaid (1989), what does Ursula keep Ariel's voice in?",
@@ -689152,18 +689313,18 @@
             "A seashell",
             "A bottle",
             "A crystal ball",
-            "A locket"
+            "A treasure chest"
           ],
           "difficulty": "easy",
           "category": "movies",
           "factId": "the-little-mermaid.voice-shell",
           "film": "The Little Mermaid",
-          "explanation": "Ursula puts Ariel's voice in a nautilus shell.",
+          "explanation": "Ursula puts Ariel's voice in a nautilus shell, which she wears on a necklace.",
           "source": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(1989_film)",
-          "verifiedAt": "2026-11-25"
+          "verifiedAt": "2026-12-07"
         },
         "reviewer": "Claude",
-        "at": "2026-11-25",
+        "at": "2026-12-07",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -689174,24 +689335,38 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Easy headline fact for The Little Mermaid; all active and retired stems and answers were read before drafting and no question asks this fact. Options are parallel and the stem does not state the answer.",
+        "notes": "Player flag (Kristen, 2026-12-07): 'It was kind of a locket seashell'. Valid: the shell hangs on Ursula's necklace, so 'A locket' was defensible. Replaced with 'A treasure chest'; explanation now mentions the necklace. Little Mermaid digest read: #24 asks what Ariel trades (her voice), #2320 has the sequel locket as answer; no other question asks the container.",
         "verification": {
-          "context": "The Little Mermaid",
+          "context": "The Little Mermaid (1989) animated film.",
           "timeSensitive": false,
           "nextReviewAt": null,
           "premise": {
-            "reason": "Ursula puts Ariel's voice in a nautilus shell.",
+            "reason": "Ursula puts Ariel's voice in a nautilus shell, worn on her necklace; breaking it restores the voice.",
             "sources": [
               {
-                "sourceNoteId": "gen5-3019",
+                "sourceNoteId": "f3019-plot",
                 "url": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(1989_film)",
-                "locator": "Plot section, Ursula's deal",
-                "evidence": "Ursula puts Ariel's voice in a nautilus shell.",
+                "locator": "Plot section: Ursula's deal and the wedding-barge climax",
+                "evidence": "Ursula takes Ariel's voice, which she puts in a nautilus shell; when Ursula's shell is destroyed, Ariel's voice is restored.",
                 "checkedBy": "Claude",
-                "checkedAt": "2026-11-25",
+                "checkedAt": "2026-12-07",
                 "timeSensitive": false,
                 "nextReviewAt": null,
-                "limitations": "Secondary summary of the work or place; page text read in full context around the passage.",
+                "limitations": "Encyclopedia text read verbatim around the cited passages; no film playback claimed.",
+                "topics": [
+                  "The Little Mermaid"
+                ]
+              },
+              {
+                "sourceNoteId": "f3019-necklace",
+                "url": "https://en.wikipedia.org/wiki/Ursula_(The_Little_Mermaid)",
+                "locator": "Notes, footnote 1 (1989 film voice casting)",
+                "evidence": "When Ursula's necklace is broken by Scuttle, Ariel's voice is returned to her, i.e. the voice shell is worn on a necklace.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-07",
+                "timeSensitive": false,
+                "nextReviewAt": null,
+                "limitations": "Encyclopedia text read verbatim around the cited passages; no film playback claimed. The Toys section also names merchandise \"Nautilus shell necklace\".",
                 "topics": [
                   "The Little Mermaid"
                 ]
@@ -689200,26 +689375,40 @@
           },
           "challenge": {
             "reviewer": "Claude",
-            "at": "2026-11-25",
+            "at": "2026-12-07",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Reread Plot section, Ursula's deal. Ursula puts Ariel's voice in a nautilus shell. Tried each alternative under the literal wording: A bottle: The voice goes into the shell, not a bottle. A crystal ball: The voice goes into the shell. A locket: The voice goes into the shell; a locket belongs to the sequel's Melody."
+            "notes": "Re-tested the literal wording after the flag: the old 'A locket' could describe a shell worn on a necklace, so it was removed. 'A bottle' (potion bottles in the lair) and 'A crystal ball' checked: the cited passages tie the voice only to the shell. 'A treasure chest' is unrelated to Ursula and not jewellery or shell-like. Exactly one option fits."
           },
           "options": [
             {
               "basis": "direct",
-              "reason": "Ursula puts Ariel's voice in a nautilus shell.",
+              "reason": "The voice is kept in a nautilus shell.",
               "sources": [
                 {
-                  "sourceNoteId": "gen5-3019",
+                  "sourceNoteId": "f3019-plot",
                   "url": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(1989_film)",
-                  "locator": "Plot section, Ursula's deal",
-                  "evidence": "Ursula puts Ariel's voice in a nautilus shell.",
+                  "locator": "Plot section: Ursula's deal and the wedding-barge climax",
+                  "evidence": "Ursula takes Ariel's voice, which she puts in a nautilus shell; when Ursula's shell is destroyed, Ariel's voice is restored.",
                   "checkedBy": "Claude",
-                  "checkedAt": "2026-11-25",
+                  "checkedAt": "2026-12-07",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Secondary summary of the work or place; page text read in full context around the passage.",
+                  "limitations": "Encyclopedia text read verbatim around the cited passages; no film playback claimed.",
+                  "topics": [
+                    "The Little Mermaid"
+                  ]
+                },
+                {
+                  "sourceNoteId": "f3019-necklace",
+                  "url": "https://en.wikipedia.org/wiki/Ursula_(The_Little_Mermaid)",
+                  "locator": "Notes, footnote 1 (1989 film voice casting)",
+                  "evidence": "When Ursula's necklace is broken by Scuttle, Ariel's voice is returned to her, i.e. the voice shell is worn on a necklace.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-07",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Encyclopedia text read verbatim around the cited passages; no film playback claimed. The Toys section also names merchandise \"Nautilus shell necklace\".",
                   "topics": [
                     "The Little Mermaid"
                   ]
@@ -689230,18 +689419,32 @@
             },
             {
               "basis": "exclusive-inference",
-              "reason": "The voice goes into the shell, not a bottle.",
+              "reason": "The voice is in the nautilus shell, not one of the potion bottles in her lair; breaking the shell, not a bottle, frees it.",
               "sources": [
                 {
-                  "sourceNoteId": "gen5-3019",
+                  "sourceNoteId": "f3019-plot",
                   "url": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(1989_film)",
-                  "locator": "Plot section, Ursula's deal",
-                  "evidence": "Ursula puts Ariel's voice in a nautilus shell.",
+                  "locator": "Plot section: Ursula's deal and the wedding-barge climax",
+                  "evidence": "Ursula takes Ariel's voice, which she puts in a nautilus shell; when Ursula's shell is destroyed, Ariel's voice is restored.",
                   "checkedBy": "Claude",
-                  "checkedAt": "2026-11-25",
+                  "checkedAt": "2026-12-07",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Secondary summary of the work or place; page text read in full context around the passage.",
+                  "limitations": "Encyclopedia text read verbatim around the cited passages; no film playback claimed.",
+                  "topics": [
+                    "The Little Mermaid"
+                  ]
+                },
+                {
+                  "sourceNoteId": "f3019-necklace",
+                  "url": "https://en.wikipedia.org/wiki/Ursula_(The_Little_Mermaid)",
+                  "locator": "Notes, footnote 1 (1989 film voice casting)",
+                  "evidence": "When Ursula's necklace is broken by Scuttle, Ariel's voice is returned to her, i.e. the voice shell is worn on a necklace.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-07",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Encyclopedia text read verbatim around the cited passages; no film playback claimed. The Toys section also names merchandise \"Nautilus shell necklace\".",
                   "topics": [
                     "The Little Mermaid"
                   ]
@@ -689252,18 +689455,32 @@
             },
             {
               "basis": "exclusive-inference",
-              "reason": "The voice goes into the shell.",
+              "reason": "The voice is in the shell; Ursula watches Ariel through magic, but no crystal ball holds the voice.",
               "sources": [
                 {
-                  "sourceNoteId": "gen5-3019",
+                  "sourceNoteId": "f3019-plot",
                   "url": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(1989_film)",
-                  "locator": "Plot section, Ursula's deal",
-                  "evidence": "Ursula puts Ariel's voice in a nautilus shell.",
+                  "locator": "Plot section: Ursula's deal and the wedding-barge climax",
+                  "evidence": "Ursula takes Ariel's voice, which she puts in a nautilus shell; when Ursula's shell is destroyed, Ariel's voice is restored.",
                   "checkedBy": "Claude",
-                  "checkedAt": "2026-11-25",
+                  "checkedAt": "2026-12-07",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Secondary summary of the work or place; page text read in full context around the passage.",
+                  "limitations": "Encyclopedia text read verbatim around the cited passages; no film playback claimed.",
+                  "topics": [
+                    "The Little Mermaid"
+                  ]
+                },
+                {
+                  "sourceNoteId": "f3019-necklace",
+                  "url": "https://en.wikipedia.org/wiki/Ursula_(The_Little_Mermaid)",
+                  "locator": "Notes, footnote 1 (1989 film voice casting)",
+                  "evidence": "When Ursula's necklace is broken by Scuttle, Ariel's voice is returned to her, i.e. the voice shell is worn on a necklace.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-07",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Encyclopedia text read verbatim around the cited passages; no film playback claimed. The Toys section also names merchandise \"Nautilus shell necklace\".",
                   "topics": [
                     "The Little Mermaid"
                   ]
@@ -689274,24 +689491,38 @@
             },
             {
               "basis": "exclusive-inference",
-              "reason": "The voice goes into the shell; a locket belongs to the sequel's Melody.",
+              "reason": "The voice is in the shell she wears; no chest is involved.",
               "sources": [
                 {
-                  "sourceNoteId": "gen5-3019",
+                  "sourceNoteId": "f3019-plot",
                   "url": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(1989_film)",
-                  "locator": "Plot section, Ursula's deal",
-                  "evidence": "Ursula puts Ariel's voice in a nautilus shell.",
+                  "locator": "Plot section: Ursula's deal and the wedding-barge climax",
+                  "evidence": "Ursula takes Ariel's voice, which she puts in a nautilus shell; when Ursula's shell is destroyed, Ariel's voice is restored.",
                   "checkedBy": "Claude",
-                  "checkedAt": "2026-11-25",
+                  "checkedAt": "2026-12-07",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Secondary summary of the work or place; page text read in full context around the passage.",
+                  "limitations": "Encyclopedia text read verbatim around the cited passages; no film playback claimed.",
+                  "topics": [
+                    "The Little Mermaid"
+                  ]
+                },
+                {
+                  "sourceNoteId": "f3019-necklace",
+                  "url": "https://en.wikipedia.org/wiki/Ursula_(The_Little_Mermaid)",
+                  "locator": "Notes, footnote 1 (1989 film voice casting)",
+                  "evidence": "When Ursula's necklace is broken by Scuttle, Ariel's voice is returned to her, i.e. the voice shell is worn on a necklace.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-07",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Encyclopedia text read verbatim around the cited passages; no film playback claimed. The Toys section also names merchandise \"Nautilus shell necklace\".",
                   "topics": [
                     "The Little Mermaid"
                   ]
                 }
               ],
-              "answer": "A locket",
+              "answer": "A treasure chest",
               "verdict": "incorrect"
             }
           ]
@@ -773774,6 +774005,17 @@
       "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
       "reviewer": "Claude",
       "reference": "audit/runs/2026-12-06-fun-fact-backfill-5-notes.md",
+      "at": "2026-12-07",
+      "history": []
+    },
+    "3019": {
+      "hash": "a3f8e733b2858b134c72b3e1aa7a308c77c52f7174d327296d9b77ea3f84d7e1",
+      "types": [
+        "distractors"
+      ],
+      "reason": "Player flag: 'A locket' was defensible because Ursula wears the voice shell on a necklace; replaced with 'A treasure chest' and explanation clarified.",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-12-07-flag-3019-notes.md",
       "at": "2026-12-07",
       "history": []
     }
