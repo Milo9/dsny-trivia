@@ -96,6 +96,10 @@ deleting a line. Full procedure: QUESTION_AUDIT.md.
   and the `sw.js` cache name. **Content-only releases** (questions/) don't trigger the
   bump: set `APP_VERSION` +1 in app.js yourself so installed apps refresh their offline
   bank; the script then syncs everything else.
+- The heavy deploy steps (browser checks, emulator) take buildq's test lock, so only
+  one project's test suite runs on this PC at a time. Exit 75 with "QUEUE BUSY" means
+  nothing ran and nothing was pushed: wait a few minutes and rerun; don't bypass it by
+  hand. Details: DEVELOPMENT.md → Verification.
 - `question_audit.py check` fails once a scheduled recheck is overdue, which blocks
   deploy and CI. `status` shows the upcoming recheck calendar; tiers are in
   QUESTION_AUDIT.md rule 7.

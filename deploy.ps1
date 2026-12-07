@@ -108,12 +108,31 @@ if (-not $SkipChecks) {
     }
     python -m unittest discover -s test -p 'test_*.py'
     if ($LASTEXITCODE -ne 0) { Fail "Content-tool tests failed." }
-    python scripts/visual_check.py
-    if ($LASTEXITCODE -ne 0) { Fail "Isolated browser checks failed." }
-    python scripts/visual_check.py --browser webkit
-    if ($LASTEXITCODE -ne 0) { Fail "WebKit browser checks failed." }
-    npm.cmd run test:emulator
-    if ($LASTEXITCODE -ne 0) { Fail "Firestore emulator checks failed. Run npm ci and install Java 21 first." }
+
+    # buildq test lock (C:\buildq\WIRING.md): the browser and emulator checks are
+    # heavy (Chromium/WebKit, Java), so each takes the shared test lock and other
+    # projects' timing-sensitive tests on this PC never run alongside them. If
+    # buildq is missing, broken or switched off, they run unlocked as before.
+    try { . 'C:\buildq\tools\lock.ps1' }
+    catch { Write-Warning "buildq: $($_.Exception.Message) (running without the test lock)" }
+    function Invoke-Heavy([string]$what, [scriptblock]$cmd) {
+        $bq = $null
+        if (Get-Command Enter-BuildqLock -ErrorAction SilentlyContinue) {
+            try { $bq = Enter-BuildqLock -Project 'disneytrivia' -What $what -MaxWaitSec 90 }
+            catch { Write-Warning "buildq: $($_.Exception.Message) (running without the test lock)" }
+        }
+        if ($bq -and $bq.TimedOut) {
+            Write-Host "buildq: QUEUE BUSY - '$what' did NOT run; nothing was committed or pushed. Wait a few minutes and run deploy.ps1 again." -ForegroundColor Yellow
+            exit 75
+        }
+        $code = 1
+        try { & $cmd | Out-Host; $code = $LASTEXITCODE }
+        finally { if ($bq) { [void](Exit-BuildqLock $bq) } }
+        return $code
+    }
+    if ((Invoke-Heavy 'visual' { python scripts/visual_check.py }) -ne 0) { Fail "Isolated browser checks failed." }
+    if ((Invoke-Heavy 'visual-webkit' { python scripts/visual_check.py --browser webkit }) -ne 0) { Fail "WebKit browser checks failed." }
+    if ((Invoke-Heavy 'emulator' { npm.cmd run test:emulator }) -ne 0) { Fail "Firestore emulator checks failed. Run npm ci and install Java 21 first." }
 }
 
 if ($DryRun) {
