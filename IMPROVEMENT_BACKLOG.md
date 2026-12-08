@@ -309,7 +309,7 @@ one.** Undo and file restores also write backups, so a second "Undo reset" rever
 first undo, and "Undo" after a file restore reverts the restore. Labelling backups
 (`kind: 'reset'|'undo'|'restore'`) needs a `firestore.rules` change (backups allow only
 `at`/`user`), which the owner deploys. Low priority: admin-only, and every step is
-itself backed up.
+itself backed up. Re-confirmed 2026-12-07 (owner agreed: leave it).
 
 **27. Open low-severity findings from the 2026-12-07 bug sweep** (v1.73 fixed the rest:
 seed retry after an offline start, `safeLocal` preferring unsaved in-memory writes,
@@ -341,6 +341,6 @@ local seen list to the server). Still open (only c can drop answers, and it need
   ("Save & start new" fails, dismiss aborts) until the connection returns. Protects the
   single checkpoint slot; probably intended, but the results screen says it "will save
   by itself".
-- j. Anyone can create a receipt (`users/{id}/games/{key}`; keys are predictable), which
+- j. ⏸ Owner 2026-12-07: leave it (a rules change can't close it without accounts). Anyone can create a receipt (`users/{id}/games/{key}`; keys are predictable), which
   makes that day's daily count as "already saved" without crediting it. Inherent in the
   password-free design (SECURITY.md); the rendering side is now safe.
