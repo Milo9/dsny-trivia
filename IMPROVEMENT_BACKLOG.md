@@ -331,6 +331,16 @@ local seen list to the server). Still open (only c can drop answers, and it need
 - f. Offline, `getUsers()` can resolve from the SDK's empty cache instead of failing, so a
   daily picked then excludes only the current player's recent IDs (the documented
   fallback, reached silently). Past pins themselves are now read server-only.
-- g. Anyone can create a receipt (`users/{id}/games/{key}`; keys are predictable), which
+- g. A daily paused and never finished stays in `disney_daily_archive_<id>` forever (sync
+  only saves completed ones): a few KB per abandoned day, and its presence makes
+  `startDaily` await `syncUnsavedGames()` (instant when nothing is complete to save).
+- h. Settings' "Resume Daily Challenge (N/10)" counts raw saved answers without the
+  reset-revision/question checks `buildDailyGameState` applies, so after an admin reset
+  it can say 3/10 and then start at question 1.
+- i. Offline with a finished but unsaved regular game, a new regular game can't start
+  ("Save & start new" fails, dismiss aborts) until the connection returns. Protects the
+  single checkpoint slot; probably intended, but the results screen says it "will save
+  by itself".
+- j. Anyone can create a receipt (`users/{id}/games/{key}`; keys are predictable), which
   makes that day's daily count as "already saved" without crediting it. Inherent in the
   password-free design (SECURITY.md); the rendering side is now safe.
