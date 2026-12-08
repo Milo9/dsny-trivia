@@ -410,6 +410,17 @@ function reconcileDailyProgress(questions, progress, today) {
   };
 }
 
+// Answers a saved daily would actually resume with: the same reset-revision and
+// question-order checks buildDailyGameState (app.js) applies, run against the
+// entry's own question snapshot. Entries without one (old app versions) fall back
+// to the raw count.
+function dailyResumeCount(progress, today, resetRevision = 0) {
+  if (!progress || progress.dateKey !== today || !Array.isArray(progress.answers)) return 0;
+  if ((progress.resetRevision || 0) !== (resetRevision || 0)) return 0;
+  if (!Array.isArray(progress.questions)) return progress.answers.length;
+  return reconcileDailyProgress(progress.questions, progress, today).answers.length;
+}
+
 // Rebuilds a regular gameState from a checkpoint ({questionIds, answers}).
 // Questions deleted from the shards since the checkpoint are dropped — an
 // answered one along with its answer, an unanswered one just shrinks the game.
@@ -514,7 +525,7 @@ if (typeof module !== 'undefined' && module.exports) {
     shuffle, SEEN_MAX, capSeenIds, pickRegularQuestions,
     MIX_SHARES, CATEGORY_CAP_SHARE, MIN_ROUND_CATEGORIES, difficultyTargets, roundMix, pickBalanced,
     dayKey, todayKey, monthKey, prevMonthKey, computeDaysDiff, nextDailyStreak, homeworkWeekKey,
-    liveDailyStreak, completedDailySet, unfinishedDailies, isLateDaily,
+    liveDailyStreak, completedDailySet, unfinishedDailies, isLateDaily, dailyResumeCount,
     seededShuffle, dateToSeed, NEW_QUESTION_MIN_ID, NEW_QUESTION_MAX_ID, MAX_NEW_PER_DAILY, withReplacements, pickDailyQuestions, pickMovie,
     DAILY_HISTORY_DAYS, addDays, mergeDailyHistory, missingHistoryDates, unplayedDays, dailyHistoryIds,
     SCORING, scoreBreakdown, buildCatStats, validQuestion,

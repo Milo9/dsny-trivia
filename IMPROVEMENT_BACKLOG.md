@@ -334,7 +334,7 @@ local seen list to the server). Still open (only c can drop answers, and it need
 - g. A daily paused and never finished stays in `disney_daily_archive_<id>` forever (sync
   only saves completed ones): a few KB per abandoned day, and its presence makes
   `startDaily` await `syncUnsavedGames()` (instant when nothing is complete to save).
-- h. Settings' "Resume Daily Challenge (N/10)" counts raw saved answers without the
+- h. ✅ DONE 2026-12-08 (`dailyResumeCount`). Settings' "Resume Daily Challenge (N/10)" counts raw saved answers without the
   reset-revision/question checks `buildDailyGameState` applies, so after an admin reset
   it can say 3/10 and then start at question 1.
 - i. Offline with a finished but unsaved regular game, a new regular game can't start

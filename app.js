@@ -1,4 +1,4 @@
-const APP_VERSION = '1.74';
+const APP_VERSION = '1.75';
 
 const _localMemory = new Map();
 let _localDurable = true;
@@ -1219,8 +1219,7 @@ function renderSettings() {
   const btn      = document.getElementById('btn-daily-challenge');
 
   const progress = getDailyProgress(currentUser.id);
-  const resumeCount = (!played && progress && progress.dateKey === today && Array.isArray(progress.answers))
-    ? progress.answers.length : 0;
+  const resumeCount = played ? 0 : dailyResumeCount(progress, today, currentUser.resetRevision);
 
   if (played) {
     statusEl.textContent = `✓ Played today · 🔥 ${streak} day streak`;

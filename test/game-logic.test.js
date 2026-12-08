@@ -316,6 +316,16 @@ test('buildCatStats counts per category', () => {
 
 // --- Checkpoint / resume -------------------------------------------------------
 
+test('dailyResumeCount matches what a resume would actually restore', () => {
+  const qs = [{ id: 1 }, { id: 2 }, { id: 3 }];
+  const answers = [{ questionId: 1, correct: true }, { questionId: 2, correct: false }, { questionId: 9, correct: true }];
+  const entry = { dateKey: '2026-12-08', answers, questions: qs, resetRevision: 1 };
+  assert.equal(L.dailyResumeCount(entry, '2026-12-08', 1), 2);      // stops where the order breaks
+  assert.equal(L.dailyResumeCount(entry, '2026-12-08', 2), 0);      // an admin reset since: starts at Q1
+  assert.equal(L.dailyResumeCount(entry, '2026-12-09', 1), 0);      // another day
+  assert.equal(L.dailyResumeCount({ dateKey: '2026-12-08', answers }, '2026-12-08'), 3);   // legacy: raw count
+  assert.equal(L.dailyResumeCount(null, '2026-12-08'), 0);
+});
 test('reconcileDailyProgress resumes a matching prefix and restores score/streak', () => {
   const qs = [q(10), q(11), q(12), q(13)];
   const progress = { dateKey: '2026-10-05', answers: [
