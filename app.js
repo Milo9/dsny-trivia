@@ -1,4 +1,4 @@
-const APP_VERSION = '1.73';
+const APP_VERSION = '1.74';
 
 const _localMemory = new Map();
 let _localDurable = true;
@@ -1250,6 +1250,8 @@ document.getElementById('btn-settings-back').addEventListener('click', renderHom
 
 async function startDaily(date=todayKey(),pending=null) {
   if(_startInFlight || _offlinePractice) return;
+  _startInFlight=true;
+  try { if(!await waitForOwnSave()) return; } finally { _startInFlight=false; }
   if(!pending && currentUser.lastDailyDate===date) { renderDailyReview('settings',date); return; }
   _startInFlight=true;
   const owner=currentUser, epoch=_navigationEpoch;
@@ -1335,13 +1337,25 @@ function updateAvailableHint() {
 
 // Starts a fresh regular game from the current settings. Settles any leftover
 // checkpoint first (resume it, or commit it and start new).
+// The game just finished may still be saving (slow wifi). Starting another one
+// waits for that save, so the finished game is neither offered again as
+// "unsaved" nor replayed as a second copy; if the save fails, the usual unsaved-game
+// prompt follows. Callers hold _startInFlight. False if the player navigated away.
+async function waitForOwnSave() {
+  if(!gameState?.saving || gameState.userId!==currentUser?.id) return true;
+  const epoch=_navigationEpoch, owner=currentUser.id;
+  await saveGame(gameState);
+  return epoch===_navigationEpoch && currentUser?.id===owner;
+}
+
 async function startRegularGame(practicePool=null) {
   if(_startInFlight) return;
   const pool=practicePool || filteredPool();
   if(!pool.length) return;
   _startInFlight=true;
-  const owner=currentUser, epoch=_navigationEpoch;
   try {
+    if(!_offlinePractice && !await waitForOwnSave()) return;
+    const owner=currentUser, epoch=_navigationEpoch;   // after the wait: the save refreshes currentUser
     if(!_offlinePractice && await offerGameResume('start')!=='proceed') return;
     if(epoch!==_navigationEpoch || currentUser?.id!==owner.id) return;
     const count=Math.min(gameSettings.questionCount,pool.length);
@@ -1721,7 +1735,7 @@ function saveGame(state) {
       } else scheduleSync();
     } finally {
       state.saving=false;
-      if(gameState===state && _currentScreen==='screen-results') renderResults();
+      if(gameState===state && _currentScreen==='screen-results') renderResults({refresh:true});
     }
     return state;
   })();
@@ -1817,8 +1831,11 @@ async function refreshVisibleData() {
   }
 }
 
-function renderResults() {
-  showScreen('screen-results');
+// refresh: a save finished while the results are showing. Update in place, keeping
+// the scroll position, focus and an open missed-question list.
+function renderResults({refresh=false}={}) {
+  const keepMissedOpen = refresh && !document.getElementById('missed-list').classList.contains('hidden');
+  if (!refresh) showScreen('screen-results');
   if(!gameState.fanfarePlayed) {sounds.fanfare();gameState.fanfarePlayed=true;}
 
   const status=document.getElementById('save-status');
@@ -1898,8 +1915,9 @@ function renderResults() {
     missedSec.classList.add('hidden');
   } else {
     missedSec.classList.remove('hidden');
-    reviewBtn.textContent = `Review ${missed.length} Missed Question${missed.length !== 1 ? 's' : ''}`;
-    missedList.classList.add('hidden');
+    reviewBtn.textContent = keepMissedOpen ? 'Hide Missed Questions'
+      : `Review ${missed.length} Missed Question${missed.length !== 1 ? 's' : ''}`;
+    missedList.classList.toggle('hidden', !keepMissedOpen);
     missedList.innerHTML = '';
     missed.forEach(a => {
       const item = document.createElement('div');

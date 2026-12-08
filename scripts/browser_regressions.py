@@ -302,6 +302,35 @@ def run_regressions(browser, base, check, stop_origin, set_stall=None):
     page.wait_for_function('homeworkState.watched.length===0')
     check.ok(not page.is_disabled('#btn-mark-watched'), 'foreground refresh picks up same-week homework changes from another device')
 
+    # Slow save: hold updateStats until released.
+    if page.is_visible('#btn-results-home'):
+        page.click('#btn-results-home')
+    select()
+    page.evaluate("""() => {const real=storage.updateStats.bind(storage);
+      storage.updateStats=(...a)=>new Promise(r=>{window._releaseSave=()=>{storage.updateStats=real;r(real(...a));};});}""")
+    before = answered()
+    page.click('#btn-start-game')
+    play(10)
+    page.wait_for_function("document.getElementById('save-status').textContent==='Saving…'")
+    page.click('#btn-review-missed')
+    page.evaluate("_releaseSave()")
+    page.wait_for_function("document.getElementById('save-status').textContent==='Saved ✓'")
+    check.ok(page.is_visible('#missed-list') and page.inner_text('#btn-review-missed') == 'Hide Missed Questions',
+             'a save finishing keeps the open missed-question list open')
+    page.evaluate("""() => {const real=storage.updateStats.bind(storage);
+      storage.updateStats=(...a)=>new Promise(r=>{window._releaseSave=()=>{storage.updateStats=real;r(real(...a));};});}""")
+    page.click('#btn-rematch')
+    play(10)
+    page.wait_for_function("document.getElementById('save-status').textContent==='Saving…'")
+    page.click('#btn-rematch')
+    page.wait_for_timeout(300)
+    check.ok(not page.is_visible('#confirm-overlay'), 'Rematch during a save does not offer that game as unsaved')
+    page.evaluate("_releaseSave()")
+    page.wait_for_selector('#screen-game:not(.hidden) .answer-btn')
+    check.ok(answered() == before + 20 and not page.is_visible('#confirm-overlay'),
+             'Rematch waits for the save, then starts a fresh game; both games counted once')
+    page.evaluate("renderHome()")
+
     select()
     # Explicitly seed one missed item, then ensure practice never reaches score writes.
     page.evaluate("""() => {const id=QUESTIONS[0].id, d=storage._load();d.users.kristen.missedQuestionIds=[id];storage._save(d);
