@@ -253,14 +253,16 @@ strings in the page, bootstrap, admin page, and offline cache.
 
 **buildq test lock (dev PC).** In `deploy.ps1`, the three heavy steps (Chromium
 `visual_check.py`, WebKit `visual_check.py`, emulator tests) each take the PC's shared
-buildq test lock (`C:\buildq\WIRING.md`, project `disneytrivia`, at most 90 s wait
-per step), so other projects' timing-sensitive tests never run alongside them. Only
+buildq test lock (`C:\buildq\WIRING.md`, project `disneytrivia`, waiting at most
+`-LockWaitSec` per step, default 360 s, long enough for Tab5's longest suite), so other projects' timing-sensitive tests never run alongside them. Only
 one project's test suite runs on this PC at a time. Exit 75 with "QUEUE BUSY" means another project's tests
 were running, that step did not run, and nothing was committed or pushed: wait a few
 minutes and run `deploy.ps1` again (or run it in the background). Don't run the heavy
 checks by hand to get around it; running `visual_check.py` or the emulator directly
 does not take the lock. If buildq is missing or switched off, the steps run unlocked
-with a warning. CI on GitHub is unaffected.
+with a warning. CI on GitHub is unaffected. Three waits plus the checks can pass
+an agent's 10-minute foreground command limit, so agents run `deploy.ps1` in the
+background, or pass a smaller `-LockWaitSec` when running it in the foreground.
 
 The offline reload check uses full browser offline emulation in Chromium. WebKit
 1.60 uses an unavailable-origin control (the isolated HTTP server is stopped),

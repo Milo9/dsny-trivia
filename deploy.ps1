@@ -9,7 +9,11 @@ param(
     [switch]$IncludeUntracked,
     [switch]$SkipChecks,
     # Runs the version bump/sync and the gates, then stops before git add.
-    [switch]$DryRun
+    [switch]$DryRun,
+    # Longest wait for buildq's test lock, per heavy step (WIRING.md). 360 s covers
+    # Tab5's longest suite; three waits can exceed an agent's 10-minute foreground
+    # limit, so run deploy in the background or pass a smaller value.
+    [int]$LockWaitSec = 360
 )
 
 # Keep this file pure ASCII: Windows PowerShell 5.1 reads a BOM-less script as
@@ -118,7 +122,7 @@ if (-not $SkipChecks) {
     function Invoke-Heavy([string]$what, [scriptblock]$cmd) {
         $bq = $null
         if (Get-Command Enter-BuildqLock -ErrorAction SilentlyContinue) {
-            try { $bq = Enter-BuildqLock -Project 'disneytrivia' -What $what -MaxWaitSec 90 }
+            try { $bq = Enter-BuildqLock -Project 'disneytrivia' -What $what -MaxWaitSec $LockWaitSec }
             catch { Write-Warning "buildq: $($_.Exception.Message) (running without the test lock)" }
         }
         if ($bq -and $bq.TimedOut) {
