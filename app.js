@@ -1,10 +1,12 @@
-const APP_VERSION = '1.72';
+const APP_VERSION = '1.73';
 
 const _localMemory = new Map();
 let _localDurable = true;
 const safeLocal = {
-  getItem(key) { try { return localStorage.getItem(key) ?? _localMemory.get(key) ?? null; } catch { _localDurable=false; return _localMemory.get(key) ?? null; } },
-  setItem(key,value) { _localMemory.set(key,value); try { localStorage.setItem(key,value); return true; } catch { _localDurable=false; return false; } },
+  // _localMemory holds only writes that failed to persist (quota, blocked storage);
+  // it wins over localStorage, whose copy of that key is older.
+  getItem(key) { if(_localMemory.has(key)) return _localMemory.get(key); try { return localStorage.getItem(key); } catch { _localDurable=false; return null; } },
+  setItem(key,value) { try { localStorage.setItem(key,value); _localMemory.delete(key); return true; } catch { _localDurable=false; _localMemory.set(key,value); return false; } },
   removeItem(key) { _localMemory.delete(key); try { localStorage.removeItem(key); } catch { _localDurable=false; } },
   keys() {
     const keys=new Set(_localMemory.keys());
@@ -261,7 +263,7 @@ async function offerGameResume(mode) {
   // mode 'start' + explicit cancel: commit the leftover answers, then go on.
   try {
     await commitRegularAnswers(gs, complete, complete ? 'complete' : 'abandoned');
-    clearGameCheckpoint(currentUser.id);
+    clearGameCheckpoint(gs.userId, gs.gameId);   // not currentUser: it may have changed during the save
     return 'proceed';
   } catch (e) {
     await showAlert("Couldn't save", "Your unfinished game couldn't be saved — check your connection. It's still kept on this device.");
@@ -1560,7 +1562,9 @@ async function exitGameFlow() {
         // best-effort: swallow a failure so an offline exit still works.
         const newSeen = computeSeenIds(currentUser.id, gameState.answers.map(a => a.question.id));
         saveSeenIds(currentUser.id, newSeen);
-        storage.saveRecentQuestionIds(currentUser.id, newSeen, gameLogEntry(gameState, 'exited', 0, false)).catch(() => {});
+        // Only this game's IDs: the whole local list would push stale IDs to the
+        // "most recent" end of the shared server list.
+        storage.saveRecentQuestionIds(currentUser.id, gameState.answers.map(a => a.question.id), gameLogEntry(gameState, 'exited', 0, false)).catch(() => {});
       }
       renderHome();
       return;
@@ -1841,7 +1845,11 @@ function renderResults() {
   document.getElementById('results-pct').textContent      = percentage + '%';
 
   // Points breakdown
-  const bd   = gameState.scoreBreakdown;
+  // A receipt's breakdown comes from Firestore, where only `is map` is enforced:
+  // coerce every field to a number before it reaches innerHTML.
+  const rawBd = gameState.scoreBreakdown;
+  const bd   = rawBd && Object.fromEntries(['base','streakBonus','perfectBonus','dailyBonus','total']
+    .map(k => [k, Math.max(0, Number(rawBd[k]) || 0)]));
   const ptEl = document.getElementById('results-points-display');
   if (bd) {
     const lines = [];
@@ -2198,7 +2206,11 @@ document.getElementById('btn-retry-save').addEventListener('click',()=>endGame()
 document.getElementById('homework-load-status').addEventListener('click',()=>loadOptionalHomework());
 document.getElementById('btn-mark-watched').addEventListener('click',async()=>{
   const btn=document.getElementById('btn-mark-watched');btn.disabled=true;
-  try {await changeHomework({type:'watch'});}
+  const shown=homeworkState?.movieId;
+  try {
+    await changeHomework({type:'watch',movieId:shown});
+    if(homeworkState && homeworkState.movieId!==shown) await showAlert('Homework changed',"This week's movie was changed on another device. Nothing was marked watched; check the new pick.");
+  }
   catch {await showAlert("Couldn't save homework",'The watch history is unchanged. Please try again.');}
   finally {btn.disabled=false;renderHomeworkCard();}   // stays disabled once this week's pick is watched
 });

@@ -1,13 +1,16 @@
 // Offline practice only. Firestore and all cross-origin requests stay network-only.
-const CACHE = 'disney-practice-1.72';
-const CORE = ['./', 'index.html', 'style.css?v=1.72', 'bootstrap.js?v=1.72',
-  'game-logic.js?v=1.72', 'data-logic.js?v=1.72', 'storage.js?v=1.72', 'app.js?v=1.72',
+const CACHE = 'disney-practice-1.73';
+const CORE = ['./', 'index.html', 'style.css?v=1.73', 'bootstrap.js?v=1.73',
+  'game-logic.js?v=1.73', 'data-logic.js?v=1.73', 'storage.js?v=1.73', 'app.js?v=1.73',
   'questions/manifest.json', 'movies.json', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(CACHE);
-  await cache.addAll(CORE);
+  // cache:'reload' bypasses the HTTP cache, which could still hold the previous
+  // release's index.html (Pages max-age) pointing at ?v= files this cache lacks.
+  const fresh = urls => urls.map(u => new Request(u, {cache: 'reload'}));
+  await cache.addAll(fresh(CORE));
   const manifest = await (await cache.match('questions/manifest.json')).json();
-  await cache.addAll(manifest.shards.concat(manifest.retired ? [manifest.retired] : []));
+  await cache.addAll(fresh(manifest.shards.concat(manifest.retired ? [manifest.retired] : [])));
   await self.skipWaiting();
 })()));
 self.addEventListener('activate', event => event.waitUntil((async () => {

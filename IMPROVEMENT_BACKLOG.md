@@ -310,3 +310,27 @@ first undo, and "Undo" after a file restore reverts the restore. Labelling backu
 (`kind: 'reset'|'undo'|'restore'`) needs a `firestore.rules` change (backups allow only
 `at`/`user`), which the owner deploys. Low priority: admin-only, and every step is
 itself backed up.
+
+**27. Open low-severity findings from the 2026-12-07 bug sweep** (v1.73 fixed the rest:
+seed retry after an offline start, `safeLocal` preferring unsaved in-memory writes,
+"Start new" clearing the wrong player's checkpoint, the stale-device homework "Watched",
+server-only reads of past daily pins, `cache: 'reload'` service-worker install, numeric
+coercion of receipt breakdowns before `innerHTML`, and an exited daily pushing the whole
+local seen list to the server). Still open (only c can drop answers, and it needs a timed-out save that still landed):
+- a. Rematch (or Change Settings → Start) while the finished game is still "Saving…"
+  offers "Unsaved game" for that same game; "Save it" ends on "Already saved · counted
+  once", dismissing cancels the new game. Daily: "Resume Daily Challenge (10/10)" likewise.
+- b. A save finishing while the results screen is open re-renders it: the open missed
+  list closes and the page scrolls to top.
+- c. Resuming a regular game whose exit save timed out but landed: the final save sees the
+  partial receipt as "already saved", so the resumed answers are not recorded.
+- d. Two overlapping `renderHome` calls (slow boot load, then Logout) share an epoch; the
+  last to finish wins and can redraw the logged-out player's card.
+- e. Rematch after offline or weakest-category practice replays the same 10 questions
+  (intended only for missed-question practice?).
+- f. Offline, `getUsers()` can resolve from the SDK's empty cache instead of failing, so a
+  daily picked then excludes only the current player's recent IDs (the documented
+  fallback, reached silently). Past pins themselves are now read server-only.
+- g. Anyone can create a receipt (`users/{id}/games/{key}`; keys are predictable), which
+  makes that day's daily count as "already saved" without crediting it. Inherent in the
+  password-free design (SECURITY.md); the rendering side is now safe.

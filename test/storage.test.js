@@ -80,6 +80,11 @@ test('homework updates preserve server history and rollover does not assume a wa
   assert.deepEqual(next.watched,old.watched);assert.equal(next.movieId,3);
   const watched=mutateHomework(next,{type:'watch'},movies,'2026-10-29','2026-10-29');
   assert.equal(watched.watched.length,2);assert.equal(old.watched.length,1);
+  // A device still showing an older pick (shuffled elsewhere) must not mark the new one.
+  const stale=mutateHomework(next,{type:'watch',movieId:1},movies,'2026-10-29','2026-10-29');
+  assert.equal(stale.watched.length,1);assert.equal(stale.movieId,3);
+  const shown=mutateHomework(next,{type:'watch',movieId:3},movies,'2026-10-29','2026-10-29');
+  assert.deepEqual(shown.watched.map(w=>w.id),[2,3]);
 });
 module.exports={adapter,question};
 test('a Firebase load that failed at start-up is retried, never cached as permanent',async()=>{
@@ -98,6 +103,22 @@ test('a Firebase load that failed at start-up is retried, never cached as perman
   await Promise.all([context.storage._ready(),context.storage._ready()]);   // concurrent callers share one retry
   assert.equal(loads,2);
   assert.ok(context.storage.db);
+});
+test('a seed that failed offline is retried by the next player-list load',async()=>{
+  // Opening the app offline must not leave home on "Couldn't load players" until a reload.
+  const context=vm.createContext({console,Date,Math,Set,Map,Promise,setTimeout,clearTimeout});
+  for(const file of ['game-logic.js','data-logic.js','storage.js']) vm.runInContext(fs.readFileSync(require.resolve('../'+file),'utf8')
+    .replace('const storage = new FirebaseAdapter();','globalThis.storage = new FirebaseAdapter();'),context);
+  let seeds=0;
+  context.loadFirebase=async()=>{
+    context.firebase={apps:[1],firestore:()=>({
+      runTransaction:async()=>{ if(++seeds<=4) throw new Error('unavailable'); },
+      collection:()=>({get:async()=>({docs:[{data:()=>({id:'kristen'})}]})})
+    })};
+  };
+  await assert.rejects(context.storage.getUsers(),/unavailable/);
+  const users=await context.storage.getUsers();
+  assert.equal(users[0].id,'kristen');
 });
 test('a correct practice answer clears only that missed question and nothing else',async()=>{
   const {withoutMissed}=require('../data-logic.js');

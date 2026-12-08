@@ -108,7 +108,7 @@ class FirebaseAdapter {
         messagingSenderId:'817552679289', appId:'1:817552679289:web:1e82c3f0c72eeed2020fa8'
       });
       this.db = firebase.firestore();
-      this.seedReady = this._seed(); this.seedReady.catch(()=>{});
+      this._seeded().catch(()=>{});
     } catch (e) { return e; }
   }
   async _ready() {
@@ -128,6 +128,11 @@ class FirebaseAdapter {
     }
     throw error;
   }
+  // A failed seed (e.g. offline at start-up) is cleared so the next call retries
+  // it; otherwise every later getUsers() would fail until a page reload.
+  _seeded() {
+    return this.seedReady ||= this._seed().catch(e=>{ this.seedReady=null; throw e; });
+  }
   async _seed() {
     await Promise.all(['Kristen','Cara'].map(name=>this.db.runTransaction(async tx=>{
       const ref=this.db.collection('users').doc(name.toLowerCase()), snap=await tx.get(ref);
@@ -136,7 +141,7 @@ class FirebaseAdapter {
   }
   async getUsers() {
     return this._withTimeout(async()=>{
-      await this.seedReady;
+      await this._seeded();
       return (await this.db.collection('users').get()).docs.map(d=>d.data());
     });
   }
@@ -240,7 +245,8 @@ class FirebaseAdapter {
   // directly: a few missing days one by one, many (first run, or an old app
   // version pinned days without recording them) with one query. Days with no
   // pin are recorded as [] once old enough (unplayedDays) so they aren't re-read. Throws if the pins can't be
-  // read; the caller must not pick a new daily without them.
+  // read; the caller must not pick a new daily without them. The dailies reads are
+  // server-only: offline, the SDK would answer from its (often empty) cache.
   async getDailyHistory(since,before) {
     return this._withTimeout(async()=>{
       let stored={};
@@ -249,10 +255,10 @@ class FirebaseAdapter {
       let days=mergeDailyHistory(since,stored);
       const missing=missingHistoryDates(days,since,before);
       if(missing.length>14) {
-        const s=await this.db.collection('dailies').where(firebase.firestore.FieldPath.documentId(),'>=',since).get();
+        const s=await this.db.collection('dailies').where(firebase.firestore.FieldPath.documentId(),'>=',since).get({source:'server'});
         days=mergeDailyHistory(since,days,Object.fromEntries(s.docs.map(d=>[d.id,d.data().questionIds||[]])));
       } else if(missing.length) {
-        const docs=await Promise.all(missing.map(d=>this.db.collection('dailies').doc(d).get()));
+        const docs=await Promise.all(missing.map(d=>this.db.collection('dailies').doc(d).get({source:'server'})));
         days=mergeDailyHistory(since,days,Object.fromEntries(docs.filter(d=>d.exists).map(d=>[d.id,d.data().questionIds||[]])));
       }
       return mergeDailyHistory(since,days,Object.fromEntries(unplayedDays(days,since,before).map(d=>[d,[]])));

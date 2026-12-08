@@ -99,6 +99,8 @@ The shared reset is **08:00 UTC year-round**, displayed in the player's local
 time with a countdown. It is 4 a.m. Toronto in summer and 3 a.m. in winter; it is
 not defined as 2 a.m. Mountain year-round. Weekly homework uses the same boundary
 on Thursday. Returning from the background refreshes player/day/homework state.
+"Watched" sends the movie ID on screen; if another device shuffled (or the week rolled
+over) in the meantime, nothing is marked and the player is told to check the new pick.
 
 `dailies/{date}` stores immutable `questionIds` and complete question snapshots.
 Existing ID-only records can be upgraded exactly once, keeping their order and
@@ -132,7 +134,9 @@ wins over a later one, so freshness beats mix.
   its retired ID came back under the survivor (#242 2026-09-10, #656 2026-11-21).
   Past pins come from `meta/dailyHistory`, a small cache of
   `dailies/*` written best effort after each claim; `getDailyHistory` fills
-  missing days from `dailies/*` (one query when more than 14 are missing) and
+  missing days from `dailies/*` (one query when more than 14 are missing; these reads
+  use `source: 'server'`, because offline the SDK answers a query from its often empty
+  cache instead of failing) and
   records unplayed days as `[]`, but only those more than 7 days before the newest
   pin (`unplayedDays`): recorded days are immutable, so a device with a fast clock
   must not blank a day others will still play. **If past pins can't be read, the daily is not
@@ -168,6 +172,9 @@ question off `missedQuestionIds` (`clearMissed`, `withoutMissed`; owner decision
 2026-11-29, backlog #23), best effort and never in offline practice. The separate home-screen practice entry also works
 offline after an initial online visit and cache installation. `sw.js` caches only
 same-origin app assets and questions; database requests remain network-only.
+Install fetches with `cache: 'reload'`: through the HTTP cache (Pages `max-age=600`)
+a new cache could store the previous release's `index.html`, whose `?v=` scripts the
+new cache lacks, and the first offline launch after a deploy would not boot.
 Requests are network-first, but a request that gets no answer within 4 s (stalled
 wifi) is served from the cache while the network request finishes in the background;
 for 30 s after a stall, later requests wait only 300 ms. `loadQuestions()` publishes

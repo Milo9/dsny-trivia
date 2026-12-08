@@ -141,6 +141,9 @@ function mutateHomework(current, action, movies, week, at, rng = Math.random) {
   } else if (action.type === 'unwatch') {
     state.watched = state.watched.filter(w => w.id !== action.movieId);
   } else if (action.type === 'watch') {
+    // The device may be showing an older pick (shuffled elsewhere, or the week
+    // rolled over in this same call): never mark a movie the player didn't see.
+    if (action.movieId != null && action.movieId !== state.movieId) return state;
     state.watched = state.watched.filter(w => w.id !== state.movieId)
       .concat({ id: state.movieId, watchedAt: at });
   }
