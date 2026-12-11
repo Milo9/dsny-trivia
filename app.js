@@ -1,4 +1,4 @@
-const APP_VERSION = '1.75';
+const APP_VERSION = '1.76';
 
 const _localMemory = new Map();
 let _localDurable = true;
@@ -465,12 +465,17 @@ function spawnSparkles(originEl) {
 // landed instead of focus silently staying on a now-hidden button.
 let _currentScreen = 'screen-home';
 
+const WIPE_SETTLE_MS = 700;   // longer than style.css's 0.35s circleWipeIn
 function showScreen(id) {
   if(id!==_currentScreen) _navigationEpoch++;
   if(id==='screen-game') document.getElementById('update-toast').classList.add('hidden');
   document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
   const el = document.getElementById(id);
+  // The wipe only plays on a real screen change; 'settled' then ends it by timer, so
+  // a browser that freezes animations can't leave the screen invisible.
+  if(id!==_currentScreen) el.classList.remove('settled');
   el.classList.remove('hidden');
+  setTimeout(() => { if(_currentScreen===id) el.classList.add('settled'); }, WIPE_SETTLE_MS);
   _currentScreen = id;
   syncHistory(id);
   window.scrollTo(0, 0);
@@ -677,8 +682,11 @@ setInterval(() => {
 // HOME SCREEN
 // =============================================================================
 let _homeRetryTimer = null;
-async function renderHome() {
+// `known`: an already-loaded player list to show instead of fetching again.
+// Also bound directly to click events, so any argument's fields may be undefined.
+async function renderHome({known, note}={}) {
   showScreen('screen-home');
+  document.getElementById('player-added').textContent = note || '';
   updateResetClock();
   document.getElementById('app-version').textContent = 'v' + APP_VERSION;
 
@@ -699,7 +707,7 @@ async function renderHome() {
   let users;
   clearTimeout(_homeRetryTimer);
   try {
-    users = await storage.getUsers();
+    users = known || await storage.getUsers();
   } catch (e) {
     if(epoch!==_navigationEpoch || _currentScreen!=='screen-home') return;
     list.innerHTML = `<p class="load-error">Couldn't load players. Trying again automatically…<br><small>${esc(e.message || e)}</small><br><a href="" onclick="location.reload()">Tap to retry now</a></p>`;
@@ -943,7 +951,13 @@ async function addUser() {
   const errEl = document.getElementById('add-user-error');
   const btn   = document.getElementById('btn-add-user');
   const name  = input.value.trim();
-  if (!name || btn.disabled) return;
+  if (btn.disabled) return;
+  if (!name) {
+    errEl.textContent = 'Type a name first.';
+    errEl.classList.remove('hidden');
+    input.focus();
+    return;
+  }
   btn.disabled = true;
   errEl.classList.add('hidden');
   try {
@@ -953,8 +967,9 @@ async function addUser() {
       errEl.classList.remove('hidden');
       return;
     }
-    await storage.saveUser({ id: slugId(name), name, totalAnswered: 0, totalCorrect: 0, gamesPlayed: 0, totalPoints: 0 });
-    renderHome();
+    const user = await storage.saveUser({ id: slugId(name), name, totalAnswered: 0, totalCorrect: 0, gamesPlayed: 0, totalPoints: 0 });
+    // Shown from the list just read: a slow second read made a successful add look failed.
+    renderHome({ known: [...users, user], note: `✓ ${name} added. Tap the name below to play.` });
   } catch (e) {
     errEl.textContent = "Couldn't add player — check your connection.";
     errEl.classList.remove('hidden');
@@ -1309,8 +1324,6 @@ document.getElementById('count-group').addEventListener('click', e => {
 // Category checkboxes
 document.getElementById('category-grid').addEventListener('change', () => {
   gameSettings.categories = [...document.querySelectorAll('#category-grid input:checked')].map(i => i.value);
-  const err = document.getElementById('cat-error');
-  err.classList.toggle('hidden', gameSettings.categories.length > 0);
   saveSettings(); updateAvailableHint();
 });
 
@@ -1325,6 +1338,9 @@ function updateAvailableHint() {
   const pool    = filteredPool();
   const desired = gameSettings.questionCount;
   const hint    = document.getElementById('available-hint');
+  const noCats  = gameSettings.categories.length === 0;
+  document.getElementById('cat-error').classList.toggle('hidden', !noCats);
+  document.getElementById('btn-start-game').disabled = noCats;
   if (pool.length === 0) {
     hint.textContent = 'No questions match these filters.';
   } else if (pool.length < desired) {
@@ -1366,11 +1382,7 @@ async function startRegularGame(practicePool=null) {
 }
 
 document.getElementById('btn-start-game').addEventListener('click', () => {
-  if (gameSettings.categories.length === 0) {
-    document.getElementById('cat-error').classList.remove('hidden');
-    return;
-  }
-  startRegularGame();
+  startRegularGame();   // disabled with no categories (updateAvailableHint)
 });
 
 // =============================================================================
@@ -1523,12 +1535,19 @@ function handleAnswer(selectedIdx) {
   // reliably announce a change to a node's content while it's still display:none.
   const feedbackMsg = document.getElementById('feedback-msg');
   if (isCorrect) {
-    feedbackMsg.textContent = '✓ Correct!';
+    const pts = gameState.isPractice ? null : answerPoints(gameState.answers);
+    feedbackMsg.textContent = '✓ Correct!' + (pts ? ` +${pts.base}${pts.streak ? ` · 🔥 +${pts.streak} streak` : ''}` : '');
     feedbackMsg.className   = 'feedback-msg fb-correct';
   } else {
     feedbackMsg.textContent = `✗ The correct answer was: ${q.answers[0]}`;
     feedbackMsg.className   = 'feedback-msg fb-wrong';
   }
+  // Next is pinned at the bottom; bring whatever is above it into view (no-op if it fits).
+  const explanation = document.getElementById('answer-explanation');
+  (explanation.classList.contains('hidden') ? feedbackMsg : explanation).scrollIntoView({
+    block: 'nearest',
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+  });
 }
 
 document.getElementById('btn-next').addEventListener('click', () => {

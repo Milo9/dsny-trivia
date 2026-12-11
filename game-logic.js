@@ -357,6 +357,17 @@ function scoreBreakdown(answers, earnDailyBonus, dailyStreak, awardPerfect = tru
   return { base, streakBonus, perfectBonus, dailyBonus, total: base + streakBonus + perfectBonus + dailyBonus };
 }
 
+// Points the latest answer earned, for the in-game "+150". Must add up to
+// scoreBreakdown's base + streakBonus (the perfect and daily bonuses come at the end).
+function answerPoints(answers) {
+  const last = answers[answers.length - 1];
+  if (!last?.correct) return { base: 0, streak: 0 };
+  return {
+    base: SCORING[last.question.difficulty] || SCORING.easy,
+    streak: trailingStreak(answers) >= 3 ? SCORING.streak : 0
+  };
+}
+
 function buildCatStats(answers) {
   const stats = {};
   for (const a of answers) {
@@ -528,7 +539,7 @@ if (typeof module !== 'undefined' && module.exports) {
     liveDailyStreak, completedDailySet, unfinishedDailies, isLateDaily, dailyResumeCount,
     seededShuffle, dateToSeed, NEW_QUESTION_MIN_ID, NEW_QUESTION_MAX_ID, MAX_NEW_PER_DAILY, withReplacements, pickDailyQuestions, pickMovie,
     DAILY_HISTORY_DAYS, addDays, mergeDailyHistory, missingHistoryDates, unplayedDays, dailyHistoryIds,
-    SCORING, scoreBreakdown, buildCatStats, validQuestion,
+    SCORING, scoreBreakdown, answerPoints, buildCatStats, validQuestion,
     serializeAnswers, trailingStreak, reconcileDailyProgress, reconcileRegularCheckpoint,
     completedUnsavedGames, GAME_LOG_MAX, appendGameLog, buildGameLogEntry
   };

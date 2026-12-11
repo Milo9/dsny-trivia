@@ -291,6 +291,18 @@ test('scoreBreakdown: streak bonus starts at the 3rd consecutive correct and res
   assert.equal(L.scoreBreakdown(run, false, 0).streakBonus, 75); // 3rd, 4th, then 3rd of the new run
 });
 
+test('answerPoints: per-answer points add up to the breakdown base + streak bonus', () => {
+  const game = [['easy', true], ['hard', true], ['medium', true], ['easy', true], ['hard', false], ['medium', true]]
+    .map(([d, c]) => ans(d, c));
+  const each = game.map((_, i) => L.answerPoints(game.slice(0, i + 1)));
+  assert.deepEqual(each[2], { base: 150, streak: 25 });
+  assert.deepEqual(each[4], { base: 0, streak: 0 });
+  assert.deepEqual(L.answerPoints([]), { base: 0, streak: 0 });
+  const bd = L.scoreBreakdown(game, false, 0);
+  assert.equal(each.reduce((n, p) => n + p.base, 0), bd.base);
+  assert.equal(each.reduce((n, p) => n + p.streak, 0), bd.streakBonus);
+});
+
 test('scoreBreakdown: perfect bonus only for a complete all-correct game', () => {
   const all = [ans('easy', true), ans('easy', true)];
   assert.equal(L.scoreBreakdown(all, false, 0).perfectBonus, 500);

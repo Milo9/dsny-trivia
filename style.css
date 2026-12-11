@@ -204,6 +204,10 @@ body::before {
   to   { clip-path: circle(150% at 50% 0%); opacity: 1; }
 }
 
+/* Added by showScreen() once the wipe is over. If a browser freezes animations
+   (seen in a throttled tab), the screen would otherwise stay clipped to nothing. */
+.screen.settled { animation: none; }
+
 .hidden { display: none !important; }
 
 /* ===== CASTLE DECORATION ===== */
@@ -701,7 +705,8 @@ input[type="text"]::placeholder { color: var(--muted); }
 }
 
 .cat-chip:has(input:not(:checked)) {
-  opacity: 0.35;
+  color: #aab0d0;
+  border-style: dashed;
   text-decoration: line-through;
 }
 
@@ -801,7 +806,6 @@ input[type="text"]::placeholder { color: var(--muted); }
 .progress-dot.wrong   { background: var(--red); opacity: 0.75; }
 
 .diff-badge {
-  align-self: flex-start;
   font-size: 11px; font-weight: 800;
   text-transform: uppercase; letter-spacing: 0.1em;
   padding: 3px 10px;
@@ -953,7 +957,13 @@ input[type="text"]::placeholder { color: var(--muted); }
 .btn-exit:hover { color: var(--red); border-color: var(--red); }
 
 /* ===== FEEDBACK ===== */
-.feedback-area { display: flex; flex-direction: column; gap: 12px; }
+/* display:contents makes its children part of the screen's own column, so the
+   Next row below can pin to the bottom of the viewport (sticky is confined to its
+   containing block). handleAnswer() scrolls the message or fun fact clear of it. */
+.feedback-area { display: contents; }
+#screen-game { gap: 16px; }
+#feedback-msg, #answer-explanation { scroll-margin-bottom: calc(92px + env(safe-area-inset-bottom)); }
+#answer-explanation { margin: 0; }
 
 .feedback-msg {
   font-size: 17px; font-weight: 800;
@@ -967,6 +977,10 @@ input[type="text"]::placeholder { color: var(--muted); }
 
 .feedback-actions {
   display: flex; gap: 8px; align-items: center;
+  position: sticky; bottom: 0; z-index: 2;
+  margin: -4px -20px 0;
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(9,8,32,0), rgba(9,8,32,0.96) 14px);
 }
 
 .btn-flex { flex: 1; }
@@ -1196,15 +1210,17 @@ input[type="text"]::placeholder { color: var(--muted); }
 }
 
 /* ===== STREAK BANNER ===== */
+/* Shares the difficulty badge's row, so it never pushes the answers down. */
+.question-tags { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; }
 .streak-banner {
   text-align: center;
   font-family: 'Fredoka One', cursive;
-  font-size: 17px;
+  font-size: 14px;
   color: var(--gold);
   background: rgba(255,215,0,0.1);
   border: 1px solid rgba(255,215,0,0.3);
-  border-radius: var(--r-sm);
-  padding: 6px 16px;
+  border-radius: 999px;
+  padding: 3px 12px;
   text-shadow: 0 0 10px rgba(255,215,0,0.4);
   animation: streakPop 0.4s ease-out;
 }
@@ -1870,6 +1886,8 @@ body { background: radial-gradient(ellipse at 50% 0%, #343451, transparent 55%),
 .daily-card-date { color: var(--muted); font-weight: 700; letter-spacing: 0.04em; margin-left: 4px; }
 .sync-status { text-align: center; color: var(--muted); font-size: 14px; margin: 8px 0; }
 .sync-status:empty { display: none; }
+.player-added { text-align: center; color: var(--green); font-size: 15px; font-weight: 800; }
+.player-added:empty { display: none; }
 
 /* ===== REMEMBERED PLAYER (home greeting, logout, monthly standings) ===== */
 .greeting-text { margin: 0 0 -8px; font-size: 24px; font-weight: 800; color: var(--gold); }

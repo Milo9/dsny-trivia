@@ -188,6 +188,16 @@ late-landing write is harmless (at worst a duplicate flag). The isolated browser
 stall with the real FirebaseAdapter and a never-answering Firebase CDN/Firestore
 (practice must start and stay running past bootstrap's CDN time limits).
 
+**Game screen (backlog #28):** the Next/Flag row is sticky at the bottom of the viewport.
+`.feedback-area` is `display: contents` so that row's containing block is the whole
+screen; don't wrap it again. After an answer `handleAnswer` scrolls the message or fun
+fact clear of the row (`scroll-margin-bottom` must stay about the row's height). The
+streak badge shares the difficulty badge's row. A correct answer shows its points
+(`answerPoints`, tested to add up to `scoreBreakdown`); practice shows none.
+`showScreen` adds `.settled` 0.7 s after a screen change, ending the iris wipe by timer:
+a browser that freezes animations would otherwise leave the screen clipped to nothing.
+Add Player re-renders home from the list it already read instead of reading again.
+
 The home hero shrinks on short screens (style.css, max-height 760/700/600 px) so the
 first two players fit at 375x667 (~60 px spare) and at Safari's ~548 px usable
 height. The browser suite asserts the 667 px case and prints 647/548 px positions.

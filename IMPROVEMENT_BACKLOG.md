@@ -344,3 +344,14 @@ local seen list to the server). Still open (only c can drop answers, and it need
 - j. ⏸ Owner 2026-12-07: leave it (a rules change can't close it without accounts). Anyone can create a receipt (`users/{id}/games/{key}`; keys are predictable), which
   makes that day's daily count as "already saved" without crediting it. Inherent in the
   password-free design (SECURITY.md); the rendering side is now safe.
+
+**28. ✅ DONE 2026-12-11. Outside-tester feedback (an AI agent played v1.75).** Done: Next
+pinned on screen (it was below the fold after about half of answers on a 390x844 phone
+and nearly all on shorter ones), streak badge moved off its own row, per-answer points, a timer that
+ends the screen-change animation if a browser freezes it (the likely cause of the
+tester's "blank results"), a "player added" note that doesn't wait on a second read,
+readable excluded categories, Let's Play disabled with none chosen, and a message for a
+blank name. Checked and wrong: inconsistent scores, reset-clock mismatch, the quoted
+question defects. Not doing: passwords, the difficulty mix (#25), timer, hints, sharing,
+avatars, onboarding. Noticed: no homework movie has been marked watched since
+2026-10-29, so unmarked movies can be picked again.

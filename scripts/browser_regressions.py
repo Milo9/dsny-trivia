@@ -35,7 +35,73 @@ def pick_player(page, name):
     confirm_player(page)
 
 
+def run_play_checks(browser, base, check):
+    """Next stays on screen, per-answer points, Add Player, empty category filter,
+    and a screen that stays visible when its wipe animation freezes (backlog #28)."""
+    for height in (844, 667, 548):
+        ctx = browser.new_context(viewport={"width": 375, "height": height}, service_workers="block")
+        ctx.route("**/firestore.googleapis.com/**", lambda r: r.abort())
+        ctx.route("https://www.gstatic.com/firebasejs/**", lambda r: r.fulfill(status=200, body=""))
+        page = ctx.new_page()
+        page.set_default_timeout(10000)
+        page.goto(base)
+        pick_player(page, "Kristen")
+        page.click('#btn-start-game')
+        hidden = []
+        for i in range(10):
+            page.wait_for_selector('#screen-game:not(.hidden) .answer-btn:not(:disabled)')
+            right = page.evaluate("shuffledOpts.findIndex(o => o.originalIndex === 0)")
+            page.click(f'#answers-grid .answer-btn >> nth={right}')
+            if i == 2:
+                text = page.inner_text('#feedback-msg')
+                pts = page.evaluate("(() => { return answerPoints(gameState.answers).base; })()")
+                if height == 667:
+                    check.ok(f'+{pts}' in text and '+25 streak' in text, f'a third correct answer in a row shows its points ({text})')
+            page.wait_for_timeout(600)  # smooth scroll
+            if not page.evaluate("""() => {
+              const next = document.getElementById('btn-next').getBoundingClientRect();
+              const bar = document.querySelector('.feedback-actions').getBoundingClientRect();
+              const ex = document.getElementById('answer-explanation');
+              const last = (ex.classList.contains('hidden') ? document.getElementById('feedback-msg') : ex).getBoundingClientRect();
+              return next.bottom <= innerHeight && last.bottom <= bar.top + 14 && last.top >= 0;
+            }"""):
+                hidden.append(i + 1)
+            page.click('#btn-next')
+        check.ok(not hidden, f'375x{height}: Next and the feedback are on screen after every answer (missed: {hidden})')
+        if height != 667:
+            ctx.close()
+            continue
+
+        page.click('#btn-results-leaderboard')
+        page.evaluate("document.getElementById('screen-leaderboard').getAnimations().forEach(a => a.pause())")
+        page.wait_for_timeout(1000)
+        check.ok(page.evaluate("getComputedStyle(document.getElementById('screen-leaderboard')).clipPath") == 'none',
+                 'a frozen screen-change animation cannot leave the screen blank')
+
+        page.click('#btn-leaderboard-back')
+        pick_player(page, "Kristen")
+        page.evaluate("document.querySelectorAll('#category-grid input').forEach(i => i.click())")
+        check.ok(page.is_disabled('#btn-start-game') and page.is_visible('#cat-error'), "no categories disables Let's Play and says why")
+        page.locator('#category-grid input').first.evaluate("i => i.click()")
+        check.ok(page.is_enabled('#btn-start-game') and not page.is_visible('#cat-error'), "choosing a category re-enables Let's Play")
+
+        page.click('#btn-settings-back')
+        log_out(page)
+        page.click('#btn-show-add-user')
+        page.click('#btn-add-user')
+        check.ok(page.inner_text('#add-user-error') == 'Type a name first.', 'Add Player with no name explains itself')
+        page.fill('#new-user-input', 'Newbie')
+        # The read before the write succeeds; any later one stalls. The add must still show.
+        page.evaluate("""() => { const real = storage.getUsers.bind(storage); let first = true;
+          storage.getUsers = () => { if (first) { first = false; return real(); } return new Promise(() => {}); }; }""")
+        page.click('#btn-add-user')
+        page.wait_for_selector('.user-card:has-text("Newbie")')
+        check.ok('Newbie added' in page.inner_text('#player-added'), 'Add Player confirms and lists the player even if the list reload stalls')
+        ctx.close()
+
+
 def run_regressions(browser, base, check, stop_origin, set_stall=None):
+    run_play_checks(browser, base, check)
     ctx = browser.new_context(viewport={"width": 375, "height": 667}, service_workers="block")
     ctx.route("**/firestore.googleapis.com/**", lambda r: r.abort())
     ctx.route("https://www.gstatic.com/firebasejs/**", lambda r: r.fulfill(status=200, body=""))
