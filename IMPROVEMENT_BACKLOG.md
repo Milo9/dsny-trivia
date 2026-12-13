@@ -355,3 +355,10 @@ blank name. Checked and wrong: inconsistent scores, reset-clock mismatch, the qu
 question defects. Not doing: passwords, the difficulty mix (#25), timer, hints, sharing,
 avatars, onboarding. Noticed: no homework movie has been marked watched since
 2026-10-29, so unmarked movies can be picked again.
+
+**29. ✅ DONE 2026-12-13. Tester re-check of v1.76.** The tester confirmed every #28 fix
+(including the reset label in a Toronto time zone). Done: the monthly boards no longer show
+an unexplained "—" under each player's points (accuracy % is lifetime-only). Left as is:
+"ADMIT ONE" clipped at the card edge (intended ticket-stub look), the brief "Loading…"
+on home after the leaderboard (it corrects itself), results buttons below the fold on short
+screens (the score is above the fold; scrolling is fine), and small text-link tap targets.

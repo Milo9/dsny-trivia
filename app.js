@@ -1,4 +1,4 @@
-const APP_VERSION = '1.76';
+const APP_VERSION = '1.77';
 
 const _localMemory = new Map();
 let _localDurable = true;
@@ -1045,7 +1045,7 @@ async function renderLeaderboard(mode) {
       </div>
       <div class="lb-score-block">
         <div class="lb-pts">${pts}</div>
-        <div class="lb-pct">${percentage !== null ? percentage + '%' : '—'}</div>
+        ${isPeriod ? '' : `<div class="lb-pct">${percentage !== null ? percentage + '%' : '—'}</div>`}
       </div>
     `;
     list.appendChild(entry);
