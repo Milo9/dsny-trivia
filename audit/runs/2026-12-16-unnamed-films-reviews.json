@@ -1,0 +1,1114 @@
+[
+  {
+    "schema": 2,
+    "questionId": 249,
+    "hash": "7ede9345845b97861ee86dd269aa14bd6ae5dfd12f49be7d0bbc80eabc3bc089",
+    "questionSnapshot": {
+      "id": 249,
+      "question": "At the end of Atlantis: The Lost Empire (2001), what does Milo choose to do?",
+      "answers": [
+        "Stay behind with Kida",
+        "Return to the museum",
+        "Sail home with Vinny",
+        "Join Rourke's crew"
+      ],
+      "difficulty": "medium",
+      "category": "movies",
+      "explanation": "The directors based the film's design on the style of cult comic book artist Mike Mignola.",
+      "source": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
+      "verifiedAt": "2026-11-29"
+    },
+    "reviewer": "Claude",
+    "at": "2026-12-16",
+    "manual": {
+      "singleAnswer": true,
+      "context": true,
+      "wording": true,
+      "noGiveaway": true,
+      "distinctFact": true,
+      "category": true,
+      "difficulty": true,
+      "scope": true
+    },
+    "notes": "Backlog #30: the old stem left the film unnamed because its title gave away the answer (\"Atlantis\"). Now names the film and asks a different fact. All active and retired Atlantis questions read; none asks the ending. Easy -> medium: recalling an ending is harder than naming the lost city.",
+    "verification": {
+      "context": "Atlantis: The Lost Empire (2001)",
+      "timeSensitive": false,
+      "nextReviewAt": null,
+      "premise": {
+        "reason": "Milo stays in the city with Kida while his companions leave.",
+        "sources": [
+          {
+            "sourceNoteId": "f249-plot",
+            "url": "https://en.wikipedia.org/wiki/Atlantis:_The_Lost_Empire",
+            "locator": "Plot section",
+            "evidence": "Milo chooses to stay in Atlantis with Kida, whom he loves; Vinny, Mole, Sweet, Audrey, Packard and Cookie return to the surface. Rourke is eliminated in the volcano.",
+            "checkedBy": "Claude",
+            "checkedAt": "2026-12-16",
+            "timeSensitive": false,
+            "nextReviewAt": null,
+            "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+            "topics": [
+              "Atlantis: The Lost Empire (2001)"
+            ]
+          },
+          {
+            "sourceNoteId": "f249-script",
+            "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=atlantis-the-lost-empire",
+            "locator": "Dialogue transcript, matching scene",
+            "evidence": "Asked whether he is sure he wants to stay, Milo says the world does not need another hero.",
+            "checkedBy": "Claude",
+            "checkedAt": "2026-12-16",
+            "timeSensitive": false,
+            "nextReviewAt": null,
+            "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+            "topics": [
+              "Atlantis: The Lost Empire (2001)"
+            ]
+          }
+        ]
+      },
+      "challenge": {
+        "reviewer": "Claude",
+        "at": "2026-12-16",
+        "premiseChecked": true,
+        "alternativesExcluded": true,
+        "notes": "Tried 'Sail home with Vinny': Vinny does go home, but Milo says goodbye and stays. The museum is his old employer, plausible but not chosen. The answer avoids the word Atlantis, which the title would have given away."
+      },
+      "options": [
+        {
+          "basis": "direct",
+          "reason": "He chooses to stay with Kida.",
+          "sources": [
+            {
+              "sourceNoteId": "f249-plot",
+              "url": "https://en.wikipedia.org/wiki/Atlantis:_The_Lost_Empire",
+              "locator": "Plot section",
+              "evidence": "Milo chooses to stay in Atlantis with Kida, whom he loves; Vinny, Mole, Sweet, Audrey, Packard and Cookie return to the surface. Rourke is eliminated in the volcano.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+              "topics": [
+                "Atlantis: The Lost Empire (2001)"
+              ]
+            },
+            {
+              "sourceNoteId": "f249-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=atlantis-the-lost-empire",
+              "locator": "Dialogue transcript, matching scene",
+              "evidence": "Asked whether he is sure he wants to stay, Milo says the world does not need another hero.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+              "topics": [
+                "Atlantis: The Lost Empire (2001)"
+              ]
+            }
+          ],
+          "answer": "Stay behind with Kida",
+          "verdict": "correct"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "He turns down the welcome waiting on the surface, so he does not go back to the museum.",
+          "sources": [
+            {
+              "sourceNoteId": "f249-plot",
+              "url": "https://en.wikipedia.org/wiki/Atlantis:_The_Lost_Empire",
+              "locator": "Plot section",
+              "evidence": "Milo chooses to stay in Atlantis with Kida, whom he loves; Vinny, Mole, Sweet, Audrey, Packard and Cookie return to the surface. Rourke is eliminated in the volcano.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+              "topics": [
+                "Atlantis: The Lost Empire (2001)"
+              ]
+            },
+            {
+              "sourceNoteId": "f249-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=atlantis-the-lost-empire",
+              "locator": "Dialogue transcript, matching scene",
+              "evidence": "Asked whether he is sure he wants to stay, Milo says the world does not need another hero.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+              "topics": [
+                "Atlantis: The Lost Empire (2001)"
+              ]
+            }
+          ],
+          "answer": "Return to the museum",
+          "verdict": "incorrect"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Vinny leaves without him.",
+          "sources": [
+            {
+              "sourceNoteId": "f249-plot",
+              "url": "https://en.wikipedia.org/wiki/Atlantis:_The_Lost_Empire",
+              "locator": "Plot section",
+              "evidence": "Milo chooses to stay in Atlantis with Kida, whom he loves; Vinny, Mole, Sweet, Audrey, Packard and Cookie return to the surface. Rourke is eliminated in the volcano.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+              "topics": [
+                "Atlantis: The Lost Empire (2001)"
+              ]
+            },
+            {
+              "sourceNoteId": "f249-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=atlantis-the-lost-empire",
+              "locator": "Dialogue transcript, matching scene",
+              "evidence": "Asked whether he is sure he wants to stay, Milo says the world does not need another hero.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+              "topics": [
+                "Atlantis: The Lost Empire (2001)"
+              ]
+            }
+          ],
+          "answer": "Sail home with Vinny",
+          "verdict": "incorrect"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Rourke is his defeated enemy, and his crew is gone by the end.",
+          "sources": [
+            {
+              "sourceNoteId": "f249-plot",
+              "url": "https://en.wikipedia.org/wiki/Atlantis:_The_Lost_Empire",
+              "locator": "Plot section",
+              "evidence": "Milo chooses to stay in Atlantis with Kida, whom he loves; Vinny, Mole, Sweet, Audrey, Packard and Cookie return to the surface. Rourke is eliminated in the volcano.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+              "topics": [
+                "Atlantis: The Lost Empire (2001)"
+              ]
+            },
+            {
+              "sourceNoteId": "f249-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=atlantis-the-lost-empire",
+              "locator": "Dialogue transcript, matching scene",
+              "evidence": "Asked whether he is sure he wants to stay, Milo says the world does not need another hero.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+              "topics": [
+                "Atlantis: The Lost Empire (2001)"
+              ]
+            }
+          ],
+          "answer": "Join Rourke's crew",
+          "verdict": "incorrect"
+        }
+      ]
+    }
+  },
+  {
+    "schema": 2,
+    "questionId": 520,
+    "hash": "1f9a360a39486a1e20c8c2fa87851059f50922aa4a4151cea32a028ddc72a8a8",
+    "questionSnapshot": {
+      "id": 520,
+      "question": "In Brother Bear (2003), what annual gathering does Kenai agree to travel to with Koda?",
+      "answers": [
+        "The salmon run",
+        "The berry harvest",
+        "The winter feast",
+        "The moose race"
+      ],
+      "difficulty": "medium",
+      "category": "movies"
+    },
+    "reviewer": "Claude",
+    "at": "2026-12-16",
+    "manual": {
+      "singleAnswer": true,
+      "context": true,
+      "wording": true,
+      "noGiveaway": true,
+      "distinctFact": true,
+      "category": true,
+      "difficulty": true,
+      "scope": true
+    },
+    "notes": "Backlog #30: the old stem left the film unnamed because its title gave away the answer (\"A bear\"). Now names the film and asks a different fact. All active and retired Brother Bear questions read; none uses the salmon run.",
+    "verification": {
+      "context": "Brother Bear (2003)",
+      "timeSensitive": false,
+      "nextReviewAt": null,
+      "premise": {
+        "reason": "Kenai and Koda agree to travel together to the annual salmon run.",
+        "sources": [
+          {
+            "sourceNoteId": "f520-plot",
+            "url": "https://en.wikipedia.org/wiki/Brother_Bear",
+            "locator": "Plot section",
+            "evidence": "Kenai will escort Koda to an annual salmon run, and Koda will lead him to the mountain nearby.",
+            "checkedBy": "Claude",
+            "checkedAt": "2026-12-16",
+            "timeSensitive": false,
+            "nextReviewAt": null,
+            "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+            "topics": [
+              "Brother Bear (2003)"
+            ]
+          },
+          {
+            "sourceNoteId": "f520-script",
+            "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=brother-bear",
+            "locator": "Dialogue transcript, matching scene",
+            "evidence": "Koda makes Kenai pinky swear to go with him to the salmon run, held every year.",
+            "checkedBy": "Claude",
+            "checkedAt": "2026-12-16",
+            "timeSensitive": false,
+            "nextReviewAt": null,
+            "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+            "topics": [
+              "Brother Bear (2003)"
+            ]
+          }
+        ]
+      },
+      "challenge": {
+        "reviewer": "Claude",
+        "at": "2026-12-16",
+        "premiseChecked": true,
+        "alternativesExcluded": true,
+        "notes": "Checked whether the bears' gathering could be called a feast: it involves eating fish, but it is never a winter feast. Berry harvest and moose race appear in neither source as a destination."
+      },
+      "options": [
+        {
+          "basis": "direct",
+          "reason": "The deal is for the salmon run.",
+          "sources": [
+            {
+              "sourceNoteId": "f520-plot",
+              "url": "https://en.wikipedia.org/wiki/Brother_Bear",
+              "locator": "Plot section",
+              "evidence": "Kenai will escort Koda to an annual salmon run, and Koda will lead him to the mountain nearby.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+              "topics": [
+                "Brother Bear (2003)"
+              ]
+            },
+            {
+              "sourceNoteId": "f520-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=brother-bear",
+              "locator": "Dialogue transcript, matching scene",
+              "evidence": "Koda makes Kenai pinky swear to go with him to the salmon run, held every year.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+              "topics": [
+                "Brother Bear (2003)"
+              ]
+            }
+          ],
+          "answer": "The salmon run",
+          "verdict": "correct"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "No berry harvest is the destination; the sources name the salmon run.",
+          "sources": [
+            {
+              "sourceNoteId": "f520-plot",
+              "url": "https://en.wikipedia.org/wiki/Brother_Bear",
+              "locator": "Plot section",
+              "evidence": "Kenai will escort Koda to an annual salmon run, and Koda will lead him to the mountain nearby.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+              "topics": [
+                "Brother Bear (2003)"
+              ]
+            },
+            {
+              "sourceNoteId": "f520-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=brother-bear",
+              "locator": "Dialogue transcript, matching scene",
+              "evidence": "Koda makes Kenai pinky swear to go with him to the salmon run, held every year.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+              "topics": [
+                "Brother Bear (2003)"
+              ]
+            }
+          ],
+          "answer": "The berry harvest",
+          "verdict": "incorrect"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "No winter feast is the destination; the sources name the salmon run.",
+          "sources": [
+            {
+              "sourceNoteId": "f520-plot",
+              "url": "https://en.wikipedia.org/wiki/Brother_Bear",
+              "locator": "Plot section",
+              "evidence": "Kenai will escort Koda to an annual salmon run, and Koda will lead him to the mountain nearby.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+              "topics": [
+                "Brother Bear (2003)"
+              ]
+            },
+            {
+              "sourceNoteId": "f520-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=brother-bear",
+              "locator": "Dialogue transcript, matching scene",
+              "evidence": "Koda makes Kenai pinky swear to go with him to the salmon run, held every year.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+              "topics": [
+                "Brother Bear (2003)"
+              ]
+            }
+          ],
+          "answer": "The winter feast",
+          "verdict": "incorrect"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Rutt and Tuke are moose, but the agreed destination is the salmon run.",
+          "sources": [
+            {
+              "sourceNoteId": "f520-plot",
+              "url": "https://en.wikipedia.org/wiki/Brother_Bear",
+              "locator": "Plot section",
+              "evidence": "Kenai will escort Koda to an annual salmon run, and Koda will lead him to the mountain nearby.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+              "topics": [
+                "Brother Bear (2003)"
+              ]
+            },
+            {
+              "sourceNoteId": "f520-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=brother-bear",
+              "locator": "Dialogue transcript, matching scene",
+              "evidence": "Koda makes Kenai pinky swear to go with him to the salmon run, held every year.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+              "topics": [
+                "Brother Bear (2003)"
+              ]
+            }
+          ],
+          "answer": "The moose race",
+          "verdict": "incorrect"
+        }
+      ]
+    }
+  },
+  {
+    "schema": 2,
+    "questionId": 2114,
+    "hash": "6e4dcdb3cdcc8b8f5dbb1d5769833091f08f945c9ef0fe74874c3734077a9345",
+    "questionSnapshot": {
+      "id": 2114,
+      "question": "In Bedknobs and Broomsticks (1971), which sport does Mr. Browne referee for a group of animals?",
+      "answers": [
+        "Soccer",
+        "Cricket",
+        "Rugby",
+        "Polo"
+      ],
+      "difficulty": "medium",
+      "category": "movies"
+    },
+    "reviewer": "Claude",
+    "at": "2026-12-16",
+    "manual": {
+      "singleAnswer": true,
+      "context": true,
+      "wording": true,
+      "noGiveaway": true,
+      "distinctFact": true,
+      "category": true,
+      "difficulty": true,
+      "scope": true
+    },
+    "notes": "Backlog #30: the old stem left the film unnamed because its title gave away the answer (\"A bedknob\"). Now names the film and asks a different fact. All Bedknobs questions (#2112, #2113, #2886-#2890) read; none asks the match. The stem leaves out Naboombu and the medallion, which are answers to #2887 and #2888.",
+    "verification": {
+      "context": "Bedknobs and Broomsticks (1971)",
+      "timeSensitive": false,
+      "nextReviewAt": null,
+      "premise": {
+        "reason": "Mr. Browne referees a soccer match played by animals.",
+        "sources": [
+          {
+            "sourceNoteId": "f2114-plot",
+            "url": "https://en.wikipedia.org/wiki/Bedknobs_and_Broomsticks",
+            "locator": "Plot section",
+            "evidence": "Mr. Browne acts as referee in a soccer match to appease King Leonidas and the animals.",
+            "checkedBy": "Claude",
+            "checkedAt": "2026-12-16",
+            "timeSensitive": false,
+            "nextReviewAt": null,
+            "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+            "topics": [
+              "Bedknobs and Broomsticks (1971)"
+            ]
+          },
+          {
+            "sourceNoteId": "f2114-script",
+            "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=bedknobs-and-broomsticks",
+            "locator": "Dialogue transcript, matching scene",
+            "evidence": "The king is called the world's greatest soccer player, and Mr. Browne becomes the volunteer referee.",
+            "checkedBy": "Claude",
+            "checkedAt": "2026-12-16",
+            "timeSensitive": false,
+            "nextReviewAt": null,
+            "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+            "topics": [
+              "Bedknobs and Broomsticks (1971)"
+            ]
+          }
+        ]
+      },
+      "challenge": {
+        "reviewer": "Claude",
+        "at": "2026-12-16",
+        "premiseChecked": true,
+        "alternativesExcluded": true,
+        "notes": "The players also call it football, the British name for the same sport, and no option says football, so the answer stays unique. The rough play could suggest rugby, but both sources call the match soccer."
+      },
+      "options": [
+        {
+          "basis": "direct",
+          "reason": "The match is soccer.",
+          "sources": [
+            {
+              "sourceNoteId": "f2114-plot",
+              "url": "https://en.wikipedia.org/wiki/Bedknobs_and_Broomsticks",
+              "locator": "Plot section",
+              "evidence": "Mr. Browne acts as referee in a soccer match to appease King Leonidas and the animals.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+              "topics": [
+                "Bedknobs and Broomsticks (1971)"
+              ]
+            },
+            {
+              "sourceNoteId": "f2114-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=bedknobs-and-broomsticks",
+              "locator": "Dialogue transcript, matching scene",
+              "evidence": "The king is called the world's greatest soccer player, and Mr. Browne becomes the volunteer referee.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+              "topics": [
+                "Bedknobs and Broomsticks (1971)"
+              ]
+            }
+          ],
+          "answer": "Soccer",
+          "verdict": "correct"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "The match is soccer, not cricket.",
+          "sources": [
+            {
+              "sourceNoteId": "f2114-plot",
+              "url": "https://en.wikipedia.org/wiki/Bedknobs_and_Broomsticks",
+              "locator": "Plot section",
+              "evidence": "Mr. Browne acts as referee in a soccer match to appease King Leonidas and the animals.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+              "topics": [
+                "Bedknobs and Broomsticks (1971)"
+              ]
+            },
+            {
+              "sourceNoteId": "f2114-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=bedknobs-and-broomsticks",
+              "locator": "Dialogue transcript, matching scene",
+              "evidence": "The king is called the world's greatest soccer player, and Mr. Browne becomes the volunteer referee.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+              "topics": [
+                "Bedknobs and Broomsticks (1971)"
+              ]
+            }
+          ],
+          "answer": "Cricket",
+          "verdict": "incorrect"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "The match is soccer, not rugby.",
+          "sources": [
+            {
+              "sourceNoteId": "f2114-plot",
+              "url": "https://en.wikipedia.org/wiki/Bedknobs_and_Broomsticks",
+              "locator": "Plot section",
+              "evidence": "Mr. Browne acts as referee in a soccer match to appease King Leonidas and the animals.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+              "topics": [
+                "Bedknobs and Broomsticks (1971)"
+              ]
+            },
+            {
+              "sourceNoteId": "f2114-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=bedknobs-and-broomsticks",
+              "locator": "Dialogue transcript, matching scene",
+              "evidence": "The king is called the world's greatest soccer player, and Mr. Browne becomes the volunteer referee.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+              "topics": [
+                "Bedknobs and Broomsticks (1971)"
+              ]
+            }
+          ],
+          "answer": "Rugby",
+          "verdict": "incorrect"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "The match is soccer, not polo.",
+          "sources": [
+            {
+              "sourceNoteId": "f2114-plot",
+              "url": "https://en.wikipedia.org/wiki/Bedknobs_and_Broomsticks",
+              "locator": "Plot section",
+              "evidence": "Mr. Browne acts as referee in a soccer match to appease King Leonidas and the animals.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+              "topics": [
+                "Bedknobs and Broomsticks (1971)"
+              ]
+            },
+            {
+              "sourceNoteId": "f2114-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=bedknobs-and-broomsticks",
+              "locator": "Dialogue transcript, matching scene",
+              "evidence": "The king is called the world's greatest soccer player, and Mr. Browne becomes the volunteer referee.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+              "topics": [
+                "Bedknobs and Broomsticks (1971)"
+              ]
+            }
+          ],
+          "answer": "Polo",
+          "verdict": "incorrect"
+        }
+      ]
+    }
+  },
+  {
+    "schema": 2,
+    "questionId": 2297,
+    "hash": "e9c84bd976ae72223591e00b7e0ed920ee2d0c352757301b35a2a208a20d395a",
+    "questionSnapshot": {
+      "id": 2297,
+      "question": "In Tarzan (1999), what does Clayton secretly plan to do with the gorillas?",
+      "answers": [
+        "Capture and sell them",
+        "Study them for a book",
+        "Teach them English",
+        "Move them to a safer jungle"
+      ],
+      "difficulty": "easy",
+      "category": "movies"
+    },
+    "reviewer": "Claude",
+    "at": "2026-12-16",
+    "manual": {
+      "singleAnswer": true,
+      "context": true,
+      "wording": true,
+      "noGiveaway": true,
+      "distinctFact": true,
+      "category": true,
+      "difficulty": true,
+      "scope": true
+    },
+    "notes": "Backlog #30: the old stem left the film unnamed because its title gave away the answer (\"Tarzan\"). Now names the film and asks a different fact. All active and retired Tarzan questions read; #583 asks who the hunter is and #1078 what the Porters study; neither asks his plan. Category characters -> movies because it is now a plot question.",
+    "verification": {
+      "context": "Tarzan (1999)",
+      "timeSensitive": false,
+      "nextReviewAt": null,
+      "premise": {
+        "reason": "Clayton secretly plans to cage the gorillas and sell them.",
+        "sources": [
+          {
+            "sourceNoteId": "f2297-plot",
+            "url": "https://en.wikipedia.org/wiki/Tarzan_(1999_film)",
+            "locator": "Plot section",
+            "evidence": "Clayton explains his plan to capture and sell all the gorillas for profit.",
+            "checkedBy": "Claude",
+            "checkedAt": "2026-12-16",
+            "timeSensitive": false,
+            "nextReviewAt": null,
+            "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+            "topics": [
+              "Tarzan (1999)"
+            ]
+          },
+          {
+            "sourceNoteId": "f2297-script",
+            "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=tarzan",
+            "locator": "Dialogue transcript, matching scene",
+            "evidence": "Clayton says the gorillas will be put in cages 'for 300 sterling a head'.",
+            "checkedBy": "Claude",
+            "checkedAt": "2026-12-16",
+            "timeSensitive": false,
+            "nextReviewAt": null,
+            "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+            "topics": [
+              "Tarzan (1999)"
+            ]
+          }
+        ]
+      },
+      "challenge": {
+        "reviewer": "Claude",
+        "at": "2026-12-16",
+        "premiseChecked": true,
+        "alternativesExcluded": true,
+        "notes": "The strongest rival is studying them, since that is why the expedition came, but it is the Porters' open purpose and not Clayton's secret plan. Nothing supports teaching or relocating them."
+      },
+      "options": [
+        {
+          "basis": "direct",
+          "reason": "He plans to capture and sell them.",
+          "sources": [
+            {
+              "sourceNoteId": "f2297-plot",
+              "url": "https://en.wikipedia.org/wiki/Tarzan_(1999_film)",
+              "locator": "Plot section",
+              "evidence": "Clayton explains his plan to capture and sell all the gorillas for profit.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+              "topics": [
+                "Tarzan (1999)"
+              ]
+            },
+            {
+              "sourceNoteId": "f2297-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=tarzan",
+              "locator": "Dialogue transcript, matching scene",
+              "evidence": "Clayton says the gorillas will be put in cages 'for 300 sterling a head'.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+              "topics": [
+                "Tarzan (1999)"
+              ]
+            }
+          ],
+          "answer": "Capture and sell them",
+          "verdict": "correct"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Studying the gorillas is the Porters' purpose; Clayton wants money for them.",
+          "sources": [
+            {
+              "sourceNoteId": "f2297-plot",
+              "url": "https://en.wikipedia.org/wiki/Tarzan_(1999_film)",
+              "locator": "Plot section",
+              "evidence": "Clayton explains his plan to capture and sell all the gorillas for profit.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+              "topics": [
+                "Tarzan (1999)"
+              ]
+            },
+            {
+              "sourceNoteId": "f2297-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=tarzan",
+              "locator": "Dialogue transcript, matching scene",
+              "evidence": "Clayton says the gorillas will be put in cages 'for 300 sterling a head'.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+              "topics": [
+                "Tarzan (1999)"
+              ]
+            }
+          ],
+          "answer": "Study them for a book",
+          "verdict": "incorrect"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Jane and the Porters teach Tarzan, not the gorillas; Clayton wants to sell them.",
+          "sources": [
+            {
+              "sourceNoteId": "f2297-plot",
+              "url": "https://en.wikipedia.org/wiki/Tarzan_(1999_film)",
+              "locator": "Plot section",
+              "evidence": "Clayton explains his plan to capture and sell all the gorillas for profit.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+              "topics": [
+                "Tarzan (1999)"
+              ]
+            },
+            {
+              "sourceNoteId": "f2297-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=tarzan",
+              "locator": "Dialogue transcript, matching scene",
+              "evidence": "Clayton says the gorillas will be put in cages 'for 300 sterling a head'.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+              "topics": [
+                "Tarzan (1999)"
+              ]
+            }
+          ],
+          "answer": "Teach them English",
+          "verdict": "incorrect"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "He intends to cage and sell them, not protect them.",
+          "sources": [
+            {
+              "sourceNoteId": "f2297-plot",
+              "url": "https://en.wikipedia.org/wiki/Tarzan_(1999_film)",
+              "locator": "Plot section",
+              "evidence": "Clayton explains his plan to capture and sell all the gorillas for profit.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+              "topics": [
+                "Tarzan (1999)"
+              ]
+            },
+            {
+              "sourceNoteId": "f2297-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=tarzan",
+              "locator": "Dialogue transcript, matching scene",
+              "evidence": "Clayton says the gorillas will be put in cages 'for 300 sterling a head'.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+              "topics": [
+                "Tarzan (1999)"
+              ]
+            }
+          ],
+          "answer": "Move them to a safer jungle",
+          "verdict": "incorrect"
+        }
+      ]
+    }
+  },
+  {
+    "schema": 2,
+    "questionId": 2921,
+    "hash": "15b2741e537e6d91000b237604d6ba952609a42a9aeae60a3a5e5200b0db9b2f",
+    "questionSnapshot": {
+      "id": 2921,
+      "question": "In The Rocketeer (1991), which real-life aviation figure's company built the stolen rocket pack?",
+      "answers": [
+        "Howard Hughes",
+        "William Boeing",
+        "Donald Douglas",
+        "Jack Northrop"
+      ],
+      "difficulty": "medium",
+      "category": "movies",
+      "factId": "the-rocketeer.real-life-figure-behind-the-rocket-pack",
+      "film": "The Rocketeer",
+      "source": "https://en.wikipedia.org/wiki/The_Rocketeer_(film)",
+      "verifiedAt": "2026-12-15"
+    },
+    "reviewer": "Claude",
+    "at": "2026-12-16",
+    "manual": {
+      "singleAnswer": true,
+      "context": true,
+      "wording": true,
+      "noGiveaway": true,
+      "distinctFact": true,
+      "category": true,
+      "difficulty": true,
+      "scope": true
+    },
+    "notes": "Backlog #30: the old stem left the film unnamed because its title gave away the answer (\"A rocket pack\"). Now names the film and asks a different fact. All Rocketeer questions (#2922-#2925) read; none asks where the rocket pack came from. New factId; the old explanation only restated the old answer and was removed.",
+    "verification": {
+      "context": "The Rocketeer (1991)",
+      "timeSensitive": false,
+      "nextReviewAt": null,
+      "premise": {
+        "reason": "The stolen rocket pack came from Howard Hughes's factory.",
+        "sources": [
+          {
+            "sourceNoteId": "f2921-plot",
+            "url": "https://en.wikipedia.org/wiki/The_Rocketeer_(film)",
+            "locator": "Plot section",
+            "evidence": "Gangsters steal a prototype rocket pack from aviation magnate Howard Hughes.",
+            "checkedBy": "Claude",
+            "checkedAt": "2026-12-16",
+            "timeSensitive": false,
+            "nextReviewAt": null,
+            "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+            "topics": [
+              "The Rocketeer (1991)"
+            ]
+          },
+          {
+            "sourceNoteId": "f2921-script",
+            "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=rocketeer-the",
+            "locator": "Dialogue transcript, matching scene",
+            "evidence": "Hughes says he designed the Cirrus X-3 rocket pack and that it was stolen from his factory.",
+            "checkedBy": "Claude",
+            "checkedAt": "2026-12-16",
+            "timeSensitive": false,
+            "nextReviewAt": null,
+            "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+            "topics": [
+              "The Rocketeer (1991)"
+            ]
+          }
+        ]
+      },
+      "challenge": {
+        "reviewer": "Claude",
+        "at": "2026-12-16",
+        "premiseChecked": true,
+        "alternativesExcluded": true,
+        "notes": "All four are real aviation company founders, so the wording alone does not single one out. A German prototype exists in the film, but the stolen pack is Hughes's, and no option is German."
+      },
+      "options": [
+        {
+          "basis": "direct",
+          "reason": "Hughes designed it and it was stolen from his factory.",
+          "sources": [
+            {
+              "sourceNoteId": "f2921-plot",
+              "url": "https://en.wikipedia.org/wiki/The_Rocketeer_(film)",
+              "locator": "Plot section",
+              "evidence": "Gangsters steal a prototype rocket pack from aviation magnate Howard Hughes.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+              "topics": [
+                "The Rocketeer (1991)"
+              ]
+            },
+            {
+              "sourceNoteId": "f2921-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=rocketeer-the",
+              "locator": "Dialogue transcript, matching scene",
+              "evidence": "Hughes says he designed the Cirrus X-3 rocket pack and that it was stolen from his factory.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+              "topics": [
+                "The Rocketeer (1991)"
+              ]
+            }
+          ],
+          "answer": "Howard Hughes",
+          "verdict": "correct"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Both sources name Hughes, not Boeing.",
+          "sources": [
+            {
+              "sourceNoteId": "f2921-plot",
+              "url": "https://en.wikipedia.org/wiki/The_Rocketeer_(film)",
+              "locator": "Plot section",
+              "evidence": "Gangsters steal a prototype rocket pack from aviation magnate Howard Hughes.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+              "topics": [
+                "The Rocketeer (1991)"
+              ]
+            },
+            {
+              "sourceNoteId": "f2921-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=rocketeer-the",
+              "locator": "Dialogue transcript, matching scene",
+              "evidence": "Hughes says he designed the Cirrus X-3 rocket pack and that it was stolen from his factory.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+              "topics": [
+                "The Rocketeer (1991)"
+              ]
+            }
+          ],
+          "answer": "William Boeing",
+          "verdict": "incorrect"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Both sources name Hughes, not Douglas.",
+          "sources": [
+            {
+              "sourceNoteId": "f2921-plot",
+              "url": "https://en.wikipedia.org/wiki/The_Rocketeer_(film)",
+              "locator": "Plot section",
+              "evidence": "Gangsters steal a prototype rocket pack from aviation magnate Howard Hughes.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+              "topics": [
+                "The Rocketeer (1991)"
+              ]
+            },
+            {
+              "sourceNoteId": "f2921-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=rocketeer-the",
+              "locator": "Dialogue transcript, matching scene",
+              "evidence": "Hughes says he designed the Cirrus X-3 rocket pack and that it was stolen from his factory.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+              "topics": [
+                "The Rocketeer (1991)"
+              ]
+            }
+          ],
+          "answer": "Donald Douglas",
+          "verdict": "incorrect"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Both sources name Hughes, not Northrop.",
+          "sources": [
+            {
+              "sourceNoteId": "f2921-plot",
+              "url": "https://en.wikipedia.org/wiki/The_Rocketeer_(film)",
+              "locator": "Plot section",
+              "evidence": "Gangsters steal a prototype rocket pack from aviation magnate Howard Hughes.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+              "topics": [
+                "The Rocketeer (1991)"
+              ]
+            },
+            {
+              "sourceNoteId": "f2921-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=rocketeer-the",
+              "locator": "Dialogue transcript, matching scene",
+              "evidence": "Hughes says he designed the Cirrus X-3 rocket pack and that it was stolen from his factory.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-16",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+              "topics": [
+                "The Rocketeer (1991)"
+              ]
+            }
+          ],
+          "answer": "Jack Northrop",
+          "verdict": "incorrect"
+        }
+      ]
+    }
+  }
+]

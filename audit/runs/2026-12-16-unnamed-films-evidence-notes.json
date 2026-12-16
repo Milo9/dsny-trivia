@@ -1,0 +1,349 @@
+{
+  "schema": 1,
+  "reviewer": "Claude",
+  "at": "2026-12-16",
+  "sourcesChecked": [
+    "f249-plot",
+    "f249-script",
+    "f520-plot",
+    "f520-script",
+    "f2114-plot",
+    "f2114-script",
+    "f2297-plot",
+    "f2297-script",
+    "f2921-plot",
+    "f2921-script"
+  ],
+  "reviews": [
+    {
+      "questionId": 249,
+      "hash": "7ede9345845b97861ee86dd269aa14bd6ae5dfd12f49be7d0bbc80eabc3bc089",
+      "checks": [
+        "singleAnswer",
+        "context",
+        "wording",
+        "noGiveaway",
+        "distinctFact",
+        "category",
+        "difficulty",
+        "scope"
+      ],
+      "notes": "Backlog #30: the old stem left the film unnamed because its title gave away the answer (\"Atlantis\"). Now names the film and asks a different fact. All active and retired Atlantis questions read; none asks the ending. Easy -> medium: recalling an ending is harder than naming the lost city.",
+      "context": "Atlantis: The Lost Empire (2001)",
+      "timeSensitive": false,
+      "nextReviewAt": null,
+      "premise": {
+        "reason": "Milo stays in the city with Kida while his companions leave.",
+        "sources": [
+          "f249-plot",
+          "f249-script"
+        ]
+      },
+      "options": [
+        {
+          "basis": "direct",
+          "reason": "He chooses to stay with Kida.",
+          "sources": [
+            "f249-plot",
+            "f249-script"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "He turns down the welcome waiting on the surface, so he does not go back to the museum.",
+          "sources": [
+            "f249-plot",
+            "f249-script"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Vinny leaves without him.",
+          "sources": [
+            "f249-plot",
+            "f249-script"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Rourke is his defeated enemy, and his crew is gone by the end.",
+          "sources": [
+            "f249-plot",
+            "f249-script"
+          ]
+        }
+      ],
+      "challenge": {
+        "reviewer": "Claude",
+        "at": "2026-12-16",
+        "premiseChecked": true,
+        "alternativesExcluded": true,
+        "notes": "Tried 'Sail home with Vinny': Vinny does go home, but Milo says goodbye and stays. The museum is his old employer, plausible but not chosen. The answer avoids the word Atlantis, which the title would have given away."
+      }
+    },
+    {
+      "questionId": 520,
+      "hash": "1f9a360a39486a1e20c8c2fa87851059f50922aa4a4151cea32a028ddc72a8a8",
+      "checks": [
+        "singleAnswer",
+        "context",
+        "wording",
+        "noGiveaway",
+        "distinctFact",
+        "category",
+        "difficulty",
+        "scope"
+      ],
+      "notes": "Backlog #30: the old stem left the film unnamed because its title gave away the answer (\"A bear\"). Now names the film and asks a different fact. All active and retired Brother Bear questions read; none uses the salmon run.",
+      "context": "Brother Bear (2003)",
+      "timeSensitive": false,
+      "nextReviewAt": null,
+      "premise": {
+        "reason": "Kenai and Koda agree to travel together to the annual salmon run.",
+        "sources": [
+          "f520-plot",
+          "f520-script"
+        ]
+      },
+      "options": [
+        {
+          "basis": "direct",
+          "reason": "The deal is for the salmon run.",
+          "sources": [
+            "f520-plot",
+            "f520-script"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "No berry harvest is the destination; the sources name the salmon run.",
+          "sources": [
+            "f520-plot",
+            "f520-script"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "No winter feast is the destination; the sources name the salmon run.",
+          "sources": [
+            "f520-plot",
+            "f520-script"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Rutt and Tuke are moose, but the agreed destination is the salmon run.",
+          "sources": [
+            "f520-plot",
+            "f520-script"
+          ]
+        }
+      ],
+      "challenge": {
+        "reviewer": "Claude",
+        "at": "2026-12-16",
+        "premiseChecked": true,
+        "alternativesExcluded": true,
+        "notes": "Checked whether the bears' gathering could be called a feast: it involves eating fish, but it is never a winter feast. Berry harvest and moose race appear in neither source as a destination."
+      }
+    },
+    {
+      "questionId": 2114,
+      "hash": "6e4dcdb3cdcc8b8f5dbb1d5769833091f08f945c9ef0fe74874c3734077a9345",
+      "checks": [
+        "singleAnswer",
+        "context",
+        "wording",
+        "noGiveaway",
+        "distinctFact",
+        "category",
+        "difficulty",
+        "scope"
+      ],
+      "notes": "Backlog #30: the old stem left the film unnamed because its title gave away the answer (\"A bedknob\"). Now names the film and asks a different fact. All Bedknobs questions (#2112, #2113, #2886-#2890) read; none asks the match. The stem leaves out Naboombu and the medallion, which are answers to #2887 and #2888.",
+      "context": "Bedknobs and Broomsticks (1971)",
+      "timeSensitive": false,
+      "nextReviewAt": null,
+      "premise": {
+        "reason": "Mr. Browne referees a soccer match played by animals.",
+        "sources": [
+          "f2114-plot",
+          "f2114-script"
+        ]
+      },
+      "options": [
+        {
+          "basis": "direct",
+          "reason": "The match is soccer.",
+          "sources": [
+            "f2114-plot",
+            "f2114-script"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "The match is soccer, not cricket.",
+          "sources": [
+            "f2114-plot",
+            "f2114-script"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "The match is soccer, not rugby.",
+          "sources": [
+            "f2114-plot",
+            "f2114-script"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "The match is soccer, not polo.",
+          "sources": [
+            "f2114-plot",
+            "f2114-script"
+          ]
+        }
+      ],
+      "challenge": {
+        "reviewer": "Claude",
+        "at": "2026-12-16",
+        "premiseChecked": true,
+        "alternativesExcluded": true,
+        "notes": "The players also call it football, the British name for the same sport, and no option says football, so the answer stays unique. The rough play could suggest rugby, but both sources call the match soccer."
+      }
+    },
+    {
+      "questionId": 2297,
+      "hash": "e9c84bd976ae72223591e00b7e0ed920ee2d0c352757301b35a2a208a20d395a",
+      "checks": [
+        "singleAnswer",
+        "context",
+        "wording",
+        "noGiveaway",
+        "distinctFact",
+        "category",
+        "difficulty",
+        "scope"
+      ],
+      "notes": "Backlog #30: the old stem left the film unnamed because its title gave away the answer (\"Tarzan\"). Now names the film and asks a different fact. All active and retired Tarzan questions read; #583 asks who the hunter is and #1078 what the Porters study; neither asks his plan. Category characters -> movies because it is now a plot question.",
+      "context": "Tarzan (1999)",
+      "timeSensitive": false,
+      "nextReviewAt": null,
+      "premise": {
+        "reason": "Clayton secretly plans to cage the gorillas and sell them.",
+        "sources": [
+          "f2297-plot",
+          "f2297-script"
+        ]
+      },
+      "options": [
+        {
+          "basis": "direct",
+          "reason": "He plans to capture and sell them.",
+          "sources": [
+            "f2297-plot",
+            "f2297-script"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Studying the gorillas is the Porters' purpose; Clayton wants money for them.",
+          "sources": [
+            "f2297-plot",
+            "f2297-script"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Jane and the Porters teach Tarzan, not the gorillas; Clayton wants to sell them.",
+          "sources": [
+            "f2297-plot",
+            "f2297-script"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "He intends to cage and sell them, not protect them.",
+          "sources": [
+            "f2297-plot",
+            "f2297-script"
+          ]
+        }
+      ],
+      "challenge": {
+        "reviewer": "Claude",
+        "at": "2026-12-16",
+        "premiseChecked": true,
+        "alternativesExcluded": true,
+        "notes": "The strongest rival is studying them, since that is why the expedition came, but it is the Porters' open purpose and not Clayton's secret plan. Nothing supports teaching or relocating them."
+      }
+    },
+    {
+      "questionId": 2921,
+      "hash": "15b2741e537e6d91000b237604d6ba952609a42a9aeae60a3a5e5200b0db9b2f",
+      "checks": [
+        "singleAnswer",
+        "context",
+        "wording",
+        "noGiveaway",
+        "distinctFact",
+        "category",
+        "difficulty",
+        "scope"
+      ],
+      "notes": "Backlog #30: the old stem left the film unnamed because its title gave away the answer (\"A rocket pack\"). Now names the film and asks a different fact. All Rocketeer questions (#2922-#2925) read; none asks where the rocket pack came from. New factId; the old explanation only restated the old answer and was removed.",
+      "context": "The Rocketeer (1991)",
+      "timeSensitive": false,
+      "nextReviewAt": null,
+      "premise": {
+        "reason": "The stolen rocket pack came from Howard Hughes's factory.",
+        "sources": [
+          "f2921-plot",
+          "f2921-script"
+        ]
+      },
+      "options": [
+        {
+          "basis": "direct",
+          "reason": "Hughes designed it and it was stolen from his factory.",
+          "sources": [
+            "f2921-plot",
+            "f2921-script"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Both sources name Hughes, not Boeing.",
+          "sources": [
+            "f2921-plot",
+            "f2921-script"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Both sources name Hughes, not Douglas.",
+          "sources": [
+            "f2921-plot",
+            "f2921-script"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Both sources name Hughes, not Northrop.",
+          "sources": [
+            "f2921-plot",
+            "f2921-script"
+          ]
+        }
+      ],
+      "challenge": {
+        "reviewer": "Claude",
+        "at": "2026-12-16",
+        "premiseChecked": true,
+        "alternativesExcluded": true,
+        "notes": "All four are real aviation company founders, so the wording alone does not single one out. A German prototype exists in the film, but the stolen pack is Hughes's, and no option is German."
+      }
+    }
+  ]
+}

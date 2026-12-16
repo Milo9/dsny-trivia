@@ -97,6 +97,8 @@ For every new or edited question, and every question selected for a factual audi
    or an exhaustive list; four different URLs are not required.
 4. Check wording and difficulty: clear mobile-readable phrasing, parallel options,
    plausible wrong answers, no grammatical/length clues, no answer giveaways.
+   Name the film in the stem. If its title gives away the answer, ask a different fact;
+   do not hint at the film ("Disney's 2004 adventure").
    Concise explanatory answers are allowed for why/what-happens questions when all
    options have a comparable form; do not force every answer into a noun phrase.
 5. Check distinctness by reading the full topic digest and searching all shards.

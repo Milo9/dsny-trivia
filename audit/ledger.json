@@ -32803,9 +32803,117 @@
               ]
             }
           }
+        },
+        {
+          "hash": "660e7ddfc6455a09759544c35793a0019664ce037c225ce29d37d40a1244feb2",
+          "mechanicalAt": "2026-12-16",
+          "review": {
+            "schema": 2,
+            "questionId": 249,
+            "hash": "660e7ddfc6455a09759544c35793a0019664ce037c225ce29d37d40a1244feb2",
+            "questionSnapshot": {
+              "id": 249,
+              "question": "In the 2001 animated film starring Milo Thatch, which lost civilization does his expedition seek?",
+              "answers": [
+                "Atlantis",
+                "El Dorado",
+                "Avalon",
+                "Shangri-La"
+              ],
+              "difficulty": "easy",
+              "category": "movies",
+              "explanation": "The directors based the film's design on the style of cult comic book artist Mike Mignola.",
+              "source": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
+              "verifiedAt": "2026-11-29"
+            },
+            "reviewer": "Claude",
+            "at": "2026-11-29",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Read all four answers and relevant full topic digests/category context; checked cross-bank matches, wording, scope, category and editorial difficulty. Removed film title from stem because it supplied the answer. Milo/year retain adequate context; other lost civilizations are mutually distinct destinations. Easy difficulty suits the title association. | 2026-11-29 explanation-only edit (fun fact added: \"The directors based the film's design on the style of cult comic book artist Mike Mignola.\"; source read 2026-11-29: https://d23.com/a-to-z/atlantis-the-lost-empire-film/; supporting quote: \"The directors based the design on the style of cult comic book artist, Mike Mignola\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
+            "verification": {
+              "context": "In the 2001 animated film starring Milo Thatch, which lost civilization does his expedition seek?",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "The expedition explicitly seeks Atlantis.",
+                "sources": [
+                  {
+                    "url": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
+                    "locator": "Opening, explicitly 2001 feature: Milo’s expedition seeks legendary lost empire Atlantis; later paragraphs identify crystal-powered city."
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Claude",
+                "at": "2026-11-29",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Removed film title from stem because it supplied the answer. Milo/year retain adequate context; other lost civilizations are mutually distinct destinations. Easy difficulty suits the title association. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
+              },
+              "options": [
+                {
+                  "answer": "Atlantis",
+                  "verdict": "correct",
+                  "basis": "direct",
+                  "reason": "The expedition explicitly seeks Atlantis.",
+                  "sources": [
+                    {
+                      "url": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
+                      "locator": "Opening, explicitly 2001 feature: Milo’s expedition seeks legendary lost empire Atlantis; later paragraphs identify crystal-powered city."
+                    }
+                  ]
+                },
+                {
+                  "answer": "El Dorado",
+                  "verdict": "incorrect",
+                  "basis": "exclusive-inference",
+                  "reason": "Different legendary destination from the one explicitly named.",
+                  "sources": [
+                    {
+                      "url": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
+                      "locator": "Opening, explicitly 2001 feature: Milo’s expedition seeks legendary lost empire Atlantis; later paragraphs identify crystal-powered city."
+                    }
+                  ]
+                },
+                {
+                  "answer": "Avalon",
+                  "verdict": "incorrect",
+                  "basis": "exclusive-inference",
+                  "reason": "Different legendary destination from the one explicitly named.",
+                  "sources": [
+                    {
+                      "url": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
+                      "locator": "Opening, explicitly 2001 feature: Milo’s expedition seeks legendary lost empire Atlantis; later paragraphs identify crystal-powered city."
+                    }
+                  ]
+                },
+                {
+                  "answer": "Shangri-La",
+                  "verdict": "incorrect",
+                  "basis": "exclusive-inference",
+                  "reason": "Different legendary destination from the one explicitly named.",
+                  "sources": [
+                    {
+                      "url": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
+                      "locator": "Opening, explicitly 2001 feature: Milo’s expedition seeks legendary lost empire Atlantis; later paragraphs identify crystal-powered city."
+                    }
+                  ]
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "660e7ddfc6455a09759544c35793a0019664ce037c225ce29d37d40a1244feb2",
+      "hash": "7ede9345845b97861ee86dd269aa14bd6ae5dfd12f49be7d0bbc80eabc3bc089",
       "mechanicalAt": "2026-12-16",
       "legacyEvidence": {
         "source": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
@@ -32814,24 +32922,24 @@
       "review": {
         "schema": 2,
         "questionId": 249,
-        "hash": "660e7ddfc6455a09759544c35793a0019664ce037c225ce29d37d40a1244feb2",
+        "hash": "7ede9345845b97861ee86dd269aa14bd6ae5dfd12f49be7d0bbc80eabc3bc089",
         "questionSnapshot": {
           "id": 249,
-          "question": "In the 2001 animated film starring Milo Thatch, which lost civilization does his expedition seek?",
+          "question": "At the end of Atlantis: The Lost Empire (2001), what does Milo choose to do?",
           "answers": [
-            "Atlantis",
-            "El Dorado",
-            "Avalon",
-            "Shangri-La"
+            "Stay behind with Kida",
+            "Return to the museum",
+            "Sail home with Vinny",
+            "Join Rourke's crew"
           ],
-          "difficulty": "easy",
+          "difficulty": "medium",
           "category": "movies",
           "explanation": "The directors based the film's design on the style of cult comic book artist Mike Mignola.",
           "source": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
           "verifiedAt": "2026-11-29"
         },
         "reviewer": "Claude",
-        "at": "2026-11-29",
+        "at": "2026-12-16",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -32842,75 +32950,195 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Read all four answers and relevant full topic digests/category context; checked cross-bank matches, wording, scope, category and editorial difficulty. Removed film title from stem because it supplied the answer. Milo/year retain adequate context; other lost civilizations are mutually distinct destinations. Easy difficulty suits the title association. | 2026-11-29 explanation-only edit (fun fact added: \"The directors based the film's design on the style of cult comic book artist Mike Mignola.\"; source read 2026-11-29: https://d23.com/a-to-z/atlantis-the-lost-empire-film/; supporting quote: \"The directors based the design on the style of cult comic book artist, Mike Mignola\"; that page also added as the displayed source). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and still applies to the stem and options. Fun fact checked against all active questions for answer leaks. audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
+        "notes": "Backlog #30: the old stem left the film unnamed because its title gave away the answer (\"Atlantis\"). Now names the film and asks a different fact. All active and retired Atlantis questions read; none asks the ending. Easy -> medium: recalling an ending is harder than naming the lost city.",
         "verification": {
-          "context": "In the 2001 animated film starring Milo Thatch, which lost civilization does his expedition seek?",
+          "context": "Atlantis: The Lost Empire (2001)",
           "timeSensitive": false,
           "nextReviewAt": null,
           "premise": {
-            "reason": "The expedition explicitly seeks Atlantis.",
+            "reason": "Milo stays in the city with Kida while his companions leave.",
             "sources": [
               {
-                "url": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
-                "locator": "Opening, explicitly 2001 feature: Milo’s expedition seeks legendary lost empire Atlantis; later paragraphs identify crystal-powered city."
+                "sourceNoteId": "f249-plot",
+                "url": "https://en.wikipedia.org/wiki/Atlantis:_The_Lost_Empire",
+                "locator": "Plot section",
+                "evidence": "Milo chooses to stay in Atlantis with Kida, whom he loves; Vinny, Mole, Sweet, Audrey, Packard and Cookie return to the surface. Rourke is eliminated in the volcano.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-16",
+                "timeSensitive": false,
+                "nextReviewAt": null,
+                "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+                "topics": [
+                  "Atlantis: The Lost Empire (2001)"
+                ]
+              },
+              {
+                "sourceNoteId": "f249-script",
+                "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=atlantis-the-lost-empire",
+                "locator": "Dialogue transcript, matching scene",
+                "evidence": "Asked whether he is sure he wants to stay, Milo says the world does not need another hero.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-16",
+                "timeSensitive": false,
+                "nextReviewAt": null,
+                "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+                "topics": [
+                  "Atlantis: The Lost Empire (2001)"
+                ]
               }
             ]
           },
           "challenge": {
             "reviewer": "Claude",
-            "at": "2026-11-29",
+            "at": "2026-12-16",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Removed film title from stem because it supplied the answer. Milo/year retain adequate context; other lost civilizations are mutually distinct destinations. Easy difficulty suits the title association. | 2026-11-29: re-read premise and distractor exclusions; unaffected by the added fun fact, which reveals no other option."
+            "notes": "Tried 'Sail home with Vinny': Vinny does go home, but Milo says goodbye and stays. The museum is his old employer, plausible but not chosen. The answer avoids the word Atlantis, which the title would have given away."
           },
           "options": [
             {
-              "answer": "Atlantis",
-              "verdict": "correct",
               "basis": "direct",
-              "reason": "The expedition explicitly seeks Atlantis.",
+              "reason": "He chooses to stay with Kida.",
               "sources": [
                 {
-                  "url": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
-                  "locator": "Opening, explicitly 2001 feature: Milo’s expedition seeks legendary lost empire Atlantis; later paragraphs identify crystal-powered city."
+                  "sourceNoteId": "f249-plot",
+                  "url": "https://en.wikipedia.org/wiki/Atlantis:_The_Lost_Empire",
+                  "locator": "Plot section",
+                  "evidence": "Milo chooses to stay in Atlantis with Kida, whom he loves; Vinny, Mole, Sweet, Audrey, Packard and Cookie return to the surface. Rourke is eliminated in the volcano.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+                  "topics": [
+                    "Atlantis: The Lost Empire (2001)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "f249-script",
+                  "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=atlantis-the-lost-empire",
+                  "locator": "Dialogue transcript, matching scene",
+                  "evidence": "Asked whether he is sure he wants to stay, Milo says the world does not need another hero.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+                  "topics": [
+                    "Atlantis: The Lost Empire (2001)"
+                  ]
                 }
-              ]
+              ],
+              "answer": "Stay behind with Kida",
+              "verdict": "correct"
             },
             {
-              "answer": "El Dorado",
-              "verdict": "incorrect",
               "basis": "exclusive-inference",
-              "reason": "Different legendary destination from the one explicitly named.",
+              "reason": "He turns down the welcome waiting on the surface, so he does not go back to the museum.",
               "sources": [
                 {
-                  "url": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
-                  "locator": "Opening, explicitly 2001 feature: Milo’s expedition seeks legendary lost empire Atlantis; later paragraphs identify crystal-powered city."
+                  "sourceNoteId": "f249-plot",
+                  "url": "https://en.wikipedia.org/wiki/Atlantis:_The_Lost_Empire",
+                  "locator": "Plot section",
+                  "evidence": "Milo chooses to stay in Atlantis with Kida, whom he loves; Vinny, Mole, Sweet, Audrey, Packard and Cookie return to the surface. Rourke is eliminated in the volcano.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+                  "topics": [
+                    "Atlantis: The Lost Empire (2001)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "f249-script",
+                  "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=atlantis-the-lost-empire",
+                  "locator": "Dialogue transcript, matching scene",
+                  "evidence": "Asked whether he is sure he wants to stay, Milo says the world does not need another hero.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+                  "topics": [
+                    "Atlantis: The Lost Empire (2001)"
+                  ]
                 }
-              ]
+              ],
+              "answer": "Return to the museum",
+              "verdict": "incorrect"
             },
             {
-              "answer": "Avalon",
-              "verdict": "incorrect",
               "basis": "exclusive-inference",
-              "reason": "Different legendary destination from the one explicitly named.",
+              "reason": "Vinny leaves without him.",
               "sources": [
                 {
-                  "url": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
-                  "locator": "Opening, explicitly 2001 feature: Milo’s expedition seeks legendary lost empire Atlantis; later paragraphs identify crystal-powered city."
+                  "sourceNoteId": "f249-plot",
+                  "url": "https://en.wikipedia.org/wiki/Atlantis:_The_Lost_Empire",
+                  "locator": "Plot section",
+                  "evidence": "Milo chooses to stay in Atlantis with Kida, whom he loves; Vinny, Mole, Sweet, Audrey, Packard and Cookie return to the surface. Rourke is eliminated in the volcano.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+                  "topics": [
+                    "Atlantis: The Lost Empire (2001)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "f249-script",
+                  "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=atlantis-the-lost-empire",
+                  "locator": "Dialogue transcript, matching scene",
+                  "evidence": "Asked whether he is sure he wants to stay, Milo says the world does not need another hero.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+                  "topics": [
+                    "Atlantis: The Lost Empire (2001)"
+                  ]
                 }
-              ]
+              ],
+              "answer": "Sail home with Vinny",
+              "verdict": "incorrect"
             },
             {
-              "answer": "Shangri-La",
-              "verdict": "incorrect",
               "basis": "exclusive-inference",
-              "reason": "Different legendary destination from the one explicitly named.",
+              "reason": "Rourke is his defeated enemy, and his crew is gone by the end.",
               "sources": [
                 {
-                  "url": "https://d23.com/a-to-z/atlantis-the-lost-empire-film/",
-                  "locator": "Opening, explicitly 2001 feature: Milo’s expedition seeks legendary lost empire Atlantis; later paragraphs identify crystal-powered city."
+                  "sourceNoteId": "f249-plot",
+                  "url": "https://en.wikipedia.org/wiki/Atlantis:_The_Lost_Empire",
+                  "locator": "Plot section",
+                  "evidence": "Milo chooses to stay in Atlantis with Kida, whom he loves; Vinny, Mole, Sweet, Audrey, Packard and Cookie return to the surface. Rourke is eliminated in the volcano.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
+                  "topics": [
+                    "Atlantis: The Lost Empire (2001)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "f249-script",
+                  "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=atlantis-the-lost-empire",
+                  "locator": "Dialogue transcript, matching scene",
+                  "evidence": "Asked whether he is sure he wants to stay, Milo says the world does not need another hero.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+                  "topics": [
+                    "Atlantis: The Lost Empire (2001)"
+                  ]
                 }
-              ]
+              ],
+              "answer": "Join Rourke's crew",
+              "verdict": "incorrect"
             }
           ]
         }
@@ -78417,28 +78645,184 @@
       }
     },
     "520": {
-      "history": [],
-      "hash": "1c379345c02f18c5f73bdb2148739048e74e3ffcff65aff84e11c8bafa53ba36",
+      "history": [
+        {
+          "hash": "1c379345c02f18c5f73bdb2148739048e74e3ffcff65aff84e11c8bafa53ba36",
+          "mechanicalAt": "2026-12-16",
+          "review": {
+            "schema": 2,
+            "questionId": 520,
+            "hash": "1c379345c02f18c5f73bdb2148739048e74e3ffcff65aff84e11c8bafa53ba36",
+            "questionSnapshot": {
+              "id": 520,
+              "question": "In the 2003 film about Kenai, what does he get transformed into?",
+              "answers": [
+                "A bear",
+                "A wolf",
+                "A deer",
+                "An eagle"
+              ],
+              "difficulty": "medium",
+              "category": "movies"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-07",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Distinct from his choice to remain a bear at the ending and Elinor's different transformation in Brave.",
+            "verification": {
+              "context": "Original released film/character continuity as named in the question; official park context where applicable.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "Kenai's 2003 transformation is into a bear.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b11-brother",
+                    "url": "https://d23.com/a-to-z/brother-bear-film/brother-bear-1180w-600h/",
+                    "locator": "Opening synopsis and cast list",
+                    "evidence": "The brothers are eldest Sitka, Denahi and youngest Kenai. Great Spirits transform Kenai into a bear; Koda is a bear cub and Rutt a moose.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-07",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Text inspected; no claim of film playback.",
+                    "topics": [
+                      "Brother Bear"
+                    ]
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-07",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "The question asks his body, not a totem or spirit representation; those alternatives do not fit."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "The synopsis explicitly describes transformation into a bear.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b11-brother",
+                      "url": "https://d23.com/a-to-z/brother-bear-film/brother-bear-1180w-600h/",
+                      "locator": "Opening synopsis and cast list",
+                      "evidence": "The brothers are eldest Sitka, Denahi and youngest Kenai. Great Spirits transform Kenai into a bear; Koda is a bear cub and Rutt a moose.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Text inspected; no claim of film playback.",
+                      "topics": [
+                        "Brother Bear"
+                      ]
+                    }
+                  ],
+                  "answer": "A bear",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Wolf is not the resulting form, even though it occurs in the film's symbolism.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b11-brother",
+                      "url": "https://d23.com/a-to-z/brother-bear-film/brother-bear-1180w-600h/",
+                      "locator": "Opening synopsis and cast list",
+                      "evidence": "The brothers are eldest Sitka, Denahi and youngest Kenai. Great Spirits transform Kenai into a bear; Koda is a bear cub and Rutt a moose.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Text inspected; no claim of film playback.",
+                      "topics": [
+                        "Brother Bear"
+                      ]
+                    }
+                  ],
+                  "answer": "A wolf",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Deer is not the resulting form.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b11-brother",
+                      "url": "https://d23.com/a-to-z/brother-bear-film/brother-bear-1180w-600h/",
+                      "locator": "Opening synopsis and cast list",
+                      "evidence": "The brothers are eldest Sitka, Denahi and youngest Kenai. Great Spirits transform Kenai into a bear; Koda is a bear cub and Rutt a moose.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Text inspected; no claim of film playback.",
+                      "topics": [
+                        "Brother Bear"
+                      ]
+                    }
+                  ],
+                  "answer": "A deer",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Eagle is not Kenai's transformed body.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b11-brother",
+                      "url": "https://d23.com/a-to-z/brother-bear-film/brother-bear-1180w-600h/",
+                      "locator": "Opening synopsis and cast list",
+                      "evidence": "The brothers are eldest Sitka, Denahi and youngest Kenai. Great Spirits transform Kenai into a bear; Koda is a bear cub and Rutt a moose.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Text inspected; no claim of film playback.",
+                      "topics": [
+                        "Brother Bear"
+                      ]
+                    }
+                  ],
+                  "answer": "An eagle",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "hash": "1f9a360a39486a1e20c8c2fa87851059f50922aa4a4151cea32a028ddc72a8a8",
       "mechanicalAt": "2026-12-16",
       "legacyEvidence": {},
       "review": {
         "schema": 2,
         "questionId": 520,
-        "hash": "1c379345c02f18c5f73bdb2148739048e74e3ffcff65aff84e11c8bafa53ba36",
+        "hash": "1f9a360a39486a1e20c8c2fa87851059f50922aa4a4151cea32a028ddc72a8a8",
         "questionSnapshot": {
           "id": 520,
-          "question": "In the 2003 film about Kenai, what does he get transformed into?",
+          "question": "In Brother Bear (2003), what annual gathering does Kenai agree to travel to with Koda?",
           "answers": [
-            "A bear",
-            "A wolf",
-            "A deer",
-            "An eagle"
+            "The salmon run",
+            "The berry harvest",
+            "The winter feast",
+            "The moose race"
           ],
           "difficulty": "medium",
           "category": "movies"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-07",
+        "reviewer": "Claude",
+        "at": "2026-12-16",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -78449,124 +78833,194 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Distinct from his choice to remain a bear at the ending and Elinor's different transformation in Brave.",
+        "notes": "Backlog #30: the old stem left the film unnamed because its title gave away the answer (\"A bear\"). Now names the film and asks a different fact. All active and retired Brother Bear questions read; none uses the salmon run.",
         "verification": {
-          "context": "Original released film/character continuity as named in the question; official park context where applicable.",
+          "context": "Brother Bear (2003)",
           "timeSensitive": false,
           "nextReviewAt": null,
           "premise": {
-            "reason": "Kenai's 2003 transformation is into a bear.",
+            "reason": "Kenai and Koda agree to travel together to the annual salmon run.",
             "sources": [
               {
-                "sourceNoteId": "b11-brother",
-                "url": "https://d23.com/a-to-z/brother-bear-film/brother-bear-1180w-600h/",
-                "locator": "Opening synopsis and cast list",
-                "evidence": "The brothers are eldest Sitka, Denahi and youngest Kenai. Great Spirits transform Kenai into a bear; Koda is a bear cub and Rutt a moose.",
-                "checkedBy": "Codex",
-                "checkedAt": "2026-11-07",
+                "sourceNoteId": "f520-plot",
+                "url": "https://en.wikipedia.org/wiki/Brother_Bear",
+                "locator": "Plot section",
+                "evidence": "Kenai will escort Koda to an annual salmon run, and Koda will lead him to the mountain nearby.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-16",
                 "timeSensitive": false,
                 "nextReviewAt": null,
-                "limitations": "Text inspected; no claim of film playback.",
+                "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
                 "topics": [
-                  "Brother Bear"
+                  "Brother Bear (2003)"
+                ]
+              },
+              {
+                "sourceNoteId": "f520-script",
+                "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=brother-bear",
+                "locator": "Dialogue transcript, matching scene",
+                "evidence": "Koda makes Kenai pinky swear to go with him to the salmon run, held every year.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-16",
+                "timeSensitive": false,
+                "nextReviewAt": null,
+                "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+                "topics": [
+                  "Brother Bear (2003)"
                 ]
               }
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-07",
+            "reviewer": "Claude",
+            "at": "2026-12-16",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "The question asks his body, not a totem or spirit representation; those alternatives do not fit."
+            "notes": "Checked whether the bears' gathering could be called a feast: it involves eating fish, but it is never a winter feast. Berry harvest and moose race appear in neither source as a destination."
           },
           "options": [
             {
               "basis": "direct",
-              "reason": "The synopsis explicitly describes transformation into a bear.",
+              "reason": "The deal is for the salmon run.",
               "sources": [
                 {
-                  "sourceNoteId": "b11-brother",
-                  "url": "https://d23.com/a-to-z/brother-bear-film/brother-bear-1180w-600h/",
-                  "locator": "Opening synopsis and cast list",
-                  "evidence": "The brothers are eldest Sitka, Denahi and youngest Kenai. Great Spirits transform Kenai into a bear; Koda is a bear cub and Rutt a moose.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-07",
+                  "sourceNoteId": "f520-plot",
+                  "url": "https://en.wikipedia.org/wiki/Brother_Bear",
+                  "locator": "Plot section",
+                  "evidence": "Kenai will escort Koda to an annual salmon run, and Koda will lead him to the mountain nearby.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Text inspected; no claim of film playback.",
+                  "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
                   "topics": [
-                    "Brother Bear"
+                    "Brother Bear (2003)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "f520-script",
+                  "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=brother-bear",
+                  "locator": "Dialogue transcript, matching scene",
+                  "evidence": "Koda makes Kenai pinky swear to go with him to the salmon run, held every year.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+                  "topics": [
+                    "Brother Bear (2003)"
                   ]
                 }
               ],
-              "answer": "A bear",
+              "answer": "The salmon run",
               "verdict": "correct"
             },
             {
               "basis": "exclusive-inference",
-              "reason": "Wolf is not the resulting form, even though it occurs in the film's symbolism.",
+              "reason": "No berry harvest is the destination; the sources name the salmon run.",
               "sources": [
                 {
-                  "sourceNoteId": "b11-brother",
-                  "url": "https://d23.com/a-to-z/brother-bear-film/brother-bear-1180w-600h/",
-                  "locator": "Opening synopsis and cast list",
-                  "evidence": "The brothers are eldest Sitka, Denahi and youngest Kenai. Great Spirits transform Kenai into a bear; Koda is a bear cub and Rutt a moose.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-07",
+                  "sourceNoteId": "f520-plot",
+                  "url": "https://en.wikipedia.org/wiki/Brother_Bear",
+                  "locator": "Plot section",
+                  "evidence": "Kenai will escort Koda to an annual salmon run, and Koda will lead him to the mountain nearby.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Text inspected; no claim of film playback.",
+                  "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
                   "topics": [
-                    "Brother Bear"
+                    "Brother Bear (2003)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "f520-script",
+                  "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=brother-bear",
+                  "locator": "Dialogue transcript, matching scene",
+                  "evidence": "Koda makes Kenai pinky swear to go with him to the salmon run, held every year.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+                  "topics": [
+                    "Brother Bear (2003)"
                   ]
                 }
               ],
-              "answer": "A wolf",
+              "answer": "The berry harvest",
               "verdict": "incorrect"
             },
             {
               "basis": "exclusive-inference",
-              "reason": "Deer is not the resulting form.",
+              "reason": "No winter feast is the destination; the sources name the salmon run.",
               "sources": [
                 {
-                  "sourceNoteId": "b11-brother",
-                  "url": "https://d23.com/a-to-z/brother-bear-film/brother-bear-1180w-600h/",
-                  "locator": "Opening synopsis and cast list",
-                  "evidence": "The brothers are eldest Sitka, Denahi and youngest Kenai. Great Spirits transform Kenai into a bear; Koda is a bear cub and Rutt a moose.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-07",
+                  "sourceNoteId": "f520-plot",
+                  "url": "https://en.wikipedia.org/wiki/Brother_Bear",
+                  "locator": "Plot section",
+                  "evidence": "Kenai will escort Koda to an annual salmon run, and Koda will lead him to the mountain nearby.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Text inspected; no claim of film playback.",
+                  "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
                   "topics": [
-                    "Brother Bear"
+                    "Brother Bear (2003)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "f520-script",
+                  "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=brother-bear",
+                  "locator": "Dialogue transcript, matching scene",
+                  "evidence": "Koda makes Kenai pinky swear to go with him to the salmon run, held every year.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+                  "topics": [
+                    "Brother Bear (2003)"
                   ]
                 }
               ],
-              "answer": "A deer",
+              "answer": "The winter feast",
               "verdict": "incorrect"
             },
             {
               "basis": "exclusive-inference",
-              "reason": "Eagle is not Kenai's transformed body.",
+              "reason": "Rutt and Tuke are moose, but the agreed destination is the salmon run.",
               "sources": [
                 {
-                  "sourceNoteId": "b11-brother",
-                  "url": "https://d23.com/a-to-z/brother-bear-film/brother-bear-1180w-600h/",
-                  "locator": "Opening synopsis and cast list",
-                  "evidence": "The brothers are eldest Sitka, Denahi and youngest Kenai. Great Spirits transform Kenai into a bear; Koda is a bear cub and Rutt a moose.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-07",
+                  "sourceNoteId": "f520-plot",
+                  "url": "https://en.wikipedia.org/wiki/Brother_Bear",
+                  "locator": "Plot section",
+                  "evidence": "Kenai will escort Koda to an annual salmon run, and Koda will lead him to the mountain nearby.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Text inspected; no claim of film playback.",
+                  "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
                   "topics": [
-                    "Brother Bear"
+                    "Brother Bear (2003)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "f520-script",
+                  "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=brother-bear",
+                  "locator": "Dialogue transcript, matching scene",
+                  "evidence": "Koda makes Kenai pinky swear to go with him to the salmon run, held every year.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+                  "topics": [
+                    "Brother Bear (2003)"
                   ]
                 }
               ],
-              "answer": "An eagle",
+              "answer": "The moose race",
               "verdict": "incorrect"
             }
           ]
@@ -370384,29 +370838,254 @@
         {
           "hash": "8a828dfc6f555a6820649351a226c1f11bd7c9cc1bd725626c140f78fc0d9122",
           "mechanicalAt": "2026-11-09"
+        },
+        {
+          "hash": "2973cae6416e9321d816d6137d5c0e0bc7c0af88a1e2a525bb8ba6671449c224",
+          "mechanicalAt": "2026-12-16",
+          "review": {
+            "schema": 2,
+            "questionId": 2114,
+            "hash": "2973cae6416e9321d816d6137d5c0e0bc7c0af88a1e2a525bb8ba6671449c224",
+            "questionSnapshot": {
+              "id": 2114,
+              "question": "In the 1971 Disney film starring Angela Lansbury as Miss Price, what object does she enchant with a traveling spell for Paul?",
+              "answers": [
+                "A bedknob",
+                "A broomstick",
+                "A carpet",
+                "A clock"
+              ],
+              "difficulty": "medium",
+              "category": "movies"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-08",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Distinct from #2113 spell's war purpose; 1971/Lansbury identifies film without naming the answer in the title.",
+            "verification": {
+              "context": "Bedknobs and Broomsticks (1971), enchanted gift to Paul.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "Price enchants Paul's bedknob with the traveling spell.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b31-bed",
+                    "url": "https://d23.com/a-to-z/bedknobs-and-broomsticks-film/",
+                    "locator": "Synopsis and cast, lines 89-92",
+                    "evidence": "Eglantine Price, played by Angela Lansbury, shelters three London children and seeks magic to help England defeat Germany; travel is enabled by a bedknob.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-08",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Institutional text inspected; no original film, audio or video playback claimed.",
+                    "topics": [
+                      "Batch 31"
+                    ]
+                  },
+                  {
+                    "sourceNoteId": "b31-bed-dialogue",
+                    "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=bedknobs-and-broomsticks",
+                    "locator": "War effort 350-361; traveling gift 424-445; missing final lesson 451-485",
+                    "evidence": "Price says her work supports the war effort. She enchants Paul's knob: turning it and naming the destination moves the bed. Paul alone can operate the spell.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-08",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Secondary text account inspected, not original film playback. Specific passage is paired with the independently identified corroboration in the review; no studio-certified screenplay is claimed.",
+                    "topics": [
+                      "Batch 31"
+                    ]
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-08",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Removed title giveaway and unqualified anywhere/instantly claim. Paul alone operates this particular spell; broom flight does not make the broom a second correct gift."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "The knob operates the bed's travel spell.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b31-bed",
+                      "url": "https://d23.com/a-to-z/bedknobs-and-broomsticks-film/",
+                      "locator": "Synopsis and cast, lines 89-92",
+                      "evidence": "Eglantine Price, played by Angela Lansbury, shelters three London children and seeks magic to help England defeat Germany; travel is enabled by a bedknob.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text inspected; no original film, audio or video playback claimed.",
+                      "topics": [
+                        "Batch 31"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b31-bed-dialogue",
+                      "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=bedknobs-and-broomsticks",
+                      "locator": "War effort 350-361; traveling gift 424-445; missing final lesson 451-485",
+                      "evidence": "Price says her work supports the war effort. She enchants Paul's knob: turning it and naming the destination moves the bed. Paul alone can operate the spell.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Secondary text account inspected, not original film playback. Specific passage is paired with the independently identified corroboration in the review; no studio-certified screenplay is claimed.",
+                      "topics": [
+                        "Batch 31"
+                      ]
+                    }
+                  ],
+                  "answer": "A bedknob",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Her broomstick is a separate attempted flying method, not Paul's gift.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b31-bed",
+                      "url": "https://d23.com/a-to-z/bedknobs-and-broomsticks-film/",
+                      "locator": "Synopsis and cast, lines 89-92",
+                      "evidence": "Eglantine Price, played by Angela Lansbury, shelters three London children and seeks magic to help England defeat Germany; travel is enabled by a bedknob.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text inspected; no original film, audio or video playback claimed.",
+                      "topics": [
+                        "Batch 31"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b31-bed-dialogue",
+                      "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=bedknobs-and-broomsticks",
+                      "locator": "War effort 350-361; traveling gift 424-445; missing final lesson 451-485",
+                      "evidence": "Price says her work supports the war effort. She enchants Paul's knob: turning it and naming the destination moves the bed. Paul alone can operate the spell.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Secondary text account inspected, not original film playback. Specific passage is paired with the independently identified corroboration in the review; no studio-certified screenplay is claimed.",
+                      "topics": [
+                        "Batch 31"
+                      ]
+                    }
+                  ],
+                  "answer": "A broomstick",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "The gift is not a carpet.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b31-bed",
+                      "url": "https://d23.com/a-to-z/bedknobs-and-broomsticks-film/",
+                      "locator": "Synopsis and cast, lines 89-92",
+                      "evidence": "Eglantine Price, played by Angela Lansbury, shelters three London children and seeks magic to help England defeat Germany; travel is enabled by a bedknob.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text inspected; no original film, audio or video playback claimed.",
+                      "topics": [
+                        "Batch 31"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b31-bed-dialogue",
+                      "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=bedknobs-and-broomsticks",
+                      "locator": "War effort 350-361; traveling gift 424-445; missing final lesson 451-485",
+                      "evidence": "Price says her work supports the war effort. She enchants Paul's knob: turning it and naming the destination moves the bed. Paul alone can operate the spell.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Secondary text account inspected, not original film playback. Specific passage is paired with the independently identified corroboration in the review; no studio-certified screenplay is claimed.",
+                      "topics": [
+                        "Batch 31"
+                      ]
+                    }
+                  ],
+                  "answer": "A carpet",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "The gift is not a clock.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b31-bed",
+                      "url": "https://d23.com/a-to-z/bedknobs-and-broomsticks-film/",
+                      "locator": "Synopsis and cast, lines 89-92",
+                      "evidence": "Eglantine Price, played by Angela Lansbury, shelters three London children and seeks magic to help England defeat Germany; travel is enabled by a bedknob.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text inspected; no original film, audio or video playback claimed.",
+                      "topics": [
+                        "Batch 31"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b31-bed-dialogue",
+                      "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=bedknobs-and-broomsticks",
+                      "locator": "War effort 350-361; traveling gift 424-445; missing final lesson 451-485",
+                      "evidence": "Price says her work supports the war effort. She enchants Paul's knob: turning it and naming the destination moves the bed. Paul alone can operate the spell.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Secondary text account inspected, not original film playback. Specific passage is paired with the independently identified corroboration in the review; no studio-certified screenplay is claimed.",
+                      "topics": [
+                        "Batch 31"
+                      ]
+                    }
+                  ],
+                  "answer": "A clock",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "2973cae6416e9321d816d6137d5c0e0bc7c0af88a1e2a525bb8ba6671449c224",
+      "hash": "6e4dcdb3cdcc8b8f5dbb1d5769833091f08f945c9ef0fe74874c3734077a9345",
       "mechanicalAt": "2026-12-16",
       "legacyEvidence": {},
       "review": {
         "schema": 2,
         "questionId": 2114,
-        "hash": "2973cae6416e9321d816d6137d5c0e0bc7c0af88a1e2a525bb8ba6671449c224",
+        "hash": "6e4dcdb3cdcc8b8f5dbb1d5769833091f08f945c9ef0fe74874c3734077a9345",
         "questionSnapshot": {
           "id": 2114,
-          "question": "In the 1971 Disney film starring Angela Lansbury as Miss Price, what object does she enchant with a traveling spell for Paul?",
+          "question": "In Bedknobs and Broomsticks (1971), which sport does Mr. Browne referee for a group of animals?",
           "answers": [
-            "A bedknob",
-            "A broomstick",
-            "A carpet",
-            "A clock"
+            "Soccer",
+            "Cricket",
+            "Rugby",
+            "Polo"
           ],
           "difficulty": "medium",
           "category": "movies"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-08",
+        "reviewer": "Claude",
+        "at": "2026-12-16",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -370417,194 +371096,194 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Distinct from #2113 spell's war purpose; 1971/Lansbury identifies film without naming the answer in the title.",
+        "notes": "Backlog #30: the old stem left the film unnamed because its title gave away the answer (\"A bedknob\"). Now names the film and asks a different fact. All Bedknobs questions (#2112, #2113, #2886-#2890) read; none asks the match. The stem leaves out Naboombu and the medallion, which are answers to #2887 and #2888.",
         "verification": {
-          "context": "Bedknobs and Broomsticks (1971), enchanted gift to Paul.",
+          "context": "Bedknobs and Broomsticks (1971)",
           "timeSensitive": false,
           "nextReviewAt": null,
           "premise": {
-            "reason": "Price enchants Paul's bedknob with the traveling spell.",
+            "reason": "Mr. Browne referees a soccer match played by animals.",
             "sources": [
               {
-                "sourceNoteId": "b31-bed",
-                "url": "https://d23.com/a-to-z/bedknobs-and-broomsticks-film/",
-                "locator": "Synopsis and cast, lines 89-92",
-                "evidence": "Eglantine Price, played by Angela Lansbury, shelters three London children and seeks magic to help England defeat Germany; travel is enabled by a bedknob.",
-                "checkedBy": "Codex",
-                "checkedAt": "2026-11-08",
+                "sourceNoteId": "f2114-plot",
+                "url": "https://en.wikipedia.org/wiki/Bedknobs_and_Broomsticks",
+                "locator": "Plot section",
+                "evidence": "Mr. Browne acts as referee in a soccer match to appease King Leonidas and the animals.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-16",
                 "timeSensitive": false,
                 "nextReviewAt": null,
-                "limitations": "Institutional text inspected; no original film, audio or video playback claimed.",
+                "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
                 "topics": [
-                  "Batch 31"
+                  "Bedknobs and Broomsticks (1971)"
                 ]
               },
               {
-                "sourceNoteId": "b31-bed-dialogue",
+                "sourceNoteId": "f2114-script",
                 "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=bedknobs-and-broomsticks",
-                "locator": "War effort 350-361; traveling gift 424-445; missing final lesson 451-485",
-                "evidence": "Price says her work supports the war effort. She enchants Paul's knob: turning it and naming the destination moves the bed. Paul alone can operate the spell.",
-                "checkedBy": "Codex",
-                "checkedAt": "2026-11-08",
+                "locator": "Dialogue transcript, matching scene",
+                "evidence": "The king is called the world's greatest soccer player, and Mr. Browne becomes the volunteer referee.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-16",
                 "timeSensitive": false,
                 "nextReviewAt": null,
-                "limitations": "Secondary text account inspected, not original film playback. Specific passage is paired with the independently identified corroboration in the review; no studio-certified screenplay is claimed.",
+                "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
                 "topics": [
-                  "Batch 31"
+                  "Bedknobs and Broomsticks (1971)"
                 ]
               }
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-08",
+            "reviewer": "Claude",
+            "at": "2026-12-16",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Removed title giveaway and unqualified anywhere/instantly claim. Paul alone operates this particular spell; broom flight does not make the broom a second correct gift."
+            "notes": "The players also call it football, the British name for the same sport, and no option says football, so the answer stays unique. The rough play could suggest rugby, but both sources call the match soccer."
           },
           "options": [
             {
               "basis": "direct",
-              "reason": "The knob operates the bed's travel spell.",
+              "reason": "The match is soccer.",
               "sources": [
                 {
-                  "sourceNoteId": "b31-bed",
-                  "url": "https://d23.com/a-to-z/bedknobs-and-broomsticks-film/",
-                  "locator": "Synopsis and cast, lines 89-92",
-                  "evidence": "Eglantine Price, played by Angela Lansbury, shelters three London children and seeks magic to help England defeat Germany; travel is enabled by a bedknob.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-08",
+                  "sourceNoteId": "f2114-plot",
+                  "url": "https://en.wikipedia.org/wiki/Bedknobs_and_Broomsticks",
+                  "locator": "Plot section",
+                  "evidence": "Mr. Browne acts as referee in a soccer match to appease King Leonidas and the animals.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Institutional text inspected; no original film, audio or video playback claimed.",
+                  "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
                   "topics": [
-                    "Batch 31"
+                    "Bedknobs and Broomsticks (1971)"
                   ]
                 },
                 {
-                  "sourceNoteId": "b31-bed-dialogue",
+                  "sourceNoteId": "f2114-script",
                   "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=bedknobs-and-broomsticks",
-                  "locator": "War effort 350-361; traveling gift 424-445; missing final lesson 451-485",
-                  "evidence": "Price says her work supports the war effort. She enchants Paul's knob: turning it and naming the destination moves the bed. Paul alone can operate the spell.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-08",
+                  "locator": "Dialogue transcript, matching scene",
+                  "evidence": "The king is called the world's greatest soccer player, and Mr. Browne becomes the volunteer referee.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Secondary text account inspected, not original film playback. Specific passage is paired with the independently identified corroboration in the review; no studio-certified screenplay is claimed.",
+                  "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
                   "topics": [
-                    "Batch 31"
+                    "Bedknobs and Broomsticks (1971)"
                   ]
                 }
               ],
-              "answer": "A bedknob",
+              "answer": "Soccer",
               "verdict": "correct"
             },
             {
               "basis": "exclusive-inference",
-              "reason": "Her broomstick is a separate attempted flying method, not Paul's gift.",
+              "reason": "The match is soccer, not cricket.",
               "sources": [
                 {
-                  "sourceNoteId": "b31-bed",
-                  "url": "https://d23.com/a-to-z/bedknobs-and-broomsticks-film/",
-                  "locator": "Synopsis and cast, lines 89-92",
-                  "evidence": "Eglantine Price, played by Angela Lansbury, shelters three London children and seeks magic to help England defeat Germany; travel is enabled by a bedknob.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-08",
+                  "sourceNoteId": "f2114-plot",
+                  "url": "https://en.wikipedia.org/wiki/Bedknobs_and_Broomsticks",
+                  "locator": "Plot section",
+                  "evidence": "Mr. Browne acts as referee in a soccer match to appease King Leonidas and the animals.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Institutional text inspected; no original film, audio or video playback claimed.",
+                  "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
                   "topics": [
-                    "Batch 31"
+                    "Bedknobs and Broomsticks (1971)"
                   ]
                 },
                 {
-                  "sourceNoteId": "b31-bed-dialogue",
+                  "sourceNoteId": "f2114-script",
                   "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=bedknobs-and-broomsticks",
-                  "locator": "War effort 350-361; traveling gift 424-445; missing final lesson 451-485",
-                  "evidence": "Price says her work supports the war effort. She enchants Paul's knob: turning it and naming the destination moves the bed. Paul alone can operate the spell.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-08",
+                  "locator": "Dialogue transcript, matching scene",
+                  "evidence": "The king is called the world's greatest soccer player, and Mr. Browne becomes the volunteer referee.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Secondary text account inspected, not original film playback. Specific passage is paired with the independently identified corroboration in the review; no studio-certified screenplay is claimed.",
+                  "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
                   "topics": [
-                    "Batch 31"
+                    "Bedknobs and Broomsticks (1971)"
                   ]
                 }
               ],
-              "answer": "A broomstick",
+              "answer": "Cricket",
               "verdict": "incorrect"
             },
             {
               "basis": "exclusive-inference",
-              "reason": "The gift is not a carpet.",
+              "reason": "The match is soccer, not rugby.",
               "sources": [
                 {
-                  "sourceNoteId": "b31-bed",
-                  "url": "https://d23.com/a-to-z/bedknobs-and-broomsticks-film/",
-                  "locator": "Synopsis and cast, lines 89-92",
-                  "evidence": "Eglantine Price, played by Angela Lansbury, shelters three London children and seeks magic to help England defeat Germany; travel is enabled by a bedknob.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-08",
+                  "sourceNoteId": "f2114-plot",
+                  "url": "https://en.wikipedia.org/wiki/Bedknobs_and_Broomsticks",
+                  "locator": "Plot section",
+                  "evidence": "Mr. Browne acts as referee in a soccer match to appease King Leonidas and the animals.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Institutional text inspected; no original film, audio or video playback claimed.",
+                  "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
                   "topics": [
-                    "Batch 31"
+                    "Bedknobs and Broomsticks (1971)"
                   ]
                 },
                 {
-                  "sourceNoteId": "b31-bed-dialogue",
+                  "sourceNoteId": "f2114-script",
                   "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=bedknobs-and-broomsticks",
-                  "locator": "War effort 350-361; traveling gift 424-445; missing final lesson 451-485",
-                  "evidence": "Price says her work supports the war effort. She enchants Paul's knob: turning it and naming the destination moves the bed. Paul alone can operate the spell.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-08",
+                  "locator": "Dialogue transcript, matching scene",
+                  "evidence": "The king is called the world's greatest soccer player, and Mr. Browne becomes the volunteer referee.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Secondary text account inspected, not original film playback. Specific passage is paired with the independently identified corroboration in the review; no studio-certified screenplay is claimed.",
+                  "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
                   "topics": [
-                    "Batch 31"
+                    "Bedknobs and Broomsticks (1971)"
                   ]
                 }
               ],
-              "answer": "A carpet",
+              "answer": "Rugby",
               "verdict": "incorrect"
             },
             {
               "basis": "exclusive-inference",
-              "reason": "The gift is not a clock.",
+              "reason": "The match is soccer, not polo.",
               "sources": [
                 {
-                  "sourceNoteId": "b31-bed",
-                  "url": "https://d23.com/a-to-z/bedknobs-and-broomsticks-film/",
-                  "locator": "Synopsis and cast, lines 89-92",
-                  "evidence": "Eglantine Price, played by Angela Lansbury, shelters three London children and seeks magic to help England defeat Germany; travel is enabled by a bedknob.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-08",
+                  "sourceNoteId": "f2114-plot",
+                  "url": "https://en.wikipedia.org/wiki/Bedknobs_and_Broomsticks",
+                  "locator": "Plot section",
+                  "evidence": "Mr. Browne acts as referee in a soccer match to appease King Leonidas and the animals.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Institutional text inspected; no original film, audio or video playback claimed.",
+                  "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
                   "topics": [
-                    "Batch 31"
+                    "Bedknobs and Broomsticks (1971)"
                   ]
                 },
                 {
-                  "sourceNoteId": "b31-bed-dialogue",
+                  "sourceNoteId": "f2114-script",
                   "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=bedknobs-and-broomsticks",
-                  "locator": "War effort 350-361; traveling gift 424-445; missing final lesson 451-485",
-                  "evidence": "Price says her work supports the war effort. She enchants Paul's knob: turning it and naming the destination moves the bed. Paul alone can operate the spell.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-08",
+                  "locator": "Dialogue transcript, matching scene",
+                  "evidence": "The king is called the world's greatest soccer player, and Mr. Browne becomes the volunteer referee.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Secondary text account inspected, not original film playback. Specific passage is paired with the independently identified corroboration in the review; no studio-certified screenplay is claimed.",
+                  "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
                   "topics": [
-                    "Batch 31"
+                    "Bedknobs and Broomsticks (1971)"
                   ]
                 }
               ],
-              "answer": "A clock",
+              "answer": "Polo",
               "verdict": "incorrect"
             }
           ]
@@ -442855,28 +443534,184 @@
       }
     },
     "2297": {
-      "history": [],
-      "hash": "effd3995fc9f684915dc5d92d0dad325b14ed79ffc3a3d25e476c778303e67ae",
+      "history": [
+        {
+          "hash": "effd3995fc9f684915dc5d92d0dad325b14ed79ffc3a3d25e476c778303e67ae",
+          "mechanicalAt": "2026-12-16",
+          "review": {
+            "schema": 2,
+            "questionId": 2297,
+            "hash": "effd3995fc9f684915dc5d92d0dad325b14ed79ffc3a3d25e476c778303e67ae",
+            "questionSnapshot": {
+              "id": 2297,
+              "question": "In the 1999 Disney film, who does the dying Kerchak name as his successor to lead the gorilla troop?",
+              "answers": [
+                "Tarzan",
+                "Terk",
+                "Tantor",
+                "Kala"
+              ],
+              "difficulty": "easy",
+              "category": "characters"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-09",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "#2296 asks the previous leader; learning who Kerchak is does not prove whom he appoints.",
+            "verification": {
+              "context": "The specific version/event/scene in the final wording; full four-option topic comparisons read.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "Kerchak's deathbed words entrust the family to a successor.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b35-tarzan",
+                    "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=tarzan",
+                    "locator": "Kala introduces rescued infant, lines 132-180; Kerchak deathbed, lines 1729-1742",
+                    "evidence": "Kerchak shares Kala's lost child and rules the gorillas. Dying, he tells Tarzan their family will now look to him. Terk and Kala are gorillas; Tantor an elephant and Sabor a leopard.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-09",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Third-party film dialogue transcription; relationships and animal identities checked against the complete film synopsis/topic context, not a statement about all Tarzan adaptations.",
+                    "topics": [
+                      "Batch 35"
+                    ]
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-09",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Checked family-will-look-to-you exchange, rather than inferring any successor merely from being protagonist."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "Kerchak directly tells Tarzan the family will look to him.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b35-tarzan",
+                      "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=tarzan",
+                      "locator": "Kala introduces rescued infant, lines 132-180; Kerchak deathbed, lines 1729-1742",
+                      "evidence": "Kerchak shares Kala's lost child and rules the gorillas. Dying, he tells Tarzan their family will now look to him. Terk and Kala are gorillas; Tantor an elephant and Sabor a leopard.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Third-party film dialogue transcription; relationships and animal identities checked against the complete film synopsis/topic context, not a statement about all Tarzan adaptations.",
+                      "topics": [
+                        "Batch 35"
+                      ]
+                    }
+                  ],
+                  "answer": "Tarzan",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Terk is not the addressee of this appointment.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b35-tarzan",
+                      "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=tarzan",
+                      "locator": "Kala introduces rescued infant, lines 132-180; Kerchak deathbed, lines 1729-1742",
+                      "evidence": "Kerchak shares Kala's lost child and rules the gorillas. Dying, he tells Tarzan their family will now look to him. Terk and Kala are gorillas; Tantor an elephant and Sabor a leopard.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Third-party film dialogue transcription; relationships and animal identities checked against the complete film synopsis/topic context, not a statement about all Tarzan adaptations.",
+                      "topics": [
+                        "Batch 35"
+                      ]
+                    }
+                  ],
+                  "answer": "Terk",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Tantor is not named as successor.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b35-tarzan",
+                      "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=tarzan",
+                      "locator": "Kala introduces rescued infant, lines 132-180; Kerchak deathbed, lines 1729-1742",
+                      "evidence": "Kerchak shares Kala's lost child and rules the gorillas. Dying, he tells Tarzan their family will now look to him. Terk and Kala are gorillas; Tantor an elephant and Sabor a leopard.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Third-party film dialogue transcription; relationships and animal identities checked against the complete film synopsis/topic context, not a statement about all Tarzan adaptations.",
+                      "topics": [
+                        "Batch 35"
+                      ]
+                    }
+                  ],
+                  "answer": "Tantor",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Kala is not the addressee appointed here.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b35-tarzan",
+                      "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=tarzan",
+                      "locator": "Kala introduces rescued infant, lines 132-180; Kerchak deathbed, lines 1729-1742",
+                      "evidence": "Kerchak shares Kala's lost child and rules the gorillas. Dying, he tells Tarzan their family will now look to him. Terk and Kala are gorillas; Tantor an elephant and Sabor a leopard.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Third-party film dialogue transcription; relationships and animal identities checked against the complete film synopsis/topic context, not a statement about all Tarzan adaptations.",
+                      "topics": [
+                        "Batch 35"
+                      ]
+                    }
+                  ],
+                  "answer": "Kala",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "hash": "e9c84bd976ae72223591e00b7e0ed920ee2d0c352757301b35a2a208a20d395a",
       "mechanicalAt": "2026-12-16",
       "legacyEvidence": {},
       "review": {
         "schema": 2,
         "questionId": 2297,
-        "hash": "effd3995fc9f684915dc5d92d0dad325b14ed79ffc3a3d25e476c778303e67ae",
+        "hash": "e9c84bd976ae72223591e00b7e0ed920ee2d0c352757301b35a2a208a20d395a",
         "questionSnapshot": {
           "id": 2297,
-          "question": "In the 1999 Disney film, who does the dying Kerchak name as his successor to lead the gorilla troop?",
+          "question": "In Tarzan (1999), what does Clayton secretly plan to do with the gorillas?",
           "answers": [
-            "Tarzan",
-            "Terk",
-            "Tantor",
-            "Kala"
+            "Capture and sell them",
+            "Study them for a book",
+            "Teach them English",
+            "Move them to a safer jungle"
           ],
           "difficulty": "easy",
-          "category": "characters"
+          "category": "movies"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-09",
+        "reviewer": "Claude",
+        "at": "2026-12-16",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -442887,124 +443722,194 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "#2296 asks the previous leader; learning who Kerchak is does not prove whom he appoints.",
+        "notes": "Backlog #30: the old stem left the film unnamed because its title gave away the answer (\"Tarzan\"). Now names the film and asks a different fact. All active and retired Tarzan questions read; #583 asks who the hunter is and #1078 what the Porters study; neither asks his plan. Category characters -> movies because it is now a plot question.",
         "verification": {
-          "context": "The specific version/event/scene in the final wording; full four-option topic comparisons read.",
+          "context": "Tarzan (1999)",
           "timeSensitive": false,
           "nextReviewAt": null,
           "premise": {
-            "reason": "Kerchak's deathbed words entrust the family to a successor.",
+            "reason": "Clayton secretly plans to cage the gorillas and sell them.",
             "sources": [
               {
-                "sourceNoteId": "b35-tarzan",
-                "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=tarzan",
-                "locator": "Kala introduces rescued infant, lines 132-180; Kerchak deathbed, lines 1729-1742",
-                "evidence": "Kerchak shares Kala's lost child and rules the gorillas. Dying, he tells Tarzan their family will now look to him. Terk and Kala are gorillas; Tantor an elephant and Sabor a leopard.",
-                "checkedBy": "Codex",
-                "checkedAt": "2026-11-09",
+                "sourceNoteId": "f2297-plot",
+                "url": "https://en.wikipedia.org/wiki/Tarzan_(1999_film)",
+                "locator": "Plot section",
+                "evidence": "Clayton explains his plan to capture and sell all the gorillas for profit.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-16",
                 "timeSensitive": false,
                 "nextReviewAt": null,
-                "limitations": "Third-party film dialogue transcription; relationships and animal identities checked against the complete film synopsis/topic context, not a statement about all Tarzan adaptations.",
+                "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
                 "topics": [
-                  "Batch 35"
+                  "Tarzan (1999)"
+                ]
+              },
+              {
+                "sourceNoteId": "f2297-script",
+                "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=tarzan",
+                "locator": "Dialogue transcript, matching scene",
+                "evidence": "Clayton says the gorillas will be put in cages 'for 300 sterling a head'.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-16",
+                "timeSensitive": false,
+                "nextReviewAt": null,
+                "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+                "topics": [
+                  "Tarzan (1999)"
                 ]
               }
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-09",
+            "reviewer": "Claude",
+            "at": "2026-12-16",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Checked family-will-look-to-you exchange, rather than inferring any successor merely from being protagonist."
+            "notes": "The strongest rival is studying them, since that is why the expedition came, but it is the Porters' open purpose and not Clayton's secret plan. Nothing supports teaching or relocating them."
           },
           "options": [
             {
               "basis": "direct",
-              "reason": "Kerchak directly tells Tarzan the family will look to him.",
+              "reason": "He plans to capture and sell them.",
               "sources": [
                 {
-                  "sourceNoteId": "b35-tarzan",
-                  "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=tarzan",
-                  "locator": "Kala introduces rescued infant, lines 132-180; Kerchak deathbed, lines 1729-1742",
-                  "evidence": "Kerchak shares Kala's lost child and rules the gorillas. Dying, he tells Tarzan their family will now look to him. Terk and Kala are gorillas; Tantor an elephant and Sabor a leopard.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "sourceNoteId": "f2297-plot",
+                  "url": "https://en.wikipedia.org/wiki/Tarzan_(1999_film)",
+                  "locator": "Plot section",
+                  "evidence": "Clayton explains his plan to capture and sell all the gorillas for profit.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Third-party film dialogue transcription; relationships and animal identities checked against the complete film synopsis/topic context, not a statement about all Tarzan adaptations.",
+                  "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
                   "topics": [
-                    "Batch 35"
+                    "Tarzan (1999)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "f2297-script",
+                  "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=tarzan",
+                  "locator": "Dialogue transcript, matching scene",
+                  "evidence": "Clayton says the gorillas will be put in cages 'for 300 sterling a head'.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+                  "topics": [
+                    "Tarzan (1999)"
                   ]
                 }
               ],
-              "answer": "Tarzan",
+              "answer": "Capture and sell them",
               "verdict": "correct"
             },
             {
               "basis": "exclusive-inference",
-              "reason": "Terk is not the addressee of this appointment.",
+              "reason": "Studying the gorillas is the Porters' purpose; Clayton wants money for them.",
               "sources": [
                 {
-                  "sourceNoteId": "b35-tarzan",
-                  "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=tarzan",
-                  "locator": "Kala introduces rescued infant, lines 132-180; Kerchak deathbed, lines 1729-1742",
-                  "evidence": "Kerchak shares Kala's lost child and rules the gorillas. Dying, he tells Tarzan their family will now look to him. Terk and Kala are gorillas; Tantor an elephant and Sabor a leopard.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "sourceNoteId": "f2297-plot",
+                  "url": "https://en.wikipedia.org/wiki/Tarzan_(1999_film)",
+                  "locator": "Plot section",
+                  "evidence": "Clayton explains his plan to capture and sell all the gorillas for profit.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Third-party film dialogue transcription; relationships and animal identities checked against the complete film synopsis/topic context, not a statement about all Tarzan adaptations.",
+                  "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
                   "topics": [
-                    "Batch 35"
+                    "Tarzan (1999)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "f2297-script",
+                  "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=tarzan",
+                  "locator": "Dialogue transcript, matching scene",
+                  "evidence": "Clayton says the gorillas will be put in cages 'for 300 sterling a head'.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+                  "topics": [
+                    "Tarzan (1999)"
                   ]
                 }
               ],
-              "answer": "Terk",
+              "answer": "Study them for a book",
               "verdict": "incorrect"
             },
             {
               "basis": "exclusive-inference",
-              "reason": "Tantor is not named as successor.",
+              "reason": "Jane and the Porters teach Tarzan, not the gorillas; Clayton wants to sell them.",
               "sources": [
                 {
-                  "sourceNoteId": "b35-tarzan",
-                  "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=tarzan",
-                  "locator": "Kala introduces rescued infant, lines 132-180; Kerchak deathbed, lines 1729-1742",
-                  "evidence": "Kerchak shares Kala's lost child and rules the gorillas. Dying, he tells Tarzan their family will now look to him. Terk and Kala are gorillas; Tantor an elephant and Sabor a leopard.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "sourceNoteId": "f2297-plot",
+                  "url": "https://en.wikipedia.org/wiki/Tarzan_(1999_film)",
+                  "locator": "Plot section",
+                  "evidence": "Clayton explains his plan to capture and sell all the gorillas for profit.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Third-party film dialogue transcription; relationships and animal identities checked against the complete film synopsis/topic context, not a statement about all Tarzan adaptations.",
+                  "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
                   "topics": [
-                    "Batch 35"
+                    "Tarzan (1999)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "f2297-script",
+                  "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=tarzan",
+                  "locator": "Dialogue transcript, matching scene",
+                  "evidence": "Clayton says the gorillas will be put in cages 'for 300 sterling a head'.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+                  "topics": [
+                    "Tarzan (1999)"
                   ]
                 }
               ],
-              "answer": "Tantor",
+              "answer": "Teach them English",
               "verdict": "incorrect"
             },
             {
               "basis": "exclusive-inference",
-              "reason": "Kala is not the addressee appointed here.",
+              "reason": "He intends to cage and sell them, not protect them.",
               "sources": [
                 {
-                  "sourceNoteId": "b35-tarzan",
-                  "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=tarzan",
-                  "locator": "Kala introduces rescued infant, lines 132-180; Kerchak deathbed, lines 1729-1742",
-                  "evidence": "Kerchak shares Kala's lost child and rules the gorillas. Dying, he tells Tarzan their family will now look to him. Terk and Kala are gorillas; Tantor an elephant and Sabor a leopard.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "sourceNoteId": "f2297-plot",
+                  "url": "https://en.wikipedia.org/wiki/Tarzan_(1999_film)",
+                  "locator": "Plot section",
+                  "evidence": "Clayton explains his plan to capture and sell all the gorillas for profit.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Third-party film dialogue transcription; relationships and animal identities checked against the complete film synopsis/topic context, not a statement about all Tarzan adaptations.",
+                  "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
                   "topics": [
-                    "Batch 35"
+                    "Tarzan (1999)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "f2297-script",
+                  "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=tarzan",
+                  "locator": "Dialogue transcript, matching scene",
+                  "evidence": "Clayton says the gorillas will be put in cages 'for 300 sterling a head'.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+                  "topics": [
+                    "Tarzan (1999)"
                   ]
                 }
               ],
-              "answer": "Kala",
+              "answer": "Move them to a safer jungle",
               "verdict": "incorrect"
             }
           ]
@@ -661343,37 +662248,191 @@
               ]
             }
           }
+        },
+        {
+          "hash": "d0c703283b48b6cf61d12abfe21f0c232c0da40f3caea5d75556028cb586f762",
+          "mechanicalAt": "2026-12-16",
+          "review": {
+            "schema": 2,
+            "questionId": 2921,
+            "hash": "d0c703283b48b6cf61d12abfe21f0c232c0da40f3caea5d75556028cb586f762",
+            "questionSnapshot": {
+              "id": 2921,
+              "question": "What does air racer Cliff Secord find that lets him fly without a plane in Disney's 1991 adventure?",
+              "answers": [
+                "A rocket pack",
+                "A mechanical wingsuit",
+                "An antigravity belt",
+                "A flying cape"
+              ],
+              "difficulty": "medium",
+              "category": "movies",
+              "factId": "the-rocketeer.the-device-cliff-and-peevy-discover-that-allows-personal-flight",
+              "film": "The Rocketeer",
+              "explanation": "Cliff and Peevy discover a rocket pack.",
+              "source": "https://d23.com/a-to-z/rocketeer-the-film/",
+              "verifiedAt": "2026-11-10"
+            },
+            "reviewer": "Claude",
+            "at": "2026-11-24",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Difficulty only: easy -> medium (easy label re-reviewed; recall of this film detail is not easy). Stem, options, category and scope unchanged and reread; distinctness carried from the 2026-11-10 topic review, with no open duplicate finding. Player results were used only as a hint.",
+            "verification": {
+              "context": "The Rocketeer (1991)",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "Cliff and Peevy discover a rocket pack.",
+                "sources": [
+                  {
+                    "url": "https://d23.com/a-to-z/rocketeer-the-film/",
+                    "locator": "Opening synopsis, discovery of the pack",
+                    "evidence": "Cliff and Peevy discover a rocket pack.",
+                    "checkedBy": "Claude",
+                    "checkedAt": "2026-11-24",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "topics": [
+                      "The Rocketeer"
+                    ],
+                    "limitations": " Page text fetched and reread 2026-11-24."
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Claude",
+                "at": "2026-11-24",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Reread https://d23.com/a-to-z/rocketeer-the-film/ (Opening synopsis, discovery of the pack): Cliff and Peevy discover a rocket pack. Tried to fit A mechanical wingsuit / An antigravity belt / A flying cape to the literal wording; the page gives none of them in the role asked about, and it states A rocket pack for it."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "Cliff and Peevy discover a rocket pack.",
+                  "sources": [
+                    {
+                      "url": "https://d23.com/a-to-z/rocketeer-the-film/",
+                      "locator": "Opening synopsis, discovery of the pack",
+                      "evidence": "Cliff and Peevy discover a rocket pack.",
+                      "checkedBy": "Claude",
+                      "checkedAt": "2026-11-24",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "The Rocketeer"
+                      ],
+                      "limitations": " Page text fetched and reread 2026-11-24."
+                    }
+                  ],
+                  "answer": "A rocket pack",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "“A mechanical wingsuit” would have to be the device Cliff and Peevy discover that allows personal flight. The passage identifies “A rocket pack” for that specific fact.",
+                  "sources": [
+                    {
+                      "url": "https://d23.com/a-to-z/rocketeer-the-film/",
+                      "locator": "Opening synopsis, discovery of the pack",
+                      "evidence": "Cliff and Peevy discover a rocket pack.",
+                      "checkedBy": "Claude",
+                      "checkedAt": "2026-11-24",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "The Rocketeer"
+                      ],
+                      "limitations": " Page text fetched and reread 2026-11-24."
+                    }
+                  ],
+                  "answer": "A mechanical wingsuit",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "“An antigravity belt” would have to be the device Cliff and Peevy discover that allows personal flight. The passage identifies “A rocket pack” for that specific fact.",
+                  "sources": [
+                    {
+                      "url": "https://d23.com/a-to-z/rocketeer-the-film/",
+                      "locator": "Opening synopsis, discovery of the pack",
+                      "evidence": "Cliff and Peevy discover a rocket pack.",
+                      "checkedBy": "Claude",
+                      "checkedAt": "2026-11-24",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "The Rocketeer"
+                      ],
+                      "limitations": " Page text fetched and reread 2026-11-24."
+                    }
+                  ],
+                  "answer": "An antigravity belt",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "“A flying cape” would have to be the device Cliff and Peevy discover that allows personal flight. The passage identifies “A rocket pack” for that specific fact.",
+                  "sources": [
+                    {
+                      "url": "https://d23.com/a-to-z/rocketeer-the-film/",
+                      "locator": "Opening synopsis, discovery of the pack",
+                      "evidence": "Cliff and Peevy discover a rocket pack.",
+                      "checkedBy": "Claude",
+                      "checkedAt": "2026-11-24",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "The Rocketeer"
+                      ],
+                      "limitations": " Page text fetched and reread 2026-11-24."
+                    }
+                  ],
+                  "answer": "A flying cape",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "d0c703283b48b6cf61d12abfe21f0c232c0da40f3caea5d75556028cb586f762",
+      "hash": "15b2741e537e6d91000b237604d6ba952609a42a9aeae60a3a5e5200b0db9b2f",
       "mechanicalAt": "2026-12-16",
       "legacyEvidence": {
-        "source": "https://d23.com/a-to-z/rocketeer-the-film/",
-        "verifiedAt": "2026-11-10"
+        "source": "https://en.wikipedia.org/wiki/The_Rocketeer_(film)",
+        "verifiedAt": "2026-12-15"
       },
       "review": {
         "schema": 2,
         "questionId": 2921,
-        "hash": "d0c703283b48b6cf61d12abfe21f0c232c0da40f3caea5d75556028cb586f762",
+        "hash": "15b2741e537e6d91000b237604d6ba952609a42a9aeae60a3a5e5200b0db9b2f",
         "questionSnapshot": {
           "id": 2921,
-          "question": "What does air racer Cliff Secord find that lets him fly without a plane in Disney's 1991 adventure?",
+          "question": "In The Rocketeer (1991), which real-life aviation figure's company built the stolen rocket pack?",
           "answers": [
-            "A rocket pack",
-            "A mechanical wingsuit",
-            "An antigravity belt",
-            "A flying cape"
+            "Howard Hughes",
+            "William Boeing",
+            "Donald Douglas",
+            "Jack Northrop"
           ],
           "difficulty": "medium",
           "category": "movies",
-          "factId": "the-rocketeer.the-device-cliff-and-peevy-discover-that-allows-personal-flight",
+          "factId": "the-rocketeer.real-life-figure-behind-the-rocket-pack",
           "film": "The Rocketeer",
-          "explanation": "Cliff and Peevy discover a rocket pack.",
-          "source": "https://d23.com/a-to-z/rocketeer-the-film/",
-          "verifiedAt": "2026-11-10"
+          "source": "https://en.wikipedia.org/wiki/The_Rocketeer_(film)",
+          "verifiedAt": "2026-12-15"
         },
         "reviewer": "Claude",
-        "at": "2026-11-24",
+        "at": "2026-12-16",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -661384,119 +662443,194 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Difficulty only: easy -> medium (easy label re-reviewed; recall of this film detail is not easy). Stem, options, category and scope unchanged and reread; distinctness carried from the 2026-11-10 topic review, with no open duplicate finding. Player results were used only as a hint.",
+        "notes": "Backlog #30: the old stem left the film unnamed because its title gave away the answer (\"A rocket pack\"). Now names the film and asks a different fact. All Rocketeer questions (#2922-#2925) read; none asks where the rocket pack came from. New factId; the old explanation only restated the old answer and was removed.",
         "verification": {
           "context": "The Rocketeer (1991)",
           "timeSensitive": false,
           "nextReviewAt": null,
           "premise": {
-            "reason": "Cliff and Peevy discover a rocket pack.",
+            "reason": "The stolen rocket pack came from Howard Hughes's factory.",
             "sources": [
               {
-                "url": "https://d23.com/a-to-z/rocketeer-the-film/",
-                "locator": "Opening synopsis, discovery of the pack",
-                "evidence": "Cliff and Peevy discover a rocket pack.",
+                "sourceNoteId": "f2921-plot",
+                "url": "https://en.wikipedia.org/wiki/The_Rocketeer_(film)",
+                "locator": "Plot section",
+                "evidence": "Gangsters steal a prototype rocket pack from aviation magnate Howard Hughes.",
                 "checkedBy": "Claude",
-                "checkedAt": "2026-11-24",
+                "checkedAt": "2026-12-16",
                 "timeSensitive": false,
                 "nextReviewAt": null,
+                "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
                 "topics": [
-                  "The Rocketeer"
-                ],
-                "limitations": " Page text fetched and reread 2026-11-24."
+                  "The Rocketeer (1991)"
+                ]
+              },
+              {
+                "sourceNoteId": "f2921-script",
+                "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=rocketeer-the",
+                "locator": "Dialogue transcript, matching scene",
+                "evidence": "Hughes says he designed the Cirrus X-3 rocket pack and that it was stolen from his factory.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-16",
+                "timeSensitive": false,
+                "nextReviewAt": null,
+                "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+                "topics": [
+                  "The Rocketeer (1991)"
+                ]
               }
             ]
           },
           "challenge": {
             "reviewer": "Claude",
-            "at": "2026-11-24",
+            "at": "2026-12-16",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Reread https://d23.com/a-to-z/rocketeer-the-film/ (Opening synopsis, discovery of the pack): Cliff and Peevy discover a rocket pack. Tried to fit A mechanical wingsuit / An antigravity belt / A flying cape to the literal wording; the page gives none of them in the role asked about, and it states A rocket pack for it."
+            "notes": "All four are real aviation company founders, so the wording alone does not single one out. A German prototype exists in the film, but the stolen pack is Hughes's, and no option is German."
           },
           "options": [
             {
               "basis": "direct",
-              "reason": "Cliff and Peevy discover a rocket pack.",
+              "reason": "Hughes designed it and it was stolen from his factory.",
               "sources": [
                 {
-                  "url": "https://d23.com/a-to-z/rocketeer-the-film/",
-                  "locator": "Opening synopsis, discovery of the pack",
-                  "evidence": "Cliff and Peevy discover a rocket pack.",
+                  "sourceNoteId": "f2921-plot",
+                  "url": "https://en.wikipedia.org/wiki/The_Rocketeer_(film)",
+                  "locator": "Plot section",
+                  "evidence": "Gangsters steal a prototype rocket pack from aviation magnate Howard Hughes.",
                   "checkedBy": "Claude",
-                  "checkedAt": "2026-11-24",
+                  "checkedAt": "2026-12-16",
                   "timeSensitive": false,
                   "nextReviewAt": null,
+                  "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
                   "topics": [
-                    "The Rocketeer"
-                  ],
-                  "limitations": " Page text fetched and reread 2026-11-24."
+                    "The Rocketeer (1991)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "f2921-script",
+                  "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=rocketeer-the",
+                  "locator": "Dialogue transcript, matching scene",
+                  "evidence": "Hughes says he designed the Cirrus X-3 rocket pack and that it was stolen from his factory.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+                  "topics": [
+                    "The Rocketeer (1991)"
+                  ]
                 }
               ],
-              "answer": "A rocket pack",
+              "answer": "Howard Hughes",
               "verdict": "correct"
             },
             {
               "basis": "exclusive-inference",
-              "reason": "“A mechanical wingsuit” would have to be the device Cliff and Peevy discover that allows personal flight. The passage identifies “A rocket pack” for that specific fact.",
+              "reason": "Both sources name Hughes, not Boeing.",
               "sources": [
                 {
-                  "url": "https://d23.com/a-to-z/rocketeer-the-film/",
-                  "locator": "Opening synopsis, discovery of the pack",
-                  "evidence": "Cliff and Peevy discover a rocket pack.",
+                  "sourceNoteId": "f2921-plot",
+                  "url": "https://en.wikipedia.org/wiki/The_Rocketeer_(film)",
+                  "locator": "Plot section",
+                  "evidence": "Gangsters steal a prototype rocket pack from aviation magnate Howard Hughes.",
                   "checkedBy": "Claude",
-                  "checkedAt": "2026-11-24",
+                  "checkedAt": "2026-12-16",
                   "timeSensitive": false,
                   "nextReviewAt": null,
+                  "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
                   "topics": [
-                    "The Rocketeer"
-                  ],
-                  "limitations": " Page text fetched and reread 2026-11-24."
+                    "The Rocketeer (1991)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "f2921-script",
+                  "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=rocketeer-the",
+                  "locator": "Dialogue transcript, matching scene",
+                  "evidence": "Hughes says he designed the Cirrus X-3 rocket pack and that it was stolen from his factory.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+                  "topics": [
+                    "The Rocketeer (1991)"
+                  ]
                 }
               ],
-              "answer": "A mechanical wingsuit",
+              "answer": "William Boeing",
               "verdict": "incorrect"
             },
             {
               "basis": "exclusive-inference",
-              "reason": "“An antigravity belt” would have to be the device Cliff and Peevy discover that allows personal flight. The passage identifies “A rocket pack” for that specific fact.",
+              "reason": "Both sources name Hughes, not Douglas.",
               "sources": [
                 {
-                  "url": "https://d23.com/a-to-z/rocketeer-the-film/",
-                  "locator": "Opening synopsis, discovery of the pack",
-                  "evidence": "Cliff and Peevy discover a rocket pack.",
+                  "sourceNoteId": "f2921-plot",
+                  "url": "https://en.wikipedia.org/wiki/The_Rocketeer_(film)",
+                  "locator": "Plot section",
+                  "evidence": "Gangsters steal a prototype rocket pack from aviation magnate Howard Hughes.",
                   "checkedBy": "Claude",
-                  "checkedAt": "2026-11-24",
+                  "checkedAt": "2026-12-16",
                   "timeSensitive": false,
                   "nextReviewAt": null,
+                  "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
                   "topics": [
-                    "The Rocketeer"
-                  ],
-                  "limitations": " Page text fetched and reread 2026-11-24."
+                    "The Rocketeer (1991)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "f2921-script",
+                  "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=rocketeer-the",
+                  "locator": "Dialogue transcript, matching scene",
+                  "evidence": "Hughes says he designed the Cirrus X-3 rocket pack and that it was stolen from his factory.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+                  "topics": [
+                    "The Rocketeer (1991)"
+                  ]
                 }
               ],
-              "answer": "An antigravity belt",
+              "answer": "Donald Douglas",
               "verdict": "incorrect"
             },
             {
               "basis": "exclusive-inference",
-              "reason": "“A flying cape” would have to be the device Cliff and Peevy discover that allows personal flight. The passage identifies “A rocket pack” for that specific fact.",
+              "reason": "Both sources name Hughes, not Northrop.",
               "sources": [
                 {
-                  "url": "https://d23.com/a-to-z/rocketeer-the-film/",
-                  "locator": "Opening synopsis, discovery of the pack",
-                  "evidence": "Cliff and Peevy discover a rocket pack.",
+                  "sourceNoteId": "f2921-plot",
+                  "url": "https://en.wikipedia.org/wiki/The_Rocketeer_(film)",
+                  "locator": "Plot section",
+                  "evidence": "Gangsters steal a prototype rocket pack from aviation magnate Howard Hughes.",
                   "checkedBy": "Claude",
-                  "checkedAt": "2026-11-24",
+                  "checkedAt": "2026-12-16",
                   "timeSensitive": false,
                   "nextReviewAt": null,
+                  "limitations": "Encyclopedia plot text read in full; no film playback claimed.",
                   "topics": [
-                    "The Rocketeer"
-                  ],
-                  "limitations": " Page text fetched and reread 2026-11-24."
+                    "The Rocketeer (1991)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "f2921-script",
+                  "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=rocketeer-the",
+                  "locator": "Dialogue transcript, matching scene",
+                  "evidence": "Hughes says he designed the Cirrus X-3 rocket pack and that it was stolen from his factory.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-16",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Unofficial transcript of the released film, passages around the search terms read; no film playback claimed.",
+                  "topics": [
+                    "The Rocketeer (1991)"
+                  ]
                 }
               ],
-              "answer": "A flying cape",
+              "answer": "Jack Northrop",
               "verdict": "incorrect"
             }
           ]
@@ -755110,16 +756244,28 @@
       "history": []
     },
     "249": {
-      "hash": "660e7ddfc6455a09759544c35793a0019664ce037c225ce29d37d40a1244feb2",
+      "hash": "7ede9345845b97861ee86dd269aa14bd6ae5dfd12f49be7d0bbc80eabc3bc089",
       "types": [
-        "explanation",
-        "metadata"
+        "clarification",
+        "difficulty",
+        "distractors"
       ],
-      "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+      "reason": "Named the film and asked a different fact, because the title gave away the old answer (backlog #30).",
       "reviewer": "Claude",
-      "reference": "audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
-      "at": "2026-11-29",
+      "reference": "audit/runs/2026-12-16-unnamed-films-notes.md",
+      "at": "2026-12-16",
       "history": [
+        {
+          "hash": "660e7ddfc6455a09759544c35793a0019664ce037c225ce29d37d40a1244feb2",
+          "types": [
+            "explanation",
+            "metadata"
+          ],
+          "reason": "Fun-fact backfill: added a sourced explanation (fun fact).",
+          "reviewer": "Claude",
+          "reference": "audit/runs/2026-11-29-fun-fact-backfill-2-notes.md",
+          "at": "2026-11-29"
+        },
         {
           "hash": "3cb744300fd0a47a3618c9085f6c493c84f5401717658046bc26373701654da1",
           "types": [
@@ -763082,16 +764228,28 @@
       "history": []
     },
     "2114": {
-      "hash": "2973cae6416e9321d816d6137d5c0e0bc7c0af88a1e2a525bb8ba6671449c224",
+      "hash": "6e4dcdb3cdcc8b8f5dbb1d5769833091f08f945c9ef0fe74874c3734077a9345",
       "types": [
         "clarification",
         "distractors"
       ],
-      "reason": "Avoid the title giveaway and unsupported instant-anywhere wording; ask Paul's enchanted object using short parallel objects.",
-      "reviewer": "Codex",
-      "reference": "audit/runs/next-shard-0031-reviews.json",
-      "at": "2026-11-09",
-      "history": []
+      "reason": "Named the film and asked a different fact, because the title gave away the old answer (backlog #30).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-12-16-unnamed-films-notes.md",
+      "at": "2026-12-16",
+      "history": [
+        {
+          "hash": "2973cae6416e9321d816d6137d5c0e0bc7c0af88a1e2a525bb8ba6671449c224",
+          "types": [
+            "clarification",
+            "distractors"
+          ],
+          "reason": "Avoid the title giveaway and unsupported instant-anywhere wording; ask Paul's enchanted object using short parallel objects.",
+          "reviewer": "Codex",
+          "reference": "audit/runs/next-shard-0031-reviews.json",
+          "at": "2026-11-09"
+        }
+      ]
     },
     "2115": {
       "hash": "025a4e14e6b8b037367ecf1f3c5e0a95d2b4bde12b1c5576874f981d90214fec",
@@ -769432,15 +770590,29 @@
       ]
     },
     "2921": {
-      "hash": "d0c703283b48b6cf61d12abfe21f0c232c0da40f3caea5d75556028cb586f762",
+      "hash": "15b2741e537e6d91000b237604d6ba952609a42a9aeae60a3a5e5200b0db9b2f",
       "types": [
-        "difficulty"
+        "clarification",
+        "distractors",
+        "explanation",
+        "metadata"
       ],
-      "reason": "Difficulty only: easy -> medium (easy label re-reviewed; recall of this film detail is not easy).",
+      "reason": "Named the film and asked a different fact, because the title gave away the old answer (backlog #30).",
       "reviewer": "Claude",
-      "reference": "audit/runs/release-1.59-difficulty-reviews.json",
-      "at": "2026-11-25",
-      "history": []
+      "reference": "audit/runs/2026-12-16-unnamed-films-notes.md",
+      "at": "2026-12-16",
+      "history": [
+        {
+          "hash": "d0c703283b48b6cf61d12abfe21f0c232c0da40f3caea5d75556028cb586f762",
+          "types": [
+            "difficulty"
+          ],
+          "reason": "Difficulty only: easy -> medium (easy label re-reviewed; recall of this film detail is not easy).",
+          "reviewer": "Claude",
+          "reference": "audit/runs/release-1.59-difficulty-reviews.json",
+          "at": "2026-11-25"
+        }
+      ]
     },
     "2926": {
       "hash": "e1f9e5ee7ef5ae8b08f8b11ab7f60fdc6e53fa5ea8bfcddd434e87bc5644c7e0",
@@ -774493,6 +775665,31 @@
       "reason": "Replaced 'Maestro', defensible because the villain is also called Maestro Forte.",
       "reviewer": "Claude",
       "reference": "audit/runs/2026-12-15-flags-2038-2898-notes.md",
+      "at": "2026-12-16",
+      "history": []
+    },
+    "520": {
+      "hash": "1f9a360a39486a1e20c8c2fa87851059f50922aa4a4151cea32a028ddc72a8a8",
+      "types": [
+        "clarification",
+        "distractors"
+      ],
+      "reason": "Named the film and asked a different fact, because the title gave away the old answer (backlog #30).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-12-16-unnamed-films-notes.md",
+      "at": "2026-12-16",
+      "history": []
+    },
+    "2297": {
+      "hash": "e9c84bd976ae72223591e00b7e0ed920ee2d0c352757301b35a2a208a20d395a",
+      "types": [
+        "category",
+        "clarification",
+        "distractors"
+      ],
+      "reason": "Named the film and asked a different fact, because the title gave away the old answer (backlog #30).",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-12-16-unnamed-films-notes.md",
       "at": "2026-12-16",
       "history": []
     }
