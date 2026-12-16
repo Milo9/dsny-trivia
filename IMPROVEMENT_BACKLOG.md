@@ -362,3 +362,10 @@ an unexplained "—" under each player's points (accuracy % is lifetime-only). L
 "ADMIT ONE" clipped at the card edge (intended ticket-stub look), the brief "Loading…"
 on home after the leaderboard (it corrects itself), results buttons below the fold on short
 screens (the score is above the fold; scrolling is fine), and small text-link tap targets.
+
+**30. Questions that hint at a film without naming it.** Kristen flagged #2898 ("Who and what
+are thy talking about ??"), fixed in v1.78 by naming National Treasure. A pattern search for
+"the/Disney's YEAR film" stems found these similar ones: #249 (Atlantis), #520 (Brother Bear),
+#2114 (Bedknobs and Broomsticks), #2297 (Tarzan), #2921 (The Rocketeer). Several leave the
+title out because it would give the answer away, so each needs a new angle, not just the title.
+The search only catches that phrasing. Not started; needs the owner's OK.

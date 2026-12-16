@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "reviewer": "Claude",
+  "at": "2026-12-16",
+  "sourcesChecked": [
+    "f2038-d23",
+    "f2038-maestro",
+    "f2898-disney",
+    "f2898-plot"
+  ],
+  "reviews": [
+    {
+      "questionId": 2038,
+      "hash": "6a9763f0b07dd913b56546724ff79e8304117ad2ee7572b0e643fd65305072ae",
+      "checks": [
+        "singleAnswer",
+        "context",
+        "wording",
+        "noGiveaway",
+        "distinctFact",
+        "category",
+        "difficulty",
+        "scope"
+      ],
+      "notes": "Player flag (Kristen, 2026-12-10): 'actually both are correct his name is maestro forte'. Valid: the character is also called Maestro Forte, so the option 'Maestro' was defensible. Replaced with 'Vivace', another musical term. The film's other questions (#2039 motive, #2040 Christmas ban) and #2065 (Cadenza, 2017 film) read; none asks his name.",
+      "context": "Beauty and the Beast: The Enchanted Christmas (1997).",
+      "timeSensitive": false,
+      "nextReviewAt": null,
+      "premise": {
+        "reason": "The pipe organ who plots against the romance is Forte, also styled Maestro Forte.",
+        "sources": [
+          "f2038-d23",
+          "f2038-maestro"
+        ]
+      },
+      "options": [
+        {
+          "basis": "direct",
+          "reason": "Forte is the pipe organ villain.",
+          "sources": [
+            "f2038-d23",
+            "f2038-maestro"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Vivace is a musical tempo term; the villain is named Forte.",
+          "sources": [
+            "f2038-d23",
+            "f2038-maestro"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Cadenza is a character in the 2017 live-action film; the 1997 villain is Forte.",
+          "sources": [
+            "f2038-d23",
+            "f2038-maestro"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Crescendo is a musical term; the villain is named Forte.",
+          "sources": [
+            "f2038-d23",
+            "f2038-maestro"
+          ]
+        }
+      ],
+      "challenge": {
+        "reviewer": "Claude",
+        "at": "2026-12-16",
+        "premiseChecked": true,
+        "alternativesExcluded": true,
+        "notes": "Tried each option as part of his name or title. 'Maestro' failed that test and was removed. Neither source attaches Vivace, Cadenza or Crescendo to him; Maestro Cadenza shares the title but is excluded by the named film. Only Forte fits."
+      }
+    },
+    {
+      "questionId": 2898,
+      "hash": "8fa2690e485312e0160c198989b35613190c2324829d077b8619ef3e32eb9f97",
+      "checks": [
+        "singleAnswer",
+        "context",
+        "wording",
+        "noGiveaway",
+        "distinctFact",
+        "category",
+        "difficulty",
+        "scope"
+      ],
+      "notes": "Player flag (Kristen, 2026-12-11): 'Who and what are thy talking about ??'. Valid: the stem never named the film. It now names National Treasure. Because the title contains 'treasure', the old answer 'The Knights Templar treasure' would have leaked, so every option is now just a group. All National Treasure questions (#2896-#2900) read; none asks this.",
+      "context": "National Treasure (2004).",
+      "timeSensitive": false,
+      "nextReviewAt": null,
+      "premise": {
+        "reason": "Since boyhood Ben Gates has sought the legendary Knights Templar treasure.",
+        "sources": [
+          "f2898-disney",
+          "f2898-plot"
+        ]
+      },
+      "options": [
+        {
+          "basis": "direct",
+          "reason": "Disney names it the legendary Knights Templar Treasure, sought since he was a boy.",
+          "sources": [
+            "f2898-disney",
+            "f2898-plot"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "The sources tie the treasure to the Knights Templar and later Freemasons and Founding Fathers, not the Incas.",
+          "sources": [
+            "f2898-disney",
+            "f2898-plot"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "The sources tie the treasure to the Knights Templar and later Freemasons and Founding Fathers, not the Romanovs.",
+          "sources": [
+            "f2898-disney",
+            "f2898-plot"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "The sources tie the treasure to the Knights Templar and later Freemasons and Founding Fathers, not the Medici.",
+          "sources": [
+            "f2898-disney",
+            "f2898-plot"
+          ]
+        }
+      ],
+      "challenge": {
+        "reviewer": "Claude",
+        "at": "2026-12-16",
+        "premiseChecked": true,
+        "alternativesExcluded": true,
+        "notes": "Looked for other defensible holders: the plot summary also credits the Freemasons and Founding Fathers, so neither may be an option, and neither is. Incas, Romanovs and Medici appear in no account read. The stem says treasure but no option does, so the wording does not point to the answer."
+      }
+    }
+  ]
+}

@@ -111,6 +111,7 @@ per-question records. After reading and challenging evidence:
   `reason` and `sources` IDs. Bases are `direct`, `contradiction`,
   `exclusive-inference`, or `exhaustive-list`. Source IDs may be shared when the
   passage actually supports multiple assessments; rationales remain per option.
+- Dates are UTC: in the evening here, copy the template's `at` (a challenge dated earlier is rejected).
 - Fill the separate `challenge` with actual reviewer/date, explicit
   `premiseChecked` and `alternativesExcluded`, and specific competing-answer notes.
 
