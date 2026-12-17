@@ -395,3 +395,13 @@ film and Pixar characters belong under Characters (rule 6); explanations only on
 fun-fact backfill; new players sharing the eight icons (more icons would change existing players').
 #2419 and #2478, which also leaned on one named article, were reworded 2026-12-17 (v1.84). Exclude this player from accuracy
 analysis, like Muse.
+
+**32. ✅ DONE 2026-12-17 (v1.86). Muse play-test of v1.85.** Checked and wrong: "per-answer points
+don't add up to Base". Muse's game log (question IDs) gives Daily base 1,400 (Q3 #1340 missed; Q5 #2686
+and Q7 #3176 are the Easy ones, not Q9) and Custom base 1,550 (2 Easy, 5 Medium, 3 Hard), streak
+125 and 200, exactly the results screen. In-game points and results come from the same `SCORING` and
+the same answer objects (`answerPoints` / `scoreBreakdown`), so they can't differ; Muse misread badges.
+"6 days · 3 today" on home isn't text the app has ever shown (git history); before this daily Muse had
+no live streak, so no 🔥, and after it "🔥 1". Done: question count on Custom setup uses a thousands
+separator. Left as is: the header scrolls away after an answer when the explanation needs room (each
+question starts at the top; Next stays pinned), "tap to exclude" label, brief celebration overlap.

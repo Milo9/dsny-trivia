@@ -1,4 +1,4 @@
-const APP_VERSION = '1.85';
+const APP_VERSION = '1.86';
 
 const _localMemory = new Map();
 let _localDurable = true;
@@ -1354,9 +1354,9 @@ function updateAvailableHint() {
   if (pool.length === 0) {
     hint.textContent = 'No questions match these filters.';
   } else if (pool.length < desired) {
-    hint.textContent = `Only ${pool.length} question${pool.length !== 1 ? 's' : ''} match — the game will use all of them.`;
+    hint.textContent = `Only ${pool.length.toLocaleString()} question${pool.length !== 1 ? 's' : ''} match — the game will use all of them.`;
   } else {
-    hint.textContent = `${pool.length} questions available.`;
+    hint.textContent = `${pool.length.toLocaleString()} questions available.`;
   }
 }
 
