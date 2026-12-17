@@ -1,0 +1,1041 @@
+[
+  {
+    "schema": 2,
+    "questionId": 548,
+    "hash": "50516bebba486a1807967d14fd026ef67d1caf6eec70e421fb27fcaafdde193e",
+    "questionSnapshot": {
+      "id": 548,
+      "question": "In The Hunchback of Notre Dame (1996), during which song does the crowd crown Quasimodo king?",
+      "answers": [
+        "Topsy Turvy",
+        "Out There",
+        "God Help the Outcasts",
+        "Heaven's Light"
+      ],
+      "difficulty": "medium",
+      "category": "music"
+    },
+    "reviewer": "Claude",
+    "at": "2026-12-17",
+    "manual": {
+      "singleAnswer": true,
+      "context": true,
+      "wording": true,
+      "noGiveaway": true,
+      "distinctFact": true,
+      "category": true,
+      "difficulty": true,
+      "scope": true
+    },
+    "notes": "Old answer 'The Bells of Notre Dame' is leaked by the film title. New fact from the same film; all active and retired Hunchback questions read. #828 asks the celebration's name, so the stem does not give it. Stays music, medium.",
+    "verification": {
+      "context": "The Hunchback of Notre Dame (1996)",
+      "timeSensitive": false,
+      "nextReviewAt": null,
+      "premise": {
+        "reason": "Quasimodo is crowned during Topsy Turvy.",
+        "sources": [
+          {
+            "sourceNoteId": "f548-quote",
+            "url": "https://en.wikiquote.org/wiki/The_Hunchback_of_Notre_Dame_(1996_film)",
+            "locator": "Topsy Turvy scene, with stage directions",
+            "evidence": "Within the Topsy Turvy number, Clopin crowns Quasimodo the King of Fools and the crowd sings about the ugliest wearing a crown on Topsy Turvy Day.",
+            "checkedBy": "Claude",
+            "checkedAt": "2026-12-17",
+            "timeSensitive": false,
+            "nextReviewAt": null,
+            "limitations": "User-edited transcription. No film playback claimed.",
+            "topics": [
+              "The Hunchback of Notre Dame (1996)"
+            ]
+          },
+          {
+            "sourceNoteId": "f548-script",
+            "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=hunchback-of-notre-dame-the",
+            "locator": "Dialogue transcript, festival number",
+            "evidence": "The number's lyrics seek a King of Fools; after Quasimodo is found the crowd picks its king and the song ends with Topsy-turvy Day and cheers of his name.",
+            "checkedBy": "Claude",
+            "checkedAt": "2026-12-17",
+            "timeSensitive": false,
+            "nextReviewAt": null,
+            "limitations": "Unofficial transcript. No film playback claimed.",
+            "topics": [
+              "The Hunchback of Notre Dame (1996)"
+            ]
+          }
+        ]
+      },
+      "challenge": {
+        "reviewer": "Claude",
+        "at": "2026-12-17",
+        "premiseChecked": true,
+        "alternativesExcluded": true,
+        "notes": "Clopin physically places the crown while the crowd cheers; \"the crowd crown\" is fair because the crowd picks him, and no other song contains a crowning. The stem avoids the festival name and Clopin, answers to #828 and #869."
+      },
+      "options": [
+        {
+          "basis": "direct",
+          "reason": "The crowning happens inside this number.",
+          "sources": [
+            {
+              "sourceNoteId": "f548-quote",
+              "url": "https://en.wikiquote.org/wiki/The_Hunchback_of_Notre_Dame_(1996_film)",
+              "locator": "Topsy Turvy scene, with stage directions",
+              "evidence": "Within the Topsy Turvy number, Clopin crowns Quasimodo the King of Fools and the crowd sings about the ugliest wearing a crown on Topsy Turvy Day.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "User-edited transcription. No film playback claimed.",
+              "topics": [
+                "The Hunchback of Notre Dame (1996)"
+              ]
+            },
+            {
+              "sourceNoteId": "f548-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=hunchback-of-notre-dame-the",
+              "locator": "Dialogue transcript, festival number",
+              "evidence": "The number's lyrics seek a King of Fools; after Quasimodo is found the crowd picks its king and the song ends with Topsy-turvy Day and cheers of his name.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript. No film playback claimed.",
+              "topics": [
+                "The Hunchback of Notre Dame (1996)"
+              ]
+            }
+          ],
+          "answer": "Topsy Turvy",
+          "verdict": "correct"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "This is his solo about wishing to go outside, before the festival.",
+          "sources": [
+            {
+              "sourceNoteId": "f548-quote",
+              "url": "https://en.wikiquote.org/wiki/The_Hunchback_of_Notre_Dame_(1996_film)",
+              "locator": "Topsy Turvy scene, with stage directions",
+              "evidence": "Within the Topsy Turvy number, Clopin crowns Quasimodo the King of Fools and the crowd sings about the ugliest wearing a crown on Topsy Turvy Day.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "User-edited transcription. No film playback claimed.",
+              "topics": [
+                "The Hunchback of Notre Dame (1996)"
+              ]
+            },
+            {
+              "sourceNoteId": "f548-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=hunchback-of-notre-dame-the",
+              "locator": "Dialogue transcript, festival number",
+              "evidence": "The number's lyrics seek a King of Fools; after Quasimodo is found the crowd picks its king and the song ends with Topsy-turvy Day and cheers of his name.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript. No film playback claimed.",
+              "topics": [
+                "The Hunchback of Notre Dame (1996)"
+              ]
+            }
+          ],
+          "answer": "Out There",
+          "verdict": "incorrect"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "This is Esmeralda's prayer in the cathedral, after the festival.",
+          "sources": [
+            {
+              "sourceNoteId": "f548-quote",
+              "url": "https://en.wikiquote.org/wiki/The_Hunchback_of_Notre_Dame_(1996_film)",
+              "locator": "Topsy Turvy scene, with stage directions",
+              "evidence": "Within the Topsy Turvy number, Clopin crowns Quasimodo the King of Fools and the crowd sings about the ugliest wearing a crown on Topsy Turvy Day.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "User-edited transcription. No film playback claimed.",
+              "topics": [
+                "The Hunchback of Notre Dame (1996)"
+              ]
+            },
+            {
+              "sourceNoteId": "f548-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=hunchback-of-notre-dame-the",
+              "locator": "Dialogue transcript, festival number",
+              "evidence": "The number's lyrics seek a King of Fools; after Quasimodo is found the crowd picks its king and the song ends with Topsy-turvy Day and cheers of his name.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript. No film playback claimed.",
+              "topics": [
+                "The Hunchback of Notre Dame (1996)"
+              ]
+            }
+          ],
+          "answer": "God Help the Outcasts",
+          "verdict": "incorrect"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "This is Quasimodo's later solo about Esmeralda, not a crowd number.",
+          "sources": [
+            {
+              "sourceNoteId": "f548-quote",
+              "url": "https://en.wikiquote.org/wiki/The_Hunchback_of_Notre_Dame_(1996_film)",
+              "locator": "Topsy Turvy scene, with stage directions",
+              "evidence": "Within the Topsy Turvy number, Clopin crowns Quasimodo the King of Fools and the crowd sings about the ugliest wearing a crown on Topsy Turvy Day.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "User-edited transcription. No film playback claimed.",
+              "topics": [
+                "The Hunchback of Notre Dame (1996)"
+              ]
+            },
+            {
+              "sourceNoteId": "f548-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=hunchback-of-notre-dame-the",
+              "locator": "Dialogue transcript, festival number",
+              "evidence": "The number's lyrics seek a King of Fools; after Quasimodo is found the crowd picks its king and the song ends with Topsy-turvy Day and cheers of his name.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript. No film playback claimed.",
+              "topics": [
+                "The Hunchback of Notre Dame (1996)"
+              ]
+            }
+          ],
+          "answer": "Heaven's Light",
+          "verdict": "incorrect"
+        }
+      ]
+    }
+  },
+  {
+    "schema": 2,
+    "questionId": 937,
+    "hash": "75aa3c6ab0dec60916d00189cacbf960961d7c4d1f9be1e62a6659e5c1489a0a",
+    "questionSnapshot": {
+      "id": 937,
+      "question": "In Fantasia (1940), which animals blow bubbles in the Dance of the Hours segment?",
+      "answers": [
+        "Elephants",
+        "Ostriches",
+        "Hippos",
+        "Alligators"
+      ],
+      "difficulty": "medium",
+      "category": "movies"
+    },
+    "reviewer": "Claude",
+    "at": "2026-12-17",
+    "manual": {
+      "singleAnswer": true,
+      "context": true,
+      "wording": true,
+      "noGiveaway": true,
+      "distinctFact": true,
+      "category": true,
+      "difficulty": true,
+      "scope": true
+    },
+    "notes": "Old stem ('Disney's 1940 concert feature') hid the title because Fantasia leaks Fantasound. All active and retired Fantasia questions read; #1053 asks who wears a tutu in this segment, a different fact. Now a scene question: walt -> movies, hard -> medium.",
+    "verification": {
+      "context": "Fantasia (1940)",
+      "timeSensitive": false,
+      "nextReviewAt": null,
+      "premise": {
+        "reason": "Elephants blow bubbles in Dance of the Hours.",
+        "sources": [
+          {
+            "sourceNoteId": "f937-wiki",
+            "url": "https://en.wikipedia.org/wiki/Fantasia_(1940_film)",
+            "locator": "Program, Dance of the Hours entry",
+            "evidence": "The four sections star ostriches, hippos, a bubble-blowing elephant troupe, and alligators.",
+            "checkedBy": "Claude",
+            "checkedAt": "2026-12-17",
+            "timeSensitive": false,
+            "nextReviewAt": null,
+            "limitations": "Encyclopedia text. No film playback claimed.",
+            "topics": [
+              "Fantasia (1940)"
+            ]
+          },
+          {
+            "sourceNoteId": "f937-filmsite",
+            "url": "https://www.filmsite.org/fant3.html",
+            "locator": "Dance of the Hours, Elephant Ballet (Evening)",
+            "evidence": "A group of elephants blow large pink bubbles with their trunks in a bubble dance; a sleeping hippo is lifted on the bubbles.",
+            "checkedBy": "Claude",
+            "checkedAt": "2026-12-17",
+            "timeSensitive": false,
+            "nextReviewAt": null,
+            "limitations": "Independent film-history synopsis. No film playback claimed.",
+            "topics": [
+              "Fantasia (1940)"
+            ]
+          }
+        ]
+      },
+      "challenge": {
+        "reviewer": "Claude",
+        "at": "2026-12-17",
+        "premiseChecked": true,
+        "alternativesExcluded": true,
+        "notes": "All four animals dance in the segment, so no option stands out. Hippo is the strongest rival because one floats on the bubbles, but the sources credit the blowing only to the elephants."
+      },
+      "options": [
+        {
+          "basis": "direct",
+          "reason": "The elephants blow bubbles with their trunks.",
+          "sources": [
+            {
+              "sourceNoteId": "f937-wiki",
+              "url": "https://en.wikipedia.org/wiki/Fantasia_(1940_film)",
+              "locator": "Program, Dance of the Hours entry",
+              "evidence": "The four sections star ostriches, hippos, a bubble-blowing elephant troupe, and alligators.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia text. No film playback claimed.",
+              "topics": [
+                "Fantasia (1940)"
+              ]
+            },
+            {
+              "sourceNoteId": "f937-filmsite",
+              "url": "https://www.filmsite.org/fant3.html",
+              "locator": "Dance of the Hours, Elephant Ballet (Evening)",
+              "evidence": "A group of elephants blow large pink bubbles with their trunks in a bubble dance; a sleeping hippo is lifted on the bubbles.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Independent film-history synopsis. No film playback claimed.",
+              "topics": [
+                "Fantasia (1940)"
+              ]
+            }
+          ],
+          "answer": "Elephants",
+          "verdict": "correct"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "The ostriches have the morning section, with no bubble blowing.",
+          "sources": [
+            {
+              "sourceNoteId": "f937-wiki",
+              "url": "https://en.wikipedia.org/wiki/Fantasia_(1940_film)",
+              "locator": "Program, Dance of the Hours entry",
+              "evidence": "The four sections star ostriches, hippos, a bubble-blowing elephant troupe, and alligators.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia text. No film playback claimed.",
+              "topics": [
+                "Fantasia (1940)"
+              ]
+            },
+            {
+              "sourceNoteId": "f937-filmsite",
+              "url": "https://www.filmsite.org/fant3.html",
+              "locator": "Dance of the Hours, Elephant Ballet (Evening)",
+              "evidence": "A group of elephants blow large pink bubbles with their trunks in a bubble dance; a sleeping hippo is lifted on the bubbles.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Independent film-history synopsis. No film playback claimed.",
+              "topics": [
+                "Fantasia (1940)"
+              ]
+            }
+          ],
+          "answer": "Ostriches",
+          "verdict": "incorrect"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "A hippo is lifted by the bubbles but does not blow them.",
+          "sources": [
+            {
+              "sourceNoteId": "f937-wiki",
+              "url": "https://en.wikipedia.org/wiki/Fantasia_(1940_film)",
+              "locator": "Program, Dance of the Hours entry",
+              "evidence": "The four sections star ostriches, hippos, a bubble-blowing elephant troupe, and alligators.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia text. No film playback claimed.",
+              "topics": [
+                "Fantasia (1940)"
+              ]
+            },
+            {
+              "sourceNoteId": "f937-filmsite",
+              "url": "https://www.filmsite.org/fant3.html",
+              "locator": "Dance of the Hours, Elephant Ballet (Evening)",
+              "evidence": "A group of elephants blow large pink bubbles with their trunks in a bubble dance; a sleeping hippo is lifted on the bubbles.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Independent film-history synopsis. No film playback claimed.",
+              "topics": [
+                "Fantasia (1940)"
+              ]
+            }
+          ],
+          "answer": "Hippos",
+          "verdict": "incorrect"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "The alligators have the night section, with no bubble blowing.",
+          "sources": [
+            {
+              "sourceNoteId": "f937-wiki",
+              "url": "https://en.wikipedia.org/wiki/Fantasia_(1940_film)",
+              "locator": "Program, Dance of the Hours entry",
+              "evidence": "The four sections star ostriches, hippos, a bubble-blowing elephant troupe, and alligators.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia text. No film playback claimed.",
+              "topics": [
+                "Fantasia (1940)"
+              ]
+            },
+            {
+              "sourceNoteId": "f937-filmsite",
+              "url": "https://www.filmsite.org/fant3.html",
+              "locator": "Dance of the Hours, Elephant Ballet (Evening)",
+              "evidence": "A group of elephants blow large pink bubbles with their trunks in a bubble dance; a sleeping hippo is lifted on the bubbles.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Independent film-history synopsis. No film playback claimed.",
+              "topics": [
+                "Fantasia (1940)"
+              ]
+            }
+          ],
+          "answer": "Alligators",
+          "verdict": "incorrect"
+        }
+      ]
+    }
+  },
+  {
+    "schema": 2,
+    "questionId": 1337,
+    "hash": "790e8d200b8cc7fc25872724723aa6eefab17965cd9ce91dac5a1937b6d1855e",
+    "questionSnapshot": {
+      "id": 1337,
+      "question": "In The Hunchback of Notre Dame (1996), what does Quasimodo make by hand in his tower?",
+      "answers": [
+        "Figures of the townspeople",
+        "Masks for the festival",
+        "Toys for the orphans",
+        "Candles for the altar"
+      ],
+      "difficulty": "medium",
+      "category": "movies"
+    },
+    "reviewer": "Claude",
+    "at": "2026-12-17",
+    "manual": {
+      "singleAnswer": true,
+      "context": true,
+      "wording": true,
+      "noGiveaway": true,
+      "distinctFact": true,
+      "category": true,
+      "difficulty": true,
+      "scope": true
+    },
+    "notes": "Old answer 'The bell tower of Notre Dame Cathedral' is leaked by the film title. New fact; all active and retired Hunchback questions read, none uses his handmade figures. Easy -> medium.",
+    "verification": {
+      "context": "The Hunchback of Notre Dame (1996)",
+      "timeSensitive": false,
+      "nextReviewAt": null,
+      "premise": {
+        "reason": "Quasimodo makes figures of townspeople such as the blacksmith and the baker.",
+        "sources": [
+          {
+            "sourceNoteId": "f1337-script",
+            "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=hunchback-of-notre-dame-the",
+            "locator": "Dialogue transcript, Esmeralda visits the tower",
+            "evidence": "Quasimodo says he made most of the things in his room and still has to paint some; Esmeralda recognises the blacksmith and the baker.",
+            "checkedBy": "Claude",
+            "checkedAt": "2026-12-17",
+            "timeSensitive": false,
+            "nextReviewAt": null,
+            "limitations": "Unofficial transcript. No film playback claimed.",
+            "topics": [
+              "The Hunchback of Notre Dame (1996)"
+            ]
+          },
+          {
+            "sourceNoteId": "f1337-quote",
+            "url": "https://en.wikiquote.org/wiki/The_Hunchback_of_Notre_Dame_(1996_film)",
+            "locator": "Tower scenes with Esmeralda and Frollo",
+            "evidence": "Stage directions describe Quasimodo's figures on his tabletop, an unpainted figure, a wooden doll of Esmeralda, and Frollo destroying the wooden figures.",
+            "checkedBy": "Claude",
+            "checkedAt": "2026-12-17",
+            "timeSensitive": false,
+            "nextReviewAt": null,
+            "limitations": "User-edited transcription. No film playback claimed.",
+            "topics": [
+              "The Hunchback of Notre Dame (1996)"
+            ]
+          }
+        ]
+      },
+      "challenge": {
+        "reviewer": "Claude",
+        "at": "2026-12-17",
+        "premiseChecked": true,
+        "alternativesExcluded": true,
+        "notes": "He says he made most of the items in the room, so each distractor was checked as something he might also make: masks, orphan toys and altar candles appear nowhere as his work. The figures resemble toys, but they are not made for orphans."
+      },
+      "options": [
+        {
+          "basis": "direct",
+          "reason": "He made and paints the figures Esmeralda recognises.",
+          "sources": [
+            {
+              "sourceNoteId": "f1337-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=hunchback-of-notre-dame-the",
+              "locator": "Dialogue transcript, Esmeralda visits the tower",
+              "evidence": "Quasimodo says he made most of the things in his room and still has to paint some; Esmeralda recognises the blacksmith and the baker.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript. No film playback claimed.",
+              "topics": [
+                "The Hunchback of Notre Dame (1996)"
+              ]
+            },
+            {
+              "sourceNoteId": "f1337-quote",
+              "url": "https://en.wikiquote.org/wiki/The_Hunchback_of_Notre_Dame_(1996_film)",
+              "locator": "Tower scenes with Esmeralda and Frollo",
+              "evidence": "Stage directions describe Quasimodo's figures on his tabletop, an unpainted figure, a wooden doll of Esmeralda, and Frollo destroying the wooden figures.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "User-edited transcription. No film playback claimed.",
+              "topics": [
+                "The Hunchback of Notre Dame (1996)"
+              ]
+            }
+          ],
+          "answer": "Figures of the townspeople",
+          "verdict": "correct"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Neither source shows him making masks; at the festival his own face is mistaken for one.",
+          "sources": [
+            {
+              "sourceNoteId": "f1337-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=hunchback-of-notre-dame-the",
+              "locator": "Dialogue transcript, Esmeralda visits the tower",
+              "evidence": "Quasimodo says he made most of the things in his room and still has to paint some; Esmeralda recognises the blacksmith and the baker.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript. No film playback claimed.",
+              "topics": [
+                "The Hunchback of Notre Dame (1996)"
+              ]
+            },
+            {
+              "sourceNoteId": "f1337-quote",
+              "url": "https://en.wikiquote.org/wiki/The_Hunchback_of_Notre_Dame_(1996_film)",
+              "locator": "Tower scenes with Esmeralda and Frollo",
+              "evidence": "Stage directions describe Quasimodo's figures on his tabletop, an unpainted figure, a wooden doll of Esmeralda, and Frollo destroying the wooden figures.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "User-edited transcription. No film playback claimed.",
+              "topics": [
+                "The Hunchback of Notre Dame (1996)"
+              ]
+            }
+          ],
+          "answer": "Masks for the festival",
+          "verdict": "incorrect"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Neither source shows him making toys for orphans.",
+          "sources": [
+            {
+              "sourceNoteId": "f1337-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=hunchback-of-notre-dame-the",
+              "locator": "Dialogue transcript, Esmeralda visits the tower",
+              "evidence": "Quasimodo says he made most of the things in his room and still has to paint some; Esmeralda recognises the blacksmith and the baker.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript. No film playback claimed.",
+              "topics": [
+                "The Hunchback of Notre Dame (1996)"
+              ]
+            },
+            {
+              "sourceNoteId": "f1337-quote",
+              "url": "https://en.wikiquote.org/wiki/The_Hunchback_of_Notre_Dame_(1996_film)",
+              "locator": "Tower scenes with Esmeralda and Frollo",
+              "evidence": "Stage directions describe Quasimodo's figures on his tabletop, an unpainted figure, a wooden doll of Esmeralda, and Frollo destroying the wooden figures.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "User-edited transcription. No film playback claimed.",
+              "topics": [
+                "The Hunchback of Notre Dame (1996)"
+              ]
+            }
+          ],
+          "answer": "Toys for the orphans",
+          "verdict": "incorrect"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Neither source shows him making candles.",
+          "sources": [
+            {
+              "sourceNoteId": "f1337-script",
+              "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=hunchback-of-notre-dame-the",
+              "locator": "Dialogue transcript, Esmeralda visits the tower",
+              "evidence": "Quasimodo says he made most of the things in his room and still has to paint some; Esmeralda recognises the blacksmith and the baker.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Unofficial transcript. No film playback claimed.",
+              "topics": [
+                "The Hunchback of Notre Dame (1996)"
+              ]
+            },
+            {
+              "sourceNoteId": "f1337-quote",
+              "url": "https://en.wikiquote.org/wiki/The_Hunchback_of_Notre_Dame_(1996_film)",
+              "locator": "Tower scenes with Esmeralda and Frollo",
+              "evidence": "Stage directions describe Quasimodo's figures on his tabletop, an unpainted figure, a wooden doll of Esmeralda, and Frollo destroying the wooden figures.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "User-edited transcription. No film playback claimed.",
+              "topics": [
+                "The Hunchback of Notre Dame (1996)"
+              ]
+            }
+          ],
+          "answer": "Candles for the altar",
+          "verdict": "incorrect"
+        }
+      ]
+    }
+  },
+  {
+    "schema": 2,
+    "questionId": 1339,
+    "hash": "670b36bd1f882660b843b8945ed97ca1fdb150ef3d4bc803f29f765613c655a1",
+    "questionSnapshot": {
+      "id": 1339,
+      "question": "In Sleeping Beauty (1959), what do the good fairies give Prince Phillip to fight Maleficent?",
+      "answers": [
+        "A magic sword and shield",
+        "A magic bow and arrows",
+        "A flying horse and lance",
+        "A magic cloak and dagger"
+      ],
+      "difficulty": "medium",
+      "category": "movies"
+    },
+    "reviewer": "Claude",
+    "at": "2026-12-17",
+    "manual": {
+      "singleAnswer": true,
+      "context": true,
+      "wording": true,
+      "noGiveaway": true,
+      "distinctFact": true,
+      "category": true,
+      "difficulty": true,
+      "scope": true
+    },
+    "notes": "Old answer ('A sleep broken by true love's kiss') is leaked by the film title. New fact; all active and retired Sleeping Beauty questions read, none asks about the weapons. Medium.",
+    "verification": {
+      "context": "Sleeping Beauty (1959)",
+      "timeSensitive": false,
+      "nextReviewAt": null,
+      "premise": {
+        "reason": "The fairies arm Phillip with an enchanted sword and shield.",
+        "sources": [
+          {
+            "sourceNoteId": "f1339-plot",
+            "url": "https://en.wikipedia.org/wiki/Sleeping_Beauty_(1959_film)",
+            "locator": "Plot, rescue of Phillip",
+            "evidence": "The fairies rescue Phillip and arm him with the magical Sword of Truth and Shield of Virtue.",
+            "checkedBy": "Claude",
+            "checkedAt": "2026-12-17",
+            "timeSensitive": false,
+            "nextReviewAt": null,
+            "limitations": "Encyclopedia plot text. No film playback claimed.",
+            "topics": [
+              "Sleeping Beauty (1959)"
+            ]
+          },
+          {
+            "sourceNoteId": "f1339-fairies",
+            "url": "https://en.wikipedia.org/wiki/Flora,_Fauna,_and_Merryweather",
+            "locator": "Sleeping Beauty synopsis",
+            "evidence": "The fairies rescue Phillip from the stronghold and give him the Sword of Truth and Shield of Virtue, which he uses to defeat Maleficent.",
+            "checkedBy": "Claude",
+            "checkedAt": "2026-12-17",
+            "timeSensitive": false,
+            "nextReviewAt": null,
+            "limitations": "Encyclopedia text, a separate article. No film playback claimed.",
+            "topics": [
+              "Sleeping Beauty (1959)"
+            ]
+          }
+        ]
+      },
+      "challenge": {
+        "reviewer": "Claude",
+        "at": "2026-12-17",
+        "premiseChecked": true,
+        "alternativesExcluded": true,
+        "notes": "A fan transcript of the film, read at http://www.fpx.de/fp/Disney/Scripts/SleepingBeauty/sb.html (no HTTPS copy, so not a library source), has Flora handing over both. Flora hands the weapons over, but all three fairies act together, so \"the good fairies\" holds. They later enchant the sword in the dragon fight, which agrees with the answer. Every option is a matched pair, so length gives nothing away."
+      },
+      "options": [
+        {
+          "basis": "direct",
+          "reason": "The fairies arm him with the Sword of Truth and Shield of Virtue.",
+          "sources": [
+            {
+              "sourceNoteId": "f1339-plot",
+              "url": "https://en.wikipedia.org/wiki/Sleeping_Beauty_(1959_film)",
+              "locator": "Plot, rescue of Phillip",
+              "evidence": "The fairies rescue Phillip and arm him with the magical Sword of Truth and Shield of Virtue.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text. No film playback claimed.",
+              "topics": [
+                "Sleeping Beauty (1959)"
+              ]
+            },
+            {
+              "sourceNoteId": "f1339-fairies",
+              "url": "https://en.wikipedia.org/wiki/Flora,_Fauna,_and_Merryweather",
+              "locator": "Sleeping Beauty synopsis",
+              "evidence": "The fairies rescue Phillip from the stronghold and give him the Sword of Truth and Shield of Virtue, which he uses to defeat Maleficent.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia text, a separate article. No film playback claimed.",
+              "topics": [
+                "Sleeping Beauty (1959)"
+              ]
+            }
+          ],
+          "answer": "A magic sword and shield",
+          "verdict": "correct"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "He is given a sword and shield, not a bow.",
+          "sources": [
+            {
+              "sourceNoteId": "f1339-plot",
+              "url": "https://en.wikipedia.org/wiki/Sleeping_Beauty_(1959_film)",
+              "locator": "Plot, rescue of Phillip",
+              "evidence": "The fairies rescue Phillip and arm him with the magical Sword of Truth and Shield of Virtue.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text. No film playback claimed.",
+              "topics": [
+                "Sleeping Beauty (1959)"
+              ]
+            },
+            {
+              "sourceNoteId": "f1339-fairies",
+              "url": "https://en.wikipedia.org/wiki/Flora,_Fauna,_and_Merryweather",
+              "locator": "Sleeping Beauty synopsis",
+              "evidence": "The fairies rescue Phillip from the stronghold and give him the Sword of Truth and Shield of Virtue, which he uses to defeat Maleficent.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia text, a separate article. No film playback claimed.",
+              "topics": [
+                "Sleeping Beauty (1959)"
+              ]
+            }
+          ],
+          "answer": "A magic bow and arrows",
+          "verdict": "incorrect"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "He rides his own horse, which does not fly, and has no lance.",
+          "sources": [
+            {
+              "sourceNoteId": "f1339-plot",
+              "url": "https://en.wikipedia.org/wiki/Sleeping_Beauty_(1959_film)",
+              "locator": "Plot, rescue of Phillip",
+              "evidence": "The fairies rescue Phillip and arm him with the magical Sword of Truth and Shield of Virtue.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text. No film playback claimed.",
+              "topics": [
+                "Sleeping Beauty (1959)"
+              ]
+            },
+            {
+              "sourceNoteId": "f1339-fairies",
+              "url": "https://en.wikipedia.org/wiki/Flora,_Fauna,_and_Merryweather",
+              "locator": "Sleeping Beauty synopsis",
+              "evidence": "The fairies rescue Phillip from the stronghold and give him the Sword of Truth and Shield of Virtue, which he uses to defeat Maleficent.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia text, a separate article. No film playback claimed.",
+              "topics": [
+                "Sleeping Beauty (1959)"
+              ]
+            }
+          ],
+          "answer": "A flying horse and lance",
+          "verdict": "incorrect"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "He is given a sword and shield, not a cloak and dagger.",
+          "sources": [
+            {
+              "sourceNoteId": "f1339-plot",
+              "url": "https://en.wikipedia.org/wiki/Sleeping_Beauty_(1959_film)",
+              "locator": "Plot, rescue of Phillip",
+              "evidence": "The fairies rescue Phillip and arm him with the magical Sword of Truth and Shield of Virtue.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text. No film playback claimed.",
+              "topics": [
+                "Sleeping Beauty (1959)"
+              ]
+            },
+            {
+              "sourceNoteId": "f1339-fairies",
+              "url": "https://en.wikipedia.org/wiki/Flora,_Fauna,_and_Merryweather",
+              "locator": "Sleeping Beauty synopsis",
+              "evidence": "The fairies rescue Phillip from the stronghold and give him the Sword of Truth and Shield of Virtue, which he uses to defeat Maleficent.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia text, a separate article. No film playback claimed.",
+              "topics": [
+                "Sleeping Beauty (1959)"
+              ]
+            }
+          ],
+          "answer": "A magic cloak and dagger",
+          "verdict": "incorrect"
+        }
+      ]
+    }
+  },
+  {
+    "schema": 2,
+    "questionId": 2769,
+    "hash": "9318cd9f2216088caac777ba521037de3c4a633acc3af734b5490776f3099898",
+    "questionSnapshot": {
+      "id": 2769,
+      "question": "In The Adventures of Ichabod and Mr. Toad (1949), on which holiday evening does Ichabod encounter the Headless Horseman?",
+      "answers": [
+        "Halloween",
+        "Christmas Eve",
+        "New Year's Eve",
+        "Thanksgiving"
+      ],
+      "difficulty": "easy",
+      "category": "movies",
+      "factId": "the-adventures-of-ichabod-and-mr-toad.horseman-holiday",
+      "film": "The Adventures of Ichabod and Mr. Toad",
+      "source": "https://d23.com/a-to-z/adventures-of-ichabod-and-mr-toad-the-film/",
+      "verifiedAt": "2026-11-10"
+    },
+    "reviewer": "Claude",
+    "at": "2026-12-17",
+    "manual": {
+      "singleAnswer": true,
+      "context": true,
+      "wording": true,
+      "noGiveaway": true,
+      "distinctFact": true,
+      "category": true,
+      "difficulty": true,
+      "scope": true
+    },
+    "notes": "Only the stem changed: it said 'Disney's 1949 film' and now names the film, which does not leak the answer. All questions on this film read; none repeats the holiday.",
+    "verification": {
+      "context": "The Adventures of Ichabod and Mr. Toad (1949)",
+      "timeSensitive": false,
+      "nextReviewAt": null,
+      "premise": {
+        "reason": "Ichabod meets the Horseman on the ride home from the Halloween party.",
+        "sources": [
+          {
+            "sourceNoteId": "f2769-plot",
+            "url": "https://en.wikipedia.org/wiki/The_Adventures_of_Ichabod_and_Mr._Toad",
+            "locator": "Plot, The Legend of Sleepy Hollow",
+            "evidence": "After Van Tassel's annual Halloween frolic, Ichabod rides home that night and the Headless Horseman appears.",
+            "checkedBy": "Claude",
+            "checkedAt": "2026-12-17",
+            "timeSensitive": false,
+            "nextReviewAt": null,
+            "limitations": "Encyclopedia plot text. No film playback claimed.",
+            "topics": [
+              "The Adventures of Ichabod and Mr. Toad (1949)"
+            ]
+          }
+        ]
+      },
+      "challenge": {
+        "reviewer": "Claude",
+        "at": "2026-12-17",
+        "premiseChecked": true,
+        "alternativesExcluded": true,
+        "notes": "Checked that the ride is the same night as the party: the plot says so. The pumpkin could suggest Thanksgiving, but it is a jack-o'-lantern at a Halloween event."
+      },
+      "options": [
+        {
+          "basis": "direct",
+          "reason": "The party and the ride home are on Halloween night.",
+          "sources": [
+            {
+              "sourceNoteId": "f2769-plot",
+              "url": "https://en.wikipedia.org/wiki/The_Adventures_of_Ichabod_and_Mr._Toad",
+              "locator": "Plot, The Legend of Sleepy Hollow",
+              "evidence": "After Van Tassel's annual Halloween frolic, Ichabod rides home that night and the Headless Horseman appears.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text. No film playback claimed.",
+              "topics": [
+                "The Adventures of Ichabod and Mr. Toad (1949)"
+              ]
+            }
+          ],
+          "answer": "Halloween",
+          "verdict": "correct"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "The party is for Halloween, not Christmas.",
+          "sources": [
+            {
+              "sourceNoteId": "f2769-plot",
+              "url": "https://en.wikipedia.org/wiki/The_Adventures_of_Ichabod_and_Mr._Toad",
+              "locator": "Plot, The Legend of Sleepy Hollow",
+              "evidence": "After Van Tassel's annual Halloween frolic, Ichabod rides home that night and the Headless Horseman appears.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text. No film playback claimed.",
+              "topics": [
+                "The Adventures of Ichabod and Mr. Toad (1949)"
+              ]
+            }
+          ],
+          "answer": "Christmas Eve",
+          "verdict": "incorrect"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "The party is for Halloween, not New Year's.",
+          "sources": [
+            {
+              "sourceNoteId": "f2769-plot",
+              "url": "https://en.wikipedia.org/wiki/The_Adventures_of_Ichabod_and_Mr._Toad",
+              "locator": "Plot, The Legend of Sleepy Hollow",
+              "evidence": "After Van Tassel's annual Halloween frolic, Ichabod rides home that night and the Headless Horseman appears.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text. No film playback claimed.",
+              "topics": [
+                "The Adventures of Ichabod and Mr. Toad (1949)"
+              ]
+            }
+          ],
+          "answer": "New Year's Eve",
+          "verdict": "incorrect"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "The party is for Halloween, not Thanksgiving.",
+          "sources": [
+            {
+              "sourceNoteId": "f2769-plot",
+              "url": "https://en.wikipedia.org/wiki/The_Adventures_of_Ichabod_and_Mr._Toad",
+              "locator": "Plot, The Legend of Sleepy Hollow",
+              "evidence": "After Van Tassel's annual Halloween frolic, Ichabod rides home that night and the Headless Horseman appears.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia plot text. No film playback claimed.",
+              "topics": [
+                "The Adventures of Ichabod and Mr. Toad (1949)"
+              ]
+            }
+          ],
+          "answer": "Thanksgiving",
+          "verdict": "incorrect"
+        }
+      ]
+    }
+  }
+]

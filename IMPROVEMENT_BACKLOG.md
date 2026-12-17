@@ -367,4 +367,8 @@ screens (the score is above the fold; scrolling is fine), and small text-link ta
 flagged #2898 ("Who and what are thy talking about ??"), fixed in v1.78 by naming National
 Treasure. A pattern search for "the/Disney's YEAR film" stems found #249, #520, #2114, #2297 and
 #2921, whose titles gave away the answer; each now names its film and asks a different fact.
-The search only catches that phrasing, so others may remain. Rule added to QUESTION_AUDIT.md.
+Rule added to QUESTION_AUDIT.md. Follow-up 2026-12-16 (v1.80), from the tester plus a wider search:
+#548, #937, #1337 and #1339 got new facts (their titles gave away the answer) and #2769 now names
+its film. Left as is, because the stem already makes the film clear: #459, #724, #1201, #1202,
+#2027, #2323, #2538, #2703, #2722, #2776, #2868. Don't add the full title to #2027 or #2323: it
+gives away the answer.
