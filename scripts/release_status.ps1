@@ -11,14 +11,21 @@ $ReleaseRun = $null
 
 function Get-ReleaseUnix { [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() }
 
-function Write-ReleaseJson([string]$file, $value) {
-    # Whole-file swap, so a reader never sees half a file.
+function Write-ReleaseJson([string]$file, $value, [int]$tries = 1) {
+    # Whole-file swap, so a reader never sees half a file, nor (as Move-Item -Force
+    # allows) a moment without one. A reader holding it open can block the swap: -tries.
     $tmp = "$file.$PID.tmp"
     [IO.File]::WriteAllText($tmp, ($value | ConvertTo-Json -Depth 6 -Compress))
-    Move-Item -Force -ErrorAction Stop $tmp $file
+    for ($i = 1; ; $i++) {
+        try {
+            if ([IO.File]::Exists($file)) { [IO.File]::Replace($tmp, $file, [NullString]::Value) }
+            else { [IO.File]::Move($tmp, $file) }
+            return
+        } catch { if ($i -ge $tries) { throw }; Start-Sleep -Milliseconds 100 }
+    }
 }
 
-function Write-ReleaseStatus {
+function Write-ReleaseStatus([int]$tries = 1) {
     $r = $script:ReleaseRun
     $now = Get-ReleaseUnix
     $step = $null; $pct = $null; $eta = $null
@@ -47,7 +54,7 @@ function Write-ReleaseStatus {
     Write-ReleaseJson $ReleaseStatusFile ([ordered]@{
         v = 1; project = 'disneytrivia'; state = $r.State; version = $r.Version; dry_run = $r.DryRun
         pid = $PID; pid_start = $r.PidStart; since = $r.Since; updated = $now
-        step = $step; pct = $pct; eta = $eta; last = $r.Last; released = $r.Released })
+        step = $step; pct = $pct; eta = $eta; last = $r.Last; released = $r.Released }) $tries
     $r.Written = $now
 }
 
@@ -113,7 +120,7 @@ function Stop-ReleaseStatus([string]$outcome) {
                               step = $(if ($outcome -in 'failed', 'queue-busy') { $r.Step } else { $null }) } }
         if ($outcome -eq 'released') { $r.Released = [ordered]@{ version = $r.Version; end = $now } }
         $r.State = 'idle'; $r.Step = $null
-        Write-ReleaseStatus
+        Write-ReleaseStatus 20   # this one must land: dropped, a finished run would look killed
         $script:ReleaseRun = $null
     } catch { }
 }

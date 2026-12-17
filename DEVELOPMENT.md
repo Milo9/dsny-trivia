@@ -381,6 +381,11 @@ most about once a second. All times are Unix seconds.
 | `last` | Last real run: `version`, `outcome` (`released`, `failed`, `queue-busy`), `end`, `secs`, `waited_secs`, `step` (where it stopped; `null` = while committing or pushing). |
 | `released` | Last successful release: `version`, `end`. |
 
+**Read by buildq** (since 2026-12-17; served as `releases` in `C:\buildq\STATUS.md`, for
+milo-home). Tell the buildq session before moving the file, changing what a field means or
+renaming a step. A step's name must equal its `Invoke-Heavy` name in `deploy.ps1`, or the
+lock's test count stops matching.
+
 Step times are kept in `artifacts/release-timings.json`; deleting it only resets the estimate.
 
 ## Completed verification — October 29, 2026
