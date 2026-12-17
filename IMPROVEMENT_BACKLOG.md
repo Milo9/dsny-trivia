@@ -211,7 +211,7 @@ Done: at most 1 new question per daily; 79 relabels (classic live-action round h
 audit/runs/release-1.59-difficulty-notes.md); retired duplicates also exclude their
 replacement (42 were eligible to repeat); a fast device clock can no longer blank a
 day's history. 2 easy per daily kept. Not covered: regular games don't map retired IDs
-to survivors. Revisit accuracy once v1.59 has ~3 weeks of receipts.
+to survivors. Accuracy recheck 2026-12-16: see #18.
 
 **18. ✅ DONE 2026-11-25 (v1.60) — Generate 200 easy questions.** IDs 2996-3195 in
 q-011.json: 75 movies, 44 characters, 35 pixar, 19 music, 16 parks, 6 walt, 5 cruise.
@@ -219,7 +219,13 @@ Easy is now 596 of 2,391. The daily's new-question cap ends at ID 2995; simulate
 dailies take 0.9-1.3 of the new questions a day (at most 2) with no repeats. The walt
 and cruise shares are small because most famous facts there were already asked. The
 "famous title, few easy" table in the brief is mostly used up; next easy supply should
-come from relabelling headline mediums. Check accuracy around 2026-12-15 (see the brief).
+come from relabelling headline mediums.
+**Accuracy recheck 2026-12-16** (daily receipts, family players only, test player excluded):
+11-26 to 12-16 is 55% (330/600), up from 43% and near the 59% of early November, which had
+more easy and fewer hard questions (its tier rates at today's 2/5/3 would give about 55%).
+By tier: easy 76%, medium 53%, hard 44%. The new easy batch scored 76% (59/78), the same as
+older easy ones (32/42). Every daily since 11-25 is 2/5/3 with at most one ID in 2656-2995.
+Only 29 of the 200 have been played, at most 4 answers each, so no label changes yet.
 
 **19. ✅ DONE 2026-11-28 (v1.61) — Players tapping someone else's name.** Owner request
 (from his wife). The first pick on a device asks "Play as X?"; once confirmed the device
@@ -300,6 +306,8 @@ A short day comes out *harder*, not repeated. Stress rerun adding 100 regular-ga
 per player (4 players, disjoint, at each mix's easy share, from unpinned questions,
 which regular play serves first): 2/5/3 at 150 days still 0 short days, but 3/4/3 at
 150 days falls short on 98 days from 2027-04. The mix also drives regular games.
+**2026-12-16 recheck (#18): still hold.** Accuracy has recovered at 2/5/3, and player data can't
+pick ~150 mediums to relabel: 202 have 3+ answers, and only 38 of those were always right.
 **Recommendation: hold at 2/5/3.** Revisit after ~150-200 more easy questions (or
 relabelled headline mediums from the 2026-12-15 review), then rerun this simulation:
 `scripts/simulate_daily_mix.cjs` (read-only; `HD=150`, `SYN=100 PLAYERS=4` for the stress case).
