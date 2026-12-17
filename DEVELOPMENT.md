@@ -238,7 +238,8 @@ Optional question metadata:
 
 Fact IDs must be unique across active questions. Sources must be HTTPS. As of
 2026-12-06, 387 active questions have an explanation (the "fun fact" shown after
-answering). An explanation must add something beyond the stem and correct answer;
+answering). A question with a `source` but no explanation shows nothing: a bare "Learn
+more" link is not a fun fact (owner, 2026-12-17). An explanation must add something beyond the stem and correct answer;
 one that only restates the answer ("X voices Y") is omitted rather than shown
 (audit/runs/2026-11-29-fun-fact-sweep-notes.md). New fun facts come from a page read
 at the time (normally the question's own `source`, so the link cites the fact; when the

@@ -472,12 +472,17 @@ def run_regressions(browser, base, check, stop_origin, set_stall=None):
     page.evaluate("""() => {
       const question = QUESTIONS.find(q => q.explanation && q.source);
       if (!question) throw Error('The active bank must contain an explanation/source fixture');
-      QUESTIONS = [question];
+      const {explanation, ...linkOnly} = {...question, id: 999999};
+      QUESTIONS = [question, linkOnly];
     }""")
     page.click('#btn-start-game')
-    page.locator('.answer-btn').first.click()
-    check.ok(page.is_visible('#answer-explanation') and page.locator('#answer-explanation a').get_attribute('href').startswith('https://'), 'answer explanation includes a safe source link')
-    page.click('#btn-next')
+    for _ in range(2):
+        page.locator('.answer-btn').first.click()
+        if page.evaluate("!!gameState.questions[gameState.currentIndex].explanation"):
+            check.ok(page.is_visible('#answer-explanation') and page.locator('#answer-explanation a').get_attribute('href').startswith('https://'), 'answer explanation includes a safe source link')
+        else:
+            check.ok(not page.is_visible('#answer-explanation'), 'a question with only a source link shows no fun-fact box')
+        page.click('#btn-next')
     check.ok('Practice complete' in page.inner_text('#save-status'), 'offline practice is clearly labeled and never submits scores')
     check.ok(not errors, 'no uncaught errors during adversarial UI checks: '+str(errors))
     page.wait_for_timeout(450)

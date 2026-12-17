@@ -1,4 +1,4 @@
-const APP_VERSION = '1.82';
+const APP_VERSION = '1.83';
 
 const _localMemory = new Map();
 let _localDurable = true;
@@ -2249,8 +2249,8 @@ async function loadOptionalHomework() {
 }
 function renderExplanation(q) {
   const el=document.getElementById('answer-explanation'); el.replaceChildren();
-  if(!q.explanation && !q.source) return;
-  if(q.explanation) {const p=document.createElement('p');p.textContent=q.explanation;el.appendChild(p);}
+  if(!q.explanation) return;   // a source link alone is not a fun fact (owner, 2026-12-17)
+  const p=document.createElement('p');p.textContent=q.explanation;el.appendChild(p);
   if(q.source) {
     try {const url=new URL(q.source);if(url.protocol==='https:') {const a=document.createElement('a');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Learn more ↗';el.appendChild(a);}}catch{}
   }
