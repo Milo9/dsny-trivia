@@ -25,15 +25,20 @@ class LocalStorageAdapter {
     if (op && (op.resetRevision || 0) !== (u.resetRevision || 0)) throw Object.assign(new Error('Scores were reset. Start a new game.'), {code:'reset-game'});
     const key = op ? `${u.resetRevision || 0}_${daily ? 'daily_' + daily.dateKey : op.gameId}` : null;
     d.receipts ||= {};
-    const saved = key && d.receipts[userId + '/' + key];
-    if (saved) return {...saved, user:u, alreadySaved:true};
+    let target = key, prior = null, saved = key && d.receipts[userId + '/' + key];
+    while (saved) {
+      const next = continuationKey(key, saved, op, daily, prior);
+      if (!next) return {...saved, user:u, alreadySaved:true};
+      prior = saved; target = next; saved = d.receipts[userId + '/' + next];
+    }
     // Existing pre-receipt daily results also block duplicate awards.
     if (daily && (u.completedDailyDates || [u.lastDailyDate, u.prevDailyDate]).includes(daily.dateKey)) {
       return {user:u, alreadySaved:true, points:0, breakdown:scoreBreakdown([],false,0), score:correct};
     }
-    const result = prepareStatsUpdate(u, [answered,correct,points,daily,cats,recent,period,log], op);
+    const args = [answered,correct,points,daily,cats,recent,period,log];
+    const result = prior ? prepareContinuation(u, args, op, prior) : prepareStatsUpdate(u, args, op);
     const receipt = {...result}; delete receipt.user;
-    if (key) d.receipts[userId + '/' + key] = receipt;
+    if (key) d.receipts[userId + '/' + target] = receipt;
     d.users[userId] = result.user; this._save(d); return result;
   }
   async saveRecentQuestionIds(userId, ids, log) {
@@ -169,17 +174,25 @@ class FirebaseAdapter {
     // instead of "Saving…" forever. A timed-out transaction may still land; the
     // receipt makes the retry return it as already saved, never a second award.
     return this._withTimeout(()=>this.db.runTransaction(async tx=>{
-      const [snap,saved]=await Promise.all([tx.get(ref),tx.get(receiptRef)]);
+      const [snap,first]=await Promise.all([tx.get(ref),tx.get(receiptRef)]);
       if(!snap.exists) throw new Error('Player not found.');
       const u=snap.data();
       if((op.resetRevision||0)!==(u.resetRevision||0)) throw Object.assign(new Error('Scores were reset. Start a new game.'),{code:'reset-game'});
-      if(saved.exists) return {...saved.data(),user:u,alreadySaved:true};
+      // Usually no receipt, or one for the whole game. A partial one (an exit save
+      // that landed late) is continued under a follow-up key (continuationKey).
+      let target=receiptRef,prior=null,saved=first;
+      while(saved.exists) {
+        const next=continuationKey(key,saved.data(),op,daily,prior);
+        if(!next) return {...saved.data(),user:u,alreadySaved:true};
+        prior=saved.data(); target=ref.collection('games').doc(next); saved=await tx.get(target);
+      }
       if(daily && (u.completedDailyDates || [u.lastDailyDate,u.prevDailyDate]).includes(daily.dateKey)) {
         return {user:u,alreadySaved:true,points:0,breakdown:scoreBreakdown([],false,0),score:correct};
       }
-      const result=prepareStatsUpdate(u,[answered,correct,points,daily,cats,recent,period,log],op);
+      const args=[answered,correct,points,daily,cats,recent,period,log];
+      const result=prior ? prepareContinuation(u,args,op,prior) : prepareStatsUpdate(u,args,op);
       const receipt={...result}; delete receipt.user;
-      tx.set(receiptRef,receipt); tx.update(ref,result.user); return result;
+      tx.set(target,receipt); tx.update(ref,result.user); return result;
     }),{attempts:1,timeoutMs:20000});
   }
   async saveRecentQuestionIds(userId,ids,log) {

@@ -169,3 +169,16 @@ test('practice clears a missed question under the deployed rules without touchin
   assert.deepEqual(after.missedQuestionIds,[]);
   assert.deepEqual({...after,missedQuestionIds:[1]},before);
 });
+test('answers after a landed exit save are added under a second immutable receipt, once',async()=>{
+  const play=(n,complete)=>{
+    const answers=Array.from({length:n},(_,i)=>({question:{...question,id:i+1},correct:true,selectedText:'A'}));
+    return adapter.updateStats('kristen',n,n,0,null,L.buildCatStats(answers),answers.map(a=>a.question.id),'2026-10',
+      {mode:'regular',status:complete?'complete':'exited',points:0},{gameId:'r',resetRevision:0,dateKey:'2026-10-29',answers,complete});
+  };
+  await play(2,false);
+  const results=await Promise.all([play(4,true),play(4,true)]);await play(4,true);
+  assert.equal(results.filter(r=>r.alreadySaved).length,1);
+  const user=db.collection('users').doc('kristen'),u=(await user.get()).data();
+  assert.equal(u.totalAnswered,4);assert.equal(u.gamesPlayed,1);assert.equal(u.totalPoints,950);
+  assert.deepEqual((await user.collection('games').get()).docs.map(d=>d.id).sort(),['0_r','0_r_after2']);
+});

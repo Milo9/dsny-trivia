@@ -232,6 +232,32 @@ def run_regressions(browser, base, check, stop_origin, set_stall=None):
 
     page.evaluate("clearGameCheckpoint('kristen')")
 
+    # An exit save that times out but lands must not swallow the answers given
+    # after resuming (backlog #27c).
+    boot()
+    select()
+    before = answered()
+    page.evaluate("""() => {
+      const real=storage.updateStats.bind(storage);
+      storage.updateStats=async(...args)=>{await real(...args);storage.updateStats=real;throw Error('Lost response');};
+    }""")
+    page.click('#btn-start-game')
+    play(3)
+    page.click('#btn-exit-game')
+    page.click('#confirm-ok')
+    page.wait_for_function("document.getElementById('confirm-overlay').textContent.includes(\"Couldn't save\")")
+    page.click('#confirm-ok')
+    page.wait_for_selector('#screen-home:not(.hidden)')
+    check.ok(answered() == before + 3, 'the exit save landed although the app saw it fail')
+    page.click('.user-card')   # logged in: their own card
+    page.wait_for_function("document.getElementById('confirm-overlay').textContent.includes('3 of 10')")
+    page.click('#confirm-ok')
+    page.wait_for_selector('.answer-btn')
+    play(7)
+    page.wait_for_function("document.getElementById('save-status').textContent==='Saved ✓'")
+    check.ok(answered() == before + 10 and 'out of 10' in page.inner_text('#results-fraction'),
+             'answers after resuming are saved once when the exit save had landed')
+
     # Unreadable past pins block a new daily instead of saving an unprotected
     # pick for everyone (2026-11-03 repeated 6 of 10). Once readable, the pick is
     # balanced and avoids recent pins.

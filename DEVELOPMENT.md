@@ -58,6 +58,11 @@ tests. Both the local adapter and actual Firebase transactions are exercised.
   `recovered: true` in the game log. Firebase loading (`loadFirebase` in bootstrap.js)
   retries after a failed launch, and `updateStats` is bounded at 20 s; the receipt
   makes a late-landing transaction plus a retry count once.
+- A regular game's exit save can time out yet still land, leaving a receipt for only the
+  first answers. When the resumed game saves, `continuationKey` / `prepareContinuation`
+  (data-logic.js) credit just the remaining answers under a follow-up receipt
+  (`<key>_after<answers already saved>`) that holds the whole game so far. Receipts stay
+  immutable, `gamesPlayed` rises once, and points end up as if the game was never exited.
 - Reset and restore increment `resetRevision`. Older unfinished games cannot
   bring reset points back. Each admin reset/restore backs up the outgoing player.
 - Points belong to the game's captured start month (daily: challenge month).

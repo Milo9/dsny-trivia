@@ -54,7 +54,7 @@ function prepareStatsUpdate(user, args, op) {
     } while (dates.has(cursor));
   }
   const breakdown = op ? scoreBreakdown(op.answers, firstDaily, streak, op.complete) : null;
-  const earned = breakdown ? breakdown.total : points;
+  const earned = op?.earned ?? (breakdown ? breakdown.total : points);
   u.totalAnswered = (u.totalAnswered || 0) + answered;
   u.totalCorrect = (u.totalCorrect || 0) + correct;
   u.gamesPlayed = (u.gamesPlayed || 0) + 1;
@@ -122,6 +122,35 @@ function withoutMissed(user, ids) {
   return missed.some(id => drop.has(id)) ? missed.filter(id => !drop.has(id)) : null;
 }
 
+// An exit save can time out on the phone yet still land. The game is then resumed and
+// finished, and its receipt covers only the first answers. Receipts are immutable, so
+// the rest goes under a follow-up key holding the whole game so far. Returns that key,
+// or null when `receipt` already settles this save (a retry, a daily, or a receipt
+// that isn't the start of this game). `prior`: the receipt before it in the chain; each
+// must cover more answers than the last, so a malformed chain can't loop.
+function continuationKey(key, receipt, op, daily, prior = null) {
+  const saved = receipt.answers, all = op?.answers;
+  if (daily || !Array.isArray(saved) || !Array.isArray(all)) return null;
+  if (saved.length <= (prior ? prior.answers.length : 0) || saved.length >= all.length) return null;
+  if (!saved.every((a, i) => a?.questionId === all[i].question.id && a.correct === all[i].correct)) return null;
+  return `${key}_after${saved.length}`;
+}
+
+// Credits only what `prior` (see continuationKey) doesn't cover. Points are the whole
+// game's minus those already awarded, so a streak across the exit and the perfect bonus
+// count. The result describes the whole game; the player's counters gain the rest.
+function prepareContinuation(user, args, op, prior) {
+  const period = args[6], log = args[7];
+  const rest = op.answers.slice(prior.answers.length);
+  const breakdown = scoreBreakdown(op.answers, false, 0, op.complete);
+  const earned = Math.max(0, breakdown.total - (Number(prior.points) || 0));
+  const result = prepareStatsUpdate(user, [rest.length, rest.filter(a => a.correct).length, 0, null,
+    buildCatStats(rest), rest.map(a => a.question.id), period, log], { ...op, answers: rest, earned });
+  result.user.gamesPlayed = user.gamesPlayed || 1;   // the first save counted this game
+  return { ...result, breakdown, points: breakdown.total,
+    score: op.answers.filter(a => a.correct).length, answers: serializeAnswers(op.answers) };
+}
+
 function mutateHomework(current, action, movies, week, at, rng = Math.random) {
   let state = current ? JSON.parse(JSON.stringify(current)) : null;
   if (state && !state.watched) {
@@ -152,5 +181,5 @@ function mutateHomework(current, action, movies, week, at, rng = Math.random) {
 
 if (typeof module !== 'undefined' && module.exports) {
   Object.assign(globalThis, require('./game-logic.js'));
-  module.exports = { prepareStatsUpdate, scoreReset, effectivePeriodPoints, mutateHomework, validPlayerBackup, withoutMissed };
+  module.exports = { prepareStatsUpdate, continuationKey, prepareContinuation, scoreReset, effectivePeriodPoints, mutateHomework, validPlayerBackup, withoutMissed };
 }

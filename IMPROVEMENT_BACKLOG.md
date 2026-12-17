@@ -324,13 +324,13 @@ seed retry after an offline start, `safeLocal` preferring unsaved in-memory writ
 "Start new" clearing the wrong player's checkpoint, the stale-device homework "Watched",
 server-only reads of past daily pins, `cache: 'reload'` service-worker install, numeric
 coercion of receipt breakdowns before `innerHTML`, and an exited daily pushing the whole
-local seen list to the server). Still open (only c can drop answers, and it needs a timed-out save that still landed):
+local seen list to the server). Still open (none can drop answers):
 - a. ✅ DONE 2026-12-07 (v1.74, `waitForOwnSave`). Rematch (or Change Settings → Start) while the finished game is still "Saving…"
   offers "Unsaved game" for that same game; "Save it" ends on "Already saved · counted
   once", dismissing cancels the new game. Daily: "Resume Daily Challenge (10/10)" likewise.
 - b. ✅ DONE 2026-12-07 (v1.74, `renderResults({refresh})`). A save finishing while the results screen is open re-renders it: the open missed
   list closes and the page scrolls to top.
-- c. Resuming a regular game whose exit save timed out but landed: the final save sees the
+- c. ✅ DONE 2026-12-17 (v1.82, `continuationKey`). Resuming a regular game whose exit save timed out but landed: the final save sees the
   partial receipt as "already saved", so the resumed answers are not recorded.
 - d. Two overlapping `renderHome` calls (slow boot load, then Logout) share an epoch; the
   last to finish wins and can redraw the logged-out player's card.

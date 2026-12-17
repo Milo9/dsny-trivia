@@ -132,3 +132,38 @@ test('a correct practice answer clears only that missed question and nothing els
   assert.deepEqual(Array.from(after.missedQuestionIds),[]);
   assert.equal(JSON.stringify(after),before);   // counters, stats and points untouched
 });
+// Backlog #27c: an exit save that timed out but landed leaves a partial receipt.
+function play(s,marks,complete,{id='resumed',first=1}={}) {
+  const answers=marks.map((correct,i)=>({question:{...question,id:first+i},selectedText:correct?'A':'B',correct}));
+  return s.updateStats('kristen',answers.length,marks.filter(Boolean).length,0,null,buildCatStats(answers),
+    answers.map(a=>a.question.id),'2026-10',{mode:'regular',status:complete?'complete':'exited',points:0},
+    {gameId:id,resetRevision:0,dateKey:'2026-10-29',answers,complete});
+}
+test('a game resumed after its exit save landed records the later answers once',async()=>{
+  const whole=(await play(adapter(),[true,true,true,true],true)).user;
+  const s=adapter();await play(s,[true,true],false);
+  const r=await play(s,[true,true,true,true],true);
+  assert.equal(!!r.alreadySaved,false);assert.equal(r.answers.length,4);assert.equal(r.score,4);assert.equal(r.points,whole.totalPoints);
+  for(const key of ['totalAnswered','totalCorrect','gamesPlayed','totalPoints','monthlyTotals','categoryStats','questionStats'])
+    assert.equal(JSON.stringify(r.user[key]),JSON.stringify(whole[key]),key);
+  const again=await play(s,[true,true,true,true],true);
+  assert.equal(again.alreadySaved,true);assert.equal(again.points,whole.totalPoints);
+  assert.equal(again.user.totalAnswered,4);assert.equal(again.user.totalPoints,whole.totalPoints);
+});
+test('a game exited twice with both saves landing still counts every answer once',async()=>{
+  const s=adapter();await play(s,[true,false],false);await play(s,[true,false,true],false);
+  const r=await play(s,[true,false,true,false],true);
+  assert.equal(r.user.totalAnswered,4);assert.equal(r.user.totalCorrect,2);assert.equal(r.user.gamesPlayed,1);
+  assert.equal(r.user.totalPoints,200);assert.deepEqual(Array.from(r.user.missedQuestionIds),[2,4]);
+  const late=await play(s,[true,false],false);   // the first exit save lands last
+  assert.equal(late.alreadySaved,true);assert.equal(late.user.totalAnswered,4);
+});
+test('a receipt that is not the start of the game, or is malformed, is never added to',async()=>{
+  const s=adapter();await play(s,[true,true],false,{first:50});
+  assert.equal((await play(s,[true,true,true],true)).alreadySaved,true);
+  const d=s._load();d.receipts['kristen/0_bad']={points:0,score:0,answers:[]};
+  d.receipts['kristen/0_loop']=d.receipts['kristen/0_loop_after2']={...d.receipts['kristen/0_resumed']};s._save(d);
+  assert.equal((await play(s,[true],true,{id:'bad'})).alreadySaved,true);
+  assert.equal((await play(s,[true,true,true],true,{id:'loop',first:50})).alreadySaved,true);
+  assert.equal((await s.getUsers()).find(u=>u.id==='kristen').totalAnswered,2);
+});
