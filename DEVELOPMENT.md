@@ -237,16 +237,17 @@ Optional question metadata:
 ```
 
 Fact IDs must be unique across active questions. Sources must be HTTPS. As of
-2026-12-17, 516 active questions have an explanation (the "fun fact" shown after
+2026-12-17, 555 active questions have an explanation (the "fun fact" shown after
 answering). A question with a `source` but no explanation shows nothing: a bare "Learn
 more" link is not a fun fact (owner, 2026-12-17). An explanation must add something beyond the stem and correct answer;
 one that only restates the answer ("X voices Y") is omitted rather than shown
 (audit/runs/2026-11-29-fun-fact-sweep-notes.md). New fun facts come from a page read
 at the time (normally the question's own `source`, so the link cites the fact; when the
 fact comes from another page, that page must also state the correct answer, since it
-becomes the displayed `source`), must
+becomes the displayed `source`; if it doesn't, the fact is added without a link, and the
+page and quote are kept in the ledger only: owner, 2026-12-17), must
 not reveal any other question's answer, and avoid changeable park/cruise claims
-(audit/runs/2026-11-29-fun-fact-backfill-notes.md, -backfill-2-notes.md, -backfill-3-notes.md, -backfill-4-notes.md, 2026-12-06-fun-fact-backfill-5-notes.md, 2026-12-17-fun-fact-backfill-6-notes.md). All 2,390 active questions
+(audit/runs/2026-11-29-fun-fact-backfill-notes.md, -backfill-2-notes.md, -backfill-3-notes.md, -backfill-4-notes.md, 2026-12-06-fun-fact-backfill-5-notes.md, 2026-12-17-fun-fact-backfill-6-notes.md, 2026-12-17-fun-fact-no-link-notes.md). All 2,390 active questions
 now have current manual review and four-option evidence; explanations and links
 embedded in the playable question objects remain incremental metadata.
 The admin page exports difficulty recommendations once a question has at least

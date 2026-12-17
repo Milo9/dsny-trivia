@@ -122,7 +122,7 @@ Y (year)?" + ~35 "Who plays X in Y (year)?", many on obscure 1960s–70s live-ac
 films. Decide if that's the desired flavor; if not, stop generating more rather than
 retiring approved ones.
 
-**11. Fun facts (explanations) shown on only 516 of 2,390 questions.** The
+**11. Fun facts (explanations) shown on only 555 of 2,390 questions.** The
 2026-11-29 sweep deleted 366 that merely restated the answer, and the same-day
 backfill added 112 sourced ones to questions that already show a `source` link
 (see its run notes for the rest of that group: unread, truncated or nothing worth adding). Next supply: the ~1,870
@@ -139,9 +139,10 @@ truncated after its synopsis, Toy Story 4 after Combat Carl; see audit/runs/2026
 Round 5 (v1.71) read the plain-text prose of 14 Wikipedia Pixar film articles (downloaded via the
 MediaWiki extracts API, so nothing truncated; tables are not included) for 127 questions and added 65, keeping a fact only
 when the article also states the correct answer; see audit/runs/2026-12-06-fun-fact-backfill-5-notes.md.
-Round 6 (v1.84) did the same for 16 Walt Disney Animation films: 236 questions sent, 129 added; 44 more had a
-fact but the article never states the answer. See audit/runs/2026-12-17-fun-fact-backfill-6-notes.md.
-Remaining pool: 1,604 (next: the other Walt Disney Animation films, listed in those notes).
+Round 6 (v1.84) did the same for 16 Walt Disney Animation films: 236 questions sent, 129 added; of 44 more whose
+article never states the answer, 39 were added without a link in v1.85 (owner decision; round 5 parked 12
+the same way, listed in its notes). See audit/runs/2026-12-17-fun-fact-backfill-6-notes.md.
+Remaining pool: 1,565 (next: the other Walt Disney Animation films, listed in those notes).
 Helpers (usage in each docstring): `scripts/fun_fact_pool.py` lists eligible questions by
 evidence page and builds agent prompt blocks; `scripts/fun_fact_tool.py` checks, applies and
 renews ledger reviews for a round's facts TSV. `scripts/fun_fact_wiki.py` fetches full Wikipedia

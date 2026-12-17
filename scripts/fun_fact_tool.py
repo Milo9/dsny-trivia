@@ -2,6 +2,8 @@
 
   python scripts/fun_fact_tool.py check  FACTS.tsv   # spoiler/overlap check, read-only
   python scripts/fun_fact_tool.py apply  FACTS.tsv   # write explanation (+ source if the question has none)
+  python scripts/fun_fact_tool.py apply  FACTS.tsv --no-link   # same, but never add a source: for a fact whose
+                                                     # page doesn't state the question's answer (owner, 2026-12-17)
   python scripts/fun_fact_tool.py renew  FACTS.tsv NOTES.md   # renew ledger reviews, classify, carry decisions
 
 FACTS.tsv: one line per fact, tab-separated: id <TAB> fact <TAB> url <TAB> "verbatim quote"
@@ -61,7 +63,7 @@ def check(facts):
     print('Read every hit: drop/reword facts that answer another question; ignore incidental word matches.')
 
 
-def apply(facts):
+def apply(facts, link=True):
     m = json.load(open('questions/manifest.json')); hit = 0
     for s in m['shards']:
         out = []
@@ -75,10 +77,11 @@ def apply(facts):
                     assert 'explanation' not in q, q['id']
                     new = {k: v for k, v in q.items() if k not in ('source', 'verifiedAt')}
                     new['explanation'] = fact
-                    new['source'] = q.get('source') or url
+                    if link or q.get('source'):
+                        new['source'] = q.get('source') or url
                     if 'verifiedAt' in q:
                         new['verifiedAt'] = q['verifiedAt']
-                    elif not q.get('source'):
+                    elif link and not q.get('source'):
                         import datetime
                         new['verifiedAt'] = datetime.date.today().isoformat()
                     l = l[:len(l) - len(l.lstrip())] + json.dumps(new, ensure_ascii=False) + trail; hit += 1
@@ -105,7 +108,7 @@ def renew(facts, ref):
     reviews = []
     for q in edited:
         a, b = dict(q), dict(oldby[q['id']])
-        added_source = 'source' not in b
+        added_source = 'source' in a and 'source' not in b
         for k in ('explanation',) + (('source', 'verifiedAt') if added_source else ()):
             a.pop(k, None); b.pop(k, None)
         assert a == b, f'#{q["id"]}: fields other than explanation/new source changed'
@@ -119,7 +122,8 @@ def renew(facts, ref):
         r = copy.deepcopy(prev)
         r.update(hash=qa.digest(q), questionSnapshot=copy.deepcopy(q), reviewer=who, at=as_of)
         r['notes'] = (prev['notes'] + f' | {as_of} explanation-only edit (fun fact added: "{fact}"; source read {as_of}: {url}; '
-                      f'supporting quote: {quote}' + ('; that page also added as the displayed source' if added_source else '')
+                      f'supporting quote: {quote}' + ('; that page also added as the displayed source' if added_source else
+                         '; no link shown, as that page does not state the answer' if 'source' not in q else '')
                       + '). Stem, options, order, category and difficulty unchanged; prior four-option evidence re-read and '
                       f'still applies to the stem and options. Fun fact checked against all active questions for answer leaks. {ref}')
         ch = r['verification']['challenge']
@@ -127,7 +131,7 @@ def renew(facts, ref):
         reviews.append(r)
     ledger = qa.record_reviews(corp, ledger, reviews, as_of)
     for q in edited:
-        ledger = classify_change(corp, ledger, q['id'], ['explanation'] + ([] if oldby[q['id']].get('source') else ['metadata']),
+        ledger = classify_change(corp, ledger, q['id'], ['explanation'] + (['metadata'] if q.get('source') and not oldby[q['id']].get('source') else []),
                                  who, 'Fun-fact backfill: added a sourced explanation (fun fact).', ref, as_of)
     oldf = {f['id']: f for f in qa.audit_findings(old, ledger)}
     key = lambda f: (f['kind'], tuple(f['questionIds']), json.dumps(f['detail'], sort_keys=True))
@@ -149,5 +153,5 @@ def renew(facts, ref):
 
 if __name__ == '__main__':
     cmd, facts = sys.argv[1], load_facts(sys.argv[2])
-    {'check': lambda: check(facts), 'apply': lambda: apply(facts),
+    {'check': lambda: check(facts), 'apply': lambda: apply(facts, '--no-link' not in sys.argv),
      'renew': lambda: renew(facts, sys.argv[3])}[cmd]()
