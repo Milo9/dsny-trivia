@@ -362,6 +362,27 @@ rule deployment command. The app and rules should be deployed together.
 Older historical notes (archived from CLAUDE.md) live in `docs/history/CLAUDE-through-v1.50.md`. This file
 and the current code take precedence for the behaviors changed in v1.39.
 
+## Release status file
+
+`deploy.ps1` writes `artifacts/release-status.json` (not in git) while it runs, through
+`scripts/release_status.ps1`, so a dashboard can show a progress bar, a time left and the
+last result. Display only: a failed write never affects a release. Swapped in whole, at
+most about once a second. All times are Unix seconds.
+
+| Field | Meaning |
+|---|---|
+| `v` | Format version, 1. Fields are only added within a version. |
+| `state` | `running`, `waiting` (queued for buildq's test lock) or `idle`. |
+| `version`, `dry_run` | The version being checked; a dry run never releases. |
+| `pid`, `pid_start` | The script's process. If `state` isn't `idle` and that process is gone, the run was killed: show it as stopped. |
+| `since`, `updated` | Run start; last write. A quiet check can leave `updated` still for many seconds. |
+| `step` | `name` (`quick`, `visual`, `visual-webkit`, `emulator`), `index`, `count`, `since`, `done`, `total` (checks in the last pass). `null` outside a step. |
+| `pct`, `eta` | Estimated percent, and finish time. From each step's median time over its last 5 passes; `null` until every step has passed once. `eta` is `null` while waiting. It can fall in the past: show "finishing". |
+| `last` | Last real run: `version`, `outcome` (`released`, `failed`, `queue-busy`), `end`, `secs`, `waited_secs`, `step` (where it stopped; `null` = while committing or pushing). |
+| `released` | Last successful release: `version`, `end`. |
+
+Step times are kept in `artifacts/release-timings.json`; deleting it only resets the estimate.
+
 ## Completed verification — October 29, 2026
 
 `deploy.ps1 -DryRun -IncludeUntracked` completed successfully for v1.39:

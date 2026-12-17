@@ -24,7 +24,10 @@ $utf8NoBom = New-Object System.Text.UTF8Encoding $false
 $appJs     = Join-Path $PSScriptRoot 'app.js'
 $indexHtml = Join-Path $PSScriptRoot 'index.html'
 
-function Fail($msg) { Write-Host $msg -ForegroundColor Red; exit 1 }
+# Status file for a dashboard tile (DEVELOPMENT.md, "Release status file"). Display only.
+. (Join-Path $PSScriptRoot 'scripts\release_status.ps1')
+
+function Fail($msg) { Stop-ReleaseStatus 'failed'; Write-Host $msg -ForegroundColor Red; exit 1 }
 
 $status = git status --porcelain
 if (-not $status) {
@@ -92,7 +95,9 @@ foreach ($name in @('bootstrap.js','sw.js','review.html')) {
 }
 
 # --- Gates -----------------------------------------------------------------------
+Start-ReleaseStatus $version $DryRun.IsPresent
 if (-not $SkipChecks) {
+    Enter-ReleaseStep 'quick'
     if (@($changed | Where-Object { $_ -like 'questions/*' }).Count -gt 0) {
         Write-Host "Validating question corpus..." -ForegroundColor Cyan
         python scripts/validate_corpus.py
@@ -112,6 +117,7 @@ if (-not $SkipChecks) {
     }
     python -m unittest discover -s test -p 'test_*.py'
     if ($LASTEXITCODE -ne 0) { Fail "Content-tool tests failed." }
+    Complete-ReleaseStep
 
     # buildq test lock (C:\buildq\WIRING.md): the browser and emulator checks are
     # heavy (Chromium/WebKit, Java), so each takes the shared test lock and other
@@ -121,17 +127,21 @@ if (-not $SkipChecks) {
     catch { Write-Warning "buildq: $($_.Exception.Message) (running without the test lock)" }
     function Invoke-Heavy([string]$what, [scriptblock]$cmd) {
         $bq = $null
+        Enter-ReleaseStep $what -Waiting
         if (Get-Command Enter-BuildqLock -ErrorAction SilentlyContinue) {
             try { $bq = Enter-BuildqLock -Project 'disneytrivia' -What $what -MaxWaitSec $LockWaitSec }
             catch { Write-Warning "buildq: $($_.Exception.Message) (running without the test lock)" }
         }
         if ($bq -and $bq.TimedOut) {
             Write-Host "buildq: QUEUE BUSY - '$what' did NOT run; nothing was committed or pushed. Wait a few minutes and run deploy.ps1 again." -ForegroundColor Yellow
+            Stop-ReleaseStatus 'queue-busy'
             exit 75
         }
         $code = 1
-        try { & $cmd | Out-Host; $code = $LASTEXITCODE }
+        Enter-ReleaseStep $what
+        try { & $cmd | ForEach-Object { Write-Host $_; Add-ReleaseLine $_ }; $code = $LASTEXITCODE }
         finally { if ($bq) { [void](Exit-BuildqLock $bq) } }
+        if ($code -eq 0) { Complete-ReleaseStep }
         return $code
     }
     if ((Invoke-Heavy 'visual' { python scripts/visual_check.py }) -ne 0) { Fail "Isolated browser checks failed." }
@@ -140,6 +150,7 @@ if (-not $SkipChecks) {
 }
 
 if ($DryRun) {
+    Stop-ReleaseStatus 'checked'
     Write-Host "Dry run complete (v$version) - nothing staged or committed." -ForegroundColor Green
     exit 0
 }
@@ -163,5 +174,6 @@ Write-Host "Pushing to main..." -ForegroundColor Cyan
 git push
 if ($LASTEXITCODE -ne 0) { Fail "git push failed." }
 
+Stop-ReleaseStatus 'released'
 Write-Host "Deployed v$version. GitHub Pages will update in ~1 minute." -ForegroundColor Green
 Write-Host "https://milo9.github.io/dsny-trivia/" -ForegroundColor DarkGray
