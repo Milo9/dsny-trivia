@@ -1,4 +1,4 @@
-const APP_VERSION = '1.83';
+const APP_VERSION = '1.84';
 
 const _localMemory = new Map();
 let _localDurable = true;

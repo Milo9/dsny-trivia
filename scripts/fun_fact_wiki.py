@@ -8,7 +8,8 @@
   python scripts/fun_fact_wiki.py blocks OUT.txt "URL|alias1;alias2|kw1,kw2|drop1;drop2" ...
         # like fun_fact_pool.py blocks, but targets eligible questions whose evidence cites the
         # article OR any alias slug (e.g. the film's pixar.com slug); keywords match on word
-        # boundaries ("in up", "in coco"); drop = answers to remove from the off-limits list.
+        # boundaries ("in up", "in coco"); an alias "~text" matches anywhere in an evidence URL,
+        # for films whose questions cite many sites (round 6); "-123" leaves question 123 out; drop = answers to remove from the off-limits list.
   python scripts/fun_fact_wiki.py verify DIR FACTS.tsv
         # every TSV quote (spans joined by '" … "') must be an exact substring of the saved article.
 
@@ -53,14 +54,18 @@ def blocks(out, specs):
         url, aliases, kws, drops = (spec.split('|') + ['', '', ''])[:4]
         pats = [re.compile(r'(?<!\w)' + re.escape(k.strip().lower()) + r'(?!\w)') for k in kws.split(',') if k.strip()]
         drop = {x.strip() for x in drops.split(';') if x.strip()}
-        slugs = [url.rstrip('/').split('/')[-1]] + [a for a in aliases.split(';') if a]
+        aliases = [a for a in aliases.split(';') if a]
+        subs = [a[1:].lower() for a in aliases if a[0] == '~']
+        skip = {int(a[1:]) for a in aliases if a[0] == '-'}
+        slugs = [url.rstrip('/').split('/')[-1]] + [a for a in aliases if a[0] not in '~-']
         targets, sibs = [], set()
         for q in P.QS:
             norm = [u.split('?')[0].split('#')[0].rstrip('/') + '/' for u in P.ev(q)[0]]
-            on_page = any(('/' + s + '/') in u for s in slugs for u in norm)
+            on_page = any(('/' + s + '/') in u for s in slugs for u in norm) \
+                or any(t in u.lower() for t in subs for u in P.ev(q)[0])
             text = [q['question'].lower()] + [a.lower() for a in q['answers']]
             mentions = any(p.search(t) for p in pats for t in text)
-            if on_page and P.eligible(q) and q['id'] not in seen and q['id'] not in EXCLUDE:
+            if on_page and P.eligible(q) and q['id'] not in seen and q['id'] not in EXCLUDE | skip:
                 targets.append(q); seen.add(q['id'])
             elif mentions or on_page:
                 sibs.add(q['answers'][0])
