@@ -470292,29 +470292,260 @@
         {
           "hash": "b950ab3806e649e7bf87545ee3a427a4666d0c8bc03a961f4e8caf0f9794bfad",
           "mechanicalAt": "2026-11-09"
+        },
+        {
+          "hash": "98e228374b0d0c35527057fb2a5ee2aa79d2ae30639b5fa0f41ad8a32bfb0d09",
+          "mechanicalAt": "2026-12-17",
+          "review": {
+            "schema": 2,
+            "questionId": 2419,
+            "hash": "98e228374b0d0c35527057fb2a5ee2aa79d2ae30639b5fa0f41ad8a32bfb0d09",
+            "questionSnapshot": {
+              "id": 2419,
+              "question": "According to Disney's Up anniversary article, how many balloons were used for the house's floating scenes, rather than its liftoff?",
+              "answers": [
+                "10,297",
+                "5,000",
+                "25,000",
+                "100,000"
+              ],
+              "difficulty": "hard",
+              "category": "pixar"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-09",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Corrected false lift/count and commentary attribution. Hard exact production number, independently corroborated; no physics claim.",
+            "verification": {
+              "context": "Disney’s anniversary item gives 10,297 for floating shots, separately from liftoff.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "Disney’s anniversary item gives 10,297 for floating shots, separately from liftoff.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b37-balloons",
+                    "url": "https://www.disney.sg/article-10-things-you-may-have-missed-about-disney-and-pixars-up",
+                    "locator": "Anniversary article, item 5, line 58",
+                    "evidence": "The floating scenes use 10,297 balloons; the liftoff uses 20,622.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-09",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Primary institutional text or creator testimony inspected; no film, audio or video playback claimed.",
+                    "topics": [
+                      "Batch 37"
+                    ]
+                  },
+                  {
+                    "sourceNoteId": "b37-balloonscor",
+                    "url": "https://en.wikipedia.org/wiki/Up_(2009_film)",
+                    "locator": "Animation, balloon canopy paragraph at line 312",
+                    "evidence": "The scene counts distinguish 10,297 while floating from 20,622 at liftoff; other shots vary.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-09",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Secondary production account corroborates the scene distinction; final wording explicitly attributes the number to Disney’s anniversary article.",
+                    "topics": [
+                      "Batch 37"
+                    ]
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-09",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Checked the major trap: liftoff uses 20,622, while real physical lift needs vastly more. The final question is explicitly about Disney’s stated floating-scene count."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "Item 5 gives 10,297 for the floating scenes.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b37-balloons",
+                      "url": "https://www.disney.sg/article-10-things-you-may-have-missed-about-disney-and-pixars-up",
+                      "locator": "Anniversary article, item 5, line 58",
+                      "evidence": "The floating scenes use 10,297 balloons; the liftoff uses 20,622.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text or creator testimony inspected; no film, audio or video playback claimed.",
+                      "topics": [
+                        "Batch 37"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b37-balloonscor",
+                      "url": "https://en.wikipedia.org/wiki/Up_(2009_film)",
+                      "locator": "Animation, balloon canopy paragraph at line 312",
+                      "evidence": "The scene counts distinguish 10,297 while floating from 20,622 at liftoff; other shots vary.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Secondary production account corroborates the scene distinction; final wording explicitly attributes the number to Disney’s anniversary article.",
+                      "topics": [
+                        "Batch 37"
+                      ]
+                    }
+                  ],
+                  "answer": "10,297",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "5,000 is not the floating-scene figure in the item.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b37-balloons",
+                      "url": "https://www.disney.sg/article-10-things-you-may-have-missed-about-disney-and-pixars-up",
+                      "locator": "Anniversary article, item 5, line 58",
+                      "evidence": "The floating scenes use 10,297 balloons; the liftoff uses 20,622.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text or creator testimony inspected; no film, audio or video playback claimed.",
+                      "topics": [
+                        "Batch 37"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b37-balloonscor",
+                      "url": "https://en.wikipedia.org/wiki/Up_(2009_film)",
+                      "locator": "Animation, balloon canopy paragraph at line 312",
+                      "evidence": "The scene counts distinguish 10,297 while floating from 20,622 at liftoff; other shots vary.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Secondary production account corroborates the scene distinction; final wording explicitly attributes the number to Disney’s anniversary article.",
+                      "topics": [
+                        "Batch 37"
+                      ]
+                    }
+                  ],
+                  "answer": "5,000",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "25,000 is not the floating-scene figure in the item.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b37-balloons",
+                      "url": "https://www.disney.sg/article-10-things-you-may-have-missed-about-disney-and-pixars-up",
+                      "locator": "Anniversary article, item 5, line 58",
+                      "evidence": "The floating scenes use 10,297 balloons; the liftoff uses 20,622.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text or creator testimony inspected; no film, audio or video playback claimed.",
+                      "topics": [
+                        "Batch 37"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b37-balloonscor",
+                      "url": "https://en.wikipedia.org/wiki/Up_(2009_film)",
+                      "locator": "Animation, balloon canopy paragraph at line 312",
+                      "evidence": "The scene counts distinguish 10,297 while floating from 20,622 at liftoff; other shots vary.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Secondary production account corroborates the scene distinction; final wording explicitly attributes the number to Disney’s anniversary article.",
+                      "topics": [
+                        "Batch 37"
+                      ]
+                    }
+                  ],
+                  "answer": "25,000",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "100,000 is not the floating-scene figure in the item.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b37-balloons",
+                      "url": "https://www.disney.sg/article-10-things-you-may-have-missed-about-disney-and-pixars-up",
+                      "locator": "Anniversary article, item 5, line 58",
+                      "evidence": "The floating scenes use 10,297 balloons; the liftoff uses 20,622.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Primary institutional text or creator testimony inspected; no film, audio or video playback claimed.",
+                      "topics": [
+                        "Batch 37"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b37-balloonscor",
+                      "url": "https://en.wikipedia.org/wiki/Up_(2009_film)",
+                      "locator": "Animation, balloon canopy paragraph at line 312",
+                      "evidence": "The scene counts distinguish 10,297 while floating from 20,622 at liftoff; other shots vary.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Secondary production account corroborates the scene distinction; final wording explicitly attributes the number to Disney’s anniversary article.",
+                      "topics": [
+                        "Batch 37"
+                      ]
+                    }
+                  ],
+                  "answer": "100,000",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "98e228374b0d0c35527057fb2a5ee2aa79d2ae30639b5fa0f41ad8a32bfb0d09",
+      "hash": "4080964179110fda4ef99f91c9c9920781268687b0cc7c9b7475835b882f09be",
       "mechanicalAt": "2026-12-17",
-      "legacyEvidence": {},
+      "legacyEvidence": {
+        "source": "https://www.disney.sg/article-10-things-you-may-have-missed-about-disney-and-pixars-up",
+        "verifiedAt": "2026-12-17"
+      },
       "review": {
         "schema": 2,
         "questionId": 2419,
-        "hash": "98e228374b0d0c35527057fb2a5ee2aa79d2ae30639b5fa0f41ad8a32bfb0d09",
+        "hash": "4080964179110fda4ef99f91c9c9920781268687b0cc7c9b7475835b882f09be",
         "questionSnapshot": {
           "id": 2419,
-          "question": "According to Disney's Up anniversary article, how many balloons were used for the house's floating scenes, rather than its liftoff?",
+          "question": "In Up, about how many balloons did Pixar use for the scenes of Carl's house floating through the sky?",
           "answers": [
-            "10,297",
-            "5,000",
-            "25,000",
-            "100,000"
+            "10,000",
+            "1,000",
+            "100,000",
+            "1 million"
           ],
           "difficulty": "hard",
-          "category": "pixar"
+          "category": "pixar",
+          "explanation": "For the moment the house lifts off, the animators used even more: 20,622 balloons.",
+          "source": "https://www.disney.sg/article-10-things-you-may-have-missed-about-disney-and-pixars-up",
+          "verifiedAt": "2026-12-17"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-09",
+        "reviewer": "Claude",
+        "at": "2026-12-17",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -470325,194 +470556,194 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Corrected false lift/count and commentary attribution. Hard exact production number, independently corroborated; no physics claim.",
+        "notes": "Old stem leaned on 'Disney's Up anniversary article' and an exact count. Same fact, now a rounded number a player can reason about. No other question asks a balloon count; the fun fact gives the liftoff count.",
         "verification": {
-          "context": "Disney’s anniversary item gives 10,297 for floating shots, separately from liftoff.",
+          "context": "Up (2009)",
           "timeSensitive": false,
           "nextReviewAt": null,
           "premise": {
-            "reason": "Disney’s anniversary item gives 10,297 for floating shots, separately from liftoff.",
+            "reason": "Two sources give 10,297 balloons for the floating scenes, which is about 10,000.",
             "sources": [
               {
-                "sourceNoteId": "b37-balloons",
+                "sourceNoteId": "niche-2419-disney",
                 "url": "https://www.disney.sg/article-10-things-you-may-have-missed-about-disney-and-pixars-up",
-                "locator": "Anniversary article, item 5, line 58",
-                "evidence": "The floating scenes use 10,297 balloons; the liftoff uses 20,622.",
-                "checkedBy": "Codex",
-                "checkedAt": "2026-11-09",
+                "locator": "Item 5, balloon canopy",
+                "evidence": "10,297 balloons for the floating scenes and 20,622 when the house lifted off.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-17",
                 "timeSensitive": false,
                 "nextReviewAt": null,
-                "limitations": "Primary institutional text or creator testimony inspected; no film, audio or video playback claimed.",
+                "limitations": "Disney article, reopened 2026-12-17. No film playback claimed.",
                 "topics": [
-                  "Batch 37"
+                  "Up (2009)"
                 ]
               },
               {
-                "sourceNoteId": "b37-balloonscor",
+                "sourceNoteId": "niche-2419-wiki",
                 "url": "https://en.wikipedia.org/wiki/Up_(2009_film)",
-                "locator": "Animation, balloon canopy paragraph at line 312",
-                "evidence": "The scene counts distinguish 10,297 while floating from 20,622 at liftoff; other shots vary.",
-                "checkedBy": "Codex",
-                "checkedAt": "2026-11-09",
+                "locator": "Animation, balloon canopy paragraph",
+                "evidence": "10,297 balloons for shots of the house just flying, 20,622 for the lift-off sequence, a varying number in other scenes.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-17",
                 "timeSensitive": false,
                 "nextReviewAt": null,
-                "limitations": "Secondary production account corroborates the scene distinction; final wording explicitly attributes the number to Disney’s anniversary article.",
+                "limitations": "Encyclopedia text. No film playback claimed.",
                 "topics": [
-                  "Batch 37"
+                  "Up (2009)"
                 ]
               }
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-09",
+            "reviewer": "Claude",
+            "at": "2026-12-17",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Checked the major trap: liftoff uses 20,622, while real physical lift needs vastly more. The final question is explicitly about Disney’s stated floating-scene count."
+            "notes": "The liftoff count (20,622) and the 23 million a real house would need are both excluded: the stem says floating scenes and the number Pixar used, and neither is an option. \"Varying number in other scenes\" does not bring any other option close."
           },
           "options": [
             {
               "basis": "direct",
-              "reason": "Item 5 gives 10,297 for the floating scenes.",
+              "reason": "10,297 rounds to 10,000.",
               "sources": [
                 {
-                  "sourceNoteId": "b37-balloons",
+                  "sourceNoteId": "niche-2419-disney",
                   "url": "https://www.disney.sg/article-10-things-you-may-have-missed-about-disney-and-pixars-up",
-                  "locator": "Anniversary article, item 5, line 58",
-                  "evidence": "The floating scenes use 10,297 balloons; the liftoff uses 20,622.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "locator": "Item 5, balloon canopy",
+                  "evidence": "10,297 balloons for the floating scenes and 20,622 when the house lifted off.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Primary institutional text or creator testimony inspected; no film, audio or video playback claimed.",
+                  "limitations": "Disney article, reopened 2026-12-17. No film playback claimed.",
                   "topics": [
-                    "Batch 37"
+                    "Up (2009)"
                   ]
                 },
                 {
-                  "sourceNoteId": "b37-balloonscor",
+                  "sourceNoteId": "niche-2419-wiki",
                   "url": "https://en.wikipedia.org/wiki/Up_(2009_film)",
-                  "locator": "Animation, balloon canopy paragraph at line 312",
-                  "evidence": "The scene counts distinguish 10,297 while floating from 20,622 at liftoff; other shots vary.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "locator": "Animation, balloon canopy paragraph",
+                  "evidence": "10,297 balloons for shots of the house just flying, 20,622 for the lift-off sequence, a varying number in other scenes.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Secondary production account corroborates the scene distinction; final wording explicitly attributes the number to Disney’s anniversary article.",
+                  "limitations": "Encyclopedia text. No film playback claimed.",
                   "topics": [
-                    "Batch 37"
+                    "Up (2009)"
                   ]
                 }
               ],
-              "answer": "10,297",
+              "answer": "10,000",
               "verdict": "correct"
             },
             {
               "basis": "exclusive-inference",
-              "reason": "5,000 is not the floating-scene figure in the item.",
+              "reason": "Ten times too few.",
               "sources": [
                 {
-                  "sourceNoteId": "b37-balloons",
+                  "sourceNoteId": "niche-2419-disney",
                   "url": "https://www.disney.sg/article-10-things-you-may-have-missed-about-disney-and-pixars-up",
-                  "locator": "Anniversary article, item 5, line 58",
-                  "evidence": "The floating scenes use 10,297 balloons; the liftoff uses 20,622.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "locator": "Item 5, balloon canopy",
+                  "evidence": "10,297 balloons for the floating scenes and 20,622 when the house lifted off.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Primary institutional text or creator testimony inspected; no film, audio or video playback claimed.",
+                  "limitations": "Disney article, reopened 2026-12-17. No film playback claimed.",
                   "topics": [
-                    "Batch 37"
+                    "Up (2009)"
                   ]
                 },
                 {
-                  "sourceNoteId": "b37-balloonscor",
+                  "sourceNoteId": "niche-2419-wiki",
                   "url": "https://en.wikipedia.org/wiki/Up_(2009_film)",
-                  "locator": "Animation, balloon canopy paragraph at line 312",
-                  "evidence": "The scene counts distinguish 10,297 while floating from 20,622 at liftoff; other shots vary.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "locator": "Animation, balloon canopy paragraph",
+                  "evidence": "10,297 balloons for shots of the house just flying, 20,622 for the lift-off sequence, a varying number in other scenes.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Secondary production account corroborates the scene distinction; final wording explicitly attributes the number to Disney’s anniversary article.",
+                  "limitations": "Encyclopedia text. No film playback claimed.",
                   "topics": [
-                    "Batch 37"
+                    "Up (2009)"
                   ]
                 }
               ],
-              "answer": "5,000",
+              "answer": "1,000",
               "verdict": "incorrect"
             },
             {
               "basis": "exclusive-inference",
-              "reason": "25,000 is not the floating-scene figure in the item.",
+              "reason": "Ten times too many; even the liftoff used only 20,622.",
               "sources": [
                 {
-                  "sourceNoteId": "b37-balloons",
+                  "sourceNoteId": "niche-2419-disney",
                   "url": "https://www.disney.sg/article-10-things-you-may-have-missed-about-disney-and-pixars-up",
-                  "locator": "Anniversary article, item 5, line 58",
-                  "evidence": "The floating scenes use 10,297 balloons; the liftoff uses 20,622.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "locator": "Item 5, balloon canopy",
+                  "evidence": "10,297 balloons for the floating scenes and 20,622 when the house lifted off.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Primary institutional text or creator testimony inspected; no film, audio or video playback claimed.",
+                  "limitations": "Disney article, reopened 2026-12-17. No film playback claimed.",
                   "topics": [
-                    "Batch 37"
+                    "Up (2009)"
                   ]
                 },
                 {
-                  "sourceNoteId": "b37-balloonscor",
+                  "sourceNoteId": "niche-2419-wiki",
                   "url": "https://en.wikipedia.org/wiki/Up_(2009_film)",
-                  "locator": "Animation, balloon canopy paragraph at line 312",
-                  "evidence": "The scene counts distinguish 10,297 while floating from 20,622 at liftoff; other shots vary.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "locator": "Animation, balloon canopy paragraph",
+                  "evidence": "10,297 balloons for shots of the house just flying, 20,622 for the lift-off sequence, a varying number in other scenes.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Secondary production account corroborates the scene distinction; final wording explicitly attributes the number to Disney’s anniversary article.",
+                  "limitations": "Encyclopedia text. No film playback claimed.",
                   "topics": [
-                    "Batch 37"
-                  ]
-                }
-              ],
-              "answer": "25,000",
-              "verdict": "incorrect"
-            },
-            {
-              "basis": "exclusive-inference",
-              "reason": "100,000 is not the floating-scene figure in the item.",
-              "sources": [
-                {
-                  "sourceNoteId": "b37-balloons",
-                  "url": "https://www.disney.sg/article-10-things-you-may-have-missed-about-disney-and-pixars-up",
-                  "locator": "Anniversary article, item 5, line 58",
-                  "evidence": "The floating scenes use 10,297 balloons; the liftoff uses 20,622.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
-                  "timeSensitive": false,
-                  "nextReviewAt": null,
-                  "limitations": "Primary institutional text or creator testimony inspected; no film, audio or video playback claimed.",
-                  "topics": [
-                    "Batch 37"
-                  ]
-                },
-                {
-                  "sourceNoteId": "b37-balloonscor",
-                  "url": "https://en.wikipedia.org/wiki/Up_(2009_film)",
-                  "locator": "Animation, balloon canopy paragraph at line 312",
-                  "evidence": "The scene counts distinguish 10,297 while floating from 20,622 at liftoff; other shots vary.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
-                  "timeSensitive": false,
-                  "nextReviewAt": null,
-                  "limitations": "Secondary production account corroborates the scene distinction; final wording explicitly attributes the number to Disney’s anniversary article.",
-                  "topics": [
-                    "Batch 37"
+                    "Up (2009)"
                   ]
                 }
               ],
               "answer": "100,000",
+              "verdict": "incorrect"
+            },
+            {
+              "basis": "exclusive-inference",
+              "reason": "About a hundred times too many.",
+              "sources": [
+                {
+                  "sourceNoteId": "niche-2419-disney",
+                  "url": "https://www.disney.sg/article-10-things-you-may-have-missed-about-disney-and-pixars-up",
+                  "locator": "Item 5, balloon canopy",
+                  "evidence": "10,297 balloons for the floating scenes and 20,622 when the house lifted off.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Disney article, reopened 2026-12-17. No film playback claimed.",
+                  "topics": [
+                    "Up (2009)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "niche-2419-wiki",
+                  "url": "https://en.wikipedia.org/wiki/Up_(2009_film)",
+                  "locator": "Animation, balloon canopy paragraph",
+                  "evidence": "10,297 balloons for shots of the house just flying, 20,622 for the lift-off sequence, a varying number in other scenes.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Encyclopedia text. No film playback claimed.",
+                  "topics": [
+                    "Up (2009)"
+                  ]
+                }
+              ],
+              "answer": "1 million",
               "verdict": "incorrect"
             }
           ]
@@ -493528,29 +493759,254 @@
         {
           "hash": "6fc89570eef6c6f95781b29b9b087d5dcb009f1ed559378dce8e39ca49818983",
           "mechanicalAt": "2026-11-10"
+        },
+        {
+          "hash": "def01935a0df7c35caeb77d0c96f13cfbf9962b6c1899da0a57887df2f3c0e70",
+          "mechanicalAt": "2026-12-17",
+          "review": {
+            "schema": 2,
+            "questionId": 2478,
+            "hash": "def01935a0df7c35caeb77d0c96f13cfbf9962b6c1899da0a57887df2f3c0e70",
+            "questionSnapshot": {
+              "id": 2478,
+              "question": "According to the AFI Catalog's cited 1985 trade report, how did The Black Cauldron's production cost compare with earlier animated features?",
+              "answers": [
+                "It was the highest to date",
+                "It was the lowest to date",
+                "It matched the previous record exactly",
+                "Its cost had never been reported"
+              ],
+              "difficulty": "hard",
+              "category": "movies"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-09",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Production-cost comparison is distinct from the previously approved PG-rating question. Full combined topic catalog and all four options read; final category, recall difficulty, parallel options and theatrical/park scope checked.",
+            "verification": {
+              "context": "The final question expressly asks what AFI's cited 1985 trade report said about comparative production cost.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "The final question expressly asks what AFI's cited 1985 trade report said about comparative production cost.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b39-budget",
+                    "url": "https://catalog.afi.com/Film/55771-THE-BLACKCAULDRON",
+                    "locator": "History, 26 July 1985 Backstage item",
+                    "evidence": "AFI cites a contemporary trade report calling the film the most expensive animated feature yet. The entry reports $25 million; final question attributes the comparison and omits the disputed $44 million figure.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-09",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Institutional catalog of contemporary trade evidence; wording is explicitly attributed to its cited report, not an independently reconstructed budget ranking.",
+                    "topics": [
+                      "Batch 39"
+                    ]
+                  },
+                  {
+                    "sourceNoteId": "b39-cauldron",
+                    "url": "https://d23.com/a-to-z/black-cauldron-the-film/",
+                    "locator": "Literary rights and voice-cast paragraphs",
+                    "evidence": "Disney acquired Lloyd Alexander's Chronicles of Prydain; Grant Bardsley voices Taran. The film's cost is described as over $25 million.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-09",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Institutional text inspected; no film or ride playback claimed.",
+                    "topics": [
+                      "Batch 39"
+                    ]
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-09",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Challenged budget disagreement: Disney's entry reports over $25 million while later accounts cite $44 million. Removed that uncertain number and attributed the historical comparison to the exact AFI-cited report; no box-office, 3D or score claim remains."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "The cited Backstage item identifies it as the most expensive animated feature yet.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b39-budget",
+                      "url": "https://catalog.afi.com/Film/55771-THE-BLACKCAULDRON",
+                      "locator": "History, 26 July 1985 Backstage item",
+                      "evidence": "AFI cites a contemporary trade report calling the film the most expensive animated feature yet. The entry reports $25 million; final question attributes the comparison and omits the disputed $44 million figure.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional catalog of contemporary trade evidence; wording is explicitly attributed to its cited report, not an independently reconstructed budget ranking.",
+                      "topics": [
+                        "Batch 39"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b39-cauldron",
+                      "url": "https://d23.com/a-to-z/black-cauldron-the-film/",
+                      "locator": "Literary rights and voice-cast paragraphs",
+                      "evidence": "Disney acquired Lloyd Alexander's Chronicles of Prydain; Grant Bardsley voices Taran. The film's cost is described as over $25 million.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text inspected; no film or ride playback claimed.",
+                      "topics": [
+                        "Batch 39"
+                      ]
+                    }
+                  ],
+                  "answer": "It was the highest to date",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "The reported maximum contradicts a lowest-cost interpretation.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b39-budget",
+                      "url": "https://catalog.afi.com/Film/55771-THE-BLACKCAULDRON",
+                      "locator": "History, 26 July 1985 Backstage item",
+                      "evidence": "AFI cites a contemporary trade report calling the film the most expensive animated feature yet. The entry reports $25 million; final question attributes the comparison and omits the disputed $44 million figure.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional catalog of contemporary trade evidence; wording is explicitly attributed to its cited report, not an independently reconstructed budget ranking.",
+                      "topics": [
+                        "Batch 39"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b39-cauldron",
+                      "url": "https://d23.com/a-to-z/black-cauldron-the-film/",
+                      "locator": "Literary rights and voice-cast paragraphs",
+                      "evidence": "Disney acquired Lloyd Alexander's Chronicles of Prydain; Grant Bardsley voices Taran. The film's cost is described as over $25 million.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text inspected; no film or ride playback claimed.",
+                      "topics": [
+                        "Batch 39"
+                      ]
+                    }
+                  ],
+                  "answer": "It was the lowest to date",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Setting the then-highest cost is a new maximum, not merely matching an earlier record.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b39-budget",
+                      "url": "https://catalog.afi.com/Film/55771-THE-BLACKCAULDRON",
+                      "locator": "History, 26 July 1985 Backstage item",
+                      "evidence": "AFI cites a contemporary trade report calling the film the most expensive animated feature yet. The entry reports $25 million; final question attributes the comparison and omits the disputed $44 million figure.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional catalog of contemporary trade evidence; wording is explicitly attributed to its cited report, not an independently reconstructed budget ranking.",
+                      "topics": [
+                        "Batch 39"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b39-cauldron",
+                      "url": "https://d23.com/a-to-z/black-cauldron-the-film/",
+                      "locator": "Literary rights and voice-cast paragraphs",
+                      "evidence": "Disney acquired Lloyd Alexander's Chronicles of Prydain; Grant Bardsley voices Taran. The film's cost is described as over $25 million.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text inspected; no film or ride playback claimed.",
+                      "topics": [
+                        "Batch 39"
+                      ]
+                    }
+                  ],
+                  "answer": "It matched the previous record exactly",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "AFI actually reports a cost and identifies the contemporary source, so unreported is contradicted.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b39-budget",
+                      "url": "https://catalog.afi.com/Film/55771-THE-BLACKCAULDRON",
+                      "locator": "History, 26 July 1985 Backstage item",
+                      "evidence": "AFI cites a contemporary trade report calling the film the most expensive animated feature yet. The entry reports $25 million; final question attributes the comparison and omits the disputed $44 million figure.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional catalog of contemporary trade evidence; wording is explicitly attributed to its cited report, not an independently reconstructed budget ranking.",
+                      "topics": [
+                        "Batch 39"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b39-cauldron",
+                      "url": "https://d23.com/a-to-z/black-cauldron-the-film/",
+                      "locator": "Literary rights and voice-cast paragraphs",
+                      "evidence": "Disney acquired Lloyd Alexander's Chronicles of Prydain; Grant Bardsley voices Taran. The film's cost is described as over $25 million.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text inspected; no film or ride playback claimed.",
+                      "topics": [
+                        "Batch 39"
+                      ]
+                    }
+                  ],
+                  "answer": "Its cost had never been reported",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "def01935a0df7c35caeb77d0c96f13cfbf9962b6c1899da0a57887df2f3c0e70",
+      "hash": "850c6c2831500ea634c2e4827fa359f7b1ce849354ac6bbe123ce9c21484ed08",
       "mechanicalAt": "2026-12-17",
       "legacyEvidence": {},
       "review": {
         "schema": 2,
         "questionId": 2478,
-        "hash": "def01935a0df7c35caeb77d0c96f13cfbf9962b6c1899da0a57887df2f3c0e70",
+        "hash": "850c6c2831500ea634c2e4827fa359f7b1ce849354ac6bbe123ce9c21484ed08",
         "questionSnapshot": {
           "id": 2478,
-          "question": "According to the AFI Catalog's cited 1985 trade report, how did The Black Cauldron's production cost compare with earlier animated features?",
+          "question": "When it was released in 1985, which record did The Black Cauldron set among animated films?",
           "answers": [
-            "It was the highest to date",
-            "It was the lowest to date",
-            "It matched the previous record exactly",
-            "Its cost had never been reported"
+            "Most expensive",
+            "Highest-grossing",
+            "Longest",
+            "Shortest"
           ],
           "difficulty": "hard",
           "category": "movies"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-09",
+        "reviewer": "Claude",
+        "at": "2026-12-17",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -493561,194 +494017,474 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Production-cost comparison is distinct from the previously approved PG-rating question. Full combined topic catalog and all four options read; final category, recall difficulty, parallel options and theatrical/park scope checked.",
+        "notes": "Old stem cited 'the AFI Catalog's cited 1985 trade report' and its wrong options were not real alternatives. Same fact, plain wording, four parallel records. All Black Cauldron questions read; #2475 asks its PG rating, a different first.",
         "verification": {
-          "context": "The final question expressly asks what AFI's cited 1985 trade report said about comparative production cost.",
+          "context": "The Black Cauldron (1985)",
           "timeSensitive": false,
           "nextReviewAt": null,
           "premise": {
-            "reason": "The final question expressly asks what AFI's cited 1985 trade report said about comparative production cost.",
+            "reason": "It was the most expensive animated film made up to 1985.",
             "sources": [
               {
-                "sourceNoteId": "b39-budget",
-                "url": "https://catalog.afi.com/Film/55771-THE-BLACKCAULDRON",
-                "locator": "History, 26 July 1985 Backstage item",
-                "evidence": "AFI cites a contemporary trade report calling the film the most expensive animated feature yet. The entry reports $25 million; final question attributes the comparison and omits the disputed $44 million figure.",
-                "checkedBy": "Codex",
-                "checkedAt": "2026-11-09",
+                "sourceNoteId": "niche-2478-wiki",
+                "url": "https://en.wikipedia.org/wiki/The_Black_Cauldron_(film)",
+                "locator": "Lead and Box office",
+                "evidence": "The most expensive animated film ever made at the time; it grossed $21.3 million domestically.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-17",
                 "timeSensitive": false,
                 "nextReviewAt": null,
-                "limitations": "Institutional catalog of contemporary trade evidence; wording is explicitly attributed to its cited report, not an independently reconstructed budget ranking.",
+                "limitations": "Encyclopedia text. The cost itself is disputed ($25 million or $44 million); the question does not ask it. No film playback claimed.",
                 "topics": [
-                  "Batch 39"
+                  "The Black Cauldron (1985)"
                 ]
               },
               {
-                "sourceNoteId": "b39-cauldron",
-                "url": "https://d23.com/a-to-z/black-cauldron-the-film/",
-                "locator": "Literary rights and voice-cast paragraphs",
-                "evidence": "Disney acquired Lloyd Alexander's Chronicles of Prydain; Grant Bardsley voices Taran. The film's cost is described as over $25 million.",
-                "checkedBy": "Codex",
-                "checkedAt": "2026-11-09",
+                "sourceNoteId": "niche-2478-afi",
+                "url": "https://catalog.afi.com/Film/55771-THE-BLACKCAULDRON",
+                "locator": "History, 26 July 1985 Backstage item (note b39-budget, read 2026-11-09)",
+                "evidence": "A trade report at release called it the most expensive animated feature yet.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-17",
                 "timeSensitive": false,
                 "nextReviewAt": null,
-                "limitations": "Institutional text inspected; no film or ride playback claimed.",
+                "limitations": "Carried over from the November review; not reopened. No film playback claimed.",
                 "topics": [
-                  "Batch 39"
+                  "The Black Cauldron (1985)"
+                ]
+              },
+              {
+                "sourceNoteId": "niche-2478-d23",
+                "url": "https://d23.com/a-to-z/black-cauldron-the-film/",
+                "locator": "Credits and production paragraphs",
+                "evidence": "Runs 80 minutes; cost over $25 million.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-17",
+                "timeSensitive": false,
+                "nextReviewAt": null,
+                "limitations": "Official encyclopedia. No film playback claimed.",
+                "topics": [
+                  "The Black Cauldron (1985)"
+                ]
+              },
+              {
+                "sourceNoteId": "niche-2478-fantasia",
+                "url": "https://d23.com/a-to-z/fantasia-film/",
+                "locator": "Credits",
+                "evidence": "Fantasia (1940) runs 125 minutes.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-17",
+                "timeSensitive": false,
+                "nextReviewAt": null,
+                "limitations": "Official encyclopedia. No film playback claimed.",
+                "topics": [
+                  "The Black Cauldron (1985)"
+                ]
+              },
+              {
+                "sourceNoteId": "niche-2478-dumbo",
+                "url": "https://d23.com/a-to-z/dumbo-film/",
+                "locator": "Credits",
+                "evidence": "Dumbo (1941) runs 64 minutes.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-17",
+                "timeSensitive": false,
+                "nextReviewAt": null,
+                "limitations": "Official encyclopedia. No film playback claimed.",
+                "topics": [
+                  "The Black Cauldron (1985)"
+                ]
+              },
+              {
+                "sourceNoteId": "niche-2478-snow",
+                "url": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
+                "locator": "Lead",
+                "evidence": "Snow White was the highest-grossing animated film for 55 years, so still in 1985.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-17",
+                "timeSensitive": false,
+                "nextReviewAt": null,
+                "limitations": "Encyclopedia text. No film playback claimed.",
+                "topics": [
+                  "The Black Cauldron (1985)"
                 ]
               }
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-09",
+            "reviewer": "Claude",
+            "at": "2026-12-17",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Challenged budget disagreement: Disney's entry reports over $25 million while later accounts cite $44 million. Removed that uncertain number and attributed the historical comparison to the exact AFI-cited report; no box-office, 3D or score claim remains."
+            "notes": "At $25 million or $44 million the cost record stands in the sources. The other three records each belong to or are beaten by an earlier Disney film."
           },
           "options": [
             {
               "basis": "direct",
-              "reason": "The cited Backstage item identifies it as the most expensive animated feature yet.",
+              "reason": "Wikipedia, and a 1985 trade report cited by AFI, say so.",
               "sources": [
                 {
-                  "sourceNoteId": "b39-budget",
-                  "url": "https://catalog.afi.com/Film/55771-THE-BLACKCAULDRON",
-                  "locator": "History, 26 July 1985 Backstage item",
-                  "evidence": "AFI cites a contemporary trade report calling the film the most expensive animated feature yet. The entry reports $25 million; final question attributes the comparison and omits the disputed $44 million figure.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "sourceNoteId": "niche-2478-wiki",
+                  "url": "https://en.wikipedia.org/wiki/The_Black_Cauldron_(film)",
+                  "locator": "Lead and Box office",
+                  "evidence": "The most expensive animated film ever made at the time; it grossed $21.3 million domestically.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Institutional catalog of contemporary trade evidence; wording is explicitly attributed to its cited report, not an independently reconstructed budget ranking.",
+                  "limitations": "Encyclopedia text. The cost itself is disputed ($25 million or $44 million); the question does not ask it. No film playback claimed.",
                   "topics": [
-                    "Batch 39"
+                    "The Black Cauldron (1985)"
                   ]
                 },
                 {
-                  "sourceNoteId": "b39-cauldron",
-                  "url": "https://d23.com/a-to-z/black-cauldron-the-film/",
-                  "locator": "Literary rights and voice-cast paragraphs",
-                  "evidence": "Disney acquired Lloyd Alexander's Chronicles of Prydain; Grant Bardsley voices Taran. The film's cost is described as over $25 million.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "sourceNoteId": "niche-2478-afi",
+                  "url": "https://catalog.afi.com/Film/55771-THE-BLACKCAULDRON",
+                  "locator": "History, 26 July 1985 Backstage item (note b39-budget, read 2026-11-09)",
+                  "evidence": "A trade report at release called it the most expensive animated feature yet.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Institutional text inspected; no film or ride playback claimed.",
+                  "limitations": "Carried over from the November review; not reopened. No film playback claimed.",
                   "topics": [
-                    "Batch 39"
+                    "The Black Cauldron (1985)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "niche-2478-d23",
+                  "url": "https://d23.com/a-to-z/black-cauldron-the-film/",
+                  "locator": "Credits and production paragraphs",
+                  "evidence": "Runs 80 minutes; cost over $25 million.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Official encyclopedia. No film playback claimed.",
+                  "topics": [
+                    "The Black Cauldron (1985)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "niche-2478-fantasia",
+                  "url": "https://d23.com/a-to-z/fantasia-film/",
+                  "locator": "Credits",
+                  "evidence": "Fantasia (1940) runs 125 minutes.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Official encyclopedia. No film playback claimed.",
+                  "topics": [
+                    "The Black Cauldron (1985)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "niche-2478-dumbo",
+                  "url": "https://d23.com/a-to-z/dumbo-film/",
+                  "locator": "Credits",
+                  "evidence": "Dumbo (1941) runs 64 minutes.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Official encyclopedia. No film playback claimed.",
+                  "topics": [
+                    "The Black Cauldron (1985)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "niche-2478-snow",
+                  "url": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
+                  "locator": "Lead",
+                  "evidence": "Snow White was the highest-grossing animated film for 55 years, so still in 1985.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Encyclopedia text. No film playback claimed.",
+                  "topics": [
+                    "The Black Cauldron (1985)"
                   ]
                 }
               ],
-              "answer": "It was the highest to date",
+              "answer": "Most expensive",
               "verdict": "correct"
             },
             {
               "basis": "exclusive-inference",
-              "reason": "The reported maximum contradicts a lowest-cost interpretation.",
+              "reason": "Snow White held that record in 1985; this film grossed about $21 million.",
               "sources": [
                 {
-                  "sourceNoteId": "b39-budget",
-                  "url": "https://catalog.afi.com/Film/55771-THE-BLACKCAULDRON",
-                  "locator": "History, 26 July 1985 Backstage item",
-                  "evidence": "AFI cites a contemporary trade report calling the film the most expensive animated feature yet. The entry reports $25 million; final question attributes the comparison and omits the disputed $44 million figure.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "sourceNoteId": "niche-2478-wiki",
+                  "url": "https://en.wikipedia.org/wiki/The_Black_Cauldron_(film)",
+                  "locator": "Lead and Box office",
+                  "evidence": "The most expensive animated film ever made at the time; it grossed $21.3 million domestically.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Institutional catalog of contemporary trade evidence; wording is explicitly attributed to its cited report, not an independently reconstructed budget ranking.",
+                  "limitations": "Encyclopedia text. The cost itself is disputed ($25 million or $44 million); the question does not ask it. No film playback claimed.",
                   "topics": [
-                    "Batch 39"
+                    "The Black Cauldron (1985)"
                   ]
                 },
                 {
-                  "sourceNoteId": "b39-cauldron",
-                  "url": "https://d23.com/a-to-z/black-cauldron-the-film/",
-                  "locator": "Literary rights and voice-cast paragraphs",
-                  "evidence": "Disney acquired Lloyd Alexander's Chronicles of Prydain; Grant Bardsley voices Taran. The film's cost is described as over $25 million.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "sourceNoteId": "niche-2478-afi",
+                  "url": "https://catalog.afi.com/Film/55771-THE-BLACKCAULDRON",
+                  "locator": "History, 26 July 1985 Backstage item (note b39-budget, read 2026-11-09)",
+                  "evidence": "A trade report at release called it the most expensive animated feature yet.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Institutional text inspected; no film or ride playback claimed.",
+                  "limitations": "Carried over from the November review; not reopened. No film playback claimed.",
                   "topics": [
-                    "Batch 39"
+                    "The Black Cauldron (1985)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "niche-2478-d23",
+                  "url": "https://d23.com/a-to-z/black-cauldron-the-film/",
+                  "locator": "Credits and production paragraphs",
+                  "evidence": "Runs 80 minutes; cost over $25 million.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Official encyclopedia. No film playback claimed.",
+                  "topics": [
+                    "The Black Cauldron (1985)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "niche-2478-fantasia",
+                  "url": "https://d23.com/a-to-z/fantasia-film/",
+                  "locator": "Credits",
+                  "evidence": "Fantasia (1940) runs 125 minutes.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Official encyclopedia. No film playback claimed.",
+                  "topics": [
+                    "The Black Cauldron (1985)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "niche-2478-dumbo",
+                  "url": "https://d23.com/a-to-z/dumbo-film/",
+                  "locator": "Credits",
+                  "evidence": "Dumbo (1941) runs 64 minutes.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Official encyclopedia. No film playback claimed.",
+                  "topics": [
+                    "The Black Cauldron (1985)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "niche-2478-snow",
+                  "url": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
+                  "locator": "Lead",
+                  "evidence": "Snow White was the highest-grossing animated film for 55 years, so still in 1985.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Encyclopedia text. No film playback claimed.",
+                  "topics": [
+                    "The Black Cauldron (1985)"
                   ]
                 }
               ],
-              "answer": "It was the lowest to date",
+              "answer": "Highest-grossing",
               "verdict": "incorrect"
             },
             {
               "basis": "exclusive-inference",
-              "reason": "Setting the then-highest cost is a new maximum, not merely matching an earlier record.",
+              "reason": "At 80 minutes it is much shorter than Fantasia at 125.",
               "sources": [
                 {
-                  "sourceNoteId": "b39-budget",
-                  "url": "https://catalog.afi.com/Film/55771-THE-BLACKCAULDRON",
-                  "locator": "History, 26 July 1985 Backstage item",
-                  "evidence": "AFI cites a contemporary trade report calling the film the most expensive animated feature yet. The entry reports $25 million; final question attributes the comparison and omits the disputed $44 million figure.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "sourceNoteId": "niche-2478-wiki",
+                  "url": "https://en.wikipedia.org/wiki/The_Black_Cauldron_(film)",
+                  "locator": "Lead and Box office",
+                  "evidence": "The most expensive animated film ever made at the time; it grossed $21.3 million domestically.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Institutional catalog of contemporary trade evidence; wording is explicitly attributed to its cited report, not an independently reconstructed budget ranking.",
+                  "limitations": "Encyclopedia text. The cost itself is disputed ($25 million or $44 million); the question does not ask it. No film playback claimed.",
                   "topics": [
-                    "Batch 39"
+                    "The Black Cauldron (1985)"
                   ]
                 },
                 {
-                  "sourceNoteId": "b39-cauldron",
-                  "url": "https://d23.com/a-to-z/black-cauldron-the-film/",
-                  "locator": "Literary rights and voice-cast paragraphs",
-                  "evidence": "Disney acquired Lloyd Alexander's Chronicles of Prydain; Grant Bardsley voices Taran. The film's cost is described as over $25 million.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "sourceNoteId": "niche-2478-afi",
+                  "url": "https://catalog.afi.com/Film/55771-THE-BLACKCAULDRON",
+                  "locator": "History, 26 July 1985 Backstage item (note b39-budget, read 2026-11-09)",
+                  "evidence": "A trade report at release called it the most expensive animated feature yet.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Institutional text inspected; no film or ride playback claimed.",
+                  "limitations": "Carried over from the November review; not reopened. No film playback claimed.",
                   "topics": [
-                    "Batch 39"
+                    "The Black Cauldron (1985)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "niche-2478-d23",
+                  "url": "https://d23.com/a-to-z/black-cauldron-the-film/",
+                  "locator": "Credits and production paragraphs",
+                  "evidence": "Runs 80 minutes; cost over $25 million.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Official encyclopedia. No film playback claimed.",
+                  "topics": [
+                    "The Black Cauldron (1985)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "niche-2478-fantasia",
+                  "url": "https://d23.com/a-to-z/fantasia-film/",
+                  "locator": "Credits",
+                  "evidence": "Fantasia (1940) runs 125 minutes.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Official encyclopedia. No film playback claimed.",
+                  "topics": [
+                    "The Black Cauldron (1985)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "niche-2478-dumbo",
+                  "url": "https://d23.com/a-to-z/dumbo-film/",
+                  "locator": "Credits",
+                  "evidence": "Dumbo (1941) runs 64 minutes.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Official encyclopedia. No film playback claimed.",
+                  "topics": [
+                    "The Black Cauldron (1985)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "niche-2478-snow",
+                  "url": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
+                  "locator": "Lead",
+                  "evidence": "Snow White was the highest-grossing animated film for 55 years, so still in 1985.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Encyclopedia text. No film playback claimed.",
+                  "topics": [
+                    "The Black Cauldron (1985)"
                   ]
                 }
               ],
-              "answer": "It matched the previous record exactly",
+              "answer": "Longest",
               "verdict": "incorrect"
             },
             {
               "basis": "exclusive-inference",
-              "reason": "AFI actually reports a cost and identifies the contemporary source, so unreported is contradicted.",
+              "reason": "At 80 minutes it is longer than Dumbo at 64.",
               "sources": [
                 {
-                  "sourceNoteId": "b39-budget",
-                  "url": "https://catalog.afi.com/Film/55771-THE-BLACKCAULDRON",
-                  "locator": "History, 26 July 1985 Backstage item",
-                  "evidence": "AFI cites a contemporary trade report calling the film the most expensive animated feature yet. The entry reports $25 million; final question attributes the comparison and omits the disputed $44 million figure.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "sourceNoteId": "niche-2478-wiki",
+                  "url": "https://en.wikipedia.org/wiki/The_Black_Cauldron_(film)",
+                  "locator": "Lead and Box office",
+                  "evidence": "The most expensive animated film ever made at the time; it grossed $21.3 million domestically.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Institutional catalog of contemporary trade evidence; wording is explicitly attributed to its cited report, not an independently reconstructed budget ranking.",
+                  "limitations": "Encyclopedia text. The cost itself is disputed ($25 million or $44 million); the question does not ask it. No film playback claimed.",
                   "topics": [
-                    "Batch 39"
+                    "The Black Cauldron (1985)"
                   ]
                 },
                 {
-                  "sourceNoteId": "b39-cauldron",
-                  "url": "https://d23.com/a-to-z/black-cauldron-the-film/",
-                  "locator": "Literary rights and voice-cast paragraphs",
-                  "evidence": "Disney acquired Lloyd Alexander's Chronicles of Prydain; Grant Bardsley voices Taran. The film's cost is described as over $25 million.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "sourceNoteId": "niche-2478-afi",
+                  "url": "https://catalog.afi.com/Film/55771-THE-BLACKCAULDRON",
+                  "locator": "History, 26 July 1985 Backstage item (note b39-budget, read 2026-11-09)",
+                  "evidence": "A trade report at release called it the most expensive animated feature yet.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Institutional text inspected; no film or ride playback claimed.",
+                  "limitations": "Carried over from the November review; not reopened. No film playback claimed.",
                   "topics": [
-                    "Batch 39"
+                    "The Black Cauldron (1985)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "niche-2478-d23",
+                  "url": "https://d23.com/a-to-z/black-cauldron-the-film/",
+                  "locator": "Credits and production paragraphs",
+                  "evidence": "Runs 80 minutes; cost over $25 million.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Official encyclopedia. No film playback claimed.",
+                  "topics": [
+                    "The Black Cauldron (1985)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "niche-2478-fantasia",
+                  "url": "https://d23.com/a-to-z/fantasia-film/",
+                  "locator": "Credits",
+                  "evidence": "Fantasia (1940) runs 125 minutes.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Official encyclopedia. No film playback claimed.",
+                  "topics": [
+                    "The Black Cauldron (1985)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "niche-2478-dumbo",
+                  "url": "https://d23.com/a-to-z/dumbo-film/",
+                  "locator": "Credits",
+                  "evidence": "Dumbo (1941) runs 64 minutes.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Official encyclopedia. No film playback claimed.",
+                  "topics": [
+                    "The Black Cauldron (1985)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "niche-2478-snow",
+                  "url": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
+                  "locator": "Lead",
+                  "evidence": "Snow White was the highest-grossing animated film for 55 years, so still in 1985.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Encyclopedia text. No film playback claimed.",
+                  "topics": [
+                    "The Black Cauldron (1985)"
                   ]
                 }
               ],
-              "answer": "Its cost had never been reported",
+              "answer": "Shortest",
               "verdict": "incorrect"
             }
           ]
@@ -769522,16 +770258,27 @@
       "history": []
     },
     "2419": {
-      "hash": "98e228374b0d0c35527057fb2a5ee2aa79d2ae30639b5fa0f41ad8a32bfb0d09",
+      "hash": "4080964179110fda4ef99f91c9c9920781268687b0cc7c9b7475835b882f09be",
       "types": [
-        "clarification",
-        "factual"
+        "clarification"
       ],
-      "reason": "Corrected false lift/count and commentary attribution. Hard exact production number, independently corroborated; no physics claim.",
-      "reviewer": "Codex",
-      "reference": "audit/runs/next-shard-0037-final-notes.json",
-      "at": "2026-11-10",
-      "history": []
+      "reason": "Stem no longer depends on one named article; options made parallel.",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-12-17-niche-questions-notes.md",
+      "at": "2026-12-17",
+      "history": [
+        {
+          "hash": "98e228374b0d0c35527057fb2a5ee2aa79d2ae30639b5fa0f41ad8a32bfb0d09",
+          "types": [
+            "clarification",
+            "factual"
+          ],
+          "reason": "Corrected false lift/count and commentary attribution. Hard exact production number, independently corroborated; no physics claim.",
+          "reviewer": "Codex",
+          "reference": "audit/runs/next-shard-0037-final-notes.json",
+          "at": "2026-11-10"
+        }
+      ]
     },
     "2420": {
       "hash": "1c84b0fca4f04ed135fc1a8dbc844d60f00b6c2998f7f2569d54b975971df956",
@@ -769907,16 +770654,27 @@
       "history": []
     },
     "2478": {
-      "hash": "def01935a0df7c35caeb77d0c96f13cfbf9962b6c1899da0a57887df2f3c0e70",
+      "hash": "850c6c2831500ea634c2e4827fa359f7b1ce849354ac6bbe123ce9c21484ed08",
       "types": [
-        "clarification",
-        "distractors"
+        "clarification"
       ],
-      "reason": "Challenged budget disagreement: Disney's entry reports over $25 million while later accounts cite $44 million. Removed that uncertain number and attributed the historical comparison to the exact AFI-cited report; no box-office, 3D or score claim remains.",
-      "reviewer": "Codex",
-      "reference": "audit/runs/next-shard-0039-reviews.json",
-      "at": "2026-11-10",
-      "history": []
+      "reason": "Stem no longer depends on one named article; options made parallel.",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-12-17-niche-questions-notes.md",
+      "at": "2026-12-17",
+      "history": [
+        {
+          "hash": "def01935a0df7c35caeb77d0c96f13cfbf9962b6c1899da0a57887df2f3c0e70",
+          "types": [
+            "clarification",
+            "distractors"
+          ],
+          "reason": "Challenged budget disagreement: Disney's entry reports over $25 million while later accounts cite $44 million. Removed that uncertain number and attributed the historical comparison to the exact AFI-cited report; no box-office, 3D or score claim remains.",
+          "reviewer": "Codex",
+          "reference": "audit/runs/next-shard-0039-reviews.json",
+          "at": "2026-11-10"
+        }
+      ]
     },
     "2480": {
       "hash": "ca9a53e99b1c83e0550ef497bd270ae0bcd1033e667d8ba18dd5888228e6f8dd",

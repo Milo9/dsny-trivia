@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "reviewer": "Claude",
+  "at": "2026-12-17",
+  "sourcesChecked": [
+    "niche-2419-disney",
+    "niche-2419-wiki",
+    "niche-2478-wiki",
+    "niche-2478-afi",
+    "niche-2478-d23",
+    "niche-2478-fantasia",
+    "niche-2478-dumbo",
+    "niche-2478-snow"
+  ],
+  "reviews": [
+    {
+      "questionId": 2419,
+      "hash": "4080964179110fda4ef99f91c9c9920781268687b0cc7c9b7475835b882f09be",
+      "checks": [
+        "singleAnswer",
+        "context",
+        "wording",
+        "noGiveaway",
+        "distinctFact",
+        "category",
+        "difficulty",
+        "scope"
+      ],
+      "notes": "Old stem leaned on 'Disney's Up anniversary article' and an exact count. Same fact, now a rounded number a player can reason about. No other question asks a balloon count; the fun fact gives the liftoff count.",
+      "context": "Up (2009)",
+      "timeSensitive": false,
+      "nextReviewAt": null,
+      "premise": {
+        "reason": "Two sources give 10,297 balloons for the floating scenes, which is about 10,000.",
+        "sources": [
+          "niche-2419-disney",
+          "niche-2419-wiki"
+        ]
+      },
+      "options": [
+        {
+          "basis": "direct",
+          "reason": "10,297 rounds to 10,000.",
+          "sources": [
+            "niche-2419-disney",
+            "niche-2419-wiki"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Ten times too few.",
+          "sources": [
+            "niche-2419-disney",
+            "niche-2419-wiki"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Ten times too many; even the liftoff used only 20,622.",
+          "sources": [
+            "niche-2419-disney",
+            "niche-2419-wiki"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "About a hundred times too many.",
+          "sources": [
+            "niche-2419-disney",
+            "niche-2419-wiki"
+          ]
+        }
+      ],
+      "challenge": {
+        "reviewer": "Claude",
+        "at": "2026-12-17",
+        "premiseChecked": true,
+        "alternativesExcluded": true,
+        "notes": "The liftoff count (20,622) and the 23 million a real house would need are both excluded: the stem says floating scenes and the number Pixar used, and neither is an option. \"Varying number in other scenes\" does not bring any other option close."
+      }
+    },
+    {
+      "questionId": 2478,
+      "hash": "850c6c2831500ea634c2e4827fa359f7b1ce849354ac6bbe123ce9c21484ed08",
+      "checks": [
+        "singleAnswer",
+        "context",
+        "wording",
+        "noGiveaway",
+        "distinctFact",
+        "category",
+        "difficulty",
+        "scope"
+      ],
+      "notes": "Old stem cited 'the AFI Catalog's cited 1985 trade report' and its wrong options were not real alternatives. Same fact, plain wording, four parallel records. All Black Cauldron questions read; #2475 asks its PG rating, a different first.",
+      "context": "The Black Cauldron (1985)",
+      "timeSensitive": false,
+      "nextReviewAt": null,
+      "premise": {
+        "reason": "It was the most expensive animated film made up to 1985.",
+        "sources": [
+          "niche-2478-wiki",
+          "niche-2478-afi",
+          "niche-2478-d23",
+          "niche-2478-fantasia",
+          "niche-2478-dumbo",
+          "niche-2478-snow"
+        ]
+      },
+      "options": [
+        {
+          "basis": "direct",
+          "reason": "Wikipedia, and a 1985 trade report cited by AFI, say so.",
+          "sources": [
+            "niche-2478-wiki",
+            "niche-2478-afi",
+            "niche-2478-d23",
+            "niche-2478-fantasia",
+            "niche-2478-dumbo",
+            "niche-2478-snow"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Snow White held that record in 1985; this film grossed about $21 million.",
+          "sources": [
+            "niche-2478-wiki",
+            "niche-2478-afi",
+            "niche-2478-d23",
+            "niche-2478-fantasia",
+            "niche-2478-dumbo",
+            "niche-2478-snow"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "At 80 minutes it is much shorter than Fantasia at 125.",
+          "sources": [
+            "niche-2478-wiki",
+            "niche-2478-afi",
+            "niche-2478-d23",
+            "niche-2478-fantasia",
+            "niche-2478-dumbo",
+            "niche-2478-snow"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "At 80 minutes it is longer than Dumbo at 64.",
+          "sources": [
+            "niche-2478-wiki",
+            "niche-2478-afi",
+            "niche-2478-d23",
+            "niche-2478-fantasia",
+            "niche-2478-dumbo",
+            "niche-2478-snow"
+          ]
+        }
+      ],
+      "challenge": {
+        "reviewer": "Claude",
+        "at": "2026-12-17",
+        "premiseChecked": true,
+        "alternativesExcluded": true,
+        "notes": "At $25 million or $44 million the cost record stands in the sources. The other three records each belong to or are beaten by an earlier Disney film."
+      }
+    }
+  ]
+}

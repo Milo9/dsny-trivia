@@ -1,0 +1,727 @@
+[
+  {
+    "schema": 2,
+    "questionId": 2419,
+    "hash": "4080964179110fda4ef99f91c9c9920781268687b0cc7c9b7475835b882f09be",
+    "questionSnapshot": {
+      "id": 2419,
+      "question": "In Up, about how many balloons did Pixar use for the scenes of Carl's house floating through the sky?",
+      "answers": [
+        "10,000",
+        "1,000",
+        "100,000",
+        "1 million"
+      ],
+      "difficulty": "hard",
+      "category": "pixar",
+      "explanation": "For the moment the house lifts off, the animators used even more: 20,622 balloons.",
+      "source": "https://www.disney.sg/article-10-things-you-may-have-missed-about-disney-and-pixars-up",
+      "verifiedAt": "2026-12-17"
+    },
+    "reviewer": "Claude",
+    "at": "2026-12-17",
+    "manual": {
+      "singleAnswer": true,
+      "context": true,
+      "wording": true,
+      "noGiveaway": true,
+      "distinctFact": true,
+      "category": true,
+      "difficulty": true,
+      "scope": true
+    },
+    "notes": "Old stem leaned on 'Disney's Up anniversary article' and an exact count. Same fact, now a rounded number a player can reason about. No other question asks a balloon count; the fun fact gives the liftoff count.",
+    "verification": {
+      "context": "Up (2009)",
+      "timeSensitive": false,
+      "nextReviewAt": null,
+      "premise": {
+        "reason": "Two sources give 10,297 balloons for the floating scenes, which is about 10,000.",
+        "sources": [
+          {
+            "sourceNoteId": "niche-2419-disney",
+            "url": "https://www.disney.sg/article-10-things-you-may-have-missed-about-disney-and-pixars-up",
+            "locator": "Item 5, balloon canopy",
+            "evidence": "10,297 balloons for the floating scenes and 20,622 when the house lifted off.",
+            "checkedBy": "Claude",
+            "checkedAt": "2026-12-17",
+            "timeSensitive": false,
+            "nextReviewAt": null,
+            "limitations": "Disney article, reopened 2026-12-17. No film playback claimed.",
+            "topics": [
+              "Up (2009)"
+            ]
+          },
+          {
+            "sourceNoteId": "niche-2419-wiki",
+            "url": "https://en.wikipedia.org/wiki/Up_(2009_film)",
+            "locator": "Animation, balloon canopy paragraph",
+            "evidence": "10,297 balloons for shots of the house just flying, 20,622 for the lift-off sequence, a varying number in other scenes.",
+            "checkedBy": "Claude",
+            "checkedAt": "2026-12-17",
+            "timeSensitive": false,
+            "nextReviewAt": null,
+            "limitations": "Encyclopedia text. No film playback claimed.",
+            "topics": [
+              "Up (2009)"
+            ]
+          }
+        ]
+      },
+      "challenge": {
+        "reviewer": "Claude",
+        "at": "2026-12-17",
+        "premiseChecked": true,
+        "alternativesExcluded": true,
+        "notes": "The liftoff count (20,622) and the 23 million a real house would need are both excluded: the stem says floating scenes and the number Pixar used, and neither is an option. \"Varying number in other scenes\" does not bring any other option close."
+      },
+      "options": [
+        {
+          "basis": "direct",
+          "reason": "10,297 rounds to 10,000.",
+          "sources": [
+            {
+              "sourceNoteId": "niche-2419-disney",
+              "url": "https://www.disney.sg/article-10-things-you-may-have-missed-about-disney-and-pixars-up",
+              "locator": "Item 5, balloon canopy",
+              "evidence": "10,297 balloons for the floating scenes and 20,622 when the house lifted off.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Disney article, reopened 2026-12-17. No film playback claimed.",
+              "topics": [
+                "Up (2009)"
+              ]
+            },
+            {
+              "sourceNoteId": "niche-2419-wiki",
+              "url": "https://en.wikipedia.org/wiki/Up_(2009_film)",
+              "locator": "Animation, balloon canopy paragraph",
+              "evidence": "10,297 balloons for shots of the house just flying, 20,622 for the lift-off sequence, a varying number in other scenes.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia text. No film playback claimed.",
+              "topics": [
+                "Up (2009)"
+              ]
+            }
+          ],
+          "answer": "10,000",
+          "verdict": "correct"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Ten times too few.",
+          "sources": [
+            {
+              "sourceNoteId": "niche-2419-disney",
+              "url": "https://www.disney.sg/article-10-things-you-may-have-missed-about-disney-and-pixars-up",
+              "locator": "Item 5, balloon canopy",
+              "evidence": "10,297 balloons for the floating scenes and 20,622 when the house lifted off.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Disney article, reopened 2026-12-17. No film playback claimed.",
+              "topics": [
+                "Up (2009)"
+              ]
+            },
+            {
+              "sourceNoteId": "niche-2419-wiki",
+              "url": "https://en.wikipedia.org/wiki/Up_(2009_film)",
+              "locator": "Animation, balloon canopy paragraph",
+              "evidence": "10,297 balloons for shots of the house just flying, 20,622 for the lift-off sequence, a varying number in other scenes.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia text. No film playback claimed.",
+              "topics": [
+                "Up (2009)"
+              ]
+            }
+          ],
+          "answer": "1,000",
+          "verdict": "incorrect"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Ten times too many; even the liftoff used only 20,622.",
+          "sources": [
+            {
+              "sourceNoteId": "niche-2419-disney",
+              "url": "https://www.disney.sg/article-10-things-you-may-have-missed-about-disney-and-pixars-up",
+              "locator": "Item 5, balloon canopy",
+              "evidence": "10,297 balloons for the floating scenes and 20,622 when the house lifted off.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Disney article, reopened 2026-12-17. No film playback claimed.",
+              "topics": [
+                "Up (2009)"
+              ]
+            },
+            {
+              "sourceNoteId": "niche-2419-wiki",
+              "url": "https://en.wikipedia.org/wiki/Up_(2009_film)",
+              "locator": "Animation, balloon canopy paragraph",
+              "evidence": "10,297 balloons for shots of the house just flying, 20,622 for the lift-off sequence, a varying number in other scenes.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia text. No film playback claimed.",
+              "topics": [
+                "Up (2009)"
+              ]
+            }
+          ],
+          "answer": "100,000",
+          "verdict": "incorrect"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "About a hundred times too many.",
+          "sources": [
+            {
+              "sourceNoteId": "niche-2419-disney",
+              "url": "https://www.disney.sg/article-10-things-you-may-have-missed-about-disney-and-pixars-up",
+              "locator": "Item 5, balloon canopy",
+              "evidence": "10,297 balloons for the floating scenes and 20,622 when the house lifted off.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Disney article, reopened 2026-12-17. No film playback claimed.",
+              "topics": [
+                "Up (2009)"
+              ]
+            },
+            {
+              "sourceNoteId": "niche-2419-wiki",
+              "url": "https://en.wikipedia.org/wiki/Up_(2009_film)",
+              "locator": "Animation, balloon canopy paragraph",
+              "evidence": "10,297 balloons for shots of the house just flying, 20,622 for the lift-off sequence, a varying number in other scenes.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia text. No film playback claimed.",
+              "topics": [
+                "Up (2009)"
+              ]
+            }
+          ],
+          "answer": "1 million",
+          "verdict": "incorrect"
+        }
+      ]
+    }
+  },
+  {
+    "schema": 2,
+    "questionId": 2478,
+    "hash": "850c6c2831500ea634c2e4827fa359f7b1ce849354ac6bbe123ce9c21484ed08",
+    "questionSnapshot": {
+      "id": 2478,
+      "question": "When it was released in 1985, which record did The Black Cauldron set among animated films?",
+      "answers": [
+        "Most expensive",
+        "Highest-grossing",
+        "Longest",
+        "Shortest"
+      ],
+      "difficulty": "hard",
+      "category": "movies"
+    },
+    "reviewer": "Claude",
+    "at": "2026-12-17",
+    "manual": {
+      "singleAnswer": true,
+      "context": true,
+      "wording": true,
+      "noGiveaway": true,
+      "distinctFact": true,
+      "category": true,
+      "difficulty": true,
+      "scope": true
+    },
+    "notes": "Old stem cited 'the AFI Catalog's cited 1985 trade report' and its wrong options were not real alternatives. Same fact, plain wording, four parallel records. All Black Cauldron questions read; #2475 asks its PG rating, a different first.",
+    "verification": {
+      "context": "The Black Cauldron (1985)",
+      "timeSensitive": false,
+      "nextReviewAt": null,
+      "premise": {
+        "reason": "It was the most expensive animated film made up to 1985.",
+        "sources": [
+          {
+            "sourceNoteId": "niche-2478-wiki",
+            "url": "https://en.wikipedia.org/wiki/The_Black_Cauldron_(film)",
+            "locator": "Lead and Box office",
+            "evidence": "The most expensive animated film ever made at the time; it grossed $21.3 million domestically.",
+            "checkedBy": "Claude",
+            "checkedAt": "2026-12-17",
+            "timeSensitive": false,
+            "nextReviewAt": null,
+            "limitations": "Encyclopedia text. The cost itself is disputed ($25 million or $44 million); the question does not ask it. No film playback claimed.",
+            "topics": [
+              "The Black Cauldron (1985)"
+            ]
+          },
+          {
+            "sourceNoteId": "niche-2478-afi",
+            "url": "https://catalog.afi.com/Film/55771-THE-BLACKCAULDRON",
+            "locator": "History, 26 July 1985 Backstage item (note b39-budget, read 2026-11-09)",
+            "evidence": "A trade report at release called it the most expensive animated feature yet.",
+            "checkedBy": "Claude",
+            "checkedAt": "2026-12-17",
+            "timeSensitive": false,
+            "nextReviewAt": null,
+            "limitations": "Carried over from the November review; not reopened. No film playback claimed.",
+            "topics": [
+              "The Black Cauldron (1985)"
+            ]
+          },
+          {
+            "sourceNoteId": "niche-2478-d23",
+            "url": "https://d23.com/a-to-z/black-cauldron-the-film/",
+            "locator": "Credits and production paragraphs",
+            "evidence": "Runs 80 minutes; cost over $25 million.",
+            "checkedBy": "Claude",
+            "checkedAt": "2026-12-17",
+            "timeSensitive": false,
+            "nextReviewAt": null,
+            "limitations": "Official encyclopedia. No film playback claimed.",
+            "topics": [
+              "The Black Cauldron (1985)"
+            ]
+          },
+          {
+            "sourceNoteId": "niche-2478-fantasia",
+            "url": "https://d23.com/a-to-z/fantasia-film/",
+            "locator": "Credits",
+            "evidence": "Fantasia (1940) runs 125 minutes.",
+            "checkedBy": "Claude",
+            "checkedAt": "2026-12-17",
+            "timeSensitive": false,
+            "nextReviewAt": null,
+            "limitations": "Official encyclopedia. No film playback claimed.",
+            "topics": [
+              "The Black Cauldron (1985)"
+            ]
+          },
+          {
+            "sourceNoteId": "niche-2478-dumbo",
+            "url": "https://d23.com/a-to-z/dumbo-film/",
+            "locator": "Credits",
+            "evidence": "Dumbo (1941) runs 64 minutes.",
+            "checkedBy": "Claude",
+            "checkedAt": "2026-12-17",
+            "timeSensitive": false,
+            "nextReviewAt": null,
+            "limitations": "Official encyclopedia. No film playback claimed.",
+            "topics": [
+              "The Black Cauldron (1985)"
+            ]
+          },
+          {
+            "sourceNoteId": "niche-2478-snow",
+            "url": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
+            "locator": "Lead",
+            "evidence": "Snow White was the highest-grossing animated film for 55 years, so still in 1985.",
+            "checkedBy": "Claude",
+            "checkedAt": "2026-12-17",
+            "timeSensitive": false,
+            "nextReviewAt": null,
+            "limitations": "Encyclopedia text. No film playback claimed.",
+            "topics": [
+              "The Black Cauldron (1985)"
+            ]
+          }
+        ]
+      },
+      "challenge": {
+        "reviewer": "Claude",
+        "at": "2026-12-17",
+        "premiseChecked": true,
+        "alternativesExcluded": true,
+        "notes": "At $25 million or $44 million the cost record stands in the sources. The other three records each belong to or are beaten by an earlier Disney film."
+      },
+      "options": [
+        {
+          "basis": "direct",
+          "reason": "Wikipedia, and a 1985 trade report cited by AFI, say so.",
+          "sources": [
+            {
+              "sourceNoteId": "niche-2478-wiki",
+              "url": "https://en.wikipedia.org/wiki/The_Black_Cauldron_(film)",
+              "locator": "Lead and Box office",
+              "evidence": "The most expensive animated film ever made at the time; it grossed $21.3 million domestically.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia text. The cost itself is disputed ($25 million or $44 million); the question does not ask it. No film playback claimed.",
+              "topics": [
+                "The Black Cauldron (1985)"
+              ]
+            },
+            {
+              "sourceNoteId": "niche-2478-afi",
+              "url": "https://catalog.afi.com/Film/55771-THE-BLACKCAULDRON",
+              "locator": "History, 26 July 1985 Backstage item (note b39-budget, read 2026-11-09)",
+              "evidence": "A trade report at release called it the most expensive animated feature yet.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Carried over from the November review; not reopened. No film playback claimed.",
+              "topics": [
+                "The Black Cauldron (1985)"
+              ]
+            },
+            {
+              "sourceNoteId": "niche-2478-d23",
+              "url": "https://d23.com/a-to-z/black-cauldron-the-film/",
+              "locator": "Credits and production paragraphs",
+              "evidence": "Runs 80 minutes; cost over $25 million.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Official encyclopedia. No film playback claimed.",
+              "topics": [
+                "The Black Cauldron (1985)"
+              ]
+            },
+            {
+              "sourceNoteId": "niche-2478-fantasia",
+              "url": "https://d23.com/a-to-z/fantasia-film/",
+              "locator": "Credits",
+              "evidence": "Fantasia (1940) runs 125 minutes.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Official encyclopedia. No film playback claimed.",
+              "topics": [
+                "The Black Cauldron (1985)"
+              ]
+            },
+            {
+              "sourceNoteId": "niche-2478-dumbo",
+              "url": "https://d23.com/a-to-z/dumbo-film/",
+              "locator": "Credits",
+              "evidence": "Dumbo (1941) runs 64 minutes.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Official encyclopedia. No film playback claimed.",
+              "topics": [
+                "The Black Cauldron (1985)"
+              ]
+            },
+            {
+              "sourceNoteId": "niche-2478-snow",
+              "url": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
+              "locator": "Lead",
+              "evidence": "Snow White was the highest-grossing animated film for 55 years, so still in 1985.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia text. No film playback claimed.",
+              "topics": [
+                "The Black Cauldron (1985)"
+              ]
+            }
+          ],
+          "answer": "Most expensive",
+          "verdict": "correct"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Snow White held that record in 1985; this film grossed about $21 million.",
+          "sources": [
+            {
+              "sourceNoteId": "niche-2478-wiki",
+              "url": "https://en.wikipedia.org/wiki/The_Black_Cauldron_(film)",
+              "locator": "Lead and Box office",
+              "evidence": "The most expensive animated film ever made at the time; it grossed $21.3 million domestically.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia text. The cost itself is disputed ($25 million or $44 million); the question does not ask it. No film playback claimed.",
+              "topics": [
+                "The Black Cauldron (1985)"
+              ]
+            },
+            {
+              "sourceNoteId": "niche-2478-afi",
+              "url": "https://catalog.afi.com/Film/55771-THE-BLACKCAULDRON",
+              "locator": "History, 26 July 1985 Backstage item (note b39-budget, read 2026-11-09)",
+              "evidence": "A trade report at release called it the most expensive animated feature yet.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Carried over from the November review; not reopened. No film playback claimed.",
+              "topics": [
+                "The Black Cauldron (1985)"
+              ]
+            },
+            {
+              "sourceNoteId": "niche-2478-d23",
+              "url": "https://d23.com/a-to-z/black-cauldron-the-film/",
+              "locator": "Credits and production paragraphs",
+              "evidence": "Runs 80 minutes; cost over $25 million.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Official encyclopedia. No film playback claimed.",
+              "topics": [
+                "The Black Cauldron (1985)"
+              ]
+            },
+            {
+              "sourceNoteId": "niche-2478-fantasia",
+              "url": "https://d23.com/a-to-z/fantasia-film/",
+              "locator": "Credits",
+              "evidence": "Fantasia (1940) runs 125 minutes.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Official encyclopedia. No film playback claimed.",
+              "topics": [
+                "The Black Cauldron (1985)"
+              ]
+            },
+            {
+              "sourceNoteId": "niche-2478-dumbo",
+              "url": "https://d23.com/a-to-z/dumbo-film/",
+              "locator": "Credits",
+              "evidence": "Dumbo (1941) runs 64 minutes.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Official encyclopedia. No film playback claimed.",
+              "topics": [
+                "The Black Cauldron (1985)"
+              ]
+            },
+            {
+              "sourceNoteId": "niche-2478-snow",
+              "url": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
+              "locator": "Lead",
+              "evidence": "Snow White was the highest-grossing animated film for 55 years, so still in 1985.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia text. No film playback claimed.",
+              "topics": [
+                "The Black Cauldron (1985)"
+              ]
+            }
+          ],
+          "answer": "Highest-grossing",
+          "verdict": "incorrect"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "At 80 minutes it is much shorter than Fantasia at 125.",
+          "sources": [
+            {
+              "sourceNoteId": "niche-2478-wiki",
+              "url": "https://en.wikipedia.org/wiki/The_Black_Cauldron_(film)",
+              "locator": "Lead and Box office",
+              "evidence": "The most expensive animated film ever made at the time; it grossed $21.3 million domestically.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia text. The cost itself is disputed ($25 million or $44 million); the question does not ask it. No film playback claimed.",
+              "topics": [
+                "The Black Cauldron (1985)"
+              ]
+            },
+            {
+              "sourceNoteId": "niche-2478-afi",
+              "url": "https://catalog.afi.com/Film/55771-THE-BLACKCAULDRON",
+              "locator": "History, 26 July 1985 Backstage item (note b39-budget, read 2026-11-09)",
+              "evidence": "A trade report at release called it the most expensive animated feature yet.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Carried over from the November review; not reopened. No film playback claimed.",
+              "topics": [
+                "The Black Cauldron (1985)"
+              ]
+            },
+            {
+              "sourceNoteId": "niche-2478-d23",
+              "url": "https://d23.com/a-to-z/black-cauldron-the-film/",
+              "locator": "Credits and production paragraphs",
+              "evidence": "Runs 80 minutes; cost over $25 million.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Official encyclopedia. No film playback claimed.",
+              "topics": [
+                "The Black Cauldron (1985)"
+              ]
+            },
+            {
+              "sourceNoteId": "niche-2478-fantasia",
+              "url": "https://d23.com/a-to-z/fantasia-film/",
+              "locator": "Credits",
+              "evidence": "Fantasia (1940) runs 125 minutes.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Official encyclopedia. No film playback claimed.",
+              "topics": [
+                "The Black Cauldron (1985)"
+              ]
+            },
+            {
+              "sourceNoteId": "niche-2478-dumbo",
+              "url": "https://d23.com/a-to-z/dumbo-film/",
+              "locator": "Credits",
+              "evidence": "Dumbo (1941) runs 64 minutes.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Official encyclopedia. No film playback claimed.",
+              "topics": [
+                "The Black Cauldron (1985)"
+              ]
+            },
+            {
+              "sourceNoteId": "niche-2478-snow",
+              "url": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
+              "locator": "Lead",
+              "evidence": "Snow White was the highest-grossing animated film for 55 years, so still in 1985.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia text. No film playback claimed.",
+              "topics": [
+                "The Black Cauldron (1985)"
+              ]
+            }
+          ],
+          "answer": "Longest",
+          "verdict": "incorrect"
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "At 80 minutes it is longer than Dumbo at 64.",
+          "sources": [
+            {
+              "sourceNoteId": "niche-2478-wiki",
+              "url": "https://en.wikipedia.org/wiki/The_Black_Cauldron_(film)",
+              "locator": "Lead and Box office",
+              "evidence": "The most expensive animated film ever made at the time; it grossed $21.3 million domestically.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia text. The cost itself is disputed ($25 million or $44 million); the question does not ask it. No film playback claimed.",
+              "topics": [
+                "The Black Cauldron (1985)"
+              ]
+            },
+            {
+              "sourceNoteId": "niche-2478-afi",
+              "url": "https://catalog.afi.com/Film/55771-THE-BLACKCAULDRON",
+              "locator": "History, 26 July 1985 Backstage item (note b39-budget, read 2026-11-09)",
+              "evidence": "A trade report at release called it the most expensive animated feature yet.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Carried over from the November review; not reopened. No film playback claimed.",
+              "topics": [
+                "The Black Cauldron (1985)"
+              ]
+            },
+            {
+              "sourceNoteId": "niche-2478-d23",
+              "url": "https://d23.com/a-to-z/black-cauldron-the-film/",
+              "locator": "Credits and production paragraphs",
+              "evidence": "Runs 80 minutes; cost over $25 million.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Official encyclopedia. No film playback claimed.",
+              "topics": [
+                "The Black Cauldron (1985)"
+              ]
+            },
+            {
+              "sourceNoteId": "niche-2478-fantasia",
+              "url": "https://d23.com/a-to-z/fantasia-film/",
+              "locator": "Credits",
+              "evidence": "Fantasia (1940) runs 125 minutes.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Official encyclopedia. No film playback claimed.",
+              "topics": [
+                "The Black Cauldron (1985)"
+              ]
+            },
+            {
+              "sourceNoteId": "niche-2478-dumbo",
+              "url": "https://d23.com/a-to-z/dumbo-film/",
+              "locator": "Credits",
+              "evidence": "Dumbo (1941) runs 64 minutes.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Official encyclopedia. No film playback claimed.",
+              "topics": [
+                "The Black Cauldron (1985)"
+              ]
+            },
+            {
+              "sourceNoteId": "niche-2478-snow",
+              "url": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
+              "locator": "Lead",
+              "evidence": "Snow White was the highest-grossing animated film for 55 years, so still in 1985.",
+              "checkedBy": "Claude",
+              "checkedAt": "2026-12-17",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "limitations": "Encyclopedia text. No film playback claimed.",
+              "topics": [
+                "The Black Cauldron (1985)"
+              ]
+            }
+          ],
+          "answer": "Shortest",
+          "verdict": "incorrect"
+        }
+      ]
+    }
+  }
+]
