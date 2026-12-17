@@ -206170,29 +206170,184 @@
               ]
             }
           }
+        },
+        {
+          "hash": "c48aa60307235af784b2eda33563e43cbc5545c47fce0283a941116a21848fd0",
+          "mechanicalAt": "2026-12-17",
+          "review": {
+            "schema": 2,
+            "questionId": 1068,
+            "hash": "c48aa60307235af784b2eda33563e43cbc5545c47fce0283a941116a21848fd0",
+            "questionSnapshot": {
+              "id": 1068,
+              "question": "In The Black Cauldron, what princess joins Taran's quest?",
+              "answers": [
+                "Princess Eilonwy",
+                "Princess Atta",
+                "Princess Kida",
+                "Princess Calla"
+              ],
+              "difficulty": "hard",
+              "category": "movies"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-07",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Reviewed final stem and all four options, complete topic digests and additional cross-shard matches. The stem is about this theatrical film, not every Disney princess. A TV-character name as a wrong option does not turn this into television trivia.",
+            "verification": {
+              "context": "In The Black Cauldron, what princess joins Taran's quest? Stable theatrical-film content; source limitations retained.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "Princess Eilonwy escapes the Horned Kings castle and accompanies Taran, Fflewddur and Gurgi.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b20-1068",
+                    "url": "https://en.wikipedia.org/wiki/The_Black_Cauldron_(film)",
+                    "locator": "Plot escape and quest; Voice cast Princess Eilonwy",
+                    "evidence": "Princess Eilonwy escapes the Horned Kings castle and accompanies Taran, Fflewddur and Gurgi.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-07",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "topics": [
+                      "Batch 20"
+                    ],
+                    "limitations": "Text inspected; no film/video playback claimed. Wikipedia is secondary and SS is a third-party dialogue transcription. Where official summaries omit the detail, the detailed plot/dialogue passage is the evidence; general context is not claimed to prove it."
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-07",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "The stem is about this theatrical film, not every Disney princess. A TV-character name as a wrong option does not turn this into television trivia."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "Eilonwy is the princess in the named travel party.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b20-1068",
+                      "url": "https://en.wikipedia.org/wiki/The_Black_Cauldron_(film)",
+                      "locator": "Plot escape and quest; Voice cast Princess Eilonwy",
+                      "evidence": "Princess Eilonwy escapes the Horned Kings castle and accompanies Taran, Fflewddur and Gurgi.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 20"
+                      ],
+                      "limitations": "Text inspected; no film/video playback claimed. Wikipedia is secondary and SS is a third-party dialogue transcription. Where official summaries omit the detail, the detailed plot/dialogue passage is the evidence; general context is not claimed to prove it."
+                    }
+                  ],
+                  "answer": "Princess Eilonwy",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Atta is not the princess identified in this film’s party.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b20-1068",
+                      "url": "https://en.wikipedia.org/wiki/The_Black_Cauldron_(film)",
+                      "locator": "Plot escape and quest; Voice cast Princess Eilonwy",
+                      "evidence": "Princess Eilonwy escapes the Horned Kings castle and accompanies Taran, Fflewddur and Gurgi.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 20"
+                      ],
+                      "limitations": "Text inspected; no film/video playback claimed. Wikipedia is secondary and SS is a third-party dialogue transcription. Where official summaries omit the detail, the detailed plot/dialogue passage is the evidence; general context is not claimed to prove it."
+                    }
+                  ],
+                  "answer": "Princess Atta",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Kida is not the princess identified in this film’s party.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b20-1068",
+                      "url": "https://en.wikipedia.org/wiki/The_Black_Cauldron_(film)",
+                      "locator": "Plot escape and quest; Voice cast Princess Eilonwy",
+                      "evidence": "Princess Eilonwy escapes the Horned Kings castle and accompanies Taran, Fflewddur and Gurgi.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 20"
+                      ],
+                      "limitations": "Text inspected; no film/video playback claimed. Wikipedia is secondary and SS is a third-party dialogue transcription. Where official summaries omit the detail, the detailed plot/dialogue passage is the evidence; general context is not claimed to prove it."
+                    }
+                  ],
+                  "answer": "Princess Kida",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Calla is not the princess identified in this film’s party.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b20-1068",
+                      "url": "https://en.wikipedia.org/wiki/The_Black_Cauldron_(film)",
+                      "locator": "Plot escape and quest; Voice cast Princess Eilonwy",
+                      "evidence": "Princess Eilonwy escapes the Horned Kings castle and accompanies Taran, Fflewddur and Gurgi.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-07",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 20"
+                      ],
+                      "limitations": "Text inspected; no film/video playback claimed. Wikipedia is secondary and SS is a third-party dialogue transcription. Where official summaries omit the detail, the detailed plot/dialogue passage is the evidence; general context is not claimed to prove it."
+                    }
+                  ],
+                  "answer": "Princess Calla",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "c48aa60307235af784b2eda33563e43cbc5545c47fce0283a941116a21848fd0",
+      "hash": "3ac8df1b191d1806065349f770b4372dcedb9f8a09b884bad4e3a4ab6a94bfea",
       "mechanicalAt": "2026-12-17",
       "legacyEvidence": {},
       "review": {
         "schema": 2,
         "questionId": 1068,
-        "hash": "c48aa60307235af784b2eda33563e43cbc5545c47fce0283a941116a21848fd0",
+        "hash": "3ac8df1b191d1806065349f770b4372dcedb9f8a09b884bad4e3a4ab6a94bfea",
         "questionSnapshot": {
           "id": 1068,
-          "question": "In The Black Cauldron, what princess joins Taran's quest?",
+          "question": "In The Black Cauldron, which princess joins Taran's quest?",
           "answers": [
-            "Princess Eilonwy",
-            "Princess Atta",
-            "Princess Kida",
-            "Princess Calla"
+            "Eilonwy",
+            "Orwen",
+            "Orgoch",
+            "Hen Wen"
           ],
           "difficulty": "hard",
           "category": "movies"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-07",
+        "reviewer": "Claude",
+        "at": "2026-12-17",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -206203,124 +206358,124 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Reviewed final stem and all four options, complete topic digests and additional cross-shard matches. The stem is about this theatrical film, not every Disney princess. A TV-character name as a wrong option does not turn this into television trivia.",
+        "notes": "Old wrong options (Atta, Kida, Calla) came from other titles, so the answer could be picked without knowing the film. All options are now female characters of this film. All Black Cauldron questions read; #1593 asks the witches' names, a different fact.",
         "verification": {
-          "context": "In The Black Cauldron, what princess joins Taran's quest? Stable theatrical-film content; source limitations retained.",
+          "context": "The Black Cauldron (1985)",
           "timeSensitive": false,
           "nextReviewAt": null,
           "premise": {
-            "reason": "Princess Eilonwy escapes the Horned Kings castle and accompanies Taran, Fflewddur and Gurgi.",
+            "reason": "Eilonwy is the princess who travels with Taran.",
             "sources": [
               {
-                "sourceNoteId": "b20-1068",
+                "sourceNoteId": "t180-1068",
                 "url": "https://en.wikipedia.org/wiki/The_Black_Cauldron_(film)",
-                "locator": "Plot escape and quest; Voice cast Princess Eilonwy",
-                "evidence": "Princess Eilonwy escapes the Horned Kings castle and accompanies Taran, Fflewddur and Gurgi.",
-                "checkedBy": "Codex",
-                "checkedAt": "2026-11-07",
+                "locator": "Plot and Voice cast",
+                "evidence": "Princess Eilonwy accompanies Taran in his travels; Orwen and Orgoch are two of the three Witches of Morva; Hen Wen is the oracular pig.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-17",
                 "timeSensitive": false,
                 "nextReviewAt": null,
+                "limitations": "Encyclopedia text. No film playback claimed.",
                 "topics": [
-                  "Batch 20"
-                ],
-                "limitations": "Text inspected; no film/video playback claimed. Wikipedia is secondary and SS is a third-party dialogue transcription. Where official summaries omit the detail, the detailed plot/dialogue passage is the evidence; general context is not claimed to prove it."
+                  "The Black Cauldron (1985)"
+                ]
               }
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-07",
+            "reviewer": "Claude",
+            "at": "2026-12-17",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "The stem is about this theatrical film, not every Disney princess. A TV-character name as a wrong option does not turn this into television trivia."
+            "notes": "Hen Wen does matter to the quest, but she is a pig, so \"princess\" excludes her. The film has no other princess in the cited cast list."
           },
           "options": [
             {
               "basis": "direct",
-              "reason": "Eilonwy is the princess in the named travel party.",
+              "reason": "She is the princess in Taran's party.",
               "sources": [
                 {
-                  "sourceNoteId": "b20-1068",
+                  "sourceNoteId": "t180-1068",
                   "url": "https://en.wikipedia.org/wiki/The_Black_Cauldron_(film)",
-                  "locator": "Plot escape and quest; Voice cast Princess Eilonwy",
-                  "evidence": "Princess Eilonwy escapes the Horned Kings castle and accompanies Taran, Fflewddur and Gurgi.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-07",
+                  "locator": "Plot and Voice cast",
+                  "evidence": "Princess Eilonwy accompanies Taran in his travels; Orwen and Orgoch are two of the three Witches of Morva; Hen Wen is the oracular pig.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
+                  "limitations": "Encyclopedia text. No film playback claimed.",
                   "topics": [
-                    "Batch 20"
-                  ],
-                  "limitations": "Text inspected; no film/video playback claimed. Wikipedia is secondary and SS is a third-party dialogue transcription. Where official summaries omit the detail, the detailed plot/dialogue passage is the evidence; general context is not claimed to prove it."
+                    "The Black Cauldron (1985)"
+                  ]
                 }
               ],
-              "answer": "Princess Eilonwy",
+              "answer": "Eilonwy",
               "verdict": "correct"
             },
             {
               "basis": "exclusive-inference",
-              "reason": "Atta is not the princess identified in this film’s party.",
+              "reason": "Orwen is a witch of Morva who holds the cauldron, not a princess.",
               "sources": [
                 {
-                  "sourceNoteId": "b20-1068",
+                  "sourceNoteId": "t180-1068",
                   "url": "https://en.wikipedia.org/wiki/The_Black_Cauldron_(film)",
-                  "locator": "Plot escape and quest; Voice cast Princess Eilonwy",
-                  "evidence": "Princess Eilonwy escapes the Horned Kings castle and accompanies Taran, Fflewddur and Gurgi.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-07",
+                  "locator": "Plot and Voice cast",
+                  "evidence": "Princess Eilonwy accompanies Taran in his travels; Orwen and Orgoch are two of the three Witches of Morva; Hen Wen is the oracular pig.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
+                  "limitations": "Encyclopedia text. No film playback claimed.",
                   "topics": [
-                    "Batch 20"
-                  ],
-                  "limitations": "Text inspected; no film/video playback claimed. Wikipedia is secondary and SS is a third-party dialogue transcription. Where official summaries omit the detail, the detailed plot/dialogue passage is the evidence; general context is not claimed to prove it."
+                    "The Black Cauldron (1985)"
+                  ]
                 }
               ],
-              "answer": "Princess Atta",
+              "answer": "Orwen",
               "verdict": "incorrect"
             },
             {
               "basis": "exclusive-inference",
-              "reason": "Kida is not the princess identified in this film’s party.",
+              "reason": "Orgoch is a witch of Morva, not a princess.",
               "sources": [
                 {
-                  "sourceNoteId": "b20-1068",
+                  "sourceNoteId": "t180-1068",
                   "url": "https://en.wikipedia.org/wiki/The_Black_Cauldron_(film)",
-                  "locator": "Plot escape and quest; Voice cast Princess Eilonwy",
-                  "evidence": "Princess Eilonwy escapes the Horned Kings castle and accompanies Taran, Fflewddur and Gurgi.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-07",
+                  "locator": "Plot and Voice cast",
+                  "evidence": "Princess Eilonwy accompanies Taran in his travels; Orwen and Orgoch are two of the three Witches of Morva; Hen Wen is the oracular pig.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
+                  "limitations": "Encyclopedia text. No film playback claimed.",
                   "topics": [
-                    "Batch 20"
-                  ],
-                  "limitations": "Text inspected; no film/video playback claimed. Wikipedia is secondary and SS is a third-party dialogue transcription. Where official summaries omit the detail, the detailed plot/dialogue passage is the evidence; general context is not claimed to prove it."
+                    "The Black Cauldron (1985)"
+                  ]
                 }
               ],
-              "answer": "Princess Kida",
+              "answer": "Orgoch",
               "verdict": "incorrect"
             },
             {
               "basis": "exclusive-inference",
-              "reason": "Calla is not the princess identified in this film’s party.",
+              "reason": "Hen Wen is Taran's pig, not a princess.",
               "sources": [
                 {
-                  "sourceNoteId": "b20-1068",
+                  "sourceNoteId": "t180-1068",
                   "url": "https://en.wikipedia.org/wiki/The_Black_Cauldron_(film)",
-                  "locator": "Plot escape and quest; Voice cast Princess Eilonwy",
-                  "evidence": "Princess Eilonwy escapes the Horned Kings castle and accompanies Taran, Fflewddur and Gurgi.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-07",
+                  "locator": "Plot and Voice cast",
+                  "evidence": "Princess Eilonwy accompanies Taran in his travels; Orwen and Orgoch are two of the three Witches of Morva; Hen Wen is the oracular pig.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
+                  "limitations": "Encyclopedia text. No film playback claimed.",
                   "topics": [
-                    "Batch 20"
-                  ],
-                  "limitations": "Text inspected; no film/video playback claimed. Wikipedia is secondary and SS is a third-party dialogue transcription. Where official summaries omit the detail, the detailed plot/dialogue passage is the evidence; general context is not claimed to prove it."
+                    "The Black Cauldron (1985)"
+                  ]
                 }
               ],
-              "answer": "Princess Calla",
+              "answer": "Hen Wen",
               "verdict": "incorrect"
             }
           ]
@@ -228896,15 +229051,182 @@
               ]
             }
           }
+        },
+        {
+          "hash": "9d3a6bdf19131752eda86be536f47741b218a8bb11caf3113436dfbf6c982ad5",
+          "mechanicalAt": "2026-12-17",
+          "review": {
+            "schema": 2,
+            "questionId": 1146,
+            "hash": "9d3a6bdf19131752eda86be536f47741b218a8bb11caf3113436dfbf6c982ad5",
+            "questionSnapshot": {
+              "id": 1146,
+              "question": "In November 2026, which Animal Kingdom show at Harambe Theatre celebrates Simba's story with songs and puppetry?",
+              "answers": [
+                "Festival of the Lion King",
+                "Finding Nemo: The Big Blue... and Beyond!",
+                "Feathered Friends in Flight!",
+                "Finding Nemo: The Musical"
+              ],
+              "difficulty": "easy",
+              "category": "parks"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-08",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Final wording and all four options reviewed. The former Harambe Nights event could overlap the old broad description. Final options and venue identify the regular Festival; celebrates avoids asserting a scene-for-scene retelling.",
+            "verification": {
+              "context": "The named park and historical event, or the explicitly dated November 2026 configuration.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "Festival of the Lion King is the Lion King celebration staged at Harambe Theatre.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b21-1146-0",
+                    "url": "https://disneyworld.disney.go.com/entertainment/animal-kingdom/festival-of-the-lion-king/",
+                    "locator": "Opening songs/pageantry/puppetry description and Harambe Theatre visitor guidance",
+                    "evidence": "Festival of the Lion King is the Lion King celebration staged at Harambe Theatre.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-08",
+                    "timeSensitive": true,
+                    "nextReviewAt": "2027-02-06",
+                    "topics": [
+                      "Batch 21"
+                    ],
+                    "limitations": "Text passages inspected; no original film, audio or video playback claimed. Wikipedia and fan transcriptions are secondary, not studio-certified transcripts. Where D23 film entries returned only sign-in shells or official summaries omitted detail, the detailed passage and identified corroboration carry the specific fact. Older maps are corroboration only; current dated park questions have a scheduled recheck. The Disney store superlative is explicitly an attributed advertisement."
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-08",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "The former Harambe Nights event could overlap the old broad description. Final options and venue identify the regular Festival; celebrates avoids asserting a scene-for-scene retelling."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "The official show page identifies Festival and its Harambe venue.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b21-1146-0",
+                      "url": "https://disneyworld.disney.go.com/entertainment/animal-kingdom/festival-of-the-lion-king/",
+                      "locator": "Opening songs/pageantry/puppetry description and Harambe Theatre visitor guidance",
+                      "evidence": "Festival of the Lion King is the Lion King celebration staged at Harambe Theatre.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": true,
+                      "nextReviewAt": "2027-02-06",
+                      "topics": [
+                        "Batch 21"
+                      ],
+                      "limitations": "Text passages inspected; no original film, audio or video playback claimed. Wikipedia and fan transcriptions are secondary, not studio-certified transcripts. Where D23 film entries returned only sign-in shells or official summaries omitted detail, the detailed passage and identified corroboration carry the specific fact. Older maps are corroboration only; current dated park questions have a scheduled recheck. The Disney store superlative is explicitly an attributed advertisement."
+                    }
+                  ],
+                  "answer": "Festival of the Lion King",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "The Big Blue and Beyond is a Nemo show, not this Lion King celebration.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b21-1146-0",
+                      "url": "https://disneyworld.disney.go.com/entertainment/animal-kingdom/festival-of-the-lion-king/",
+                      "locator": "Opening songs/pageantry/puppetry description and Harambe Theatre visitor guidance",
+                      "evidence": "Festival of the Lion King is the Lion King celebration staged at Harambe Theatre.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": true,
+                      "nextReviewAt": "2027-02-06",
+                      "topics": [
+                        "Batch 21"
+                      ],
+                      "limitations": "Text passages inspected; no original film, audio or video playback claimed. Wikipedia and fan transcriptions are secondary, not studio-certified transcripts. Where D23 film entries returned only sign-in shells or official summaries omitted detail, the detailed passage and identified corroboration carry the specific fact. Older maps are corroboration only; current dated park questions have a scheduled recheck. The Disney store superlative is explicitly an attributed advertisement."
+                    }
+                  ],
+                  "answer": "Finding Nemo: The Big Blue... and Beyond!",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Feathered Friends in Flight is a bird show, not this Lion King celebration.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b21-1146-0",
+                      "url": "https://disneyworld.disney.go.com/entertainment/animal-kingdom/festival-of-the-lion-king/",
+                      "locator": "Opening songs/pageantry/puppetry description and Harambe Theatre visitor guidance",
+                      "evidence": "Festival of the Lion King is the Lion King celebration staged at Harambe Theatre.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": true,
+                      "nextReviewAt": "2027-02-06",
+                      "topics": [
+                        "Batch 21"
+                      ],
+                      "limitations": "Text passages inspected; no original film, audio or video playback claimed. Wikipedia and fan transcriptions are secondary, not studio-certified transcripts. Where D23 film entries returned only sign-in shells or official summaries omitted detail, the detailed passage and identified corroboration carry the specific fact. Older maps are corroboration only; current dated park questions have a scheduled recheck. The Disney store superlative is explicitly an attributed advertisement."
+                    }
+                  ],
+                  "answer": "Feathered Friends in Flight!",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Finding Nemo: The Musical is a different film adaptation and not the Harambe Lion King show.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b21-1146-0",
+                      "url": "https://disneyworld.disney.go.com/entertainment/animal-kingdom/festival-of-the-lion-king/",
+                      "locator": "Opening songs/pageantry/puppetry description and Harambe Theatre visitor guidance",
+                      "evidence": "Festival of the Lion King is the Lion King celebration staged at Harambe Theatre.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": true,
+                      "nextReviewAt": "2027-02-06",
+                      "topics": [
+                        "Batch 21"
+                      ],
+                      "limitations": "Text passages inspected; no original film, audio or video playback claimed. Wikipedia and fan transcriptions are secondary, not studio-certified transcripts. Where D23 film entries returned only sign-in shells or official summaries omitted detail, the detailed passage and identified corroboration carry the specific fact. Older maps are corroboration only; current dated park questions have a scheduled recheck. The Disney store superlative is explicitly an attributed advertisement."
+                    }
+                  ],
+                  "answer": "Finding Nemo: The Musical",
+                  "verdict": "incorrect"
+                }
+              ]
+            },
+            "schedule": {
+              "tier": "historical",
+              "reason": "Wording is anchored to November 2026, so later changes cannot make it wrong.",
+              "reviewer": "Claude",
+              "at": "2026-11-12",
+              "evidenceDate": "2026-11-08",
+              "sourcesReinspected": false,
+              "previous": {
+                "timeSensitive": true,
+                "nextReviewAt": "2027-02-06"
+              }
+            }
+          }
         }
       ],
-      "hash": "9d3a6bdf19131752eda86be536f47741b218a8bb11caf3113436dfbf6c982ad5",
+      "hash": "e3912158c9f9d4b28771633e3dd1c71a7ce41119a3ca784e174c4b1a9d841ebd",
       "mechanicalAt": "2026-12-17",
       "legacyEvidence": {},
       "review": {
         "schema": 2,
         "questionId": 1146,
-        "hash": "9d3a6bdf19131752eda86be536f47741b218a8bb11caf3113436dfbf6c982ad5",
+        "hash": "e3912158c9f9d4b28771633e3dd1c71a7ce41119a3ca784e174c4b1a9d841ebd",
         "questionSnapshot": {
           "id": 1146,
           "question": "In November 2026, which Animal Kingdom show at Harambe Theatre celebrates Simba's story with songs and puppetry?",
@@ -228912,13 +229234,13 @@
             "Festival of the Lion King",
             "Finding Nemo: The Big Blue... and Beyond!",
             "Feathered Friends in Flight!",
-            "Finding Nemo: The Musical"
+            "Zootopia: Better Zoogether!"
           ],
           "difficulty": "easy",
           "category": "parks"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-08",
+        "reviewer": "Claude",
+        "at": "2026-12-17",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -228929,55 +229251,111 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Final wording and all four options reviewed. The former Harambe Nights event could overlap the old broad description. Final options and venue identify the regular Festival; celebrates avoids asserting a scene-for-scene retelling.",
+        "notes": "One option was the former version of another option (Finding Nemo: The Musical), which closed. It is now a show running on the stem date. The dated stem is kept (rule 7, historical). #2231 asks what opened in the Tree of Life Theater, a different fact.",
         "verification": {
-          "context": "The named park and historical event, or the explicitly dated November 2026 configuration.",
+          "context": "Disney's Animal Kingdom, November 2026",
           "timeSensitive": false,
           "nextReviewAt": null,
           "premise": {
-            "reason": "Festival of the Lion King is the Lion King celebration staged at Harambe Theatre.",
+            "reason": "Festival of the Lion King plays at Harambe Theatre.",
             "sources": [
               {
-                "sourceNoteId": "b21-1146-0",
+                "sourceNoteId": "t180-1146-fotlk",
                 "url": "https://disneyworld.disney.go.com/entertainment/animal-kingdom/festival-of-the-lion-king/",
-                "locator": "Opening songs/pageantry/puppetry description and Harambe Theatre visitor guidance",
-                "evidence": "Festival of the Lion King is the Lion King celebration staged at Harambe Theatre.",
-                "checkedBy": "Codex",
-                "checkedAt": "2026-11-08",
-                "timeSensitive": true,
-                "nextReviewAt": "2027-02-06",
+                "locator": "Description and Know Before You Go",
+                "evidence": "A show of songs, pageantry and puppetry celebrating The Lion King, at Harambe Theatre.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-17",
+                "timeSensitive": false,
+                "nextReviewAt": null,
+                "limitations": "Official page, undated. No film playback claimed.",
                 "topics": [
-                  "Batch 21"
-                ],
-                "limitations": "Text passages inspected; no original film, audio or video playback claimed. Wikipedia and fan transcriptions are secondary, not studio-certified transcripts. Where D23 film entries returned only sign-in shells or official summaries omitted detail, the detailed passage and identified corroboration carry the specific fact. Older maps are corroboration only; current dated park questions have a scheduled recheck. The Disney store superlative is explicitly an attributed advertisement."
+                  "Disney's Animal Kingdom, November 2026"
+                ]
+              },
+              {
+                "sourceNoteId": "t180-1146-nemo",
+                "url": "https://disneyworld.disney.go.com/entertainment/animal-kingdom/finding-nemo-big-blue-and-beyond/",
+                "locator": "Location and description",
+                "evidence": "A Nemo stage show at Theater in the Wild.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-17",
+                "timeSensitive": false,
+                "nextReviewAt": null,
+                "limitations": "Official page, undated. No film playback claimed.",
+                "topics": [
+                  "Disney's Animal Kingdom, November 2026"
+                ]
+              },
+              {
+                "sourceNoteId": "t180-1146-wiki",
+                "url": "https://en.wikipedia.org/wiki/Disney%27s_Animal_Kingdom",
+                "locator": "Discovery Island and Asia sections",
+                "evidence": "Zootopia: Better Zoogether! is a 4D film in the Tree of Life theater (from November 2025); Feathered Friends in Flight is a live bird show in the Anandapur Theatre.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-17",
+                "timeSensitive": false,
+                "nextReviewAt": null,
+                "limitations": "Encyclopedia text, revision reviewed 27 November 2026. No film playback claimed.",
+                "topics": [
+                  "Disney's Animal Kingdom, November 2026"
+                ]
               }
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-08",
+            "reviewer": "Claude",
+            "at": "2026-12-17",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "The former Harambe Nights event could overlap the old broad description. Final options and venue identify the regular Festival; celebrates avoids asserting a scene-for-scene retelling."
+            "notes": "Each wrong option runs in a different named theatre and is not about Simba. The Nemo show has songs and puppets, but both the venue and Simba exclude it."
           },
           "options": [
             {
               "basis": "direct",
-              "reason": "The official show page identifies Festival and its Harambe venue.",
+              "reason": "Official page: this show, this theatre, songs and puppetry.",
               "sources": [
                 {
-                  "sourceNoteId": "b21-1146-0",
+                  "sourceNoteId": "t180-1146-fotlk",
                   "url": "https://disneyworld.disney.go.com/entertainment/animal-kingdom/festival-of-the-lion-king/",
-                  "locator": "Opening songs/pageantry/puppetry description and Harambe Theatre visitor guidance",
-                  "evidence": "Festival of the Lion King is the Lion King celebration staged at Harambe Theatre.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-08",
-                  "timeSensitive": true,
-                  "nextReviewAt": "2027-02-06",
+                  "locator": "Description and Know Before You Go",
+                  "evidence": "A show of songs, pageantry and puppetry celebrating The Lion King, at Harambe Theatre.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Official page, undated. No film playback claimed.",
                   "topics": [
-                    "Batch 21"
-                  ],
-                  "limitations": "Text passages inspected; no original film, audio or video playback claimed. Wikipedia and fan transcriptions are secondary, not studio-certified transcripts. Where D23 film entries returned only sign-in shells or official summaries omitted detail, the detailed passage and identified corroboration carry the specific fact. Older maps are corroboration only; current dated park questions have a scheduled recheck. The Disney store superlative is explicitly an attributed advertisement."
+                    "Disney's Animal Kingdom, November 2026"
+                  ]
+                },
+                {
+                  "sourceNoteId": "t180-1146-nemo",
+                  "url": "https://disneyworld.disney.go.com/entertainment/animal-kingdom/finding-nemo-big-blue-and-beyond/",
+                  "locator": "Location and description",
+                  "evidence": "A Nemo stage show at Theater in the Wild.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Official page, undated. No film playback claimed.",
+                  "topics": [
+                    "Disney's Animal Kingdom, November 2026"
+                  ]
+                },
+                {
+                  "sourceNoteId": "t180-1146-wiki",
+                  "url": "https://en.wikipedia.org/wiki/Disney%27s_Animal_Kingdom",
+                  "locator": "Discovery Island and Asia sections",
+                  "evidence": "Zootopia: Better Zoogether! is a 4D film in the Tree of Life theater (from November 2025); Feathered Friends in Flight is a live bird show in the Anandapur Theatre.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Encyclopedia text, revision reviewed 27 November 2026. No film playback claimed.",
+                  "topics": [
+                    "Disney's Animal Kingdom, November 2026"
+                  ]
                 }
               ],
               "answer": "Festival of the Lion King",
@@ -228985,21 +229363,49 @@
             },
             {
               "basis": "exclusive-inference",
-              "reason": "The Big Blue and Beyond is a Nemo show, not this Lion King celebration.",
+              "reason": "A Nemo show at Theater in the Wild.",
               "sources": [
                 {
-                  "sourceNoteId": "b21-1146-0",
+                  "sourceNoteId": "t180-1146-fotlk",
                   "url": "https://disneyworld.disney.go.com/entertainment/animal-kingdom/festival-of-the-lion-king/",
-                  "locator": "Opening songs/pageantry/puppetry description and Harambe Theatre visitor guidance",
-                  "evidence": "Festival of the Lion King is the Lion King celebration staged at Harambe Theatre.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-08",
-                  "timeSensitive": true,
-                  "nextReviewAt": "2027-02-06",
+                  "locator": "Description and Know Before You Go",
+                  "evidence": "A show of songs, pageantry and puppetry celebrating The Lion King, at Harambe Theatre.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Official page, undated. No film playback claimed.",
                   "topics": [
-                    "Batch 21"
-                  ],
-                  "limitations": "Text passages inspected; no original film, audio or video playback claimed. Wikipedia and fan transcriptions are secondary, not studio-certified transcripts. Where D23 film entries returned only sign-in shells or official summaries omitted detail, the detailed passage and identified corroboration carry the specific fact. Older maps are corroboration only; current dated park questions have a scheduled recheck. The Disney store superlative is explicitly an attributed advertisement."
+                    "Disney's Animal Kingdom, November 2026"
+                  ]
+                },
+                {
+                  "sourceNoteId": "t180-1146-nemo",
+                  "url": "https://disneyworld.disney.go.com/entertainment/animal-kingdom/finding-nemo-big-blue-and-beyond/",
+                  "locator": "Location and description",
+                  "evidence": "A Nemo stage show at Theater in the Wild.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Official page, undated. No film playback claimed.",
+                  "topics": [
+                    "Disney's Animal Kingdom, November 2026"
+                  ]
+                },
+                {
+                  "sourceNoteId": "t180-1146-wiki",
+                  "url": "https://en.wikipedia.org/wiki/Disney%27s_Animal_Kingdom",
+                  "locator": "Discovery Island and Asia sections",
+                  "evidence": "Zootopia: Better Zoogether! is a 4D film in the Tree of Life theater (from November 2025); Feathered Friends in Flight is a live bird show in the Anandapur Theatre.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Encyclopedia text, revision reviewed 27 November 2026. No film playback claimed.",
+                  "topics": [
+                    "Disney's Animal Kingdom, November 2026"
+                  ]
                 }
               ],
               "answer": "Finding Nemo: The Big Blue... and Beyond!",
@@ -229007,21 +229413,49 @@
             },
             {
               "basis": "exclusive-inference",
-              "reason": "Feathered Friends in Flight is a bird show, not this Lion King celebration.",
+              "reason": "A live bird show at the Anandapur Theatre.",
               "sources": [
                 {
-                  "sourceNoteId": "b21-1146-0",
+                  "sourceNoteId": "t180-1146-fotlk",
                   "url": "https://disneyworld.disney.go.com/entertainment/animal-kingdom/festival-of-the-lion-king/",
-                  "locator": "Opening songs/pageantry/puppetry description and Harambe Theatre visitor guidance",
-                  "evidence": "Festival of the Lion King is the Lion King celebration staged at Harambe Theatre.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-08",
-                  "timeSensitive": true,
-                  "nextReviewAt": "2027-02-06",
+                  "locator": "Description and Know Before You Go",
+                  "evidence": "A show of songs, pageantry and puppetry celebrating The Lion King, at Harambe Theatre.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Official page, undated. No film playback claimed.",
                   "topics": [
-                    "Batch 21"
-                  ],
-                  "limitations": "Text passages inspected; no original film, audio or video playback claimed. Wikipedia and fan transcriptions are secondary, not studio-certified transcripts. Where D23 film entries returned only sign-in shells or official summaries omitted detail, the detailed passage and identified corroboration carry the specific fact. Older maps are corroboration only; current dated park questions have a scheduled recheck. The Disney store superlative is explicitly an attributed advertisement."
+                    "Disney's Animal Kingdom, November 2026"
+                  ]
+                },
+                {
+                  "sourceNoteId": "t180-1146-nemo",
+                  "url": "https://disneyworld.disney.go.com/entertainment/animal-kingdom/finding-nemo-big-blue-and-beyond/",
+                  "locator": "Location and description",
+                  "evidence": "A Nemo stage show at Theater in the Wild.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Official page, undated. No film playback claimed.",
+                  "topics": [
+                    "Disney's Animal Kingdom, November 2026"
+                  ]
+                },
+                {
+                  "sourceNoteId": "t180-1146-wiki",
+                  "url": "https://en.wikipedia.org/wiki/Disney%27s_Animal_Kingdom",
+                  "locator": "Discovery Island and Asia sections",
+                  "evidence": "Zootopia: Better Zoogether! is a 4D film in the Tree of Life theater (from November 2025); Feathered Friends in Flight is a live bird show in the Anandapur Theatre.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Encyclopedia text, revision reviewed 27 November 2026. No film playback claimed.",
+                  "topics": [
+                    "Disney's Animal Kingdom, November 2026"
+                  ]
                 }
               ],
               "answer": "Feathered Friends in Flight!",
@@ -229029,39 +229463,55 @@
             },
             {
               "basis": "exclusive-inference",
-              "reason": "Finding Nemo: The Musical is a different film adaptation and not the Harambe Lion King show.",
+              "reason": "A Zootopia film in the Tree of Life theater.",
               "sources": [
                 {
-                  "sourceNoteId": "b21-1146-0",
+                  "sourceNoteId": "t180-1146-fotlk",
                   "url": "https://disneyworld.disney.go.com/entertainment/animal-kingdom/festival-of-the-lion-king/",
-                  "locator": "Opening songs/pageantry/puppetry description and Harambe Theatre visitor guidance",
-                  "evidence": "Festival of the Lion King is the Lion King celebration staged at Harambe Theatre.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-08",
-                  "timeSensitive": true,
-                  "nextReviewAt": "2027-02-06",
+                  "locator": "Description and Know Before You Go",
+                  "evidence": "A show of songs, pageantry and puppetry celebrating The Lion King, at Harambe Theatre.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Official page, undated. No film playback claimed.",
                   "topics": [
-                    "Batch 21"
-                  ],
-                  "limitations": "Text passages inspected; no original film, audio or video playback claimed. Wikipedia and fan transcriptions are secondary, not studio-certified transcripts. Where D23 film entries returned only sign-in shells or official summaries omitted detail, the detailed passage and identified corroboration carry the specific fact. Older maps are corroboration only; current dated park questions have a scheduled recheck. The Disney store superlative is explicitly an attributed advertisement."
+                    "Disney's Animal Kingdom, November 2026"
+                  ]
+                },
+                {
+                  "sourceNoteId": "t180-1146-nemo",
+                  "url": "https://disneyworld.disney.go.com/entertainment/animal-kingdom/finding-nemo-big-blue-and-beyond/",
+                  "locator": "Location and description",
+                  "evidence": "A Nemo stage show at Theater in the Wild.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Official page, undated. No film playback claimed.",
+                  "topics": [
+                    "Disney's Animal Kingdom, November 2026"
+                  ]
+                },
+                {
+                  "sourceNoteId": "t180-1146-wiki",
+                  "url": "https://en.wikipedia.org/wiki/Disney%27s_Animal_Kingdom",
+                  "locator": "Discovery Island and Asia sections",
+                  "evidence": "Zootopia: Better Zoogether! is a 4D film in the Tree of Life theater (from November 2025); Feathered Friends in Flight is a live bird show in the Anandapur Theatre.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Encyclopedia text, revision reviewed 27 November 2026. No film playback claimed.",
+                  "topics": [
+                    "Disney's Animal Kingdom, November 2026"
+                  ]
                 }
               ],
-              "answer": "Finding Nemo: The Musical",
+              "answer": "Zootopia: Better Zoogether!",
               "verdict": "incorrect"
             }
           ]
-        },
-        "schedule": {
-          "tier": "historical",
-          "reason": "Wording is anchored to November 2026, so later changes cannot make it wrong.",
-          "reviewer": "Claude",
-          "at": "2026-11-12",
-          "evidenceDate": "2026-11-08",
-          "sourcesReinspected": false,
-          "previous": {
-            "timeSensitive": true,
-            "nextReviewAt": "2027-02-06"
-          }
         }
       }
     },
@@ -264844,29 +265294,254 @@
               ]
             }
           }
+        },
+        {
+          "hash": "49032bc410fe8be0433d307d868bc8f174791ce96793e3600de3d4305dcb0fe1",
+          "mechanicalAt": "2026-12-17",
+          "review": {
+            "schema": 2,
+            "questionId": 1252,
+            "hash": "49032bc410fe8be0433d307d868bc8f174791ce96793e3600de3d4305dcb0fe1",
+            "questionSnapshot": {
+              "id": 1252,
+              "question": "In The Rescuers (1977), which anthem do the mouse delegates sing at their opening emergency meeting?",
+              "answers": [
+                "Rescue Aid Society",
+                "Someone's Waiting for You",
+                "Tomorrow Is Another Day",
+                "The Journey"
+              ],
+              "difficulty": "hard",
+              "category": "music"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-08",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Complete topic digests and full four-option comparisons read; category, difficulty and scope checked on final wording. Distinct fact except documented retirements.",
+            "verification": {
+              "context": "1977 animated Rescuers, opening delegates meeting.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "The delegates sing Rescue Aid Society at the opening emergency meeting.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b23-rescuers",
+                    "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=the-rescuers",
+                    "locator": "Opening emergency meeting 25-65; opening Journey, Penny sadness and later travel montage",
+                    "evidence": "Mouse delegates sing Rescue Aid Society at the emergency meeting; Journey is opening, Someone Waiting the Penny consolation song, Tomorrow Another Day the travel song.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-08",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Secondary transcription of film dialogue/song sequence; corroborated by institutional song/catalog evidence; no film playback claimed.",
+                    "topics": [
+                      "Batch 23"
+                    ]
+                  },
+                  {
+                    "sourceNoteId": "b23-rescuemusic",
+                    "url": "https://d23.com/a-to-z/rescuers-the-film/",
+                    "locator": "Song list",
+                    "evidence": "D23 identifies all four songs as distinct Rescuers numbers.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-08",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Institutional text inspected; no film or video playback claimed.",
+                    "topics": [
+                      "Batch 23"
+                    ]
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-08",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "The source describes the assembly anthem but does not require custodian Bernard to be one of the singers. Final assigns it to the delegates and avoids that unsupported participation claim. Film title overlap is necessary context, not the full anthem answer."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "Rescue Aid Society is the delegates anthem.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b23-rescuers",
+                      "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=the-rescuers",
+                      "locator": "Opening emergency meeting 25-65; opening Journey, Penny sadness and later travel montage",
+                      "evidence": "Mouse delegates sing Rescue Aid Society at the emergency meeting; Journey is opening, Someone Waiting the Penny consolation song, Tomorrow Another Day the travel song.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Secondary transcription of film dialogue/song sequence; corroborated by institutional song/catalog evidence; no film playback claimed.",
+                      "topics": [
+                        "Batch 23"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b23-rescuemusic",
+                      "url": "https://d23.com/a-to-z/rescuers-the-film/",
+                      "locator": "Song list",
+                      "evidence": "D23 identifies all four songs as distinct Rescuers numbers.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text inspected; no film or video playback claimed.",
+                      "topics": [
+                        "Batch 23"
+                      ]
+                    }
+                  ],
+                  "answer": "Rescue Aid Society",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Someone Waiting is the later Penny consolation song.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b23-rescuers",
+                      "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=the-rescuers",
+                      "locator": "Opening emergency meeting 25-65; opening Journey, Penny sadness and later travel montage",
+                      "evidence": "Mouse delegates sing Rescue Aid Society at the emergency meeting; Journey is opening, Someone Waiting the Penny consolation song, Tomorrow Another Day the travel song.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Secondary transcription of film dialogue/song sequence; corroborated by institutional song/catalog evidence; no film playback claimed.",
+                      "topics": [
+                        "Batch 23"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b23-rescuemusic",
+                      "url": "https://d23.com/a-to-z/rescuers-the-film/",
+                      "locator": "Song list",
+                      "evidence": "D23 identifies all four songs as distinct Rescuers numbers.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text inspected; no film or video playback claimed.",
+                      "topics": [
+                        "Batch 23"
+                      ]
+                    }
+                  ],
+                  "answer": "Someone's Waiting for You",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Tomorrow Another Day accompanies travel.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b23-rescuers",
+                      "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=the-rescuers",
+                      "locator": "Opening emergency meeting 25-65; opening Journey, Penny sadness and later travel montage",
+                      "evidence": "Mouse delegates sing Rescue Aid Society at the emergency meeting; Journey is opening, Someone Waiting the Penny consolation song, Tomorrow Another Day the travel song.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Secondary transcription of film dialogue/song sequence; corroborated by institutional song/catalog evidence; no film playback claimed.",
+                      "topics": [
+                        "Batch 23"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b23-rescuemusic",
+                      "url": "https://d23.com/a-to-z/rescuers-the-film/",
+                      "locator": "Song list",
+                      "evidence": "D23 identifies all four songs as distinct Rescuers numbers.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text inspected; no film or video playback claimed.",
+                      "topics": [
+                        "Batch 23"
+                      ]
+                    }
+                  ],
+                  "answer": "Tomorrow Is Another Day",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Journey is the opening message-bottle song.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b23-rescuers",
+                      "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=the-rescuers",
+                      "locator": "Opening emergency meeting 25-65; opening Journey, Penny sadness and later travel montage",
+                      "evidence": "Mouse delegates sing Rescue Aid Society at the emergency meeting; Journey is opening, Someone Waiting the Penny consolation song, Tomorrow Another Day the travel song.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Secondary transcription of film dialogue/song sequence; corroborated by institutional song/catalog evidence; no film playback claimed.",
+                      "topics": [
+                        "Batch 23"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b23-rescuemusic",
+                      "url": "https://d23.com/a-to-z/rescuers-the-film/",
+                      "locator": "Song list",
+                      "evidence": "D23 identifies all four songs as distinct Rescuers numbers.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-08",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Institutional text inspected; no film or video playback claimed.",
+                      "topics": [
+                        "Batch 23"
+                      ]
+                    }
+                  ],
+                  "answer": "The Journey",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "49032bc410fe8be0433d307d868bc8f174791ce96793e3600de3d4305dcb0fe1",
+      "hash": "7004c338538cb9ef0f0dd5551c0e33f9712dcf7fa6009a17bb50db328ac16238",
       "mechanicalAt": "2026-12-17",
       "legacyEvidence": {},
       "review": {
         "schema": 2,
         "questionId": 1252,
-        "hash": "49032bc410fe8be0433d307d868bc8f174791ce96793e3600de3d4305dcb0fe1",
+        "hash": "7004c338538cb9ef0f0dd5551c0e33f9712dcf7fa6009a17bb50db328ac16238",
         "questionSnapshot": {
           "id": 1252,
-          "question": "In The Rescuers (1977), which anthem do the mouse delegates sing at their opening emergency meeting?",
+          "question": "In The Rescuers (1977), which country does Miss Bianca represent at the Rescue Aid Society?",
           "answers": [
-            "Rescue Aid Society",
-            "Someone's Waiting for You",
-            "Tomorrow Is Another Day",
-            "The Journey"
+            "Hungary",
+            "France",
+            "Austria",
+            "Poland"
           ],
           "difficulty": "hard",
-          "category": "music"
+          "category": "characters"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-08",
+        "reviewer": "Claude",
+        "at": "2026-12-17",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -264877,194 +265552,124 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Complete topic digests and full four-option comparisons read; category, difficulty and scope checked on final wording. Distinct fact except documented retirements.",
+        "notes": "Old answer 'Rescue Aid Society' is hinted at by the film title. New fact; all active and retired Rescuers questions read, none asks her country. Retired #248 points here as its replacement; its fact (the organization) is now in the stem. Music -> characters, stays hard.",
         "verification": {
-          "context": "1977 animated Rescuers, opening delegates meeting.",
+          "context": "The Rescuers (1977)",
           "timeSensitive": false,
           "nextReviewAt": null,
           "premise": {
-            "reason": "The delegates sing Rescue Aid Society at the opening emergency meeting.",
+            "reason": "Miss Bianca is the Hungarian representative.",
             "sources": [
               {
-                "sourceNoteId": "b23-rescuers",
-                "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=the-rescuers",
-                "locator": "Opening emergency meeting 25-65; opening Journey, Penny sadness and later travel montage",
-                "evidence": "Mouse delegates sing Rescue Aid Society at the emergency meeting; Journey is opening, Someone Waiting the Penny consolation song, Tomorrow Another Day the travel song.",
-                "checkedBy": "Codex",
-                "checkedAt": "2026-11-08",
+                "sourceNoteId": "t180-1252",
+                "url": "https://en.wikipedia.org/wiki/The_Rescuers",
+                "locator": "Plot; Voice cast, Miss Bianca",
+                "evidence": "Miss Bianca is the Hungarian representative of the Rescue Aid Society, her nationality derived from that of her voice actress, Eva Gabor.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-17",
                 "timeSensitive": false,
                 "nextReviewAt": null,
-                "limitations": "Secondary transcription of film dialogue/song sequence; corroborated by institutional song/catalog evidence; no film playback claimed.",
+                "limitations": "Encyclopedia text. No film playback claimed.",
                 "topics": [
-                  "Batch 23"
-                ]
-              },
-              {
-                "sourceNoteId": "b23-rescuemusic",
-                "url": "https://d23.com/a-to-z/rescuers-the-film/",
-                "locator": "Song list",
-                "evidence": "D23 identifies all four songs as distinct Rescuers numbers.",
-                "checkedBy": "Codex",
-                "checkedAt": "2026-11-08",
-                "timeSensitive": false,
-                "nextReviewAt": null,
-                "limitations": "Institutional text inspected; no film or video playback claimed.",
-                "topics": [
-                  "Batch 23"
+                  "The Rescuers (1977)"
                 ]
               }
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-08",
+            "reviewer": "Claude",
+            "at": "2026-12-17",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "The source describes the assembly anthem but does not require custodian Bernard to be one of the singers. Final assigns it to the delegates and avoids that unsupported participation claim. Film title overlap is necessary context, not the full anthem answer."
+            "notes": "Each delegate represents one country, so naming Hungary excludes the rest. Austria is the closest rival because of Austria-Hungary, but the film is set in 1977 and the source says Hungarian."
           },
           "options": [
             {
               "basis": "direct",
-              "reason": "Rescue Aid Society is the delegates anthem.",
+              "reason": "Plot and cast sections both call her the Hungarian representative.",
               "sources": [
                 {
-                  "sourceNoteId": "b23-rescuers",
-                  "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=the-rescuers",
-                  "locator": "Opening emergency meeting 25-65; opening Journey, Penny sadness and later travel montage",
-                  "evidence": "Mouse delegates sing Rescue Aid Society at the emergency meeting; Journey is opening, Someone Waiting the Penny consolation song, Tomorrow Another Day the travel song.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-08",
+                  "sourceNoteId": "t180-1252",
+                  "url": "https://en.wikipedia.org/wiki/The_Rescuers",
+                  "locator": "Plot; Voice cast, Miss Bianca",
+                  "evidence": "Miss Bianca is the Hungarian representative of the Rescue Aid Society, her nationality derived from that of her voice actress, Eva Gabor.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Secondary transcription of film dialogue/song sequence; corroborated by institutional song/catalog evidence; no film playback claimed.",
+                  "limitations": "Encyclopedia text. No film playback claimed.",
                   "topics": [
-                    "Batch 23"
-                  ]
-                },
-                {
-                  "sourceNoteId": "b23-rescuemusic",
-                  "url": "https://d23.com/a-to-z/rescuers-the-film/",
-                  "locator": "Song list",
-                  "evidence": "D23 identifies all four songs as distinct Rescuers numbers.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-08",
-                  "timeSensitive": false,
-                  "nextReviewAt": null,
-                  "limitations": "Institutional text inspected; no film or video playback claimed.",
-                  "topics": [
-                    "Batch 23"
+                    "The Rescuers (1977)"
                   ]
                 }
               ],
-              "answer": "Rescue Aid Society",
+              "answer": "Hungary",
               "verdict": "correct"
             },
             {
               "basis": "exclusive-inference",
-              "reason": "Someone Waiting is the later Penny consolation song.",
+              "reason": "She represents Hungary, not France.",
               "sources": [
                 {
-                  "sourceNoteId": "b23-rescuers",
-                  "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=the-rescuers",
-                  "locator": "Opening emergency meeting 25-65; opening Journey, Penny sadness and later travel montage",
-                  "evidence": "Mouse delegates sing Rescue Aid Society at the emergency meeting; Journey is opening, Someone Waiting the Penny consolation song, Tomorrow Another Day the travel song.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-08",
+                  "sourceNoteId": "t180-1252",
+                  "url": "https://en.wikipedia.org/wiki/The_Rescuers",
+                  "locator": "Plot; Voice cast, Miss Bianca",
+                  "evidence": "Miss Bianca is the Hungarian representative of the Rescue Aid Society, her nationality derived from that of her voice actress, Eva Gabor.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Secondary transcription of film dialogue/song sequence; corroborated by institutional song/catalog evidence; no film playback claimed.",
+                  "limitations": "Encyclopedia text. No film playback claimed.",
                   "topics": [
-                    "Batch 23"
-                  ]
-                },
-                {
-                  "sourceNoteId": "b23-rescuemusic",
-                  "url": "https://d23.com/a-to-z/rescuers-the-film/",
-                  "locator": "Song list",
-                  "evidence": "D23 identifies all four songs as distinct Rescuers numbers.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-08",
-                  "timeSensitive": false,
-                  "nextReviewAt": null,
-                  "limitations": "Institutional text inspected; no film or video playback claimed.",
-                  "topics": [
-                    "Batch 23"
+                    "The Rescuers (1977)"
                   ]
                 }
               ],
-              "answer": "Someone's Waiting for You",
+              "answer": "France",
               "verdict": "incorrect"
             },
             {
               "basis": "exclusive-inference",
-              "reason": "Tomorrow Another Day accompanies travel.",
+              "reason": "She represents Hungary, not Austria.",
               "sources": [
                 {
-                  "sourceNoteId": "b23-rescuers",
-                  "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=the-rescuers",
-                  "locator": "Opening emergency meeting 25-65; opening Journey, Penny sadness and later travel montage",
-                  "evidence": "Mouse delegates sing Rescue Aid Society at the emergency meeting; Journey is opening, Someone Waiting the Penny consolation song, Tomorrow Another Day the travel song.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-08",
+                  "sourceNoteId": "t180-1252",
+                  "url": "https://en.wikipedia.org/wiki/The_Rescuers",
+                  "locator": "Plot; Voice cast, Miss Bianca",
+                  "evidence": "Miss Bianca is the Hungarian representative of the Rescue Aid Society, her nationality derived from that of her voice actress, Eva Gabor.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Secondary transcription of film dialogue/song sequence; corroborated by institutional song/catalog evidence; no film playback claimed.",
+                  "limitations": "Encyclopedia text. No film playback claimed.",
                   "topics": [
-                    "Batch 23"
-                  ]
-                },
-                {
-                  "sourceNoteId": "b23-rescuemusic",
-                  "url": "https://d23.com/a-to-z/rescuers-the-film/",
-                  "locator": "Song list",
-                  "evidence": "D23 identifies all four songs as distinct Rescuers numbers.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-08",
-                  "timeSensitive": false,
-                  "nextReviewAt": null,
-                  "limitations": "Institutional text inspected; no film or video playback claimed.",
-                  "topics": [
-                    "Batch 23"
+                    "The Rescuers (1977)"
                   ]
                 }
               ],
-              "answer": "Tomorrow Is Another Day",
+              "answer": "Austria",
               "verdict": "incorrect"
             },
             {
               "basis": "exclusive-inference",
-              "reason": "Journey is the opening message-bottle song.",
+              "reason": "She represents Hungary, not Poland.",
               "sources": [
                 {
-                  "sourceNoteId": "b23-rescuers",
-                  "url": "https://www.springfieldspringfield.co.uk/movie_script.php?movie=the-rescuers",
-                  "locator": "Opening emergency meeting 25-65; opening Journey, Penny sadness and later travel montage",
-                  "evidence": "Mouse delegates sing Rescue Aid Society at the emergency meeting; Journey is opening, Someone Waiting the Penny consolation song, Tomorrow Another Day the travel song.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-08",
+                  "sourceNoteId": "t180-1252",
+                  "url": "https://en.wikipedia.org/wiki/The_Rescuers",
+                  "locator": "Plot; Voice cast, Miss Bianca",
+                  "evidence": "Miss Bianca is the Hungarian representative of the Rescue Aid Society, her nationality derived from that of her voice actress, Eva Gabor.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Secondary transcription of film dialogue/song sequence; corroborated by institutional song/catalog evidence; no film playback claimed.",
+                  "limitations": "Encyclopedia text. No film playback claimed.",
                   "topics": [
-                    "Batch 23"
-                  ]
-                },
-                {
-                  "sourceNoteId": "b23-rescuemusic",
-                  "url": "https://d23.com/a-to-z/rescuers-the-film/",
-                  "locator": "Song list",
-                  "evidence": "D23 identifies all four songs as distinct Rescuers numbers.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-08",
-                  "timeSensitive": false,
-                  "nextReviewAt": null,
-                  "limitations": "Institutional text inspected; no film or video playback claimed.",
-                  "topics": [
-                    "Batch 23"
+                    "The Rescuers (1977)"
                   ]
                 }
               ],
-              "answer": "The Journey",
+              "answer": "Poland",
               "verdict": "incorrect"
             }
           ]
@@ -441538,29 +442143,324 @@
         {
           "hash": "d2c590ed15c784fe2a2da755a23a0566be62119c53cc1d72c2a66ca510d29710",
           "mechanicalAt": "2026-11-09"
+        },
+        {
+          "hash": "260870b0d7552c039b0f586ef343e098bbfc1079d0158158cfabf427941c8b50",
+          "mechanicalAt": "2026-12-17",
+          "review": {
+            "schema": 2,
+            "questionId": 2281,
+            "hash": "260870b0d7552c039b0f586ef343e098bbfc1079d0158158cfabf427941c8b50",
+            "questionSnapshot": {
+              "id": 2281,
+              "question": "Which singer, a former performer aboard Disney Wonder, became godmother of Disney Dream at its 2011 christening?",
+              "answers": [
+                "Jennifer Hudson",
+                "Mariah Carey",
+                "Beyonce",
+                "Whitney Houston"
+              ],
+              "difficulty": "hard",
+              "category": "cruise"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-09",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "The related Fantasy question asks a different ship's sponsor.",
+            "verification": {
+              "context": "The specific version/event/scene in the final wording; full four-option topic comparisons read.",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "A former Wonder performer became Dream godmother in 2011.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b35-hudson",
+                    "url": "https://www.travelweekly.com/Cruise-Travel/Jennifer-Hudson-named-Disney-Dream-s-godmother",
+                    "locator": "January 18, 2011 report, appointment and 2003 Disney Wonder paragraph",
+                    "evidence": "Disney named Jennifer Hudson godmother of Dream and stated she performed on Wonder in 2003.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-09",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Contemporary trade report quoting Disney announcement; actual ceremony corroborated with January 19 Cruise Industry News report.",
+                    "topics": [
+                      "Batch 35"
+                    ]
+                  },
+                  {
+                    "sourceNoteId": "b35-hudsondone",
+                    "url": "https://cruiseindustrynews.com/cruise-news/2011/01/disney-dream-ship-christened-by-jennifer-hudson/",
+                    "locator": "January 19, 2011, title and opening",
+                    "evidence": "Jennifer Hudson christened Disney Dream in January 2011.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-09",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Contemporary cruise-industry ceremony report corroborates the appointment announcement.",
+                    "topics": [
+                      "Batch 35"
+                    ]
+                  },
+                  {
+                    "sourceNoteId": "b35-fantasy",
+                    "url": "https://www.prnewswire.com/news-releases/mariah-carey-christens-disney-cruise-ship-during-star-studded-new-york-city-ceremony-141125913.html",
+                    "locator": "Disney Cruise Line news release, March 1, 2012, opening two paragraphs",
+                    "evidence": "Mariah Carey was godmother and christened Disney Fantasy at Manhattan Cruise Terminal in March 2012.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-09",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "limitations": "Disney-issued press release distributed by PR Newswire; not an independently written entertainment report.",
+                    "topics": [
+                      "Batch 35"
+                    ]
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-09",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Removed unbounded career-start premise; appointment and completed christening corroborate one person."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "Hudson is both the former Wonder performer and Dream godmother.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b35-hudson",
+                      "url": "https://www.travelweekly.com/Cruise-Travel/Jennifer-Hudson-named-Disney-Dream-s-godmother",
+                      "locator": "January 18, 2011 report, appointment and 2003 Disney Wonder paragraph",
+                      "evidence": "Disney named Jennifer Hudson godmother of Dream and stated she performed on Wonder in 2003.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Contemporary trade report quoting Disney announcement; actual ceremony corroborated with January 19 Cruise Industry News report.",
+                      "topics": [
+                        "Batch 35"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b35-hudsondone",
+                      "url": "https://cruiseindustrynews.com/cruise-news/2011/01/disney-dream-ship-christened-by-jennifer-hudson/",
+                      "locator": "January 19, 2011, title and opening",
+                      "evidence": "Jennifer Hudson christened Disney Dream in January 2011.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Contemporary cruise-industry ceremony report corroborates the appointment announcement.",
+                      "topics": [
+                        "Batch 35"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b35-fantasy",
+                      "url": "https://www.prnewswire.com/news-releases/mariah-carey-christens-disney-cruise-ship-during-star-studded-new-york-city-ceremony-141125913.html",
+                      "locator": "Disney Cruise Line news release, March 1, 2012, opening two paragraphs",
+                      "evidence": "Mariah Carey was godmother and christened Disney Fantasy at Manhattan Cruise Terminal in March 2012.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Disney-issued press release distributed by PR Newswire; not an independently written entertainment report.",
+                      "topics": [
+                        "Batch 35"
+                      ]
+                    }
+                  ],
+                  "answer": "Jennifer Hudson",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Carey is Fantasy godmother at the separate 2012 event.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b35-hudson",
+                      "url": "https://www.travelweekly.com/Cruise-Travel/Jennifer-Hudson-named-Disney-Dream-s-godmother",
+                      "locator": "January 18, 2011 report, appointment and 2003 Disney Wonder paragraph",
+                      "evidence": "Disney named Jennifer Hudson godmother of Dream and stated she performed on Wonder in 2003.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Contemporary trade report quoting Disney announcement; actual ceremony corroborated with January 19 Cruise Industry News report.",
+                      "topics": [
+                        "Batch 35"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b35-hudsondone",
+                      "url": "https://cruiseindustrynews.com/cruise-news/2011/01/disney-dream-ship-christened-by-jennifer-hudson/",
+                      "locator": "January 19, 2011, title and opening",
+                      "evidence": "Jennifer Hudson christened Disney Dream in January 2011.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Contemporary cruise-industry ceremony report corroborates the appointment announcement.",
+                      "topics": [
+                        "Batch 35"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b35-fantasy",
+                      "url": "https://www.prnewswire.com/news-releases/mariah-carey-christens-disney-cruise-ship-during-star-studded-new-york-city-ceremony-141125913.html",
+                      "locator": "Disney Cruise Line news release, March 1, 2012, opening two paragraphs",
+                      "evidence": "Mariah Carey was godmother and christened Disney Fantasy at Manhattan Cruise Terminal in March 2012.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Disney-issued press release distributed by PR Newswire; not an independently written entertainment report.",
+                      "topics": [
+                        "Batch 35"
+                      ]
+                    }
+                  ],
+                  "answer": "Mariah Carey",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Beyonce is not the appointed Dream godmother.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b35-hudson",
+                      "url": "https://www.travelweekly.com/Cruise-Travel/Jennifer-Hudson-named-Disney-Dream-s-godmother",
+                      "locator": "January 18, 2011 report, appointment and 2003 Disney Wonder paragraph",
+                      "evidence": "Disney named Jennifer Hudson godmother of Dream and stated she performed on Wonder in 2003.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Contemporary trade report quoting Disney announcement; actual ceremony corroborated with January 19 Cruise Industry News report.",
+                      "topics": [
+                        "Batch 35"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b35-hudsondone",
+                      "url": "https://cruiseindustrynews.com/cruise-news/2011/01/disney-dream-ship-christened-by-jennifer-hudson/",
+                      "locator": "January 19, 2011, title and opening",
+                      "evidence": "Jennifer Hudson christened Disney Dream in January 2011.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Contemporary cruise-industry ceremony report corroborates the appointment announcement.",
+                      "topics": [
+                        "Batch 35"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b35-fantasy",
+                      "url": "https://www.prnewswire.com/news-releases/mariah-carey-christens-disney-cruise-ship-during-star-studded-new-york-city-ceremony-141125913.html",
+                      "locator": "Disney Cruise Line news release, March 1, 2012, opening two paragraphs",
+                      "evidence": "Mariah Carey was godmother and christened Disney Fantasy at Manhattan Cruise Terminal in March 2012.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Disney-issued press release distributed by PR Newswire; not an independently written entertainment report.",
+                      "topics": [
+                        "Batch 35"
+                      ]
+                    }
+                  ],
+                  "answer": "Beyonce",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Whitney Houston is not the appointed Dream godmother.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b35-hudson",
+                      "url": "https://www.travelweekly.com/Cruise-Travel/Jennifer-Hudson-named-Disney-Dream-s-godmother",
+                      "locator": "January 18, 2011 report, appointment and 2003 Disney Wonder paragraph",
+                      "evidence": "Disney named Jennifer Hudson godmother of Dream and stated she performed on Wonder in 2003.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Contemporary trade report quoting Disney announcement; actual ceremony corroborated with January 19 Cruise Industry News report.",
+                      "topics": [
+                        "Batch 35"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b35-hudsondone",
+                      "url": "https://cruiseindustrynews.com/cruise-news/2011/01/disney-dream-ship-christened-by-jennifer-hudson/",
+                      "locator": "January 19, 2011, title and opening",
+                      "evidence": "Jennifer Hudson christened Disney Dream in January 2011.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Contemporary cruise-industry ceremony report corroborates the appointment announcement.",
+                      "topics": [
+                        "Batch 35"
+                      ]
+                    },
+                    {
+                      "sourceNoteId": "b35-fantasy",
+                      "url": "https://www.prnewswire.com/news-releases/mariah-carey-christens-disney-cruise-ship-during-star-studded-new-york-city-ceremony-141125913.html",
+                      "locator": "Disney Cruise Line news release, March 1, 2012, opening two paragraphs",
+                      "evidence": "Mariah Carey was godmother and christened Disney Fantasy at Manhattan Cruise Terminal in March 2012.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "limitations": "Disney-issued press release distributed by PR Newswire; not an independently written entertainment report.",
+                      "topics": [
+                        "Batch 35"
+                      ]
+                    }
+                  ],
+                  "answer": "Whitney Houston",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "260870b0d7552c039b0f586ef343e098bbfc1079d0158158cfabf427941c8b50",
+      "hash": "b1c571c44e360c323cd0762c1e417110df17a18b6acddff5953e00fa032d292d",
       "mechanicalAt": "2026-12-17",
       "legacyEvidence": {},
       "review": {
         "schema": 2,
         "questionId": 2281,
-        "hash": "260870b0d7552c039b0f586ef343e098bbfc1079d0158158cfabf427941c8b50",
+        "hash": "b1c571c44e360c323cd0762c1e417110df17a18b6acddff5953e00fa032d292d",
         "questionSnapshot": {
           "id": 2281,
           "question": "Which singer, a former performer aboard Disney Wonder, became godmother of Disney Dream at its 2011 christening?",
           "answers": [
             "Jennifer Hudson",
             "Mariah Carey",
-            "Beyonce",
+            "Beyoncé",
             "Whitney Houston"
           ],
           "difficulty": "hard",
           "category": "cruise"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-09",
+        "reviewer": "Claude",
+        "at": "2026-12-17",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -441571,110 +442471,110 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "The related Fantasy question asks a different ship's sponsor.",
+        "notes": "Spelling only: 'Beyonce' is now 'Beyoncé'. The fact and the other options are unchanged.",
         "verification": {
-          "context": "The specific version/event/scene in the final wording; full four-option topic comparisons read.",
+          "context": "Disney Dream christening, 2011",
           "timeSensitive": false,
           "nextReviewAt": null,
           "premise": {
-            "reason": "A former Wonder performer became Dream godmother in 2011.",
+            "reason": "Jennifer Hudson christened Disney Dream in January 2011.",
             "sources": [
               {
-                "sourceNoteId": "b35-hudson",
+                "sourceNoteId": "t180-2281-dream",
+                "url": "https://en.wikipedia.org/wiki/Disney_Dream",
+                "locator": "Infobox and History",
+                "evidence": "Christened on January 19, 2011, by Jennifer Hudson.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-17",
+                "timeSensitive": false,
+                "nextReviewAt": null,
+                "limitations": "Encyclopedia text. No film playback claimed.",
+                "topics": [
+                  "Disney Dream christening, 2011"
+                ]
+              },
+              {
+                "sourceNoteId": "t180-2281-hudson",
                 "url": "https://www.travelweekly.com/Cruise-Travel/Jennifer-Hudson-named-Disney-Dream-s-godmother",
-                "locator": "January 18, 2011 report, appointment and 2003 Disney Wonder paragraph",
-                "evidence": "Disney named Jennifer Hudson godmother of Dream and stated she performed on Wonder in 2003.",
-                "checkedBy": "Codex",
-                "checkedAt": "2026-11-09",
+                "locator": "January 18, 2011 report (note b35-hudson, read 2026-11-09)",
+                "evidence": "Disney named Jennifer Hudson godmother of Dream and said she performed on Wonder in 2003.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-17",
                 "timeSensitive": false,
                 "nextReviewAt": null,
-                "limitations": "Contemporary trade report quoting Disney announcement; actual ceremony corroborated with January 19 Cruise Industry News report.",
+                "limitations": "Carried over from the November review; not reopened. No film playback claimed.",
                 "topics": [
-                  "Batch 35"
+                  "Disney Dream christening, 2011"
                 ]
               },
               {
-                "sourceNoteId": "b35-hudsondone",
-                "url": "https://cruiseindustrynews.com/cruise-news/2011/01/disney-dream-ship-christened-by-jennifer-hudson/",
-                "locator": "January 19, 2011, title and opening",
-                "evidence": "Jennifer Hudson christened Disney Dream in January 2011.",
-                "checkedBy": "Codex",
-                "checkedAt": "2026-11-09",
+                "sourceNoteId": "t180-2281-fantasy",
+                "url": "https://en.wikipedia.org/wiki/Disney_Fantasy",
+                "locator": "Infobox and History",
+                "evidence": "The godmother of Disney Fantasy is Mariah Carey (2012).",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-17",
                 "timeSensitive": false,
                 "nextReviewAt": null,
-                "limitations": "Contemporary cruise-industry ceremony report corroborates the appointment announcement.",
+                "limitations": "Encyclopedia text. No film playback claimed.",
                 "topics": [
-                  "Batch 35"
-                ]
-              },
-              {
-                "sourceNoteId": "b35-fantasy",
-                "url": "https://www.prnewswire.com/news-releases/mariah-carey-christens-disney-cruise-ship-during-star-studded-new-york-city-ceremony-141125913.html",
-                "locator": "Disney Cruise Line news release, March 1, 2012, opening two paragraphs",
-                "evidence": "Mariah Carey was godmother and christened Disney Fantasy at Manhattan Cruise Terminal in March 2012.",
-                "checkedBy": "Codex",
-                "checkedAt": "2026-11-09",
-                "timeSensitive": false,
-                "nextReviewAt": null,
-                "limitations": "Disney-issued press release distributed by PR Newswire; not an independently written entertainment report.",
-                "topics": [
-                  "Batch 35"
+                  "Disney Dream christening, 2011"
                 ]
               }
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-09",
+            "reviewer": "Claude",
+            "at": "2026-12-17",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Removed unbounded career-start premise; appointment and completed christening corroborate one person."
+            "notes": "Carey is the strongest rival as another Disney ship godmother, but for a different ship and year."
           },
           "options": [
             {
               "basis": "direct",
-              "reason": "Hudson is both the former Wonder performer and Dream godmother.",
+              "reason": "She christened Dream and had performed on Wonder.",
               "sources": [
                 {
-                  "sourceNoteId": "b35-hudson",
+                  "sourceNoteId": "t180-2281-dream",
+                  "url": "https://en.wikipedia.org/wiki/Disney_Dream",
+                  "locator": "Infobox and History",
+                  "evidence": "Christened on January 19, 2011, by Jennifer Hudson.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Encyclopedia text. No film playback claimed.",
+                  "topics": [
+                    "Disney Dream christening, 2011"
+                  ]
+                },
+                {
+                  "sourceNoteId": "t180-2281-hudson",
                   "url": "https://www.travelweekly.com/Cruise-Travel/Jennifer-Hudson-named-Disney-Dream-s-godmother",
-                  "locator": "January 18, 2011 report, appointment and 2003 Disney Wonder paragraph",
-                  "evidence": "Disney named Jennifer Hudson godmother of Dream and stated she performed on Wonder in 2003.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "locator": "January 18, 2011 report (note b35-hudson, read 2026-11-09)",
+                  "evidence": "Disney named Jennifer Hudson godmother of Dream and said she performed on Wonder in 2003.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Contemporary trade report quoting Disney announcement; actual ceremony corroborated with January 19 Cruise Industry News report.",
+                  "limitations": "Carried over from the November review; not reopened. No film playback claimed.",
                   "topics": [
-                    "Batch 35"
+                    "Disney Dream christening, 2011"
                   ]
                 },
                 {
-                  "sourceNoteId": "b35-hudsondone",
-                  "url": "https://cruiseindustrynews.com/cruise-news/2011/01/disney-dream-ship-christened-by-jennifer-hudson/",
-                  "locator": "January 19, 2011, title and opening",
-                  "evidence": "Jennifer Hudson christened Disney Dream in January 2011.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "sourceNoteId": "t180-2281-fantasy",
+                  "url": "https://en.wikipedia.org/wiki/Disney_Fantasy",
+                  "locator": "Infobox and History",
+                  "evidence": "The godmother of Disney Fantasy is Mariah Carey (2012).",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Contemporary cruise-industry ceremony report corroborates the appointment announcement.",
+                  "limitations": "Encyclopedia text. No film playback claimed.",
                   "topics": [
-                    "Batch 35"
-                  ]
-                },
-                {
-                  "sourceNoteId": "b35-fantasy",
-                  "url": "https://www.prnewswire.com/news-releases/mariah-carey-christens-disney-cruise-ship-during-star-studded-new-york-city-ceremony-141125913.html",
-                  "locator": "Disney Cruise Line news release, March 1, 2012, opening two paragraphs",
-                  "evidence": "Mariah Carey was godmother and christened Disney Fantasy at Manhattan Cruise Terminal in March 2012.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
-                  "timeSensitive": false,
-                  "nextReviewAt": null,
-                  "limitations": "Disney-issued press release distributed by PR Newswire; not an independently written entertainment report.",
-                  "topics": [
-                    "Batch 35"
+                    "Disney Dream christening, 2011"
                   ]
                 }
               ],
@@ -441683,48 +442583,48 @@
             },
             {
               "basis": "exclusive-inference",
-              "reason": "Carey is Fantasy godmother at the separate 2012 event.",
+              "reason": "She is the godmother of Disney Fantasy.",
               "sources": [
                 {
-                  "sourceNoteId": "b35-hudson",
+                  "sourceNoteId": "t180-2281-dream",
+                  "url": "https://en.wikipedia.org/wiki/Disney_Dream",
+                  "locator": "Infobox and History",
+                  "evidence": "Christened on January 19, 2011, by Jennifer Hudson.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Encyclopedia text. No film playback claimed.",
+                  "topics": [
+                    "Disney Dream christening, 2011"
+                  ]
+                },
+                {
+                  "sourceNoteId": "t180-2281-hudson",
                   "url": "https://www.travelweekly.com/Cruise-Travel/Jennifer-Hudson-named-Disney-Dream-s-godmother",
-                  "locator": "January 18, 2011 report, appointment and 2003 Disney Wonder paragraph",
-                  "evidence": "Disney named Jennifer Hudson godmother of Dream and stated she performed on Wonder in 2003.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "locator": "January 18, 2011 report (note b35-hudson, read 2026-11-09)",
+                  "evidence": "Disney named Jennifer Hudson godmother of Dream and said she performed on Wonder in 2003.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Contemporary trade report quoting Disney announcement; actual ceremony corroborated with January 19 Cruise Industry News report.",
+                  "limitations": "Carried over from the November review; not reopened. No film playback claimed.",
                   "topics": [
-                    "Batch 35"
+                    "Disney Dream christening, 2011"
                   ]
                 },
                 {
-                  "sourceNoteId": "b35-hudsondone",
-                  "url": "https://cruiseindustrynews.com/cruise-news/2011/01/disney-dream-ship-christened-by-jennifer-hudson/",
-                  "locator": "January 19, 2011, title and opening",
-                  "evidence": "Jennifer Hudson christened Disney Dream in January 2011.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "sourceNoteId": "t180-2281-fantasy",
+                  "url": "https://en.wikipedia.org/wiki/Disney_Fantasy",
+                  "locator": "Infobox and History",
+                  "evidence": "The godmother of Disney Fantasy is Mariah Carey (2012).",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Contemporary cruise-industry ceremony report corroborates the appointment announcement.",
+                  "limitations": "Encyclopedia text. No film playback claimed.",
                   "topics": [
-                    "Batch 35"
-                  ]
-                },
-                {
-                  "sourceNoteId": "b35-fantasy",
-                  "url": "https://www.prnewswire.com/news-releases/mariah-carey-christens-disney-cruise-ship-during-star-studded-new-york-city-ceremony-141125913.html",
-                  "locator": "Disney Cruise Line news release, March 1, 2012, opening two paragraphs",
-                  "evidence": "Mariah Carey was godmother and christened Disney Fantasy at Manhattan Cruise Terminal in March 2012.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
-                  "timeSensitive": false,
-                  "nextReviewAt": null,
-                  "limitations": "Disney-issued press release distributed by PR Newswire; not an independently written entertainment report.",
-                  "topics": [
-                    "Batch 35"
+                    "Disney Dream christening, 2011"
                   ]
                 }
               ],
@@ -441733,98 +442633,98 @@
             },
             {
               "basis": "exclusive-inference",
-              "reason": "Beyonce is not the appointed Dream godmother.",
+              "reason": "A ship has one named godmother here, and it was Hudson.",
               "sources": [
                 {
-                  "sourceNoteId": "b35-hudson",
+                  "sourceNoteId": "t180-2281-dream",
+                  "url": "https://en.wikipedia.org/wiki/Disney_Dream",
+                  "locator": "Infobox and History",
+                  "evidence": "Christened on January 19, 2011, by Jennifer Hudson.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Encyclopedia text. No film playback claimed.",
+                  "topics": [
+                    "Disney Dream christening, 2011"
+                  ]
+                },
+                {
+                  "sourceNoteId": "t180-2281-hudson",
                   "url": "https://www.travelweekly.com/Cruise-Travel/Jennifer-Hudson-named-Disney-Dream-s-godmother",
-                  "locator": "January 18, 2011 report, appointment and 2003 Disney Wonder paragraph",
-                  "evidence": "Disney named Jennifer Hudson godmother of Dream and stated she performed on Wonder in 2003.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "locator": "January 18, 2011 report (note b35-hudson, read 2026-11-09)",
+                  "evidence": "Disney named Jennifer Hudson godmother of Dream and said she performed on Wonder in 2003.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Contemporary trade report quoting Disney announcement; actual ceremony corroborated with January 19 Cruise Industry News report.",
+                  "limitations": "Carried over from the November review; not reopened. No film playback claimed.",
                   "topics": [
-                    "Batch 35"
+                    "Disney Dream christening, 2011"
                   ]
                 },
                 {
-                  "sourceNoteId": "b35-hudsondone",
-                  "url": "https://cruiseindustrynews.com/cruise-news/2011/01/disney-dream-ship-christened-by-jennifer-hudson/",
-                  "locator": "January 19, 2011, title and opening",
-                  "evidence": "Jennifer Hudson christened Disney Dream in January 2011.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "sourceNoteId": "t180-2281-fantasy",
+                  "url": "https://en.wikipedia.org/wiki/Disney_Fantasy",
+                  "locator": "Infobox and History",
+                  "evidence": "The godmother of Disney Fantasy is Mariah Carey (2012).",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Contemporary cruise-industry ceremony report corroborates the appointment announcement.",
+                  "limitations": "Encyclopedia text. No film playback claimed.",
                   "topics": [
-                    "Batch 35"
-                  ]
-                },
-                {
-                  "sourceNoteId": "b35-fantasy",
-                  "url": "https://www.prnewswire.com/news-releases/mariah-carey-christens-disney-cruise-ship-during-star-studded-new-york-city-ceremony-141125913.html",
-                  "locator": "Disney Cruise Line news release, March 1, 2012, opening two paragraphs",
-                  "evidence": "Mariah Carey was godmother and christened Disney Fantasy at Manhattan Cruise Terminal in March 2012.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
-                  "timeSensitive": false,
-                  "nextReviewAt": null,
-                  "limitations": "Disney-issued press release distributed by PR Newswire; not an independently written entertainment report.",
-                  "topics": [
-                    "Batch 35"
+                    "Disney Dream christening, 2011"
                   ]
                 }
               ],
-              "answer": "Beyonce",
+              "answer": "Beyoncé",
               "verdict": "incorrect"
             },
             {
               "basis": "exclusive-inference",
-              "reason": "Whitney Houston is not the appointed Dream godmother.",
+              "reason": "A ship has one named godmother here, and it was Hudson.",
               "sources": [
                 {
-                  "sourceNoteId": "b35-hudson",
+                  "sourceNoteId": "t180-2281-dream",
+                  "url": "https://en.wikipedia.org/wiki/Disney_Dream",
+                  "locator": "Infobox and History",
+                  "evidence": "Christened on January 19, 2011, by Jennifer Hudson.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Encyclopedia text. No film playback claimed.",
+                  "topics": [
+                    "Disney Dream christening, 2011"
+                  ]
+                },
+                {
+                  "sourceNoteId": "t180-2281-hudson",
                   "url": "https://www.travelweekly.com/Cruise-Travel/Jennifer-Hudson-named-Disney-Dream-s-godmother",
-                  "locator": "January 18, 2011 report, appointment and 2003 Disney Wonder paragraph",
-                  "evidence": "Disney named Jennifer Hudson godmother of Dream and stated she performed on Wonder in 2003.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "locator": "January 18, 2011 report (note b35-hudson, read 2026-11-09)",
+                  "evidence": "Disney named Jennifer Hudson godmother of Dream and said she performed on Wonder in 2003.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Contemporary trade report quoting Disney announcement; actual ceremony corroborated with January 19 Cruise Industry News report.",
+                  "limitations": "Carried over from the November review; not reopened. No film playback claimed.",
                   "topics": [
-                    "Batch 35"
+                    "Disney Dream christening, 2011"
                   ]
                 },
                 {
-                  "sourceNoteId": "b35-hudsondone",
-                  "url": "https://cruiseindustrynews.com/cruise-news/2011/01/disney-dream-ship-christened-by-jennifer-hudson/",
-                  "locator": "January 19, 2011, title and opening",
-                  "evidence": "Jennifer Hudson christened Disney Dream in January 2011.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "sourceNoteId": "t180-2281-fantasy",
+                  "url": "https://en.wikipedia.org/wiki/Disney_Fantasy",
+                  "locator": "Infobox and History",
+                  "evidence": "The godmother of Disney Fantasy is Mariah Carey (2012).",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
-                  "limitations": "Contemporary cruise-industry ceremony report corroborates the appointment announcement.",
+                  "limitations": "Encyclopedia text. No film playback claimed.",
                   "topics": [
-                    "Batch 35"
-                  ]
-                },
-                {
-                  "sourceNoteId": "b35-fantasy",
-                  "url": "https://www.prnewswire.com/news-releases/mariah-carey-christens-disney-cruise-ship-during-star-studded-new-york-city-ceremony-141125913.html",
-                  "locator": "Disney Cruise Line news release, March 1, 2012, opening two paragraphs",
-                  "evidence": "Mariah Carey was godmother and christened Disney Fantasy at Manhattan Cruise Terminal in March 2012.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
-                  "timeSensitive": false,
-                  "nextReviewAt": null,
-                  "limitations": "Disney-issued press release distributed by PR Newswire; not an independently written entertainment report.",
-                  "topics": [
-                    "Batch 35"
+                    "Disney Dream christening, 2011"
                   ]
                 }
               ],
@@ -478004,29 +478904,184 @@
               ]
             }
           }
+        },
+        {
+          "hash": "a87fa4a9c0fbaf187a060f864a3bce9e3e314abdb8b35926393f03d2bdf7ee8d",
+          "mechanicalAt": "2026-12-17",
+          "review": {
+            "schema": 2,
+            "questionId": 2442,
+            "hash": "a87fa4a9c0fbaf187a060f864a3bce9e3e314abdb8b35926393f03d2bdf7ee8d",
+            "questionSnapshot": {
+              "id": 2442,
+              "question": "What classic Genoese pasta dish is served at the Marcovaldo family's dinner table in Luca?",
+              "answers": [
+                "Trenette al pesto",
+                "Spaghetti carbonara",
+                "Lasagna alla Bolognese",
+                "Risotto alla Milanese"
+              ],
+              "difficulty": "hard",
+              "category": "pixar"
+            },
+            "reviewer": "Codex",
+            "at": "2026-11-09",
+            "manual": {
+              "singleAnswer": true,
+              "context": true,
+              "wording": true,
+              "noGiveaway": true,
+              "distinctFact": true,
+              "category": true,
+              "difficulty": true,
+              "scope": true
+            },
+            "notes": "Full topic catalog and all four options reviewed. Distinct fact checked across bank; secondary-title counts remain within the approximate cap. ",
+            "verification": {
+              "context": "Original English-language film/credits; specified sequel/short and event. ",
+              "timeSensitive": false,
+              "nextReviewAt": null,
+              "premise": {
+                "reason": "Dinner scene names the served dish.",
+                "sources": [
+                  {
+                    "sourceNoteId": "b38-lucascript",
+                    "url": "https://www.thinkmovies.it/wp-content/uploads/2025/07/Luca-Read-The-Screenplay.pdf",
+                    "locator": "Printed p.53: dinner at Massimo home; also pp.84,92,113",
+                    "evidence": "Massimo serves trenette al pesto to the boys at dinner.",
+                    "checkedBy": "Codex",
+                    "checkedAt": "2026-11-09",
+                    "timeSensitive": false,
+                    "nextReviewAt": null,
+                    "topics": [
+                      "Batch 38"
+                    ],
+                    "limitations": "Institutional text, participant interview, or studio-authored screenplay inspected; no film/audio playback claimed."
+                  }
+                ]
+              },
+              "challenge": {
+                "reviewer": "Codex",
+                "at": "2026-11-09",
+                "premiseChecked": true,
+                "alternativesExcluded": true,
+                "notes": "Checked the actual dinner rather than inferring food from Italian setting. Massimo names the single dish; other things he might cook do not answer this scene."
+              },
+              "options": [
+                {
+                  "basis": "direct",
+                  "reason": "Massimo names trenette al pesto.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b38-lucascript",
+                      "url": "https://www.thinkmovies.it/wp-content/uploads/2025/07/Luca-Read-The-Screenplay.pdf",
+                      "locator": "Printed p.53: dinner at Massimo home; also pp.84,92,113",
+                      "evidence": "Massimo serves trenette al pesto to the boys at dinner.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 38"
+                      ],
+                      "limitations": "Institutional text, participant interview, or studio-authored screenplay inspected; no film/audio playback claimed."
+                    }
+                  ],
+                  "answer": "Trenette al pesto",
+                  "verdict": "correct"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Not carbonara in this dinner.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b38-lucascript",
+                      "url": "https://www.thinkmovies.it/wp-content/uploads/2025/07/Luca-Read-The-Screenplay.pdf",
+                      "locator": "Printed p.53: dinner at Massimo home; also pp.84,92,113",
+                      "evidence": "Massimo serves trenette al pesto to the boys at dinner.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 38"
+                      ],
+                      "limitations": "Institutional text, participant interview, or studio-authored screenplay inspected; no film/audio playback claimed."
+                    }
+                  ],
+                  "answer": "Spaghetti carbonara",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Not lasagna in this dinner.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b38-lucascript",
+                      "url": "https://www.thinkmovies.it/wp-content/uploads/2025/07/Luca-Read-The-Screenplay.pdf",
+                      "locator": "Printed p.53: dinner at Massimo home; also pp.84,92,113",
+                      "evidence": "Massimo serves trenette al pesto to the boys at dinner.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 38"
+                      ],
+                      "limitations": "Institutional text, participant interview, or studio-authored screenplay inspected; no film/audio playback claimed."
+                    }
+                  ],
+                  "answer": "Lasagna alla Bolognese",
+                  "verdict": "incorrect"
+                },
+                {
+                  "basis": "exclusive-inference",
+                  "reason": "Not risotto in this dinner.",
+                  "sources": [
+                    {
+                      "sourceNoteId": "b38-lucascript",
+                      "url": "https://www.thinkmovies.it/wp-content/uploads/2025/07/Luca-Read-The-Screenplay.pdf",
+                      "locator": "Printed p.53: dinner at Massimo home; also pp.84,92,113",
+                      "evidence": "Massimo serves trenette al pesto to the boys at dinner.",
+                      "checkedBy": "Codex",
+                      "checkedAt": "2026-11-09",
+                      "timeSensitive": false,
+                      "nextReviewAt": null,
+                      "topics": [
+                        "Batch 38"
+                      ],
+                      "limitations": "Institutional text, participant interview, or studio-authored screenplay inspected; no film/audio playback claimed."
+                    }
+                  ],
+                  "answer": "Risotto alla Milanese",
+                  "verdict": "incorrect"
+                }
+              ]
+            }
+          }
         }
       ],
-      "hash": "a87fa4a9c0fbaf187a060f864a3bce9e3e314abdb8b35926393f03d2bdf7ee8d",
+      "hash": "1dd076b8a3d558e6e523c36f41764135ea40a1b892104655fd243bc8fd2d6b87",
       "mechanicalAt": "2026-12-17",
       "legacyEvidence": {},
       "review": {
         "schema": 2,
         "questionId": 2442,
-        "hash": "a87fa4a9c0fbaf187a060f864a3bce9e3e314abdb8b35926393f03d2bdf7ee8d",
+        "hash": "1dd076b8a3d558e6e523c36f41764135ea40a1b892104655fd243bc8fd2d6b87",
         "questionSnapshot": {
           "id": 2442,
-          "question": "What classic Genoese pasta dish is served at the Marcovaldo family's dinner table in Luca?",
+          "question": "In Luca, which pasta dish does Giulia's father serve Luca and Alberto at dinner?",
           "answers": [
             "Trenette al pesto",
             "Spaghetti carbonara",
             "Lasagna alla Bolognese",
-            "Risotto alla Milanese"
+            "Bucatini all'amatriciana"
           ],
           "difficulty": "hard",
           "category": "pixar"
         },
-        "reviewer": "Codex",
-        "at": "2026-11-09",
+        "reviewer": "Claude",
+        "at": "2026-12-17",
         "manual": {
           "singleAnswer": true,
           "context": true,
@@ -478037,55 +479092,139 @@
           "difficulty": true,
           "scope": true
         },
-        "notes": "Full topic catalog and all four options reviewed. Distinct fact checked across bank; secondary-title counts remain within the approximate cap. ",
+        "notes": "'Genoese' pointed to pesto, and one option was a risotto, not a pasta. The stem drops the clue and all four options are pasta dishes. 'Giulia's father' avoids giving away #1442 (Massimo). All Luca questions read.",
         "verification": {
-          "context": "Original English-language film/credits; specified sequel/short and event. ",
+          "context": "Luca (2021)",
           "timeSensitive": false,
           "nextReviewAt": null,
           "premise": {
-            "reason": "Dinner scene names the served dish.",
+            "reason": "Giulia's father serves the boys trenette al pesto.",
             "sources": [
               {
-                "sourceNoteId": "b38-lucascript",
-                "url": "https://www.thinkmovies.it/wp-content/uploads/2025/07/Luca-Read-The-Screenplay.pdf",
-                "locator": "Printed p.53: dinner at Massimo home; also pp.84,92,113",
-                "evidence": "Massimo serves trenette al pesto to the boys at dinner.",
-                "checkedBy": "Codex",
-                "checkedAt": "2026-11-09",
+                "sourceNoteId": "t180-2442-salon",
+                "url": "https://www.salon.com/2021/09/01/how-animators-brought-a-classic-italian-pasta-dish-to-life-on-screen-in-disney-and-pixars-luca",
+                "locator": "Opening paragraphs and interview with the shading artist",
+                "evidence": "Luca and Alberto, disguised as humans, inhale a green pasta dish called trenette al pesto, with potatoes and green beans.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-17",
                 "timeSensitive": false,
                 "nextReviewAt": null,
+                "limitations": "Press article with a Pixar artist. No film playback claimed.",
                 "topics": [
-                  "Batch 38"
-                ],
-                "limitations": "Institutional text, participant interview, or studio-authored screenplay inspected; no film/audio playback claimed."
+                  "Luca (2021)"
+                ]
+              },
+              {
+                "sourceNoteId": "t180-2442-uproxx",
+                "url": "https://uproxx.com/life/luca-pasta-recipe",
+                "locator": "Opening paragraphs",
+                "evidence": "About 38 minutes in, the two sit down to dinner in a friend's kitchen and plates of pesto pasta slide under their noses; the dish is trenette al pesto.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-17",
+                "timeSensitive": false,
+                "nextReviewAt": null,
+                "limitations": "Press article. No film playback claimed.",
+                "topics": [
+                  "Luca (2021)"
+                ]
+              },
+              {
+                "sourceNoteId": "t180-2442-script",
+                "url": "https://www.thinkmovies.it/wp-content/uploads/2025/07/Luca-Read-The-Screenplay.pdf",
+                "locator": "Printed p.53 (note b38-lucascript, read 2026-11-09)",
+                "evidence": "Massimo serves trenette al pesto to the boys at dinner.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-17",
+                "timeSensitive": false,
+                "nextReviewAt": null,
+                "limitations": "Carried over from the November review; the link returned 404 on 2026-12-17. No film playback claimed.",
+                "topics": [
+                  "Luca (2021)"
+                ]
+              },
+              {
+                "sourceNoteId": "t180-2442-bucatini",
+                "url": "https://en.wikipedia.org/wiki/Bucatini",
+                "locator": "Composition",
+                "evidence": "Bucatini all'amatriciana is bucatini pasta with amatriciana sauce.",
+                "checkedBy": "Claude",
+                "checkedAt": "2026-12-17",
+                "timeSensitive": false,
+                "nextReviewAt": null,
+                "limitations": "Encyclopedia text. No film playback claimed.",
+                "topics": [
+                  "Luca (2021)"
+                ]
               }
             ]
           },
           "challenge": {
-            "reviewer": "Codex",
-            "at": "2026-11-09",
+            "reviewer": "Claude",
+            "at": "2026-12-17",
             "premiseChecked": true,
             "alternativesExcluded": true,
-            "notes": "Checked the actual dinner rather than inferring food from Italian setting. Massimo names the single dish; other things he might cook do not answer this scene."
+            "notes": "The dish is served in one scene and described the same way by three sources; none mentions a second pasta at that dinner."
           },
           "options": [
             {
               "basis": "direct",
-              "reason": "Massimo names trenette al pesto.",
+              "reason": "The dish served is named as trenette al pesto.",
               "sources": [
                 {
-                  "sourceNoteId": "b38-lucascript",
-                  "url": "https://www.thinkmovies.it/wp-content/uploads/2025/07/Luca-Read-The-Screenplay.pdf",
-                  "locator": "Printed p.53: dinner at Massimo home; also pp.84,92,113",
-                  "evidence": "Massimo serves trenette al pesto to the boys at dinner.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "sourceNoteId": "t180-2442-salon",
+                  "url": "https://www.salon.com/2021/09/01/how-animators-brought-a-classic-italian-pasta-dish-to-life-on-screen-in-disney-and-pixars-luca",
+                  "locator": "Opening paragraphs and interview with the shading artist",
+                  "evidence": "Luca and Alberto, disguised as humans, inhale a green pasta dish called trenette al pesto, with potatoes and green beans.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
+                  "limitations": "Press article with a Pixar artist. No film playback claimed.",
                   "topics": [
-                    "Batch 38"
-                  ],
-                  "limitations": "Institutional text, participant interview, or studio-authored screenplay inspected; no film/audio playback claimed."
+                    "Luca (2021)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "t180-2442-uproxx",
+                  "url": "https://uproxx.com/life/luca-pasta-recipe",
+                  "locator": "Opening paragraphs",
+                  "evidence": "About 38 minutes in, the two sit down to dinner in a friend's kitchen and plates of pesto pasta slide under their noses; the dish is trenette al pesto.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Press article. No film playback claimed.",
+                  "topics": [
+                    "Luca (2021)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "t180-2442-script",
+                  "url": "https://www.thinkmovies.it/wp-content/uploads/2025/07/Luca-Read-The-Screenplay.pdf",
+                  "locator": "Printed p.53 (note b38-lucascript, read 2026-11-09)",
+                  "evidence": "Massimo serves trenette al pesto to the boys at dinner.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Carried over from the November review; the link returned 404 on 2026-12-17. No film playback claimed.",
+                  "topics": [
+                    "Luca (2021)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "t180-2442-bucatini",
+                  "url": "https://en.wikipedia.org/wiki/Bucatini",
+                  "locator": "Composition",
+                  "evidence": "Bucatini all'amatriciana is bucatini pasta with amatriciana sauce.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Encyclopedia text. No film playback claimed.",
+                  "topics": [
+                    "Luca (2021)"
+                  ]
                 }
               ],
               "answer": "Trenette al pesto",
@@ -478093,21 +479232,63 @@
             },
             {
               "basis": "exclusive-inference",
-              "reason": "Not carbonara in this dinner.",
+              "reason": "The dish on the plates is a green pesto pasta, not carbonara.",
               "sources": [
                 {
-                  "sourceNoteId": "b38-lucascript",
-                  "url": "https://www.thinkmovies.it/wp-content/uploads/2025/07/Luca-Read-The-Screenplay.pdf",
-                  "locator": "Printed p.53: dinner at Massimo home; also pp.84,92,113",
-                  "evidence": "Massimo serves trenette al pesto to the boys at dinner.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "sourceNoteId": "t180-2442-salon",
+                  "url": "https://www.salon.com/2021/09/01/how-animators-brought-a-classic-italian-pasta-dish-to-life-on-screen-in-disney-and-pixars-luca",
+                  "locator": "Opening paragraphs and interview with the shading artist",
+                  "evidence": "Luca and Alberto, disguised as humans, inhale a green pasta dish called trenette al pesto, with potatoes and green beans.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
+                  "limitations": "Press article with a Pixar artist. No film playback claimed.",
                   "topics": [
-                    "Batch 38"
-                  ],
-                  "limitations": "Institutional text, participant interview, or studio-authored screenplay inspected; no film/audio playback claimed."
+                    "Luca (2021)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "t180-2442-uproxx",
+                  "url": "https://uproxx.com/life/luca-pasta-recipe",
+                  "locator": "Opening paragraphs",
+                  "evidence": "About 38 minutes in, the two sit down to dinner in a friend's kitchen and plates of pesto pasta slide under their noses; the dish is trenette al pesto.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Press article. No film playback claimed.",
+                  "topics": [
+                    "Luca (2021)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "t180-2442-script",
+                  "url": "https://www.thinkmovies.it/wp-content/uploads/2025/07/Luca-Read-The-Screenplay.pdf",
+                  "locator": "Printed p.53 (note b38-lucascript, read 2026-11-09)",
+                  "evidence": "Massimo serves trenette al pesto to the boys at dinner.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Carried over from the November review; the link returned 404 on 2026-12-17. No film playback claimed.",
+                  "topics": [
+                    "Luca (2021)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "t180-2442-bucatini",
+                  "url": "https://en.wikipedia.org/wiki/Bucatini",
+                  "locator": "Composition",
+                  "evidence": "Bucatini all'amatriciana is bucatini pasta with amatriciana sauce.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Encyclopedia text. No film playback claimed.",
+                  "topics": [
+                    "Luca (2021)"
+                  ]
                 }
               ],
               "answer": "Spaghetti carbonara",
@@ -478115,21 +479296,63 @@
             },
             {
               "basis": "exclusive-inference",
-              "reason": "Not lasagna in this dinner.",
+              "reason": "The dish is long pasta in pesto, not baked lasagna.",
               "sources": [
                 {
-                  "sourceNoteId": "b38-lucascript",
-                  "url": "https://www.thinkmovies.it/wp-content/uploads/2025/07/Luca-Read-The-Screenplay.pdf",
-                  "locator": "Printed p.53: dinner at Massimo home; also pp.84,92,113",
-                  "evidence": "Massimo serves trenette al pesto to the boys at dinner.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "sourceNoteId": "t180-2442-salon",
+                  "url": "https://www.salon.com/2021/09/01/how-animators-brought-a-classic-italian-pasta-dish-to-life-on-screen-in-disney-and-pixars-luca",
+                  "locator": "Opening paragraphs and interview with the shading artist",
+                  "evidence": "Luca and Alberto, disguised as humans, inhale a green pasta dish called trenette al pesto, with potatoes and green beans.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
+                  "limitations": "Press article with a Pixar artist. No film playback claimed.",
                   "topics": [
-                    "Batch 38"
-                  ],
-                  "limitations": "Institutional text, participant interview, or studio-authored screenplay inspected; no film/audio playback claimed."
+                    "Luca (2021)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "t180-2442-uproxx",
+                  "url": "https://uproxx.com/life/luca-pasta-recipe",
+                  "locator": "Opening paragraphs",
+                  "evidence": "About 38 minutes in, the two sit down to dinner in a friend's kitchen and plates of pesto pasta slide under their noses; the dish is trenette al pesto.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Press article. No film playback claimed.",
+                  "topics": [
+                    "Luca (2021)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "t180-2442-script",
+                  "url": "https://www.thinkmovies.it/wp-content/uploads/2025/07/Luca-Read-The-Screenplay.pdf",
+                  "locator": "Printed p.53 (note b38-lucascript, read 2026-11-09)",
+                  "evidence": "Massimo serves trenette al pesto to the boys at dinner.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Carried over from the November review; the link returned 404 on 2026-12-17. No film playback claimed.",
+                  "topics": [
+                    "Luca (2021)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "t180-2442-bucatini",
+                  "url": "https://en.wikipedia.org/wiki/Bucatini",
+                  "locator": "Composition",
+                  "evidence": "Bucatini all'amatriciana is bucatini pasta with amatriciana sauce.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Encyclopedia text. No film playback claimed.",
+                  "topics": [
+                    "Luca (2021)"
+                  ]
                 }
               ],
               "answer": "Lasagna alla Bolognese",
@@ -478137,24 +479360,66 @@
             },
             {
               "basis": "exclusive-inference",
-              "reason": "Not risotto in this dinner.",
+              "reason": "The dish is green pesto pasta, not a tomato sauce.",
               "sources": [
                 {
-                  "sourceNoteId": "b38-lucascript",
-                  "url": "https://www.thinkmovies.it/wp-content/uploads/2025/07/Luca-Read-The-Screenplay.pdf",
-                  "locator": "Printed p.53: dinner at Massimo home; also pp.84,92,113",
-                  "evidence": "Massimo serves trenette al pesto to the boys at dinner.",
-                  "checkedBy": "Codex",
-                  "checkedAt": "2026-11-09",
+                  "sourceNoteId": "t180-2442-salon",
+                  "url": "https://www.salon.com/2021/09/01/how-animators-brought-a-classic-italian-pasta-dish-to-life-on-screen-in-disney-and-pixars-luca",
+                  "locator": "Opening paragraphs and interview with the shading artist",
+                  "evidence": "Luca and Alberto, disguised as humans, inhale a green pasta dish called trenette al pesto, with potatoes and green beans.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
                   "timeSensitive": false,
                   "nextReviewAt": null,
+                  "limitations": "Press article with a Pixar artist. No film playback claimed.",
                   "topics": [
-                    "Batch 38"
-                  ],
-                  "limitations": "Institutional text, participant interview, or studio-authored screenplay inspected; no film/audio playback claimed."
+                    "Luca (2021)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "t180-2442-uproxx",
+                  "url": "https://uproxx.com/life/luca-pasta-recipe",
+                  "locator": "Opening paragraphs",
+                  "evidence": "About 38 minutes in, the two sit down to dinner in a friend's kitchen and plates of pesto pasta slide under their noses; the dish is trenette al pesto.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Press article. No film playback claimed.",
+                  "topics": [
+                    "Luca (2021)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "t180-2442-script",
+                  "url": "https://www.thinkmovies.it/wp-content/uploads/2025/07/Luca-Read-The-Screenplay.pdf",
+                  "locator": "Printed p.53 (note b38-lucascript, read 2026-11-09)",
+                  "evidence": "Massimo serves trenette al pesto to the boys at dinner.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Carried over from the November review; the link returned 404 on 2026-12-17. No film playback claimed.",
+                  "topics": [
+                    "Luca (2021)"
+                  ]
+                },
+                {
+                  "sourceNoteId": "t180-2442-bucatini",
+                  "url": "https://en.wikipedia.org/wiki/Bucatini",
+                  "locator": "Composition",
+                  "evidence": "Bucatini all'amatriciana is bucatini pasta with amatriciana sauce.",
+                  "checkedBy": "Claude",
+                  "checkedAt": "2026-12-17",
+                  "timeSensitive": false,
+                  "nextReviewAt": null,
+                  "limitations": "Encyclopedia text. No film playback claimed.",
+                  "topics": [
+                    "Luca (2021)"
+                  ]
                 }
               ],
-              "answer": "Risotto alla Milanese",
+              "answer": "Bucatini all'amatriciana",
               "verdict": "incorrect"
             }
           ]
@@ -751668,6 +752933,19 @@
       "reason": "Same battle, different facts: the weapons the fairies give Phillip versus the creature Maleficent becomes. Neither answer solves the other.",
       "reference": "audit/runs/2026-12-17-unnamed-films-2-notes.md",
       "history": []
+    },
+    "duplicate-27a62b858c3f61f71870": {
+      "signature": "27a62b858c3f61f71870343cc8a31c0b55064f666b58cda0be71bf7925819ed1",
+      "questionIds": [
+        1068,
+        1114
+      ],
+      "status": "accepted",
+      "at": "2026-12-17",
+      "reviewer": "Claude",
+      "reason": "Different facts: #1068 asks the princess, #1114 the minstrel; neither answer appears among the other's options.",
+      "reference": "audit/runs/2026-12-17-tester-v180-reviews.json",
+      "history": []
     }
   },
   "issues": {
@@ -756343,6 +757621,18 @@
       "reason": "Asks about a specific November 2026 listing rather than a lasting Disney fact; not worth its recheck upkeep (backlog #5).",
       "reference": "audit/runs/2026-11-12-recheck-tiers-notes.md",
       "at": "2026-11-12",
+      "history": []
+    },
+    "2564": {
+      "retiredId": 2564,
+      "retiredHash": "963ddc42701dd397b72628bfdeaf4cf7bca5242eb10e84087a659ed350a5169b",
+      "replacedBy": null,
+      "replacementHash": null,
+      "replacementSnapshot": null,
+      "reviewer": "Claude",
+      "reason": "Depends on one blog's account of one 2023 performance; it cannot be reworded into a general fact, and a player flagged it as unknowable.",
+      "reference": "audit/runs/2026-12-17-tester-v180-notes.md",
+      "at": "2026-12-17",
       "history": []
     }
   },
@@ -761960,17 +763250,28 @@
       "history": []
     },
     "1146": {
-      "hash": "9d3a6bdf19131752eda86be536f47741b218a8bb11caf3113436dfbf6c982ad5",
+      "hash": "e3912158c9f9d4b28771633e3dd1c71a7ce41119a3ca784e174c4b1a9d841ebd",
       "types": [
-        "clarification",
-        "distractors",
-        "factual"
+        "distractors"
       ],
-      "reason": "Corrected obsolete present tense or show-description premise; renewed all four options.",
-      "reviewer": "Codex",
-      "reference": "audit/runs/next-shard-0021-reviews.json",
-      "at": "2026-11-08",
-      "history": []
+      "reason": "Replaced a closed show that was the earlier version of another option.",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-12-17-tester-v180-reviews.json",
+      "at": "2026-12-17",
+      "history": [
+        {
+          "hash": "9d3a6bdf19131752eda86be536f47741b218a8bb11caf3113436dfbf6c982ad5",
+          "types": [
+            "clarification",
+            "distractors",
+            "factual"
+          ],
+          "reason": "Corrected obsolete present tense or show-description premise; renewed all four options.",
+          "reviewer": "Codex",
+          "reference": "audit/runs/next-shard-0021-reviews.json",
+          "at": "2026-11-08"
+        }
+      ]
     },
     "1147": {
       "hash": "cc4752b9f8c866aa32d40ffbe27df4816345bd16e8bfe6da626cba9a27fb2ef9",
@@ -762536,15 +763837,28 @@
       "history": []
     },
     "1252": {
-      "hash": "49032bc410fe8be0433d307d868bc8f174791ce96793e3600de3d4305dcb0fe1",
+      "hash": "7004c338538cb9ef0f0dd5551c0e33f9712dcf7fa6009a17bb50db328ac16238",
       "types": [
-        "clarification"
+        "category",
+        "clarification",
+        "distractors"
       ],
-      "reason": "Ask delegates anthem, avoiding unsupported assertion of Bernard singing with them.",
-      "reviewer": "Codex",
-      "reference": "audit/runs/next-shard-0023-reviews.json",
-      "at": "2026-11-08",
-      "history": []
+      "reason": "The title hinted at the old answer; asks a different fact.",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-12-17-tester-v180-reviews.json",
+      "at": "2026-12-17",
+      "history": [
+        {
+          "hash": "49032bc410fe8be0433d307d868bc8f174791ce96793e3600de3d4305dcb0fe1",
+          "types": [
+            "clarification"
+          ],
+          "reason": "Ask delegates anthem, avoiding unsupported assertion of Bernard singing with them.",
+          "reviewer": "Codex",
+          "reference": "audit/runs/next-shard-0023-reviews.json",
+          "at": "2026-11-08"
+        }
+      ]
     },
     "1253": {
       "hash": "28aaca5632fc82efbe42c6cce133a4db0574ae509aa539d29b3c0c39eb40ec95",
@@ -766758,15 +768072,25 @@
       ]
     },
     "2281": {
-      "hash": "260870b0d7552c039b0f586ef343e098bbfc1079d0158158cfabf427941c8b50",
+      "hash": "b1c571c44e360c323cd0762c1e417110df17a18b6acddff5953e00fa032d292d",
       "types": [
-        "clarification"
+        "metadata"
       ],
-      "reason": "Avoid a broad career-start claim; retain the documented former ship-performer relationship.",
-      "reviewer": "Codex",
-      "reference": "audit/runs/next-shard-0035-reviews.json",
-      "at": "2026-11-09",
+      "reason": "Spelling: Beyoncé.",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-12-17-tester-v180-reviews.json",
+      "at": "2026-12-17",
       "history": [
+        {
+          "hash": "260870b0d7552c039b0f586ef343e098bbfc1079d0158158cfabf427941c8b50",
+          "types": [
+            "clarification"
+          ],
+          "reason": "Avoid a broad career-start claim; retain the documented former ship-performer relationship.",
+          "reviewer": "Codex",
+          "reference": "audit/runs/next-shard-0035-reviews.json",
+          "at": "2026-11-09"
+        },
         {
           "hash": "260870b0d7552c039b0f586ef343e098bbfc1079d0158158cfabf427941c8b50",
           "types": [
@@ -776851,6 +778175,30 @@
       "reviewer": "Claude",
       "reference": "audit/runs/2026-12-16-unnamed-films-notes.md",
       "at": "2026-12-16",
+      "history": []
+    },
+    "1068": {
+      "hash": "3ac8df1b191d1806065349f770b4372dcedb9f8a09b884bad4e3a4ab6a94bfea",
+      "types": [
+        "clarification",
+        "distractors"
+      ],
+      "reason": "Wrong options now come from the same film.",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-12-17-tester-v180-reviews.json",
+      "at": "2026-12-17",
+      "history": []
+    },
+    "2442": {
+      "hash": "1dd076b8a3d558e6e523c36f41764135ea40a1b892104655fd243bc8fd2d6b87",
+      "types": [
+        "clarification",
+        "distractors"
+      ],
+      "reason": "Removed the Genoese clue; all options are pasta.",
+      "reviewer": "Claude",
+      "reference": "audit/runs/2026-12-17-tester-v180-reviews.json",
+      "at": "2026-12-17",
       "history": []
     }
   }

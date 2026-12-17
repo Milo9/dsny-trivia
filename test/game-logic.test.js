@@ -513,3 +513,9 @@ test('buildGameLogEntry marks automatically recovered saves', () => {
   assert.equal(L.buildGameLogEntry({ ...base, recovered: true }).recovered, true);
   assert.equal('recovered' in L.buildGameLogEntry(base), false);
 });
+
+test('dailyStandings puts the best points first and unplayed last', () => {
+  const users = [{ name: 'Cara', p: 995 }, { name: 'Zoe' }, { name: 'Milo', p: 1810 }, { name: 'Abe' }, { name: 'Flo', p: 0 }];
+  const rows = L.dailyStandings(users, u => u.p === undefined ? null : { score: 5, points: u.p });
+  assert.deepEqual(rows.map(r => r.user.name), ['Milo', 'Cara', 'Flo', 'Abe', 'Zoe']);
+});

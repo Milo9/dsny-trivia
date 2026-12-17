@@ -380,3 +380,15 @@ Rule added to QUESTION_AUDIT.md. Follow-up 2026-12-16 (v1.80), from the tester p
 its film. Left as is, because the stem already makes the film clear: #459, #724, #1201, #1202,
 #2027, #2323, #2538, #2703, #2722, #2776, #2868. Don't add the full title to #2027 or #2323: it
 gives away the answer.
+
+**31. ✅ DONE 2026-12-16 (v1.81). Play-test of v1.80 by "Claude (tester)".** Done: right/wrong is blue/orange
+with ✓/✗ on answer buttons and Mickey dots (the owner is colorblind; `--right`/`--wrong` in
+style.css); Today's and Yesterday's Challenge sort by points with unplayed last (`dailyStandings`);
+A-D and Enter work in a game; "Select all" for categories; "Review N Missed Questions" looks like a
+button; the sound button has a label; the streak stars say how many days are left to five. Questions:
+#1068, #1146, #1252, #2281 and #2442 fixed, #2564 retired (audit/runs/2026-12-17-tester-v180-notes.md).
+Checked, not changed: "In November 2026" stems don't go stale (QUESTION_AUDIT.md rule 7, historical);
+film and Pixar characters belong under Characters (rule 6); explanations only on some answers is the
+fun-fact backfill; new players sharing the eight icons (more icons would change existing players').
+Possible follow-up: #2419 and #2478 also lean on one named article. Exclude this player from accuracy
+analysis, like Muse.

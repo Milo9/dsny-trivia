@@ -1,0 +1,361 @@
+{
+  "schema": 1,
+  "reviewer": "Claude",
+  "at": "2026-12-17",
+  "sourcesChecked": [
+    "t180-1068",
+    "t180-1146-fotlk",
+    "t180-1146-nemo",
+    "t180-1146-wiki",
+    "t180-1252",
+    "t180-2281-dream",
+    "t180-2281-hudson",
+    "t180-2281-fantasy",
+    "t180-2442-salon",
+    "t180-2442-uproxx",
+    "t180-2442-script",
+    "t180-2442-bucatini"
+  ],
+  "reviews": [
+    {
+      "questionId": 1068,
+      "hash": "3ac8df1b191d1806065349f770b4372dcedb9f8a09b884bad4e3a4ab6a94bfea",
+      "checks": [
+        "singleAnswer",
+        "context",
+        "wording",
+        "noGiveaway",
+        "distinctFact",
+        "category",
+        "difficulty",
+        "scope"
+      ],
+      "notes": "Old wrong options (Atta, Kida, Calla) came from other titles, so the answer could be picked without knowing the film. All options are now female characters of this film. All Black Cauldron questions read; #1593 asks the witches' names, a different fact.",
+      "context": "The Black Cauldron (1985)",
+      "timeSensitive": false,
+      "nextReviewAt": null,
+      "premise": {
+        "reason": "Eilonwy is the princess who travels with Taran.",
+        "sources": [
+          "t180-1068"
+        ]
+      },
+      "options": [
+        {
+          "basis": "direct",
+          "reason": "She is the princess in Taran's party.",
+          "sources": [
+            "t180-1068"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Orwen is a witch of Morva who holds the cauldron, not a princess.",
+          "sources": [
+            "t180-1068"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Orgoch is a witch of Morva, not a princess.",
+          "sources": [
+            "t180-1068"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "Hen Wen is Taran's pig, not a princess.",
+          "sources": [
+            "t180-1068"
+          ]
+        }
+      ],
+      "challenge": {
+        "reviewer": "Claude",
+        "at": "2026-12-17",
+        "premiseChecked": true,
+        "alternativesExcluded": true,
+        "notes": "Hen Wen does matter to the quest, but she is a pig, so \"princess\" excludes her. The film has no other princess in the cited cast list."
+      }
+    },
+    {
+      "questionId": 1146,
+      "hash": "e3912158c9f9d4b28771633e3dd1c71a7ce41119a3ca784e174c4b1a9d841ebd",
+      "checks": [
+        "singleAnswer",
+        "context",
+        "wording",
+        "noGiveaway",
+        "distinctFact",
+        "category",
+        "difficulty",
+        "scope"
+      ],
+      "notes": "One option was the former version of another option (Finding Nemo: The Musical), which closed. It is now a show running on the stem date. The dated stem is kept (rule 7, historical). #2231 asks what opened in the Tree of Life Theater, a different fact.",
+      "context": "Disney's Animal Kingdom, November 2026",
+      "timeSensitive": false,
+      "nextReviewAt": null,
+      "premise": {
+        "reason": "Festival of the Lion King plays at Harambe Theatre.",
+        "sources": [
+          "t180-1146-fotlk",
+          "t180-1146-nemo",
+          "t180-1146-wiki"
+        ]
+      },
+      "options": [
+        {
+          "basis": "direct",
+          "reason": "Official page: this show, this theatre, songs and puppetry.",
+          "sources": [
+            "t180-1146-fotlk",
+            "t180-1146-nemo",
+            "t180-1146-wiki"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "A Nemo show at Theater in the Wild.",
+          "sources": [
+            "t180-1146-fotlk",
+            "t180-1146-nemo",
+            "t180-1146-wiki"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "A live bird show at the Anandapur Theatre.",
+          "sources": [
+            "t180-1146-fotlk",
+            "t180-1146-nemo",
+            "t180-1146-wiki"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "A Zootopia film in the Tree of Life theater.",
+          "sources": [
+            "t180-1146-fotlk",
+            "t180-1146-nemo",
+            "t180-1146-wiki"
+          ]
+        }
+      ],
+      "challenge": {
+        "reviewer": "Claude",
+        "at": "2026-12-17",
+        "premiseChecked": true,
+        "alternativesExcluded": true,
+        "notes": "Each wrong option runs in a different named theatre and is not about Simba. The Nemo show has songs and puppets, but both the venue and Simba exclude it."
+      }
+    },
+    {
+      "questionId": 1252,
+      "hash": "7004c338538cb9ef0f0dd5551c0e33f9712dcf7fa6009a17bb50db328ac16238",
+      "checks": [
+        "singleAnswer",
+        "context",
+        "wording",
+        "noGiveaway",
+        "distinctFact",
+        "category",
+        "difficulty",
+        "scope"
+      ],
+      "notes": "Old answer 'Rescue Aid Society' is hinted at by the film title. New fact; all active and retired Rescuers questions read, none asks her country. Retired #248 points here as its replacement; its fact (the organization) is now in the stem. Music -> characters, stays hard.",
+      "context": "The Rescuers (1977)",
+      "timeSensitive": false,
+      "nextReviewAt": null,
+      "premise": {
+        "reason": "Miss Bianca is the Hungarian representative.",
+        "sources": [
+          "t180-1252"
+        ]
+      },
+      "options": [
+        {
+          "basis": "direct",
+          "reason": "Plot and cast sections both call her the Hungarian representative.",
+          "sources": [
+            "t180-1252"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "She represents Hungary, not France.",
+          "sources": [
+            "t180-1252"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "She represents Hungary, not Austria.",
+          "sources": [
+            "t180-1252"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "She represents Hungary, not Poland.",
+          "sources": [
+            "t180-1252"
+          ]
+        }
+      ],
+      "challenge": {
+        "reviewer": "Claude",
+        "at": "2026-12-17",
+        "premiseChecked": true,
+        "alternativesExcluded": true,
+        "notes": "Each delegate represents one country, so naming Hungary excludes the rest. Austria is the closest rival because of Austria-Hungary, but the film is set in 1977 and the source says Hungarian."
+      }
+    },
+    {
+      "questionId": 2281,
+      "hash": "b1c571c44e360c323cd0762c1e417110df17a18b6acddff5953e00fa032d292d",
+      "checks": [
+        "singleAnswer",
+        "context",
+        "wording",
+        "noGiveaway",
+        "distinctFact",
+        "category",
+        "difficulty",
+        "scope"
+      ],
+      "notes": "Spelling only: 'Beyonce' is now 'Beyoncé'. The fact and the other options are unchanged.",
+      "context": "Disney Dream christening, 2011",
+      "timeSensitive": false,
+      "nextReviewAt": null,
+      "premise": {
+        "reason": "Jennifer Hudson christened Disney Dream in January 2011.",
+        "sources": [
+          "t180-2281-dream",
+          "t180-2281-hudson",
+          "t180-2281-fantasy"
+        ]
+      },
+      "options": [
+        {
+          "basis": "direct",
+          "reason": "She christened Dream and had performed on Wonder.",
+          "sources": [
+            "t180-2281-dream",
+            "t180-2281-hudson",
+            "t180-2281-fantasy"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "She is the godmother of Disney Fantasy.",
+          "sources": [
+            "t180-2281-dream",
+            "t180-2281-hudson",
+            "t180-2281-fantasy"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "A ship has one named godmother here, and it was Hudson.",
+          "sources": [
+            "t180-2281-dream",
+            "t180-2281-hudson",
+            "t180-2281-fantasy"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "A ship has one named godmother here, and it was Hudson.",
+          "sources": [
+            "t180-2281-dream",
+            "t180-2281-hudson",
+            "t180-2281-fantasy"
+          ]
+        }
+      ],
+      "challenge": {
+        "reviewer": "Claude",
+        "at": "2026-12-17",
+        "premiseChecked": true,
+        "alternativesExcluded": true,
+        "notes": "Carey is the strongest rival as another Disney ship godmother, but for a different ship and year."
+      }
+    },
+    {
+      "questionId": 2442,
+      "hash": "1dd076b8a3d558e6e523c36f41764135ea40a1b892104655fd243bc8fd2d6b87",
+      "checks": [
+        "singleAnswer",
+        "context",
+        "wording",
+        "noGiveaway",
+        "distinctFact",
+        "category",
+        "difficulty",
+        "scope"
+      ],
+      "notes": "'Genoese' pointed to pesto, and one option was a risotto, not a pasta. The stem drops the clue and all four options are pasta dishes. 'Giulia's father' avoids giving away #1442 (Massimo). All Luca questions read.",
+      "context": "Luca (2021)",
+      "timeSensitive": false,
+      "nextReviewAt": null,
+      "premise": {
+        "reason": "Giulia's father serves the boys trenette al pesto.",
+        "sources": [
+          "t180-2442-salon",
+          "t180-2442-uproxx",
+          "t180-2442-script",
+          "t180-2442-bucatini"
+        ]
+      },
+      "options": [
+        {
+          "basis": "direct",
+          "reason": "The dish served is named as trenette al pesto.",
+          "sources": [
+            "t180-2442-salon",
+            "t180-2442-uproxx",
+            "t180-2442-script",
+            "t180-2442-bucatini"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "The dish on the plates is a green pesto pasta, not carbonara.",
+          "sources": [
+            "t180-2442-salon",
+            "t180-2442-uproxx",
+            "t180-2442-script",
+            "t180-2442-bucatini"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "The dish is long pasta in pesto, not baked lasagna.",
+          "sources": [
+            "t180-2442-salon",
+            "t180-2442-uproxx",
+            "t180-2442-script",
+            "t180-2442-bucatini"
+          ]
+        },
+        {
+          "basis": "exclusive-inference",
+          "reason": "The dish is green pesto pasta, not a tomato sauce.",
+          "sources": [
+            "t180-2442-salon",
+            "t180-2442-uproxx",
+            "t180-2442-script",
+            "t180-2442-bucatini"
+          ]
+        }
+      ],
+      "challenge": {
+        "reviewer": "Claude",
+        "at": "2026-12-17",
+        "premiseChecked": true,
+        "alternativesExcluded": true,
+        "notes": "The dish is served in one scene and described the same way by three sources; none mentions a second pasta at that dinner."
+      }
+    }
+  ]
+}

@@ -167,6 +167,16 @@ function liveDailyStreak(user, today) {
   return gap === 0 || gap === 1 ? streak : 0;
 }
 
+// Rows for a daily-challenge card: best points first (then score, then name),
+// anyone who hasn't played last. `result(user)` is {score, points} or null.
+function dailyStandings(users, result) {
+  return users.map(user => ({ user, result: result(user) })).sort((a, b) =>
+    (b.result ? 1 : 0) - (a.result ? 1 : 0)
+    || (Number(b.result?.points) || 0) - (Number(a.result?.points) || 0)
+    || (Number(b.result?.score) || 0) - (Number(a.result?.score) || 0)
+    || String(a.user.name).localeCompare(String(b.user.name)));
+}
+
 // Dates the player has a saved daily for (the server's record, any device).
 function completedDailySet(user) {
   return new Set([...(user?.completedDailyDates || []), user?.lastDailyDate, user?.prevDailyDate].filter(Boolean));
@@ -536,7 +546,7 @@ if (typeof module !== 'undefined' && module.exports) {
     shuffle, SEEN_MAX, capSeenIds, pickRegularQuestions,
     MIX_SHARES, CATEGORY_CAP_SHARE, MIN_ROUND_CATEGORIES, difficultyTargets, roundMix, pickBalanced,
     dayKey, todayKey, monthKey, prevMonthKey, computeDaysDiff, nextDailyStreak, homeworkWeekKey,
-    liveDailyStreak, completedDailySet, unfinishedDailies, isLateDaily, dailyResumeCount,
+    liveDailyStreak, dailyStandings, completedDailySet, unfinishedDailies, isLateDaily, dailyResumeCount,
     seededShuffle, dateToSeed, NEW_QUESTION_MIN_ID, NEW_QUESTION_MAX_ID, MAX_NEW_PER_DAILY, withReplacements, pickDailyQuestions, pickMovie,
     DAILY_HISTORY_DAYS, addDays, mergeDailyHistory, missingHistoryDates, unplayedDays, dailyHistoryIds,
     SCORING, scoreBreakdown, answerPoints, buildCatStats, validQuestion,

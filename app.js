@@ -1,4 +1,4 @@
-const APP_VERSION = '1.80';
+const APP_VERSION = '1.81';
 
 const _localMemory = new Map();
 let _localDurable = true;
@@ -321,7 +321,8 @@ function disneyAvatar(name) {
 function streakStars(streak) {
   const filled = Math.min(streak, 5);
   const empty  = 5 - filled;
-  return `<span class="stars-filled">${'★'.repeat(filled)}</span><span class="stars-empty">${'☆'.repeat(empty)}</span>`;
+  return `<span class="stars-filled">${'★'.repeat(filled)}</span><span class="stars-empty">${'☆'.repeat(empty)}</span>`
+    + (empty ? `<span class="stars-note">${empty} more day${empty !== 1 ? 's' : ''} to 5 stars</span>` : '');
 }
 
 function slugId(name) {
@@ -759,14 +760,14 @@ async function renderHome({known, note}={}) {
   const dailyCard = document.getElementById('daily-card');
   const dailyBody = document.getElementById('daily-card-body');
   dailyBody.innerHTML = '';
-  users.forEach(user => {
-    const played = user.lastDailyDate === today;
+  const getTodayData = u => u.lastDailyDate === today ? { score: u.lastDailyScore, points: u.lastDailyPoints } : null;
+  dailyStandings(users, getTodayData).forEach(({ user, result: played }) => {
     const row    = document.createElement('div');
     row.className = 'daily-cmp-row';
     if (played) {
       row.innerHTML = `
         <span class="dcmp-name">${disneyAvatar(user.name)} ${esc(user.name)}</span>
-        <span class="dcmp-score">${esc(user.lastDailyScore ?? 0)}/10 · <strong>${(Number(user.lastDailyPoints)||0).toLocaleString()} pts</strong> ✓</span>
+        <span class="dcmp-score">${esc(played.score ?? 0)}/10 · <strong>${(Number(played.points)||0).toLocaleString()} pts</strong> ✓</span>
       `;
     } else {
       row.innerHTML = `
@@ -791,8 +792,7 @@ async function renderHome({known, note}={}) {
   };
   const anyYesterday = users.some(u => getYesterdayData(u));
   if (anyYesterday) {
-    users.forEach(user => {
-      const yd  = getYesterdayData(user);
+    dailyStandings(users, getYesterdayData).forEach(({ user, result: yd }) => {
       const row = document.createElement('div');
       row.className = 'daily-cmp-row';
       if (yd) {
@@ -1327,6 +1327,14 @@ document.getElementById('category-grid').addEventListener('change', () => {
   saveSettings(); updateAvailableHint();
 });
 
+document.getElementById('btn-select-all').addEventListener('click', () => {
+  const boxes = [...document.querySelectorAll('#category-grid input')];
+  boxes.forEach(i => { i.checked = true; });
+  gameSettings.categories = boxes.map(i => i.value);
+  saveSettings(); updateAvailableHint();
+  boxes[0].focus({ preventScroll: true });   // the button just hid itself
+});
+
 function filteredPool() {
   return QUESTIONS.filter(q => {
     const diffOk = gameSettings.difficulty === 'all' || q.difficulty === gameSettings.difficulty;
@@ -1341,6 +1349,8 @@ function updateAvailableHint() {
   const noCats  = gameSettings.categories.length === 0;
   document.getElementById('cat-error').classList.toggle('hidden', !noCats);
   document.getElementById('btn-start-game').disabled = noCats;
+  document.getElementById('btn-select-all').classList.toggle('hidden',
+    !document.querySelector('#category-grid input:not(:checked)'));
   if (pool.length === 0) {
     hint.textContent = 'No questions match these filters.';
   } else if (pool.length < desired) {
@@ -1388,6 +1398,18 @@ document.getElementById('btn-start-game').addEventListener('click', () => {
 // =============================================================================
 // GAME SCREEN
 // =============================================================================
+function markDot(dot, correct) {
+  dot.classList.add(correct ? 'correct' : 'wrong');
+  dot.textContent = correct ? '✓' : '✗';   // not colour alone (colorblind players)
+}
+
+function renderMuteButton() {
+  const btn = document.getElementById('btn-mute-sound');
+  btn.textContent = sounds.muted ? '🔇' : '🔊';
+  btn.setAttribute('aria-label', sounds.muted ? 'Unmute sound' : 'Mute sound');
+  btn.classList.toggle('muted', sounds.muted);
+}
+
 function renderGameQuestion() {
   showScreen('screen-game');
   const q     = gameState.questions[gameState.currentIndex];
@@ -1406,7 +1428,7 @@ function renderGameQuestion() {
       const dot = document.createElement('span');
       dot.className = 'progress-dot';
       if (i < gameState.answers.length) {
-        dot.classList.add(gameState.answers[i].correct ? 'correct' : 'wrong');
+        markDot(dot, gameState.answers[i].correct);
       } else if (i === gameState.currentIndex) {
         dot.classList.add('current');
       }
@@ -1447,9 +1469,7 @@ function renderGameQuestion() {
     banner.classList.add('hidden');
   }
 
-  const muteBtn = document.getElementById('btn-mute-sound');
-  muteBtn.textContent = sounds.muted ? '🔇' : '🔊';
-  muteBtn.classList.toggle('muted', sounds.muted);
+  renderMuteButton();
 
   document.getElementById('answer-explanation').classList.add('hidden');
   renderPracticeIndicator();
@@ -1500,7 +1520,7 @@ function handleAnswer(selectedIdx) {
   const curDot = document.getElementById('progress-dots').children[gameState.currentIndex];
   if (curDot) {
     curDot.classList.remove('current');
-    curDot.classList.add(isCorrect ? 'correct' : 'wrong');
+    markDot(curDot, isCorrect);
   }
 
   const banner = document.getElementById('streak-banner');
@@ -1557,6 +1577,22 @@ document.getElementById('btn-next').addEventListener('click', () => {
     endGame();
   } else {
     renderGameQuestion();
+  }
+});
+
+// Keyboard: A-D answers, Enter goes on. A focused button or link keeps its own
+// Enter, typing a flag comment is left alone, and an open confirm sheet blocks both.
+document.addEventListener('keydown', e => {
+  if (_currentScreen !== 'screen-game' || _confirmState || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.closest?.('input, textarea')) return;
+  const answered = gameState.answers.length > gameState.currentIndex;
+  const letter = 'abcd'.indexOf(e.key.toLowerCase());
+  if (letter >= 0 && e.key.length === 1 && !answered) {
+    e.preventDefault();
+    handleAnswer(letter);
+  } else if (e.key === 'Enter' && answered && !e.target.closest?.('button, a')) {
+    e.preventDefault();
+    document.getElementById('btn-next').click();
   }
 });
 
@@ -1630,10 +1666,8 @@ document.getElementById('btn-exit-game').addEventListener('click', exitGameFlow)
 
 // Mute toggle
 document.getElementById('btn-mute-sound').addEventListener('click', () => {
-  const muted = sounds.toggle();
-  const btn   = document.getElementById('btn-mute-sound');
-  btn.textContent = muted ? '🔇' : '🔊';
-  btn.classList.toggle('muted', muted);
+  sounds.toggle();
+  renderMuteButton();
 });
 
 // Flag / thumbs-down

@@ -64,6 +64,15 @@ tests. Both the local adapter and actual Firebase transactions are exercised.
   `monthlyTotals` preserves older buckets, so a delayed save cannot roll newer
   totals backward. Legacy current/previous monthly slots are migrated on write.
 
+## Right/wrong marks and game keys
+
+- The owner is colorblind: never show right/wrong by colour alone, and never as red
+  against green. Use `--right` (blue) and `--wrong` (orange) plus ✓/✗ (`markDot`, and
+  `::after` on `.answer-btn`). `--green`/`--red` are for other uses.
+- In a game, A-D answers and Enter goes on. Keys are ignored while typing a flag comment
+  or when a confirm sheet is open; a focused button keeps its own Enter.
+- Today's and Yesterday's Challenge rank by points, unplayed last (`dailyStandings`).
+
 ## Remembered player per device
 
 Home has two states (app.js `setHomeMode`, `renderHome`):
