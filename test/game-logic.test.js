@@ -601,3 +601,34 @@ test('resultsHeadline judges against the player\'s usual', () => {
     assert.doesNotMatch(L.resultsHeadline(p, u).title, /Keep (Trying|Practicing)/);
   }
 });
+
+// --- Seasonal theme (backlog #40) ---------------------------------------------
+
+test('seasonFor: December only, by local date', () => {
+  assert.equal(L.seasonFor(new Date(2026, 10, 30, 23, 59)), null);
+  assert.equal(L.seasonFor(new Date(2026, 11, 1, 0, 0)), 'christmas');
+  assert.equal(L.seasonFor(new Date(2026, 11, 31, 23, 59)), 'christmas');
+  assert.equal(L.seasonFor(new Date(2027, 0, 1, 0, 0)), null);
+});
+
+test('activeSeason: ?season= overrides the date', () => {
+  const july = new Date(2026, 6, 4), dec = new Date(2026, 11, 10);
+  assert.equal(L.activeSeason('', july), null);
+  assert.equal(L.activeSeason('', dec), 'christmas');
+  assert.equal(L.activeSeason('?season=christmas', july), 'christmas');
+  assert.equal(L.activeSeason('?season=none', dec), null);
+  assert.equal(L.activeSeason('?season=easter', dec), 'christmas');  // unknown: ignored
+  assert.equal(L.activeSeason('?v=1&season=none', dec), null);
+});
+
+test('christmasCountdown: sleeps, eve, the day, then nothing', () => {
+  assert.equal(L.christmasCountdown(new Date(2026, 10, 30)), null);
+  assert.equal(L.christmasCountdown(new Date(2026, 11, 1)), '🎄 24 sleeps until Christmas');
+  assert.equal(L.christmasCountdown(new Date(2026, 11, 17, 23, 30)), '🎄 8 sleeps until Christmas');
+  assert.equal(L.christmasCountdown(new Date(2026, 11, 23)), '🎄 2 sleeps until Christmas');
+  assert.equal(L.christmasCountdown(new Date(2026, 11, 24)), '🎄 Christmas is tomorrow!');
+  assert.equal(L.christmasCountdown(new Date(2026, 11, 25), 'Kristen'), '🎁 Merry Christmas, Kristen!');
+  assert.equal(L.christmasCountdown(new Date(2026, 11, 25)), '🎁 Merry Christmas!');
+  assert.equal(L.christmasCountdown(new Date(2026, 11, 26), 'Cara'), null);
+  assert.equal(L.christmasCountdown(new Date(2026, 11, 31)), null);
+});

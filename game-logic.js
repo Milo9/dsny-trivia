@@ -515,6 +515,38 @@ function resultsHeadline(pct, usualPct) {
   return { emoji: '🧚', title: 'A little pixie dust tomorrow!', note: '' };
 }
 
+// --- Seasonal theme (backlog #40) ---------------------------------------------
+// Decided by the device's LOCAL calendar date, not the 08:00 UTC daily key: the
+// theme is decoration, and "December" should mean December where the player is.
+// Adding a season is one more branch here plus its CSS under .season-<name>.
+const SEASONS = ['christmas'];
+function seasonFor(date = new Date()) {
+  return date.getMonth() === 11 ? 'christmas' : null;
+}
+
+// ?season=christmas / ?season=none in the page URL win over the date (testing
+// and screenshots). bootstrap.js has a copy of this rule so the class is on
+// <body> before first paint; app.js re-applies it from here once loaded.
+function activeSeason(search = '', date = new Date()) {
+  const override = new URLSearchParams(search).get('season');
+  if (override === 'none') return null;
+  if (SEASONS.includes(override)) return override;
+  return seasonFor(date);
+}
+
+// Line under the home greeting in December, by local date. null when nothing shows.
+function christmasCountdown(date = new Date(), name = '') {
+  if (date.getMonth() !== 11) return null;
+  const day = date.getDate();
+  if (day <= 23) {
+    const n = 25 - day;
+    return `🎄 ${n} sleeps until Christmas`;
+  }
+  if (day === 24) return '🎄 Christmas is tomorrow!';
+  if (day === 25) return name ? `🎁 Merry Christmas, ${name}!` : '🎁 Merry Christmas!';
+  return null;
+}
+
 // Rebuilds a regular gameState from a checkpoint ({questionIds, answers}).
 // Questions deleted from the shards since the checkpoint are dropped — an
 // answered one along with its answer, an unanswered one just shrinks the game.
@@ -621,6 +653,7 @@ if (typeof module !== 'undefined' && module.exports) {
     dayKey, todayKey, monthKey, prevMonthKey, computeDaysDiff, nextDailyStreak, homeworkWeekKey,
     liveDailyStreak, dailyStandings, completedDailySet, unfinishedDailies, isLateDaily, dailyResumeCount,
     dailyButtonState, dailyPlacement, ordinal, placementHeadline, USUAL_MIN_ANSWERS, usualAccuracy, resultsHeadline,
+    SEASONS, seasonFor, activeSeason, christmasCountdown,
     seededShuffle, dateToSeed, NEW_QUESTION_MIN_ID, NEW_QUESTION_MAX_ID, MAX_NEW_PER_DAILY, withReplacements, pickDailyQuestions, pickMovie,
     DAILY_HISTORY_DAYS, addDays, mergeDailyHistory, missingHistoryDates, unplayedDays, dailyHistoryIds,
     SCORING, scoreBreakdown, answerPoints, buildCatStats, validQuestion,

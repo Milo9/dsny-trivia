@@ -435,9 +435,19 @@ No rules change. Release D. *Small-medium.*
 
 **39. Text size.** Normal / Large / Larger, per device. Release E. *Small.*
 
-**40. Christmas theme.** 1-31 December, built as a reusable season switch. The owner
-wants this one high quality (his wife loves Christmas). Release B, ahead of #36-#39
-only because it is dated. *Medium-large.*
+**40. Christmas theme.** ✅ DONE 2026-12-18 (v1.88). 1-31 December by local date
+(`seasonFor`/`activeSeason`, `?season=christmas|none` override), body class set in
+bootstrap.js. Snowfall in three depth layers (game screen keeps only the faint one),
+snow-globe bell jar with holly, Mickey's Santa hat, string lights and a bow on the hero
+arch, countdown under the greeting, snow resting on cards and buttons, snowbank with
+firs, snowy castle with a light net, snowflake sparkles and perfect-score burst, Jingle
+Bells fanfare, Christmas Chip, boot quotes and snowball hidden Mickeys. Spec:
+docs/plans/daily-ritual-2026-12.md; how it works: DEVELOPMENT.md → "Seasonal theme".
+*Found while building it:* the two shooting stars (`body::before/::after` in style.css)
+sit still and fully visible in the top-left during their 5 s / 11 s animation delay
+after every load, because the animation has no `backwards` fill. The theme hides them;
+outside December they still show. One-line fix, but it changes the everyday look, so
+it is the owner's call.
 
 Not chosen yet (ideas only; ask the owner before building any):
 evening reminder by web push from a scheduled GitHub Action (largest; needs a rules

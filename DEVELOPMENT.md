@@ -196,6 +196,37 @@ Shared recent history is merged inside transactions, deduplicated, and capped at
   bounded background `getUsers()` re-renders through `renderResults({refresh:true})`.
   No loaded list: no block. A day finished after the reset drops the word "today".
 
+## Seasonal theme
+
+Backlog #40. Christmas runs 1-31 December by the device's **local** date (not the
+08:00 UTC daily key).
+
+- **Switch:** `seasonFor(date)` and `activeSeason(search, date)` in game-logic.js
+  (tested). `?season=christmas` / `?season=none` in the URL win over the date and
+  survive in-app navigation (history entries keep the query). bootstrap.js puts
+  `season-christmas` on `<body>` before first paint with a copy of the same rule;
+  `applySeason()` in app.js re-applies it from `activeSeason()` and sets `_season`, which
+  the sparkles, fanfare, boot quotes and countdown read. `showScreen()` sets
+  `body[data-screen]` so the CSS can keep the game and review screens calm.
+- **CSS:** everything lives in the "SEASONAL THEME" block at the end of style.css,
+  under `.season-christmas`. Season-only markup carries `.season-art` (hidden by
+  default) or a `.season-on`/`.season-off` pair of spans for swapped text. Without the
+  class the app is pixel-identical to the non-seasonal version.
+- **Rules kept:** inline SVG/CSS only (no image files, fonts or requests); red and green
+  are decoration, never meaning (answers, dots and categories keep their colours); only
+  `transform`/`opacity` animate (about 28 animated elements on home); everything is
+  static under reduced motion; the fold assertions pass in Christmas mode too.
+- **Pieces:** snow layers `#snow` (one repeating-gradient tile per layer, falling one
+  tile per loop); string lights drawn by `drawGarland()` to fit the hero arch at any
+  width; `christmasCountdown()`; `CHRISTMAS_BOOT_QUOTES`; the Jingle Bells branch of
+  `sounds.fanfare`.
+- **Adding a season:** one more branch in `seasonFor`, its name in `SEASONS`, a CSS block
+  under `.season-<name>`, and any season-only markup as `.season-art`/`.season-on`.
+- **Screenshots:** visual_check.py runs every existing pass with `?season=none`, so
+  those screenshots look the same all year, then `browser_season_checks.py` forces
+  Christmas on at 375x667 and 390x844 plus a reduced-motion pass (`--season-only` runs
+  just that). Look at those screenshots after any change to the theme.
+
 ## Practice and content
 
 The current editorial audit procedure is [QUESTION_AUDIT.md](QUESTION_AUDIT.md).

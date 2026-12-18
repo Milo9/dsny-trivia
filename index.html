@@ -18,11 +18,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=1.87">
+  <link rel="stylesheet" href="style.css?v=1.88">
 </head>
 <body>
 <div id="stars" aria-hidden="true"></div>
 <div id="stars2" aria-hidden="true"></div>
+<!-- Seasonal snowfall (backlog #40): shown only under body.season-christmas. -->
+<div id="snow" aria-hidden="true">
+  <div class="snow-sway snow-sway-back"><div class="snow-layer snow-back"></div></div>
+  <div class="snow-sway snow-sway-mid"><div class="snow-layer snow-mid"></div></div>
+  <div class="snow-sway snow-sway-front"><div class="snow-layer snow-front"></div></div>
+</div>
 <div id="app">
 <p id="local-storage-warning" class="save-warning hidden" role="status">This browser cannot keep progress after closing. Online scores can still save.</p>
 
@@ -30,10 +36,15 @@
   <div class="screen" id="screen-home">
     <div class="hidden-mickey hidden-mickey-home" aria-hidden="true"></div>
     <div class="home-header">
-      <p class="magic-kicker">Be Our Guest</p>
+      <p class="magic-kicker"><span class="season-off">Be Our Guest</span><span class="season-on">Merry Christmas</span></p>
       <div class="hero-icons" aria-hidden="true">
         <svg class="mickey-svg" xmlns="http://www.w3.org/2000/svg" viewBox="-92 -92 512 422">
           <circle r="92"/><circle cx="328" r="92"/><circle cx="164" cy="172" r="158"/>
+          <g class="season-art santa-hat">
+            <path d="M58 52C60-20 132-72 214-68c42 2 70 26 82 62l-34 12c-10-22-28-34-50-34-20 0-24 18-10 46 6 12 12 24 18 34Z" fill="#b8204c"/>
+            <path d="M48 64c56-44 176-44 232 0l-14 44c-50-34-154-34-204 0Z" fill="#f4fbff"/>
+            <circle cx="282" cy="-6" r="36" fill="#f4fbff"/>
+          </g>
         </svg>
       </div>
       <h1 class="app-title">Disney Trivia</h1>
@@ -42,10 +53,14 @@
         <svg viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="belle-glass" x2="1" y2="1"><stop stop-color="#b8dfff" stop-opacity=".18"/><stop offset=".5" stop-color="#c5e9ff" stop-opacity=".02"/><stop offset="1" stop-color="#b8dfff" stop-opacity=".15"/></linearGradient>
+            <clipPath id="belle-dome"><path d="M66 188V86a64 64 0 0 1 128 0v102Z"/></clipPath>
             <radialGradient id="belle-glow"><stop stop-color="#e65777" stop-opacity=".35"/><stop offset="1" stop-color="#e65777" stop-opacity="0"/></radialGradient>
           </defs>
           <ellipse cx="130" cy="110" rx="100" ry="95" fill="url(#belle-glow)"/>
           <path d="M64 190V86a66 66 0 0 1 132 0v104Z" fill="url(#belle-glass)" stroke="#d5e7fa" stroke-opacity=".55" stroke-width="1.5"/>
+          <g class="season-art dome-snow" fill="#f4fbff" stroke="#bfe6ff" stroke-width="1">
+            <path d="M73 50.5A67 67 0 0 1 187 50.5L181 51Q178 44 171 40Q168 45 165 38Q158 33 150 30Q144 28 139 27Q137 32 134 26Q125 24.5 117 26.5Q110 28 104 31Q101 37 98 33Q90 38 86 43Q83 47 79 51Z"/>
+          </g>
           <circle cx="130" cy="16" r="5" fill="#e9c779"/>
           <path d="M75 166V88q0-37 28-49" fill="none" stroke="#e5f3ff" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>
           <path d="M132 184q-18-37 0-64t-6-34" fill="none" stroke="#729d76" stroke-width="4"/>
@@ -56,14 +71,39 @@
             <path d="M125 82q-10-16 3-18 16 0 13 14l-14 9Z" fill="#f26482"/>
             <path d="M122 75q8-6 13 2l-7 7Z" fill="#971438"/>
           </g>
-          <path class="rose-petal" d="M157 112q17 1 9 14-13 4-9-14Z" fill="#ec587c"/>
+          <path class="rose-petal season-hide" d="M157 112q17 1 9 14-13 4-9-14Z" fill="#ec587c"/>
+          <g class="season-art">
+            <g class="xmas-petal-flake" stroke="#f4fbff" stroke-width="1.6" stroke-linecap="round">
+              <path d="M162 111v14M156 114l12 8M156 122l12-8"/>
+            </g>
+            <g clip-path="url(#belle-dome)" fill="#f4fbff">
+              <circle class="jar-flake jf1" cx="92" cy="60" r="1.8"/>
+              <circle class="jar-flake jf2" cx="170" cy="52" r="1.5"/>
+              <circle class="jar-flake jf3" cx="112" cy="40" r="1.3"/>
+              <circle class="jar-flake jf4" cx="152" cy="74" r="1.7"/>
+              <circle class="jar-flake jf5" cx="80" cy="96" r="1.4"/>
+            </g>
+          </g>
           <ellipse cx="130" cy="193" rx="83" ry="10" fill="#654331" stroke="#e7c67e" stroke-width="2"/>
           <ellipse cx="130" cy="190" rx="73" ry="5" fill="#b48a4c"/>
           <path d="M146 187q15-10 20 0-11 5-20 0" fill="#ce355c"/>
+          <g class="season-art base-snow" fill="#f4fbff" stroke="#bfe6ff" stroke-width="1">
+            <path d="M46 194Q50 183 60 184Q66 178 74 183Q80 186 82 191Q64 197 46 194Z"/>
+            <path d="M178 191Q181 183 190 183Q197 178 204 184Q212 186 215 194Q196 197 178 191Z"/>
+            <path d="M88 192Q100 188 110 191Q118 188 124 192Q106 195 88 192Z" stroke="none" opacity=".85"/>
+          </g>
+          <g class="season-art holly" transform="translate(66 199)">
+            <path d="M0 0C-5-6-12-7-15-6L-17-9-19-5-23-6-23-2-27 0-23 2-23 6-19 5-17 9-15 6C-12 7-5 6 0 0Z" fill="#2f6b4f" stroke="#7fb38f" stroke-width=".8" transform="rotate(-18)"/>
+            <path d="M0 0C-5-6-12-7-15-6L-17-9-19-5-23-6-23-2-27 0-23 2-23 6-19 5-17 9-15 6C-12 7-5 6 0 0Z" fill="#2f6b4f" stroke="#7fb38f" stroke-width=".8" transform="rotate(200)"/>
+            <circle cx="-2" cy="-4" r="3.4" fill="#b8204c" stroke="#ef6c89" stroke-width=".6"/>
+            <circle cx="3.5" cy="-1.5" r="3.4" fill="#b8204c" stroke="#ef6c89" stroke-width=".6"/>
+            <circle cx="0" cy="2.5" r="3.4" fill="#b8204c" stroke="#ef6c89" stroke-width=".6"/>
+            <circle cx="-3" cy="-5" r="1" fill="#ffd9e2"/>
+          </g>
           <g fill="#ffe5a0"><path d="m48 83 2-6 2 6 6 2-6 2-2 6-2-6-6-2ZM204 137l2-5 2 5 5 2-5 2-2 5-2-5-5-2Z"/></g>
         </svg>
       </div>
-      <p class="library-caption">Belle&#8217;s Enchanted Library</p>
+      <p class="library-caption"><span class="season-off">Belle&#8217;s Enchanted Library</span><span class="season-on">Belle&#8217;s Enchanted Christmas</span></p>
       <div class="title-sparkles" aria-hidden="true">
         <span class="spark s1">✦</span>
         <span class="spark s2">✦</span>
@@ -71,8 +111,9 @@
         <span class="spark s4">★</span>
       </div>
     </div>
-    <p class="magic-welcome">A tale as old as time&#8230; a new adventure every round.</p>
+    <p class="magic-welcome"><span class="season-off">A tale as old as time&#8230; a new adventure every round.</span><span class="season-on">A tale as old as time&#8230; and the most wonderful time of the year.</span></p>
     <p id="home-greeting" class="greeting-text hidden">Hi, <span id="greeting-name"></span> 👋</p>
+    <p id="season-countdown" class="season-countdown hidden"></p>
     <div id="home-daily" class="home-daily hidden">
       <button type="button" class="btn-daily" id="btn-home-daily" disabled>Loading…</button>
       <p id="home-daily-streak" class="home-daily-streak"></p>
@@ -82,7 +123,7 @@
     <div id="user-list" class="user-list">
       <div class="boot-loading">
         <div class="boot-star" aria-hidden="true">⭐</div>
-        <p id="boot-quote">Wishing on a star…</p>
+        <p id="boot-quote"><span class="season-off">Wishing on a star…</span><span class="season-on">Hanging the stockings…</span></p>
       </div>
     </div>
     <button type="button" class="btn-logout hidden" id="btn-logout">Not <span id="logout-name"></span>? Log out</button>
@@ -127,10 +168,11 @@
     <button class="btn-secondary btn-full" id="btn-offline-practice">Practice without saving · available offline</button>
     <button class="btn-leaderboard" id="btn-go-leaderboard">🏆 Leaderboard</button>
     <details class="chip-secret">
-      <summary aria-label="Discover the little teacup"><svg viewBox="0 0 70 65" aria-hidden="true"><path d="M49 22q22-5 16 13-5 10-16 5" fill="none" stroke="#edce82" stroke-width="5"/><path d="M13 19h12l4 6 5-6h20l-3 26q-18 18-35-1Z" fill="#fff1d3" stroke="#dab766" stroke-width="2"/><ellipse cx="33" cy="53" rx="24" ry="4" fill="#a48ac2"/><circle cx="26" cy="34" r="2" fill="#322a4c"/><circle cx="41" cy="34" r="2" fill="#322a4c"/><path d="M28 41q6 7 12-1" fill="none" stroke="#322a4c" stroke-width="2"/></svg></summary>
-      <p>You found Chip! There&#8217;s always room for one more story.</p>
+      <summary aria-label="Discover the little teacup"><svg viewBox="0 0 70 65" aria-hidden="true"><path d="M49 22q22-5 16 13-5 10-16 5" fill="none" stroke="#edce82" stroke-width="5"/><path d="M13 19h12l4 6 5-6h20l-3 26q-18 18-35-1Z" fill="#fff1d3" stroke="#dab766" stroke-width="2"/><ellipse cx="33" cy="53" rx="24" ry="4" fill="#a48ac2"/><circle cx="26" cy="34" r="2" fill="#322a4c"/><circle cx="41" cy="34" r="2" fill="#322a4c"/><path d="M28 41q6 7 12-1" fill="none" stroke="#322a4c" stroke-width="2"/><g class="season-art"><path d="M16 21q2-14 16-16 8 0 12 7l-5 3q-3-4-7-3-4 1-3 7 1 2 2 4Z" fill="#b8204c"/><path d="M13 23q14-7 30-1l-1 5q-14-5-28 1Z" fill="#f4fbff"/><circle cx="43" cy="13" r="4" fill="#f4fbff"/></g></svg></summary>
+      <p><span class="season-off">You found Chip! There&#8217;s always room for one more story.</span><span class="season-on">You found Chip! Merry Christmas, and there&#8217;s always room for one more story.</span></p>
     </details>
     <p id="app-version" class="app-version"></p>
+    <svg class="season-art snow-firs" viewBox="0 0 375 58" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="26.2" y="52" width="3.6" height="6" fill="#4a3426"/><path d="M28.0 8.0L36.7 33.5L19.3 33.5Z" fill="#2f6b4f"/><path d="M28.0 8.0L19.3 33.5L23.2 33.5Z" fill="#3d8263"/><path d="M18.3 34.0Q22.2 37.5 25.1 34.0Q28.0 37.5 30.9 34.0Q33.8 37.5 36.7 34.0L34.1 30.9Q28.0 29.0 21.9 30.9Z" fill="#f4fbff"/><path d="M28.0 19.0L39.6 42.8L16.4 42.8Z" fill="#2f6b4f"/><path d="M28.0 19.0L16.4 42.8L21.6 42.8Z" fill="#3d8263"/><path d="M15.4 43.3Q20.3 46.8 24.1 43.3Q28.0 46.8 31.9 43.3Q35.7 46.8 39.6 43.3L36.1 40.2Q28.0 38.3 19.9 40.2Z" fill="#f4fbff"/><path d="M28.0 30.0L42.5 52.0L13.5 52.0Z" fill="#2f6b4f"/><path d="M28.0 30.0L13.5 52.0L20.0 52.0Z" fill="#3d8263"/><path d="M12.5 52.5Q18.3 56.0 23.2 52.5Q28.0 56.0 32.8 52.5Q37.7 56.0 42.5 52.5L38.2 49.4Q28.0 47.5 17.8 49.4Z" fill="#f4fbff"/><path d="M25.4 12.0L28.0 7.5L30.6 12.0Z" fill="#f4fbff"/><path d="M28 1.0l1.3 2.8 3.1.3-2.3 2.1.7 3.1-2.8-1.6-2.8 1.6.7-3.1-2.3-2.1 3.1-.3Z" fill="#ffe09a"/><rect x="53.2" y="52" width="3.6" height="6" fill="#4a3426"/><path d="M55.0 24.0L60.5 40.2L49.5 40.2Z" fill="#2f6b4f"/><path d="M55.0 24.0L49.5 40.2L52.0 40.2Z" fill="#3d8263"/><path d="M48.5 40.7Q51.3 44.2 53.2 40.7Q55.0 44.2 56.8 40.7Q58.7 44.2 60.5 40.7L58.9 37.6Q55.0 35.7 51.1 37.6Z" fill="#f4fbff"/><path d="M55.0 31.0L62.4 46.1L47.6 46.1Z" fill="#2f6b4f"/><path d="M55.0 31.0L47.6 46.1L50.9 46.1Z" fill="#3d8263"/><path d="M46.6 46.6Q50.1 50.1 52.5 46.6Q55.0 50.1 57.5 46.6Q59.9 50.1 62.4 46.6L60.2 43.5Q55.0 41.6 49.8 43.5Z" fill="#f4fbff"/><path d="M55.0 38.0L64.2 52.0L45.8 52.0Z" fill="#2f6b4f"/><path d="M55.0 38.0L45.8 52.0L49.9 52.0Z" fill="#3d8263"/><path d="M44.8 52.5Q48.8 56.0 51.9 52.5Q55.0 56.0 58.1 52.5Q61.2 56.0 64.2 52.5L61.5 49.4Q55.0 47.5 48.5 49.4Z" fill="#f4fbff"/><path d="M52.4 28.0L55.0 23.5L57.6 28.0Z" fill="#f4fbff"/><rect x="328.2" y="52" width="3.6" height="6" fill="#4a3426"/><path d="M330.0 20.0L336.3 38.6L323.7 38.6Z" fill="#2f6b4f"/><path d="M330.0 20.0L323.7 38.6L326.5 38.6Z" fill="#3d8263"/><path d="M322.7 39.1Q325.8 42.6 327.9 39.1Q330.0 42.6 332.1 39.1Q334.2 42.6 336.3 39.1L334.4 36.0Q330.0 34.1 325.6 36.0Z" fill="#f4fbff"/><path d="M330.0 28.0L338.4 45.3L321.6 45.3Z" fill="#2f6b4f"/><path d="M330.0 28.0L321.6 45.3L325.4 45.3Z" fill="#3d8263"/><path d="M320.6 45.8Q324.4 49.3 327.2 45.8Q330.0 49.3 332.8 45.8Q335.6 49.3 338.4 45.8L335.9 42.7Q330.0 40.8 324.1 42.7Z" fill="#f4fbff"/><path d="M330.0 36.0L340.6 52.0L319.4 52.0Z" fill="#2f6b4f"/><path d="M330.0 36.0L319.4 52.0L324.2 52.0Z" fill="#3d8263"/><path d="M318.4 52.5Q323.0 56.0 326.5 52.5Q330.0 56.0 333.5 52.5Q337.0 56.0 340.6 52.5L337.4 49.4Q330.0 47.5 322.6 49.4Z" fill="#f4fbff"/><path d="M327.4 24.0L330.0 19.5L332.6 24.0Z" fill="#f4fbff"/><rect x="350.2" y="52" width="3.6" height="6" fill="#4a3426"/><path d="M352.0 4.0L361.5 31.8L342.5 31.8Z" fill="#2f6b4f"/><path d="M352.0 4.0L342.5 31.8L346.8 31.8Z" fill="#3d8263"/><path d="M341.5 32.3Q345.7 35.8 348.8 32.3Q352.0 35.8 355.2 32.3Q358.3 35.8 361.5 32.3L358.7 29.2Q352.0 27.3 345.3 29.2Z" fill="#f4fbff"/><path d="M352.0 16.0L364.7 41.9L339.3 41.9Z" fill="#2f6b4f"/><path d="M352.0 16.0L339.3 41.9L345.0 41.9Z" fill="#3d8263"/><path d="M338.3 42.4Q343.6 45.9 347.8 42.4Q352.0 45.9 356.2 42.4Q360.4 45.9 364.7 42.4L360.9 39.3Q352.0 37.4 343.1 39.3Z" fill="#f4fbff"/><path d="M352.0 28.0L367.8 52.0L336.2 52.0Z" fill="#2f6b4f"/><path d="M352.0 28.0L336.2 52.0L343.3 52.0Z" fill="#3d8263"/><path d="M335.2 52.5Q341.4 56.0 346.7 52.5Q352.0 56.0 357.3 52.5Q362.6 56.0 367.8 52.5L363.1 49.4Q352.0 47.5 340.9 49.4Z" fill="#f4fbff"/><path d="M349.4 8.0L352.0 3.5L354.6 8.0Z" fill="#f4fbff"/><path d="M352 -3.0l1.3 2.8 3.1.3-2.3 2.1.7 3.1-2.8-1.6-2.8 1.6.7-3.1-2.3-2.1 3.1-.3Z" fill="#ffe09a"/></svg>
   </div>
 
   <!-- SETTINGS SCREEN -->
@@ -254,11 +296,14 @@
           <circle cx="142" cy="115" r="1.8"/><circle cx="142" cy="145" r="1.8"/>
           <circle cx="22" cy="140" r="1.6"/><circle cx="178" cy="140" r="1.6"/>
         </g>
+        <g class="season-art castle-snow"><path d="M10.5 121.5Q17.5 116 22 116.5Q26.5 116 33.5 121.5Q29.875 125 28.75 122.5Q25.375 125 24.25 122.5Q20.875 125 19.75 122.5Q16.375 125 15.25 122.5Q12 124.5 10.5 121.5Z"/><path d="M22 55L18.58 79.7Q22 76.7 25.42 79.7Z" opacity=".75"/><path d="M43.5 101.5Q52 96 58 96.5Q64 96 72.5 101.5Q68.5 105 67 102.5Q62.5 105 61 102.5Q56.5 105 55 102.5Q50.5 105 49 102.5Q45 104.5 43.5 101.5Z"/><path d="M58 30L53.44 56.6Q58 53.6 62.56 56.6Z" opacity=".75"/><path d="M79.5 76.5Q91 71 100 71.5Q109 71 120.5 76.5Q115.75 80 113.5 77.5Q106.75 80 104.5 77.5Q97.75 80 95.5 77.5Q88.75 80 86.5 77.5Q81 79.5 79.5 76.5Z"/><path d="M100 0L93.16 28.5Q100 25.5 106.84 28.5Z" opacity=".75"/><path d="M127.5 101.5Q136 96 142 96.5Q148 96 156.5 101.5Q152.5 105 151 102.5Q146.5 105 145 102.5Q140.5 105 139 102.5Q134.5 105 133 102.5Q129 104.5 127.5 101.5Z"/><path d="M142 30L137.44 56.6Q142 53.6 146.56 56.6Z" opacity=".75"/><path d="M166.5 121.5Q173.5 116 178 116.5Q182.5 116 189.5 121.5Q185.875 125 184.75 122.5Q181.375 125 180.25 122.5Q176.875 125 175.75 122.5Q172.375 125 171.25 122.5Q168 124.5 166.5 121.5Z"/><path d="M178 55L174.58 79.7Q178 76.7 181.42 79.7Z" opacity=".75"/><path d="M0 186Q10 180 22 183Q34 179 46 183Q58 180 70 184Q84 180 100 183Q116 180 130 184Q142 180 154 183Q166 179 178 183Q190 180 200 186L200 189Q190 192 180 189Q168 193 156 189Q142 192 130 189Q116 193 100 189Q84 193 70 189Q58 192 46 189Q34 193 22 189Q10 192 0 189Z"/><path d="M0 240Q30 226 64 232Q100 222 136 232Q170 226 200 236V240Z"/></g>
+        <g class="season-art castle-lights"><g class="castle-light cl1"><circle cx="21.2" cy="61.1" r="1.1"/><circle cx="18.6" cy="79.5" r="1.1"/><circle cx="16.1" cy="97.9" r="1.1"/><circle cx="13.5" cy="116.3" r="1.1"/><circle cx="24.5" cy="73.4" r="1.1"/><circle cx="27.1" cy="91.8" r="1.1"/><circle cx="29.6" cy="110.2" r="1.1"/><circle cx="55.9" cy="42.1" r="1.1"/><circle cx="52.8" cy="60.2" r="1.1"/><circle cx="49.7" cy="78.3" r="1.1"/><circle cx="46.6" cy="96.4" r="1.1"/><circle cx="61.1" cy="48.1" r="1.1"/><circle cx="64.2" cy="66.2" r="1.1"/><circle cx="67.3" cy="84.3" r="1.1"/><circle cx="98.6" cy="6.0" r="1.1"/><circle cx="94.3" cy="23.8" r="1.1"/><circle cx="90.0" cy="41.7" r="1.1"/><circle cx="85.7" cy="59.5" r="1.1"/><circle cx="101.4" cy="6.0" r="1.1"/><circle cx="105.7" cy="23.8" r="1.1"/><circle cx="110.0" cy="41.7" r="1.1"/><circle cx="114.3" cy="59.5" r="1.1"/><circle cx="141.0" cy="36.0" r="1.1"/><circle cx="137.9" cy="54.1" r="1.1"/><circle cx="134.8" cy="72.2" r="1.1"/><circle cx="131.7" cy="90.3" r="1.1"/><circle cx="144.1" cy="42.1" r="1.1"/><circle cx="147.2" cy="60.2" r="1.1"/><circle cx="150.3" cy="78.3" r="1.1"/><circle cx="153.4" cy="96.4" r="1.1"/><circle cx="175.5" cy="73.4" r="1.1"/><circle cx="172.9" cy="91.8" r="1.1"/><circle cx="170.4" cy="110.2" r="1.1"/><circle cx="179.7" cy="67.3" r="1.1"/><circle cx="182.2" cy="85.7" r="1.1"/><circle cx="184.8" cy="104.1" r="1.1"/><circle cx="3.0" cy="193.5" r="1.1"/><circle cx="32.1" cy="192.5" r="1.1"/><circle cx="61.2" cy="193.5" r="1.1"/><circle cx="90.3" cy="192.5" r="1.1"/><circle cx="119.4" cy="193.5" r="1.1"/><circle cx="148.5" cy="192.5" r="1.1"/><circle cx="177.6" cy="193.5" r="1.1"/></g><g class="castle-light cl2"><circle cx="20.3" cy="67.3" r="1.1"/><circle cx="17.8" cy="85.7" r="1.1"/><circle cx="15.2" cy="104.1" r="1.1"/><circle cx="22.8" cy="61.1" r="1.1"/><circle cx="25.4" cy="79.5" r="1.1"/><circle cx="27.9" cy="97.9" r="1.1"/><circle cx="30.5" cy="116.3" r="1.1"/><circle cx="54.9" cy="48.1" r="1.1"/><circle cx="51.8" cy="66.2" r="1.1"/><circle cx="48.7" cy="84.3" r="1.1"/><circle cx="59.0" cy="36.0" r="1.1"/><circle cx="62.1" cy="54.1" r="1.1"/><circle cx="65.2" cy="72.2" r="1.1"/><circle cx="68.3" cy="90.3" r="1.1"/><circle cx="97.1" cy="11.9" r="1.1"/><circle cx="92.9" cy="29.8" r="1.1"/><circle cx="88.6" cy="47.6" r="1.1"/><circle cx="84.3" cy="65.5" r="1.1"/><circle cx="102.9" cy="11.9" r="1.1"/><circle cx="107.1" cy="29.8" r="1.1"/><circle cx="111.4" cy="47.6" r="1.1"/><circle cx="115.7" cy="65.5" r="1.1"/><circle cx="139.9" cy="42.1" r="1.1"/><circle cx="136.8" cy="60.2" r="1.1"/><circle cx="133.7" cy="78.3" r="1.1"/><circle cx="130.6" cy="96.4" r="1.1"/><circle cx="145.1" cy="48.1" r="1.1"/><circle cx="148.2" cy="66.2" r="1.1"/><circle cx="151.3" cy="84.3" r="1.1"/><circle cx="177.2" cy="61.1" r="1.1"/><circle cx="174.6" cy="79.5" r="1.1"/><circle cx="172.1" cy="97.9" r="1.1"/><circle cx="169.5" cy="116.3" r="1.1"/><circle cx="180.5" cy="73.4" r="1.1"/><circle cx="183.1" cy="91.8" r="1.1"/><circle cx="185.6" cy="110.2" r="1.1"/><circle cx="12.7" cy="192.5" r="1.1"/><circle cx="41.8" cy="193.5" r="1.1"/><circle cx="70.9" cy="192.5" r="1.1"/><circle cx="100.0" cy="193.5" r="1.1"/><circle cx="129.1" cy="192.5" r="1.1"/><circle cx="158.2" cy="193.5" r="1.1"/><circle cx="187.3" cy="192.5" r="1.1"/></g><g class="castle-light cl3"><circle cx="19.5" cy="73.4" r="1.1"/><circle cx="16.9" cy="91.8" r="1.1"/><circle cx="14.4" cy="110.2" r="1.1"/><circle cx="23.7" cy="67.3" r="1.1"/><circle cx="26.2" cy="85.7" r="1.1"/><circle cx="28.8" cy="104.1" r="1.1"/><circle cx="57.0" cy="36.0" r="1.1"/><circle cx="53.9" cy="54.1" r="1.1"/><circle cx="50.8" cy="72.2" r="1.1"/><circle cx="47.7" cy="90.3" r="1.1"/><circle cx="60.1" cy="42.1" r="1.1"/><circle cx="63.2" cy="60.2" r="1.1"/><circle cx="66.3" cy="78.3" r="1.1"/><circle cx="69.4" cy="96.4" r="1.1"/><circle cx="95.7" cy="17.9" r="1.1"/><circle cx="91.4" cy="35.7" r="1.1"/><circle cx="87.1" cy="53.6" r="1.1"/><circle cx="82.9" cy="71.4" r="1.1"/><circle cx="104.3" cy="17.9" r="1.1"/><circle cx="108.6" cy="35.7" r="1.1"/><circle cx="112.9" cy="53.6" r="1.1"/><circle cx="117.1" cy="71.4" r="1.1"/><circle cx="138.9" cy="48.1" r="1.1"/><circle cx="135.8" cy="66.2" r="1.1"/><circle cx="132.7" cy="84.3" r="1.1"/><circle cx="143.0" cy="36.0" r="1.1"/><circle cx="146.1" cy="54.1" r="1.1"/><circle cx="149.2" cy="72.2" r="1.1"/><circle cx="152.3" cy="90.3" r="1.1"/><circle cx="176.3" cy="67.3" r="1.1"/><circle cx="173.8" cy="85.7" r="1.1"/><circle cx="171.2" cy="104.1" r="1.1"/><circle cx="178.8" cy="61.1" r="1.1"/><circle cx="181.4" cy="79.5" r="1.1"/><circle cx="183.9" cy="97.9" r="1.1"/><circle cx="186.5" cy="116.3" r="1.1"/><circle cx="22.4" cy="193.5" r="1.1"/><circle cx="51.5" cy="192.5" r="1.1"/><circle cx="80.6" cy="193.5" r="1.1"/><circle cx="109.7" cy="192.5" r="1.1"/><circle cx="138.8" cy="193.5" r="1.1"/><circle cx="167.9" cy="192.5" r="1.1"/><circle cx="197.0" cy="193.5" r="1.1"/></g></g>
       </svg>
     </div>
     <div id="results-fireworks" class="fireworks" aria-hidden="true">
       <span class="fw fw1"></span><span class="fw fw2"></span><span class="fw fw3"></span>
       <span class="fw fw4"></span><span class="fw fw5"></span>
+      <span class="season-art xmas-burst"><span style="--a:0deg">❄</span><span style="--a:45deg">❅</span><span style="--a:90deg">❄</span><span style="--a:135deg">❅</span><span style="--a:180deg">❄</span><span style="--a:225deg">❅</span><span style="--a:270deg">❄</span><span style="--a:315deg">❅</span></span>
     </div>
     <div class="storybook-page">
       <div class="results-header">
@@ -284,7 +329,7 @@
         <div id="missed-list" class="missed-list hidden"></div>
       </div>
     </div>
-    <div class="storybook-end" aria-hidden="true">~ The End ~</div>
+    <div class="storybook-end" aria-hidden="true"><span class="season-off">~ The End ~</span><span class="season-on"><svg class="holly-mark" viewBox="-14 -10 28 20" aria-hidden="true"><path d="M0 0C-3-4-8-5-10-4L-11-6-12-3-14-4-13 0-14 3-12 3-11 6-10 4C-8 5-3 4 0 0ZM0 0C3-4 8-5 10-4L11-6 12-3 14-4 13 0 14 3 12 3 11 6 10 4C8 5 3 4 0 0Z" fill="#2f6b4f" stroke="#7fb38f" stroke-width=".7"/><circle cx="-1.6" cy="-1.5" r="2.4" fill="#b8204c"/><circle cx="1.8" cy="-.6" r="2.4" fill="#b8204c"/><circle cx="0" cy="2" r="2.4" fill="#b8204c"/></svg> ~ Merry Christmas ~ <svg class="holly-mark" viewBox="-14 -10 28 20" aria-hidden="true"><path d="M0 0C-3-4-8-5-10-4L-11-6-12-3-14-4-13 0-14 3-12 3-11 6-10 4C-8 5-3 4 0 0ZM0 0C3-4 8-5 10-4L11-6 12-3 14-4 13 0 14 3 12 3 11 6 10 4C8 5 3 4 0 0Z" fill="#2f6b4f" stroke="#7fb38f" stroke-width=".7"/><circle cx="-1.6" cy="-1.5" r="2.4" fill="#b8204c"/><circle cx="1.8" cy="-.6" r="2.4" fill="#b8204c"/><circle cx="0" cy="2" r="2.4" fill="#b8204c"/></svg></span></div>
     <div class="results-actions">
       <button class="btn-primary btn-full" id="btn-rematch">Rematch ↺</button>
       <button class="btn-secondary btn-full hidden" id="btn-review-daily">📋 Review All Questions</button>
@@ -341,6 +386,6 @@
   </div>
 </div>
 
-<script src="bootstrap.js?v=1.87" defer></script>
+<script src="bootstrap.js?v=1.88" defer></script>
 </body>
 </html>

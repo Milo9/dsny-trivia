@@ -1,7 +1,15 @@
 // Core files load independently of optional CDN scripts. Bound each CDN wait,
 // so the local practice screen remains reachable on unreliable connections.
 (() => {
-  const version = new URL(document.currentScript.src).searchParams.get('v') || '1.87';
+  // Seasonal theme class before first paint (backlog #40). Same rule as
+  // activeSeason() in game-logic.js, which app.js re-applies once it has loaded.
+  try {
+    const override = new URLSearchParams(location.search).get('season');
+    const season = override === 'none' ? null : override === 'christmas' ? override
+      : new Date().getMonth() === 11 ? 'christmas' : null;
+    if (season) document.body.classList.add('season-' + season);
+  } catch (e) {}
+  const version = new URL(document.currentScript.src).searchParams.get('v') || '1.88';
   const load = (src, timeout = 10000) => new Promise((resolve, reject) => {
     const script = document.createElement('script');
     const timer = setTimeout(() => { script.remove(); reject(new Error('Connection timed out.')); }, timeout);

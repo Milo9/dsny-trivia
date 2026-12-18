@@ -1,4 +1,4 @@
-const APP_VERSION = '1.87';
+const APP_VERSION = '1.88';
 
 const _localMemory = new Map();
 let _localDurable = true;
@@ -412,6 +412,19 @@ const sounds = (() => {
     },
     fanfare() {
       if (_muted) return;
+      if (_season === 'christmas') {
+        // "Jingle Bells" (James Lord Pierpont, 1857, public domain): E E E, E E E,
+        // E G C D E. Bell timbre: a sine with a quieter octave above, short decay.
+        const E = 659.25, G = 783.99, C = 523.25, D = 587.33, beat = 0.15;
+        let t = 0;
+        [[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,0.5],[E,3]].forEach(([f, beats]) => {
+          const dur = Math.min(0.55, beat * beats + 0.12);
+          tone(f, t, dur, 'sine', 0.24);
+          tone(f * 2, t, dur * 0.6, 'sine', 0.07);
+          t += beat * beats;
+        });
+        return;
+      }
       // "When you wish upon a star" — Leigh Harline's opening phrase (Pinocchio,
       // 1940), transcribed from a beginner letter-note sheet (noobnotes.net) so the
       // synthesized fanfare is actually recognizable instead of a generic arpeggio.
@@ -446,7 +459,7 @@ function spawnSparkles(originEl) {
   for (let i = 0; i < count; i++) {
     const spark = document.createElement('span');
     spark.className   = 'pixie-spark';
-    spark.textContent = i % 2 === 0 ? '✦' : '✧';
+    spark.textContent = _season === 'christmas' ? (i % 2 === 0 ? '❄' : '❅') : (i % 2 === 0 ? '✦' : '✧');
     const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.6 - 0.3);
     const dist  = 40 + Math.random() * 30;
     spark.style.left = cx + 'px';
@@ -456,6 +469,98 @@ function spawnSparkles(originEl) {
     spark.addEventListener('animationend', () => spark.remove());
     document.body.appendChild(spark);
   }
+}
+
+// =============================================================================
+// Seasonal theme (backlog #40). The look is CSS under body.season-<name>;
+// bootstrap.js sets the class before first paint, applySeason() re-applies it
+// from activeSeason() (game-logic.js). Sparkles, fanfare, boot quotes and the
+// countdown read _season. DEVELOPMENT.md → "Seasonal theme".
+// =============================================================================
+let _season = null;
+function applySeason() {
+  _season = activeSeason(location.search);
+  for (const name of SEASONS) document.body.classList.toggle('season-' + name, _season === name);
+  document.body.dataset.screen = _currentScreen;
+  if (_season === 'christmas') {
+    drawGarland();
+    const header = document.querySelector('#screen-home .home-header');
+    if (header && 'ResizeObserver' in window) new ResizeObserver(() => drawGarland()).observe(header);
+  }
+}
+
+function renderSeasonCountdown(name) {
+  const el = document.getElementById('season-countdown');
+  const text = _season === 'christmas' ? christmasCountdown(new Date(), name) : null;
+  el.textContent = text || '';
+  el.classList.toggle('hidden', !text);
+}
+
+// String lights hung along the hero card's arched top: swags between anchor
+// points spaced along the inset border, one bulb at the bottom of each swag.
+// Redrawn when the card changes width, so the arch always matches its corners.
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const BULB_COLORS = ['#fff3d6', '#ffd27a', '#bfe6ff'];
+function drawGarland() {
+  const header = document.querySelector('#screen-home .home-header');
+  if (!header) return;
+  const w = header.offsetWidth;
+  let svg = header.querySelector('.xmas-garland');
+  if (!w) return;   // home is hidden; the observer redraws when it shows
+  if (svg && Number(svg.dataset.w) === w) return;
+  const radius = parseFloat(getComputedStyle(header).borderTopLeftRadius) || 90;
+  const inset = 8, r = Math.max(10, radius - inset);
+  // Points along the arch from the left side (angle 200°) over the top to the right.
+  const start = 200 * Math.PI / 180, arcLen = r * (270 * Math.PI / 180 - start), flat = Math.max(0, w - 2 * radius);
+  const total = 2 * arcLen + flat;
+  const at = d => {
+    if (d < arcLen) { const a = start + d / r; return [radius + r * Math.cos(a), radius + r * Math.sin(a)]; }
+    if (d <= arcLen + flat) return [radius + (d - arcLen), inset];
+    const a = 270 * Math.PI / 180 + (d - arcLen - flat) / r;
+    return [w - radius + r * Math.cos(a), radius + r * Math.sin(a)];
+  };
+  const swags = 2 * Math.max(3, Math.round(total / 72));   // even: the bow sits on the centre anchor
+  const pts = Array.from({length: swags + 1}, (_, i) => at(total * i / swags));
+  if (!svg) {
+    svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('class', 'xmas-garland');
+    svg.setAttribute('aria-hidden', 'true');
+    header.prepend(svg);
+  }
+  svg.dataset.w = w;
+  svg.setAttribute('width', w);
+  svg.setAttribute('height', radius + 20);
+  svg.setAttribute('viewBox', `0 0 ${w} ${radius + 20}`);
+  svg.replaceChildren();
+  const el = (tag, attrs, parent = svg) => {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    parent.appendChild(node);
+    return node;
+  };
+  const sag = 6;
+  let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  const bulbs = [];
+  for (let i = 1; i < pts.length; i++) {
+    const [ax, ay] = pts[i - 1], [bx, by] = pts[i];
+    const mx = (ax + bx) / 2, my = (ay + by) / 2;
+    d += `Q${mx.toFixed(1)} ${(my + 2 * sag).toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`;
+    bulbs.push([mx, my + sag]);
+  }
+  el('path', {d, fill: 'none', stroke: '#5f8a6e', 'stroke-width': 1.2, 'stroke-linecap': 'round', opacity: 0.9});
+  bulbs.forEach(([x, y], i) => {
+    const color = BULB_COLORS[i % BULB_COLORS.length];
+    const g = el('g', {class: 'bulb', transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`,
+                       style: `animation-delay:${(-(i * 0.53) % 3.4).toFixed(2)}s`});
+    el('circle', {cy: 6.5, r: 7.5, fill: color, opacity: 0.25}, g);
+    el('rect', {x: -1.7, y: -0.5, width: 3.4, height: 2.8, rx: 0.6, fill: '#8a7a55'}, g);
+    el('ellipse', {cy: 6, rx: 2.9, ry: 4, fill: color}, g);
+  });
+  // A cranberry bow where the string is tied at the top of the arch.
+  const bow = el('g', {transform: `translate(${(w / 2).toFixed(1)} ${inset + 1})`});
+  el('path', {d: 'M-1 4C-4 12-6 16-9 19L-5 18-3 21C-1 16 0 10 1 4ZM1 4C4 12 6 16 9 19L5 18 3 21C1 16 0 10-1 4Z', fill: '#971438'}, bow);
+  el('path', {d: 'M0 1C-4-5-12-6-12 0-12 6-4 5 0 1ZM0 1C4-5 12-6 12 0 12 6 4 5 0 1Z', fill: '#b8204c', stroke: '#ef6c89', 'stroke-width': 0.8}, bow);
+  el('circle', {cy: 1, r: 2.6, fill: '#d63a62', stroke: '#ef6c89', 'stroke-width': 0.6}, bow);
 }
 
 // =============================================================================
@@ -478,6 +583,7 @@ function showScreen(id) {
   el.classList.remove('hidden');
   setTimeout(() => { if(_currentScreen===id) el.classList.add('settled'); }, WIPE_SETTLE_MS);
   _currentScreen = id;
+  document.body.dataset.screen = id;   // seasonal snow keeps the game screen calm
   syncHistory(id);
   window.scrollTo(0, 0);
   const target = el.querySelector('h1, h2') || el;
@@ -851,6 +957,7 @@ function setHomeMode(player) {
   document.getElementById('btn-logout').classList.toggle('hidden', !name);
   document.getElementById('greeting-name').textContent = name;
   document.getElementById('logout-name').textContent = name;
+  renderSeasonCountdown(name);
   // Remembered player: the one-tap daily shows at once, disabled until the
   // list arrives (renderHomeDaily), so the layout never jumps.
   renderHomeDaily(null, !!player);
@@ -2294,18 +2401,21 @@ const BOOT_QUOTES = [
   'The way to get started is to quit talking and begin doing.',
   'If you can dream it, you can do it.'
 ];
+// December's set (seasonal theme, backlog #40); index.html shows the first one.
+const CHRISTMAS_BOOT_QUOTES = ['Hanging the stockings…', 'Checking it twice…', 'Warming up the cocoa…'];
 let _bootQuoteTimer = null;
 
 function startBootQuotes() {
+  const quotes = _season === 'christmas' ? CHRISTMAS_BOOT_QUOTES : BOOT_QUOTES;
   let i = 0;
   _bootQuoteTimer = setInterval(() => {
     const el = document.getElementById('boot-quote');
     if (!el || !document.body.contains(el)) { stopBootQuotes(); return; }
-    i = (i + 1) % BOOT_QUOTES.length;
+    i = (i + 1) % quotes.length;
     el.classList.add('fading');
     setTimeout(() => {
       const target = document.getElementById('boot-quote');
-      if (target) target.textContent = BOOT_QUOTES[i];
+      if (target) target.textContent = quotes[i];
       if (target) target.classList.remove('fading');
     }, 250);
   }, 2600);
@@ -2316,6 +2426,7 @@ function stopBootQuotes() {
 }
 
 async function init() {
+  applySeason();
   setHomeMode(storedDevicePlayer());   // greeting or picker label, before questions load
   startBootQuotes();
   try {

@@ -1940,3 +1940,190 @@ body { background: radial-gradient(ellipse at 50% 0%, #343451, transparent 55%),
 .placement-headline { margin: 0 0 6px; font-size: 16px; font-weight: 800; color: var(--text); }
 .results-placement .hint-text { margin: 8px 0 0; }
 .results-placement .hint-text:empty { display: none; }
+
+/* ===== SEASONAL THEME (backlog #40) =====================================
+   Everything seasonal lives below, under body.season-<name>. Without the class
+   the app is unchanged: the season-only markup is display:none. bootstrap.js
+   sets the class before first paint; app.js re-applies it (activeSeason() in
+   game-logic.js). Christmas red and green are decoration only: nothing is told
+   apart by them, and answers, dots and categories keep their own colours. */
+#snow, .season-on, .season-art { display: none; }
+.season-christmas .season-on { display: inline; }
+.season-christmas .season-art { display: inline; }
+.season-christmas .season-off, .season-christmas .season-hide { display: none; }
+
+/* Snowfall: three depth layers replace the twinkling stars. Each layer is one
+   element whose background tile of flakes repeats, so it covers any screen; it
+   falls exactly one tile per loop (seamless) inside a wrapper that sways. */
+.season-christmas #stars, .season-christmas #stars2,
+.season-christmas::before, .season-christmas::after { display: none; animation: none; }   /* no shooting stars in a snowy sky (WebKit keeps a hidden one's animation) */
+.season-christmas #snow { display: block; position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.snow-sway { position: absolute; inset: 0; animation: snowSway 9s ease-in-out infinite alternate; }
+.snow-layer { position: absolute; left: -24px; right: -24px; animation: snowFall linear infinite; will-change: transform; }
+.snow-back {
+  top: -170px; height: calc(100% + 170px); background-size: 170px 170px; animation-name: snowFallBack; animation-duration: 30s;
+  background-image:
+    radial-gradient(circle at 102px 88px, rgba(244,251,255,0.55) 0 1.2px, rgba(244,251,255,0) 2.0px),
+    radial-gradient(circle at 90px 14px, rgba(244,251,255,0.55) 0 0.8px, rgba(244,251,255,0) 1.6px),
+    radial-gradient(circle at 38px 39px, rgba(244,251,255,0.55) 0 1.0px, rgba(244,251,255,0) 1.8px),
+    radial-gradient(circle at 34px 108px, rgba(244,251,255,0.55) 0 1.2px, rgba(244,251,255,0) 2.0px),
+    radial-gradient(circle at 85px 156px, rgba(244,251,255,0.55) 0 1.2px, rgba(244,251,255,0) 2.0px),
+    radial-gradient(circle at 112px 160px, rgba(244,251,255,0.55) 0 0.8px, rgba(244,251,255,0) 1.6px),
+    radial-gradient(circle at 27px 130px, rgba(244,251,255,0.55) 0 1.0px, rgba(244,251,255,0) 1.8px);
+}
+.snow-mid {
+  top: -250px; height: calc(100% + 250px); background-size: 250px 250px; animation-name: snowFallMid; animation-duration: 22s;
+  background-image:
+    radial-gradient(circle at 209px 160px, rgba(244,251,255,0.6) 0 1.7px, rgba(244,251,255,0) 2.7px),
+    radial-gradient(circle at 204px 29px, rgba(244,251,255,0.6) 0 1.4px, rgba(244,251,255,0) 2.4px),
+    radial-gradient(circle at 82px 119px, rgba(244,251,255,0.6) 0 1.7px, rgba(244,251,255,0) 2.7px),
+    radial-gradient(circle at 8px 72px, rgba(244,251,255,0.6) 0 2.0px, rgba(244,251,255,0) 3.0px),
+    radial-gradient(circle at 130px 98px, rgba(244,251,255,0.6) 0 1.7px, rgba(244,251,255,0) 2.7px),
+    radial-gradient(circle at 206px 226px, rgba(244,251,255,0.6) 0 2.0px, rgba(244,251,255,0) 3.0px);
+}
+.snow-front {
+  top: -330px; height: calc(100% + 330px); background-size: 330px 330px; animation-name: snowFallFront; animation-duration: 15s;
+  background-image:
+    radial-gradient(circle at 110px 117px, rgba(244,251,255,0.7) 0 2.4px, rgba(244,251,255,0) 4.0px),
+    radial-gradient(circle at 177px 163px, rgba(244,251,255,0.7) 0 1.9px, rgba(244,251,255,0) 3.5px),
+    radial-gradient(circle at 300px 257px, rgba(244,251,255,0.7) 0 2.4px, rgba(244,251,255,0) 4.0px),
+    radial-gradient(circle at 198px 101px, rgba(244,251,255,0.7) 0 2.9px, rgba(244,251,255,0) 4.5px),
+    radial-gradient(circle at 202px 99px, rgba(244,251,255,0.7) 0 1.9px, rgba(244,251,255,0) 3.5px);
+}
+.snow-sway-back  { --sway: 5px;  animation-duration: 11s; }
+.snow-sway-mid   { --sway: 10px; animation-duration: 8s; }
+.snow-sway-front { --sway: 16px; animation-duration: 6s; }
+@keyframes snowSway      { from { transform: translateX(calc(-1 * var(--sway))); } to { transform: translateX(var(--sway)); } }
+@keyframes snowFallBack  { to { transform: translateY(170px); } }
+@keyframes snowFallMid   { to { transform: translateY(250px); } }
+@keyframes snowFallFront { to { transform: translateY(330px); } }
+/* The game and the answer review stay calm: only the faint back layer. */
+body.season-christmas[data-screen="screen-game"] .snow-sway-mid,
+body.season-christmas[data-screen="screen-game"] .snow-sway-front,
+body.season-christmas[data-screen="screen-daily-review"] .snow-sway-mid,
+body.season-christmas[data-screen="screen-daily-review"] .snow-sway-front { display: none; }
+
+/* A low, soft snowbank along the bottom of home, below the version line. */
+.season-christmas #screen-home { padding-bottom: 74px; }
+.season-christmas #screen-home::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 44px; pointer-events: none; opacity: .7;
+  background:
+    radial-gradient(ellipse 34% 62% at 6% 100%, #f4fbff 0 80%, rgba(244,251,255,0) 100%),
+    radial-gradient(ellipse 38% 52% at 40% 100%, #e6f4ff 0 80%, rgba(230,244,255,0) 100%),
+    radial-gradient(ellipse 32% 74% at 72% 100%, #f4fbff 0 80%, rgba(244,251,255,0) 100%),
+    radial-gradient(ellipse 30% 50% at 100% 100%, #dceeff 0 80%, rgba(220,238,255,0) 100%),
+    linear-gradient(180deg, rgba(191,230,255,0), rgba(191,230,255,.35));
+}
+
+/* Home hero: snow on the dome and at its base, holly, flakes in the glass. */
+.season-christmas .home-header { position: relative; }
+.xmas-petal-flake { animation: enchantedPetal 7s ease-in-out infinite; transform-origin: 162px 118px; }
+.jar-flake { animation: jarFlake 11s linear infinite; }
+.jar-flake.jf2 { animation-duration: 13s; animation-delay: -4s; }
+.jar-flake.jf3 { animation-duration: 10s; animation-delay: -7s; }
+.jar-flake.jf4 { animation-duration: 14s; animation-delay: -2s; }
+.jar-flake.jf5 { animation-duration: 12s; animation-delay: -9s; }
+@keyframes jarFlake {
+  0%   { transform: translate(0, -30px); opacity: 0; }
+  12%  { opacity: .9; }
+  50%  { transform: translate(4px, 30px); }
+  85%  { opacity: .8; }
+  100% { transform: translate(-2px, 88px); opacity: 0; }
+}
+
+/* String lights along the hero card's arched top (drawn by drawGarland()). */
+.xmas-garland { display: none; position: absolute; top: 0; left: 0; pointer-events: none; overflow: visible; z-index: 2; }
+.season-christmas .xmas-garland { display: block; }
+.xmas-garland .bulb { animation: bulbTwinkle 3.4s ease-in-out infinite; }
+@keyframes bulbTwinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+
+/* Countdown under the greeting. Tight margins: the logged-in card must stay
+   above the fold at 375x667 with this extra line (backlog #14, #33). */
+.season-countdown { margin: -14px 0 -12px; color: #f4fbff; font-size: 15px; font-weight: 800; line-height: 1.25; }
+.greeting-text.hidden + .season-countdown { text-align: center; margin: -10px 0 -4px; }
+@media (max-height: 760px) {
+  .season-christmas .magic-welcome { margin-top: 0; }
+  /* Room under the string lights for the kicker, paid for by a tighter title. */
+  .season-christmas .home-header { padding-top: 27px; padding-bottom: 6px; }
+  .season-christmas .magic-kicker { margin-bottom: 2px; }
+  .season-christmas .hero-icons { margin-bottom: 0; }
+  .season-christmas .app-title { line-height: 1.38; }
+}
+/* Flakes drift behind text: a soft shadow keeps the open-background lines crisp. */
+.season-christmas .magic-welcome, .season-christmas .greeting-text, .season-christmas .season-countdown,
+.season-christmas .section-label, .season-christmas .home-daily-streak, .season-christmas .app-version,
+.season-christmas .chip-secret p, .season-christmas .storybook-end {
+  text-shadow: 0 1px 3px #0b1020, 0 0 8px #0b1020;
+}
+
+/* Results: snowy castle with a shimmer of tiny lights; flakes on a perfect score. */
+.season-christmas .castle-deco.castle-results { opacity: .5; }
+.season-christmas .castle-results svg > polygon,
+.season-christmas .castle-results svg > rect,
+.season-christmas .castle-results .castle-windows { opacity: .14; }
+.castle-snow { fill: #f4fbff; opacity: .6; }
+.castle-lights { fill: #fff1c2; }
+.castle-light { opacity: .35; animation: castleShimmer 2.6s ease-in-out infinite; }
+.castle-light.cl2 { animation-delay: -.9s; }
+.castle-light.cl3 { animation-delay: -1.7s; }
+@keyframes castleShimmer { 0%, 100% { opacity: .25; } 50% { opacity: .95; } }
+.season-christmas .xmas-burst { display: none; }
+.season-christmas .fireworks.perfect .xmas-burst { display: block; position: absolute; left: 50%; top: 120px; }
+.xmas-burst > span {
+  position: absolute; left: 0; top: 0; color: #f4fbff; font-size: 18px; line-height: 1; opacity: 0;
+  text-shadow: 0 0 6px #bfe6ff; animation: flakeBurst 5.2s ease-out 1.6s infinite;
+}
+@keyframes flakeBurst {
+  0%   { opacity: 0; transform: translate(-50%, -50%) rotate(var(--a)) translateY(0) scale(.3); }
+  6%   { opacity: 1; }
+  40%  { opacity: 0; transform: translate(-50%, -50%) rotate(var(--a)) translateY(-78px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--a)) translateY(-78px) scale(1); }
+}
+.holly-mark { width: 26px; height: 19px; vertical-align: -3px; }
+.season-christmas .storybook-end { opacity: .8; }
+
+/* Right-answer sparkle throws snowflakes; hidden Mickeys become snowballs. */
+.season-christmas .pixie-spark { color: #f4fbff; text-shadow: 0 0 6px #bfe6ff; }
+.season-christmas .hidden-mickey,
+.season-christmas .hidden-mickey::before,
+.season-christmas .hidden-mickey::after { background: radial-gradient(circle at 35% 35%, #ffffff, #bfe6ff); }
+.season-christmas .hidden-mickey { opacity: .09; }
+
+@media (prefers-reduced-motion: reduce) {
+  .season-christmas #snow *, .season-christmas .season-art, .season-christmas .season-art *,
+  .xmas-garland * { animation: none !important; }
+}
+
+/* Snow resting on ledges: a scalloped drift along the top of the cards, and a
+   line of snow just inside the top of the big daily button and player cards
+   (those clip their overflow). Absolutely positioned, so no layout moves. */
+.season-christmas .daily-card, .season-christmas .homework-card { position: relative; }
+.season-christmas .daily-card::before, .season-christmas .homework-card::before {
+  content: ''; position: absolute; left: 12px; right: 12px; top: -6px; height: 8px; pointer-events: none;
+  background:
+    radial-gradient(ellipse 50% 100% at 50% 100%, #f4fbff 0 92%, rgba(244,251,255,0) 100%) 0 100% / 34px 7px repeat-x,
+    radial-gradient(ellipse 50% 100% at 50% 100%, #e6f4ff 0 92%, rgba(230,244,255,0) 100%) 13px 100% / 53px 8px repeat-x,
+    linear-gradient(#f4fbff, #f4fbff) 0 100% / 100% 2px no-repeat;
+  border-radius: 6px 6px 0 0; opacity: .92;
+  filter: drop-shadow(0 1px 1px #0b102060);
+}
+.season-christmas .btn-daily::before, .season-christmas .user-card::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 8px; pointer-events: none; z-index: 1;
+  background:
+    radial-gradient(ellipse 50% 100% at 50% 0, #f4fbff 0 90%, rgba(244,251,255,0) 100%) 0 0 / 26px 8px repeat-x,
+    radial-gradient(ellipse 50% 100% at 50% 0, #eaf6ff 0 90%, rgba(234,246,255,0) 100%) 9px 0 / 41px 9px repeat-x,
+    linear-gradient(#f4fbff, #f4fbff) 0 0 / 100% 2px no-repeat;
+  opacity: .95;
+}
+.season-christmas .btn-daily::before { filter: drop-shadow(0 1.5px 0 #9fcbe8); }
+.season-christmas .btn-daily.done::before, .season-christmas .user-card::before { opacity: .7; }
+
+/* Frost on the hero card's inner edge. */
+.season-christmas .home-header {
+  box-shadow: inset 0 0 0 5px #111e3b, inset 0 0 0 6px #bfe6ff48, inset 0 0 26px #bfe6ff1c, 0 16px 50px #0003;
+}
+
+/* Little snowy firs standing on the home snowbank. */
+.snow-firs { position: absolute; left: 0; right: 0; bottom: 4px; width: 100%; height: 58px; pointer-events: none; z-index: 1; }
+.season-christmas .snow-firs { display: block; }
+

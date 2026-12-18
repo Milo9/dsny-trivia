@@ -11,7 +11,9 @@ Scenarios: full regular game -> results -> all three leaderboard modes; kill
 (reload) mid-game and resume; the phone Back button mid-game opening the exit
 sheet; "Start new" committing a leftover checkpoint; kill and resume a daily,
 finish it, and open the daily review; the remembered player ("Play as"
-confirm, logged-in home, monthly standings, log out); the update-available toast.
+confirm, logged-in home, monthly standings, log out); the update-available toast;
+the Christmas theme on every screen (browser_season_checks.py; the other passes
+run with ?season=none).
 
 Screenshots land in --out (default: a fresh temp dir, printed at the end).
 LOOK at them (Read tool) — a clean exit code doesn't prove the layout is right.
@@ -34,6 +36,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 from browser_regressions import run_regressions, pick_player as pick_player_on, log_out
 from browser_admin_checks import run_admin_checks
+from browser_season_checks import run_season_checks
 
 sys.stdout.reconfigure(encoding="utf-8")  # labels can include ✓ etc.; Windows' cp1252 console can't encode them
 ROOT = Path(__file__).resolve().parent.parent
@@ -102,6 +105,7 @@ def main():
     ap.add_argument("--headed", action="store_true")
     ap.add_argument("--browser", choices=["chromium","webkit"], default="chromium")
     ap.add_argument("--regressions-only", action="store_true")
+    ap.add_argument("--season-only", action="store_true", help="Run only the Christmas theme pass")
     args = ap.parse_args()
 
     site = Path(tempfile.mkdtemp(prefix="disney-visual-site-"))
@@ -109,7 +113,10 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     copy_site(site)
     port = free_port()
-    base = f"http://127.0.0.1:{port}/index.html"
+    root = f"http://127.0.0.1:{port}/index.html"
+    # Every pass but the seasonal one pins the theme off, so screenshots are the
+    # same all year (backlog #40); run_season_checks forces it on.
+    base = root + "?season=none"
     # Stall flag lives outside the served copy; while it exists the server accepts
     # requests but never answers (simulated stalled wifi, backlog #12).
     stall_flag = site.parent / (site.name + ".stall")
@@ -131,6 +138,12 @@ def main():
         time.sleep(1.0)
         with sync_playwright() as p:
             browser = getattr(p,args.browser).launch(headless=not args.headed)
+            if args.season_only:
+                c = Check(None, out)
+                run_season_checks(browser, root, c)
+                browser.close()
+                print(f"Screenshots: {out}")
+                return 1 if c.failures else 0
             if args.regressions_only or args.admin_only:
                 c = Check(None, out)
                 run_admin_checks(browser, base, c)
@@ -528,6 +541,7 @@ def main():
                 idx.write_text(orig, encoding="utf-8")
 
             run_admin_checks(browser, base, c)
+            run_season_checks(browser, root, c)
             run_regressions(browser, base, c, lambda: (server.terminate(), server.wait(timeout=5)), set_stall)
             browser.close()
     finally:
