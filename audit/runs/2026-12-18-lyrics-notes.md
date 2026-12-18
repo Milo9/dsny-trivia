@@ -1,8 +1,8 @@
 # Finish-the-lyric questions (2026-12-18, backlog #37, release F)
 
-Reviewer: Claude. IDs 3196-3235 appended to `questions/q-011.json`. Spec:
-docs/plans/daily-ritual-2026-12.md #37. Plan, sources, evidence notes, reviews and result
-are the other `2026-12-18-lyrics-*` files; `2026-12-18-lyrics-author.py` holds every row.
+Reviewer: Claude. IDs 3196-3235 appended to `questions/q-011.json`. Plan, sources, evidence
+notes, reviews and result are the other `2026-12-18-lyrics-*` files;
+`2026-12-18-lyrics-author.py` holds every row.
 
 | | Easy | Medium |
 | --- | ---: | ---: |
@@ -46,3 +46,13 @@ not the "divine" that was drafted from memory).
 - After the first review, #3201's "in love" became "away" (to fit "fast ___") and #3231
   dropped the singer's name; both were reviewed again and classified.
 - `simulate_daily_mix.cjs` (read-only), 180 days: the 2/5/3 mix is never short.
+
+## Format rules for future lyric questions
+
+From the build spec (deleted when release F shipped; in git history, commit f7b9f99):
+stem `Complete the lyric from <Film> (<year>): '<line with ___>.'`; theatrical films only;
+at most 2 lyric questions per film across old and new; quote about 12 words at most and
+blank 1-3 words; the blank must not be in the film title, song title or elsewhere in the
+stem; chorus lines are easy, later verses medium, no hard ones; wrong options fit the
+rhythm and grammar, are no synonym of the lyric, and are not the word in a reprise or
+another recorded version; name the year where a remake changed the line.

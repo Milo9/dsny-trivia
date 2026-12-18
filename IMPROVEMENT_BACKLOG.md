@@ -411,9 +411,10 @@ question starts at the top; Next stays pinned), "tap to exclude" label, brief ce
 Whole-app review asking what the common player wants most. Finding: of the family's last
 120 logged games, 118 were the Daily Challenge, all on installed iPhone apps; lifetime
 accuracy is Kristen 69%, Cara 52%, Milo 48%, The Oldies 40%. The owner chose eight items.
-**Full build spec, order and acceptance checks: [docs/plans/daily-ritual-2026-12.md](docs/plans/daily-ritual-2026-12.md).**
+All eight were built in releases A-F (2026-12-17/18). The build spec was deleted once done;
+it is in git history (commit f7b9f99). How each works is in DEVELOPMENT.md.
 
-Chosen (build in the plan's release order A-F):
+Chosen:
 
 **33. One-tap daily from home.** ✅ DONE 2026-12-17 (v1.87). "Play today's challenge" button on logged-in home
 (play / resume / played-review states). Release A. *Small.*
@@ -445,8 +446,8 @@ bootstrap.js. Snowfall in three depth layers (game screen keeps only the faint o
 snow-globe bell jar with holly, Mickey's Santa hat, string lights and a bow on the hero
 arch, countdown under the greeting, snow resting on cards and buttons, snowbank with
 firs, snowy castle with a light net, snowflake sparkles and perfect-score burst, Jingle
-Bells fanfare, Christmas Chip, boot quotes and snowball hidden Mickeys. Spec:
-docs/plans/daily-ritual-2026-12.md; how it works: DEVELOPMENT.md → "Seasonal theme".
+Bells fanfare, Christmas Chip, boot quotes and snowball hidden Mickeys. How it works:
+DEVELOPMENT.md → "Seasonal theme".
 *Found while building it:* the two shooting stars (`body::before/::after` in style.css)
 sit still and fully visible in the top-left during their 5 s / 11 s animation delay
 after every load, because the animation has no `backwards` fill. The theme hides them;
