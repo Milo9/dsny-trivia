@@ -1,4 +1,4 @@
-const APP_VERSION = '1.88';
+const APP_VERSION = '1.89';
 
 const _localMemory = new Map();
 let _localDurable = true;
@@ -281,6 +281,24 @@ function buildDailyGameState(questions, today) {
   gs.resumed = gs.answers.length > 0;
   markIfLateDaily(gs);
   return gs;
+}
+
+// Family reveal (backlog #36): the other players for this daily, from the last
+// loaded list at once and refreshed once in the background (bounded, errors
+// ignored). Kept on the game state, never checkpointed; no fetch per question.
+function loadFamilyAnswers(gs) {
+  gs.family = _lastUsers.slice();
+  Promise.race([storage.getUsers(), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000))])
+    .then(list => { if (Array.isArray(list) && list.length) { gs.family = list; _lastUsers = list; } })
+    .catch(() => {});
+}
+// Shown only once the answer is locked in, so it can't help anyone answer.
+function renderFamilyReveal(q) {
+  const el = document.getElementById('family-reveal');
+  const gs = gameState;
+  const rows = gs.isDaily ? familyReveal(gs.family, gs.userId || currentUser?.id, gs.dateKey, q.id) : [];
+  el.innerHTML = rows.map(r => `<span class="dr-chip ${r.correct ? 'dr-chip-correct' : 'dr-chip-wrong'}">${disneyAvatar(r.name)} ${esc(r.name)} ${r.correct ? '✓' : '✗ ' + esc(shortAnswer(r.pick))}</span>`).join('');
+  el.classList.toggle('hidden', !rows.length);
 }
 
 // A daily whose day has reset plays on as practice (isLateDaily, game-logic.js):
@@ -1444,6 +1462,7 @@ async function startDaily(date=todayKey(),pending=null,{button=null,back='settin
     if(!questions.length || !questions.every(validQuestion) || new Set(questions.map(q=>q.id)).size!==questions.length) throw new Error('This challenge could not be verified. Please try again.');
     if(epoch!==_navigationEpoch || currentUser?.id!==owner.id) return;
     gameState=buildDailyGameState(questions,date);
+    loadFamilyAnswers(gameState);
     if(gameState.currentIndex>=questions.length) endGame(); else renderGameQuestion();
   } catch(e) {
     if(epoch===_navigationEpoch) await showAlert("Couldn't load the challenge",e.message || 'Check your connection and try again.');
@@ -1628,6 +1647,7 @@ function renderGameQuestion() {
   renderMuteButton();
 
   document.getElementById('answer-explanation').classList.add('hidden');
+  document.getElementById('family-reveal').classList.add('hidden');
   renderPracticeIndicator();
   document.getElementById('feedback-area').classList.add('hidden');
   document.getElementById('flag-form').classList.add('hidden');
@@ -1703,6 +1723,7 @@ function handleAnswer(selectedIdx) {
   document.getElementById('game-score-display').textContent = `${gameState.score} ✓`;
 
   renderExplanation(q);
+  renderFamilyReveal(q);
   const isLast = gameState.currentIndex === gameState.questions.length - 1;
   document.getElementById('btn-next').textContent = isLast ? 'See Results ✨' : 'Next →';
   document.getElementById('feedback-area').classList.remove('hidden');
@@ -1719,8 +1740,9 @@ function handleAnswer(selectedIdx) {
     feedbackMsg.className   = 'feedback-msg fb-wrong';
   }
   // Next is pinned at the bottom; bring whatever is above it into view (no-op if it fits).
-  const explanation = document.getElementById('answer-explanation');
-  (explanation.classList.contains('hidden') ? feedbackMsg : explanation).scrollIntoView({
+  const lastShown = ['answer-explanation', 'family-reveal'].map(id => document.getElementById(id))
+    .find(el => !el.classList.contains('hidden')) || feedbackMsg;
+  lastShown.scrollIntoView({
     block: 'nearest',
     behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
   });
@@ -2228,11 +2250,7 @@ async function renderDailyReview(backTarget = 'settings', targetDate = todayKey(
     return;
   }
 
-  const getUserAnswers = u => {
-    if (u.lastDailyDate === targetDate && u.lastDailyAnswers) return u.lastDailyAnswers;
-    if (u.prevDailyDate === targetDate && u.prevDailyAnswers) return u.prevDailyAnswers;
-    return null;
-  };
+  const getUserAnswers = u => dailyAnswersFor(u, targetDate);
 
   const qMap = new Map(QUESTIONS.concat(RETIRED_QUESTIONS).map(q => [q.id, q]));
 

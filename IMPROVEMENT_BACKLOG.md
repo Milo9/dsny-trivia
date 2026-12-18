@@ -424,7 +424,7 @@ has still to play, after a scored daily. Release A. *Small.*
 **35. Kinder results titles.** ✅ DONE 2026-12-17 (v1.87). Judge a game against the player's own usual accuracy;
 drop "Keep Practicing!" / "Keep Trying!". Release A. *Tiny.*
 
-**36. Family reveal after each daily answer.** Chips showing who got it and what the
+**36. Family reveal after each daily answer.** ✅ DONE 2026-12-18 (v1.89). Chips showing who got it and what the
 others picked, once your answer is locked. Release C. *Medium.*
 
 **37. Finish-the-lyric questions.** 40 new music questions, about 25 easy / 15 medium.

@@ -177,6 +177,37 @@ function dailyStandings(users, result) {
     || String(a.user.name).localeCompare(String(b.user.name)));
 }
 
+// A player's saved answers ({questionId, selectedText, correct}[]) for one day's
+// challenge, from whichever of the two slots on the player doc holds that day.
+function dailyAnswersFor(user, dateKey) {
+  if (!user || !dateKey) return null;
+  if (user.lastDailyDate === dateKey && Array.isArray(user.lastDailyAnswers)) return user.lastDailyAnswers;
+  if (user.prevDailyDate === dateKey && Array.isArray(user.prevDailyAnswers)) return user.prevDailyAnswers;
+  return null;
+}
+
+// Shortens a picked answer for a one-line chip: whole string up to `max`
+// characters, otherwise cut at `max - 1` (trailing spaces dropped) plus "…".
+const REVEAL_PICK_MAX = 24;
+function shortAnswer(text, max = REVEAL_PICK_MAX) {
+  const s = String(text ?? '');
+  return s.length <= max ? s : s.slice(0, max - 1).trimEnd() + '…';
+}
+
+// Family reveal (backlog #36): what everyone else who has played `dateKey`'s
+// challenge picked for one question, sorted by name. Players without saved
+// answers for that day, or without that question, are left out.
+function familyReveal(users, meId, dateKey, questionId) {
+  return (users || [])
+    .filter(u => u && u.id !== meId)
+    .map(u => {
+      const a = (dailyAnswersFor(u, dateKey) || []).find(x => x && x.questionId === questionId);
+      return a ? { name: String(u.name ?? ''), correct: !!a.correct, pick: String(a.selectedText ?? '') } : null;
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
 // Dates the player has a saved daily for (the server's record, any device).
 function completedDailySet(user) {
   return new Set([...(user?.completedDailyDates || []), user?.lastDailyDate, user?.prevDailyDate].filter(Boolean));
@@ -651,7 +682,7 @@ if (typeof module !== 'undefined' && module.exports) {
     shuffle, SEEN_MAX, capSeenIds, pickRegularQuestions,
     MIX_SHARES, CATEGORY_CAP_SHARE, MIN_ROUND_CATEGORIES, difficultyTargets, roundMix, pickBalanced,
     dayKey, todayKey, monthKey, prevMonthKey, computeDaysDiff, nextDailyStreak, homeworkWeekKey,
-    liveDailyStreak, dailyStandings, completedDailySet, unfinishedDailies, isLateDaily, dailyResumeCount,
+    liveDailyStreak, dailyStandings, dailyAnswersFor, REVEAL_PICK_MAX, shortAnswer, familyReveal, completedDailySet, unfinishedDailies, isLateDaily, dailyResumeCount,
     dailyButtonState, dailyPlacement, ordinal, placementHeadline, USUAL_MIN_ANSWERS, usualAccuracy, resultsHeadline,
     SEASONS, seasonFor, activeSeason, christmasCountdown,
     seededShuffle, dateToSeed, NEW_QUESTION_MIN_ID, NEW_QUESTION_MAX_ID, MAX_NEW_PER_DAILY, withReplacements, pickDailyQuestions, pickMovie,

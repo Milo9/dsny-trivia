@@ -632,3 +632,43 @@ test('christmasCountdown: sleeps, eve, the day, then nothing', () => {
   assert.equal(L.christmasCountdown(new Date(2026, 11, 26), 'Cara'), null);
   assert.equal(L.christmasCountdown(new Date(2026, 11, 31)), null);
 });
+
+// --- Family reveal (backlog #36) ---------------------------------------------
+
+test('dailyAnswersFor: last slot, prev slot, neither', () => {
+  const last = [{ questionId: 1, selectedText: 'A', correct: true }];
+  const prev = [{ questionId: 2, selectedText: 'B', correct: false }];
+  const u = { lastDailyDate: '2026-12-18', lastDailyAnswers: last, prevDailyDate: '2026-12-17', prevDailyAnswers: prev };
+  assert.equal(L.dailyAnswersFor(u, '2026-12-18'), last);
+  assert.equal(L.dailyAnswersFor(u, '2026-12-17'), prev);
+  assert.equal(L.dailyAnswersFor(u, '2026-12-16'), null);
+  assert.equal(L.dailyAnswersFor({ lastDailyDate: '2026-12-18' }, '2026-12-18'), null);   // played, no detail
+  assert.equal(L.dailyAnswersFor({ lastDailyDate: '2026-12-18', lastDailyAnswers: 'bad' }, '2026-12-18'), null);
+  assert.equal(L.dailyAnswersFor(null, '2026-12-18'), null);
+});
+
+test('shortAnswer keeps short picks and cuts long ones with an ellipsis', () => {
+  assert.equal(L.shortAnswer('Stitch'), 'Stitch');
+  assert.equal(L.shortAnswer('x'.repeat(24)), 'x'.repeat(24));
+  const cut = L.shortAnswer('The Hunchback of Notre Dame II');
+  assert.equal(cut, 'The Hunchback of Notre…');
+  assert.ok(cut.length <= 24);
+  assert.equal(L.shortAnswer(undefined), '');
+});
+
+test('familyReveal lists others who played that day, sorted, with their pick', () => {
+  const day = '2026-12-18';
+  const users = [
+    { id: 'me', name: 'Milo', lastDailyDate: day, lastDailyAnswers: [{ questionId: 5, selectedText: 'X', correct: true }] },
+    { id: 'c', name: 'Cara', lastDailyDate: day, lastDailyAnswers: [{ questionId: 5, selectedText: 'Stitch', correct: false }] },
+    { id: 'k', name: 'Kristen', prevDailyDate: day, prevDailyAnswers: [{ questionId: 5, selectedText: 'Lilo', correct: true }] },
+    { id: 'o', name: 'The Oldies', lastDailyDate: '2026-12-17', lastDailyAnswers: [{ questionId: 5, selectedText: 'Lilo', correct: true }] },
+    { id: 'm', name: 'Muse', lastDailyDate: day, lastDailyAnswers: [{ questionId: 6, selectedText: 'Lilo', correct: true }] },
+  ];
+  assert.deepEqual(L.familyReveal(users, 'me', day, 5), [
+    { name: 'Cara', correct: false, pick: 'Stitch' },
+    { name: 'Kristen', correct: true, pick: 'Lilo' },
+  ]);
+  assert.deepEqual(L.familyReveal(users, 'me', day, 99), []);
+  assert.deepEqual(L.familyReveal(undefined, 'me', day, 5), []);
+});

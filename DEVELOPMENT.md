@@ -133,6 +133,18 @@ legacy daily migration and old checkpoints, and never enter a new game's pool.
 Never randomly replace a missing historical question. Show an unavailable state
 if its original record cannot be recovered.
 
+**Family reveal** (backlog #36): in a daily (scored or a late replay, never a regular
+or practice game), once an answer is locked in, a row of chips under the feedback
+message shows what everyone else who has played that day picked: "Kristen ✓" or
+"Cara ✗ Stitch" (pick cut at 24 characters with "…", `shortAnswer`). The data is the
+player docs' `lastDailyAnswers`/`prevDailyAnswers` (`dailyAnswersFor`, shared with the
+daily review), so a day older than the last two slots shows nothing. `startDaily`
+seeds `gameState.family` from `_lastUsers` and refreshes it once in the background
+(8 s bound, errors ignored); it is not checkpointed and nothing is fetched per question.
+`familyReveal` (game-logic.js) lists others only, sorted by name; nobody else played
+means no row. Checked in `visual_check.py` (absent before answering, ✓ and truncated ✗
+picks, Next stays in the 375x667 viewport).
+
 ### Question selection (game-logic.js)
 
 Both modes pick from priority tiers with `pickBalanced`; an earlier tier always

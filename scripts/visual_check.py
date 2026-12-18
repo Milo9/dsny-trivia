@@ -438,6 +438,7 @@ def main():
             pick_player("Cara")
             page.click("#btn-daily-challenge")
             page.wait_for_selector("#screen-game:not(.hidden)")
+            c.ok(not c.visible("#family-reveal"), "no family row on Q1 before answering")
             answer(2)
             page.click("#btn-exit-game")
             page.wait_for_selector("#confirm-overlay:not(.hidden)")
@@ -450,9 +451,14 @@ def main():
             c.ok(progress_text().startswith("Q 3 of 10"), "daily resumed at Q3 after Exit")
             answer(1)
             # Backlog #34: Kristen has already played today (seeded); Cara's results
-            # rank her against that, from the list loaded on home.
+            # rank her against that, from the list loaded on home. Backlog #36: her
+            # answers are seeded too, right on Q4 and a long wrong pick on Q5.
             page.evaluate("""() => { const d = JSON.parse(localStorage.getItem('disney_trivia_v1'));
-              Object.assign(d.users.kristen, {lastDailyDate: todayKey(), lastDailyScore: 9, lastDailyPoints: 5000});
+              const qs = d.dailies[todayKey()].questions;
+              const ans = qs.map((q, i) => ({questionId: q.id, correct: i !== 4,
+                selectedText: i === 4 ? 'A very long wrong answer for the chip' : q.answers[0]}));
+              Object.assign(d.users.kristen, {lastDailyDate: todayKey(), lastDailyScore: 9, lastDailyPoints: 5000,
+                lastDailyAnswers: ans});
               localStorage.setItem('disney_trivia_v1', JSON.stringify(d)); }""")
             page.reload()
             boot()
@@ -465,7 +471,21 @@ def main():
             page.click("#btn-daily-challenge")
             page.wait_for_selector("#screen-game:not(.hidden)")
             c.ok(progress_text().startswith("Q 4 of 10"), "daily resumed at Q4")
-            answer(6)
+            c.ok(not c.visible("#family-reveal"), "family row hidden before answering")
+            page.click("#answers-grid .answer-btn >> nth=0")
+            chips = page.locator("#family-reveal .dr-chip").all_inner_texts()
+            c.ok(c.visible("#family-reveal") and len(chips) == 1 and "Kristen ✓" in chips[0],
+                 f"family row shows Kristen's ✓ after answering ({chips})")
+            page.click("#btn-next")
+            page.click("#answers-grid .answer-btn >> nth=0")
+            chips = page.locator("#family-reveal .dr-chip").all_inner_texts()
+            c.ok(len(chips) == 1 and chips[0].endswith("Kristen ✗ A very long wrong answe…"),
+                 f"family row shows Kristen's truncated wrong pick ({chips})")
+            nb = page.evaluate("document.getElementById('btn-next').getBoundingClientRect().bottom")
+            c.ok(nb <= 667, f"Next stays inside the viewport with the family row shown (bottom {nb:.0f}px)")
+            c.shot("daily-family-reveal")
+            page.click("#btn-next")
+            answer(4)
             # The post-save refresh failing (flaky wifi) must not report a failed
             # save, and must not leave the finished daily replayable.
             page.evaluate("() => { window._realGetUsers = storage.getUsers; storage.getUsers = () => Promise.reject(new Error('timeout')); }")

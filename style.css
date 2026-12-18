@@ -987,7 +987,7 @@ input[type="text"]::placeholder { color: var(--muted); }
    containing block). handleAnswer() scrolls the message or fun fact clear of it. */
 .feedback-area { display: contents; }
 #screen-game { gap: 16px; }
-#feedback-msg, #answer-explanation { scroll-margin-bottom: calc(92px + env(safe-area-inset-bottom)); }
+#feedback-msg, #family-reveal, #answer-explanation { scroll-margin-bottom: calc(92px + env(safe-area-inset-bottom)); }
 #answer-explanation { margin: 0; }
 
 .feedback-msg {
@@ -1638,6 +1638,9 @@ input[type="text"]::placeholder { color: var(--muted); }
 
 .dr-chip-correct { background: rgba(56,189,248,0.15); color: var(--right); }
 .dr-chip-wrong   { background: rgba(251,146,60,0.15);  color: var(--wrong); }
+/* Family reveal under the feedback message (backlog #36): review chips, one gap. */
+.family-reveal { justify-content: center; margin-top: -8px; }
+.family-reveal .dr-chip { font-size: 12px; }
 
 .dr-players { display: flex; flex-direction: column; gap: 4px; margin-top: 2px; }
 
