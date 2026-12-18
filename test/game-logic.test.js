@@ -519,3 +519,85 @@ test('dailyStandings puts the best points first and unplayed last', () => {
   const rows = L.dailyStandings(users, u => u.p === undefined ? null : { score: 5, points: u.p });
   assert.deepEqual(rows.map(r => r.user.name), ['Milo', 'Cara', 'Flo', 'Abe', 'Zoe']);
 });
+
+// --- Daily button, placement, results titles (backlog #33-#35) -----------------
+
+test('dailyButtonState: unplayed, resumed, played, earlier reset revision', () => {
+  const qs = [{ id: 1 }, { id: 2 }, { id: 3 }];
+  const answers = [{ questionId: 1, correct: true }, { questionId: 2, correct: false }];
+  const progress = { dateKey: '2026-12-17', answers, questions: qs, resetRevision: 1 };
+  assert.deepEqual(L.dailyButtonState({ lastDailyDate: '2026-12-16' }, null, '2026-12-17'), { state: 'play', resumeCount: 0 });
+  assert.deepEqual(L.dailyButtonState({ lastDailyDate: '2026-12-16', resetRevision: 1 }, progress, '2026-12-17'), { state: 'resume', resumeCount: 2 });
+  assert.deepEqual(L.dailyButtonState({ lastDailyDate: '2026-12-17', resetRevision: 1 }, progress, '2026-12-17'), { state: 'played', resumeCount: 0 });
+  // Progress kept from before an admin reset does not resume.
+  assert.deepEqual(L.dailyButtonState({ resetRevision: 2 }, progress, '2026-12-17'), { state: 'play', resumeCount: 0 });
+  assert.deepEqual(L.dailyButtonState(null, null, '2026-12-17'), { state: 'play', resumeCount: 0 });
+});
+
+const standingsOf = rows => L.dailyStandings(rows.map(([id, pts]) => ({ id, name: id })),
+  u => { const r = rows.find(x => x[0] === u.id); return r[1] === null ? null : { score: 5, points: r[1] }; });
+
+test('dailyPlacement: first, last, tie, alone, others unplayed', () => {
+  const first = L.dailyPlacement(standingsOf([['Kristen', 1500], ['Cara', 1650], ['Oldies', null]]), 'Cara');
+  assert.deepEqual(first, { rank: 1, of: 2, tiedWith: [], aheadName: null, gap: 0, waiting: ['Oldies'] });
+  assert.equal(L.placementHeadline(first), '🥇 1st so far today');
+
+  const last = L.dailyPlacement(standingsOf([['Kristen', 1650], ['Cara', 1500], ['Milo', 900]]), 'Milo');
+  assert.deepEqual(last, { rank: 3, of: 3, tiedWith: [], aheadName: 'Cara', gap: 600, waiting: [] });
+  assert.equal(L.placementHeadline(last), '🥉 3rd today · 600 pts behind Cara');
+
+  const second = L.dailyPlacement(standingsOf([['Kristen', 1650], ['Cara', 1500], ['Milo', null]]), 'Cara');
+  assert.equal(L.placementHeadline(second), '🥈 2nd so far today · 150 pts behind Kristen');
+
+  const tie = L.dailyPlacement(standingsOf([['Kristen', 1200], ['Cara', 1200], ['Milo', 800]]), 'Kristen');
+  assert.deepEqual(tie, { rank: 1, of: 3, tiedWith: ['Cara'], aheadName: null, gap: 0, waiting: [] });
+  assert.equal(L.placementHeadline(tie), '🥇 Tied for 1st with Cara');
+  const tie2 = L.dailyPlacement(standingsOf([['A', 2000], ['B', 1200], ['C', 1200], ['D', 1200]]), 'C');
+  assert.equal(L.placementHeadline(tie2), '🥈 Tied for 2nd with B and D · 800 pts behind A');
+
+  const alone = L.dailyPlacement(standingsOf([['Kristen', 900], ['Cara', null], ['Milo', null]]), 'Kristen');
+  assert.deepEqual(alone, { rank: 1, of: 1, tiedWith: [], aheadName: null, gap: 0, waiting: ['Cara', 'Milo'] });
+  assert.equal(L.placementHeadline(alone), 'First to play today!');
+
+  assert.equal(L.dailyPlacement(standingsOf([['Kristen', 900], ['Cara', null]]), 'Cara'), null);
+  assert.equal(L.placementHeadline(null), '');
+  assert.equal(L.placementHeadline(alone, false), 'First to play!');
+  assert.equal(L.placementHeadline(second, false), '🥈 2nd so far · 150 pts behind Kristen');
+  assert.equal(L.placementHeadline(last, false), '🥉 3rd · 600 pts behind Cara');
+  // Nearest player above, not the leader; big gaps get a thousands separator.
+  const far = L.dailyPlacement(standingsOf([['A', 5000], ['B', 2400], ['C', 1000]]), 'C');
+  assert.equal(far.aheadName, 'B');
+  assert.equal(L.placementHeadline(L.dailyPlacement(standingsOf([['A', 2500], ['B', 100]]), 'B')), '🥈 2nd today · 2,400 pts behind A');
+});
+
+test('ordinal', () => {
+  assert.deepEqual([1, 2, 3, 4, 11, 12, 13, 21, 22, 101, 111].map(L.ordinal),
+    ['1st', '2nd', '3rd', '4th', '11th', '12th', '13th', '21st', '22nd', '101st', '111th']);
+});
+
+test('usualAccuracy needs 30 lifetime answers', () => {
+  assert.equal(L.usualAccuracy({ totalAnswered: 29, totalCorrect: 29 }), null);
+  assert.equal(L.usualAccuracy({ totalAnswered: 30, totalCorrect: 15 }), 50);
+  assert.equal(L.usualAccuracy({ totalAnswered: 300, totalCorrect: 207 }), 69);
+  assert.equal(L.usualAccuracy({}), null);
+  assert.equal(L.usualAccuracy(null), null);
+  assert.equal(L.usualAccuracy({ totalAnswered: '40', totalCorrect: 'x' }), 0);
+});
+
+test('resultsHeadline judges against the player\'s usual', () => {
+  const t = (p, u) => { const h = L.resultsHeadline(p, u); return [h.emoji, h.title, h.note]; };
+  assert.deepEqual(t(100, 40), ['🏰', 'Perfect Score!', '']);
+  assert.deepEqual(t(80, 90), ['✨', 'Enchanting!', '']);
+  assert.deepEqual(t(60, 48), ['🌟', 'Your best kind of day!', 'Well above your usual 48%']);
+  assert.deepEqual(t(58, 48), ['🌟', 'Your best kind of day!', 'Well above your usual 48%']);   // +10 is the line
+  assert.deepEqual(t(57, 48), ['🐭', 'Right on track!', 'Your usual is 48%']);
+  assert.deepEqual(t(43, 48), ['🐭', 'Right on track!', 'Your usual is 48%']);   // -5 still on track
+  assert.deepEqual(t(40, 48), ['🧚', 'A little pixie dust tomorrow!', 'Tough set today']);
+  assert.deepEqual(t(0, 0), ['🐭', 'Right on track!', 'Your usual is 0%']);
+  assert.deepEqual(t(70, null), ['🐭', 'Well Done!', '']);
+  assert.deepEqual(t(60, undefined), ['🐭', 'Well Done!', '']);
+  assert.deepEqual(t(50, null), ['🧚', 'A little pixie dust tomorrow!', '']);
+  for (let p = 0; p <= 100; p += 10) for (const u of [null, 20, 50, 80]) {
+    assert.doesNotMatch(L.resultsHeadline(p, u).title, /Keep (Trying|Practicing)/);
+  }
+});

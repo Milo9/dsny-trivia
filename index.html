@@ -73,6 +73,10 @@
     </div>
     <p class="magic-welcome">A tale as old as time&#8230; a new adventure every round.</p>
     <p id="home-greeting" class="greeting-text hidden">Hi, <span id="greeting-name"></span> 👋</p>
+    <div id="home-daily" class="home-daily hidden">
+      <button type="button" class="btn-daily" id="btn-home-daily" disabled>Loading…</button>
+      <p id="home-daily-streak" class="home-daily-streak"></p>
+    </div>
     <div class="section-label hidden" id="players-label">Who's playing?</div>
     <p id="player-added" class="player-added" role="status" aria-live="polite"></p>
     <div id="user-list" class="user-list">
@@ -263,9 +267,16 @@
         <div id="results-fraction" class="results-fraction"></div>
         <div id="results-points-display" class="results-points-wrap"></div>
         <div id="results-pct" class="results-pct"></div>
+        <p id="results-note" class="results-note"></p>
         <p id="save-status" role="status" aria-live="polite"></p>
         <button id="btn-retry-save" class="btn-secondary hidden">Try again now</button>
         <div id="save-warning" class="save-warning hidden">📶 No connection right now. Your score is kept on this phone and will be sent automatically &mdash; nothing else to do.</div>
+      </div>
+      <div id="results-placement" class="daily-card results-placement hidden">
+        <div class="daily-card-title">📅 <span id="results-placement-title">Today's Challenge</span></div>
+        <p id="results-placement-headline" class="placement-headline"></p>
+        <div id="results-placement-body"></div>
+        <p id="results-placement-waiting" class="hint-text"></p>
       </div>
       <div id="results-breakdown" class="breakdown-list"></div>
       <div id="missed-section" class="missed-section hidden">

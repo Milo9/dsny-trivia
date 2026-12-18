@@ -731,13 +731,11 @@ async function renderHome({known, note}={}) {
     const card       = document.createElement('button');
     card.type='button';
     card.className   = remembered ? 'user-card user-card-me' : 'user-card';
-    const streak     = liveDailyStreak(user, today);
     card.innerHTML = remembered ? `
       <div class="user-avatar">${disneyAvatar(user.name)}</div>
       <div class="user-info">
-        <div class="user-name">Let's play!</div>
-        <div class="user-stats">${streak > 0 ? `🔥 ${streak} day streak · keep it going` : 'Daily Challenge, quick games and practice'}</div>
-        ${streak > 0 ? `<div class="streak-stars" aria-hidden="true">${streakStars(streak)}</div>` : ''}
+        <div class="user-name">More games &amp; practice</div>
+        <div class="user-stats">Custom games, missed questions, weakest category</div>
       </div>
       <span class="user-arrow">›</span>
     ` : `
@@ -745,11 +743,12 @@ async function renderHome({known, note}={}) {
       <div class="user-info"><div class="user-name">${esc(user.name)}</div></div>
       <span class="user-arrow">›</span>
     `;
-    if (remembered) card.setAttribute('aria-label', `Play as ${user.name}`);
+    if (remembered) card.setAttribute('aria-label', `More games and practice for ${user.name}`);
     card.addEventListener('click', () => pickPlayer(user, remembered));
     list.appendChild(card);
   });
 
+  renderHomeDaily(remembered);
   renderStandings(users, remembered, curMonth);
 
   // Dated, so a card rolling over at the daily reset never looks like a lost score.
@@ -852,7 +851,53 @@ function setHomeMode(player) {
   document.getElementById('btn-logout').classList.toggle('hidden', !name);
   document.getElementById('greeting-name').textContent = name;
   document.getElementById('logout-name').textContent = name;
+  // Remembered player: the one-tap daily shows at once, disabled until the
+  // list arrives (renderHomeDaily), so the layout never jumps.
+  renderHomeDaily(null, !!player);
 }
+
+// One-tap daily on logged-in home (backlog #33): the same three states as the
+// setup screen's button (dailyButtonState), plus the streak line under it.
+let _homeDailyUser = null;
+function renderHomeDaily(user, loading = false) {
+  const wrap = document.getElementById('home-daily');
+  const btn = document.getElementById('btn-home-daily');
+  const line = document.getElementById('home-daily-streak');
+  _homeDailyUser = user;
+  wrap.classList.toggle('hidden', !user && !loading);
+  btn.classList.remove('done');
+  if (!user) { btn.disabled = true; btn.textContent = 'Loading…'; line.innerHTML = ''; return; }
+  const today = todayKey();
+  const {state, resumeCount} = dailyButtonState(user, getDailyProgress(user.id), today);
+  const streak = liveDailyStreak(user, today);
+  btn.disabled = false;
+  btn.textContent = state === 'played' ? '✓ Played today · Review answers'
+    : state === 'resume' ? `▶️ Resume today's challenge (${Number(resumeCount)}/10)`
+    : "⭐ Play today's challenge";
+  btn.classList.toggle('done', state === 'played');
+  line.innerHTML = streak > 0
+    ? `🔥 ${Number(streak)} day streak${state === 'played' ? '' : ' · keep it going'}<span class="streak-stars" aria-hidden="true">${streakStars(streak)}</span>`
+    : 'Same 10 questions for everyone today. Start your streak!';
+}
+
+document.getElementById('btn-home-daily').addEventListener('click', async () => {
+  const user = _homeDailyUser, btn = document.getElementById('btn-home-daily');
+  if (!user || btn.disabled || _startInFlight) return;
+  currentUser = user; _offlinePractice = false;
+  const today = todayKey();
+  if (dailyButtonState(user, getDailyProgress(user.id), today).state === 'played') { renderDailyReview('home', today); return; }
+  // selectUser's prompts: an unfinished earlier daily here; a saved regular game
+  // inside startDaily (offerGameResume('start')).
+  const pending = oldestPendingDaily(user.id);
+  if (pending && pending.dateKey < today) {
+    btn.disabled = true;   // no second prompt from a double tap
+    const r = await offerUnfinishedDaily(user, 'screen-home');
+    btn.disabled = false;
+    if (r === 'navigated') return;
+  }
+  if (currentUser?.id !== user.id || _currentScreen !== 'screen-home') return;
+  startDaily(today, null, {button: btn, back: 'home'});
+});
 
 document.getElementById('btn-logout').addEventListener('click', async () => {
   const name = document.getElementById('logout-name').textContent;
@@ -906,12 +951,14 @@ async function selectUser(user) {
 }
 
 // An earlier day's challenge that was started but not finished on this phone.
-// Asked as soon as the player is picked, so nobody has to remember the button.
-async function offerUnfinishedDaily(user) {
+// Asked as soon as the player is picked, so nobody has to remember the button,
+// and before home's one-tap daily (screen 'screen-home'). Returns 'navigated'
+// when it started the earlier challenge, else 'proceed'.
+async function offerUnfinishedDaily(user, screen='screen-settings') {
   const pending=oldestPendingDaily(user.id);
-  if(!pending || currentUser?.id!==user.id || _currentScreen!=='screen-settings') return;
+  if(!pending || currentUser?.id!==user.id || _currentScreen!==screen) return 'proceed';
   const left=pending.questions?.length ? pending.questions.length-pending.answers.length : null;
-  if(left===0) return;   // fully answered: syncUnsavedGames saves it without asking
+  if(left===0) return 'proceed';   // fully answered: syncUnsavedGames saves it without asking
   // Its day has reset, so it can only be finished as practice (backlog #22).
   // Discard ends the question for good; dismissing just asks again next time.
   const ok=await showConfirm({
@@ -919,9 +966,10 @@ async function offerUnfinishedDaily(user) {
     message:`You started the Daily Challenge from ${friendlyDate(pending.dateKey)}${left ? ` and have ${left} question${left!==1?'s':''} left` : ''}. That day has ended, so it won't count toward scores, but you can still finish it for practice.`,
     confirmText:'Finish for practice', cancelText:'Discard'
   });
-  if(currentUser?.id!==user.id || _currentScreen!=='screen-settings') return;
-  if(ok===true) startDaily(pending.dateKey,pending);
-  else if(ok===false) { clearDailyProgress(user.id,pending.dateKey); renderSettings(); }
+  if(currentUser?.id!==user.id || _currentScreen!==screen) return 'navigated';   // moved on meanwhile
+  if(ok===true) { startDaily(pending.dateKey,pending); return 'navigated'; }
+  if(ok===false) { clearDailyProgress(user.id,pending.dateKey); if(screen==='screen-settings') renderSettings(); }
+  return 'proceed';
 }
 function oldestPendingDaily(userId) {
   return unfinishedDailies(pendingDailies(userId),currentUser,todayKey())[0] || null;
@@ -1229,12 +1277,11 @@ function renderSettings() {
 
   const today    = todayKey();
   const streak   = liveDailyStreak(currentUser, today);
-  const played   = currentUser.lastDailyDate === today;
   const statusEl = document.getElementById('daily-status');
   const btn      = document.getElementById('btn-daily-challenge');
-
-  const progress = getDailyProgress(currentUser.id);
-  const resumeCount = played ? 0 : dailyResumeCount(progress, today, currentUser.resetRevision);
+  // Same decision as home's one-tap button (backlog #33).
+  const {state, resumeCount} = dailyButtonState(currentUser, getDailyProgress(currentUser.id), today);
+  const played = state === 'played';
 
   if (played) {
     statusEl.textContent = `✓ Played today · 🔥 ${streak} day streak`;
@@ -1262,14 +1309,16 @@ function renderSettings() {
 
 document.getElementById('btn-settings-back').addEventListener('click', renderHome);
 
-async function startDaily(date=todayKey(),pending=null) {
+// button: the one that launched it (disabled meanwhile); back: where Back from an
+// already-played day's review goes ('settings' | 'home').
+async function startDaily(date=todayKey(),pending=null,{button=null,back='settings'}={}) {
   if(_startInFlight || _offlinePractice) return;
   _startInFlight=true;
   try { if(!await waitForOwnSave()) return; } finally { _startInFlight=false; }
-  if(!pending && currentUser.lastDailyDate===date) { renderDailyReview('settings',date); return; }
+  if(!pending && currentUser.lastDailyDate===date) { renderDailyReview(back,date); return; }
   _startInFlight=true;
   const owner=currentUser, epoch=_navigationEpoch;
-  const btn=document.getElementById('btn-daily-challenge'); btn.disabled=true;
+  const btn=button || document.getElementById('btn-daily-challenge'); btn.disabled=true;
   try {
     if(Object.keys(pendingDailies(owner.id)).some(d=>d<date)) {
       await Promise.race([syncUnsavedGames(),new Promise(r=>setTimeout(r,5000))]);
@@ -1733,6 +1782,9 @@ async function endGame() {
     state.ended=true;
     state.dateKey ||= todayKey();
     state.gameId ||= state.isDaily ? 'daily_'+state.dateKey : newGameId();
+    // Lifetime accuracy before this game (backlog #35); saveGame swaps currentUser
+    // for the updated doc, so it is captured here, once.
+    if(state.usualPct===undefined) state.usualPct=_offlinePractice ? null : usualAccuracy(currentUser);
     // Provisional points while saving; the server's breakdown replaces them.
     if(!state.saved) {
       const owner=currentUser;
@@ -1899,15 +1951,10 @@ function renderResults({refresh=false}={}) {
   const score      = gameState.score;
   const percentage = Math.round((score / total) * 100);
 
-  let emoji, title;
-  if (percentage === 100)      { emoji = '🏰'; title = 'Perfect Score!'; }
-  else if (percentage >= 80)   { emoji = '✨'; title = 'Enchanting!'; }
-  else if (percentage >= 60)   { emoji = '🐭'; title = 'Well Done!'; }
-  else if (percentage >= 40)   { emoji = '📚'; title = 'Keep Practicing!'; }
-  else                         { emoji = '🪄'; title = 'Keep Trying!'; }
-
+  const {emoji, title, note} = resultsHeadline(percentage, gameState.usualPct ?? null);
   document.getElementById('results-emoji').textContent    = emoji;
   document.getElementById('results-title').textContent    = title;
+  document.getElementById('results-note').textContent     = note;
   document.getElementById('results-fireworks').classList.toggle('perfect', percentage === 100);
   document.getElementById('save-warning').classList.toggle('hidden', !gameState.saveFailed || !!gameState.resetInvalid);
   document.getElementById('results-fraction').textContent = `${score} out of ${total} correct`;
@@ -1931,6 +1978,8 @@ function renderResults({refresh=false}={}) {
   } else {
     ptEl.innerHTML = '';
   }
+
+  renderResultsPlacement();
 
   // Category breakdown
   const breakdown = {};
@@ -1981,6 +2030,47 @@ function renderResults({refresh=false}={}) {
       `;
       missedList.appendChild(item);
     });
+  }
+}
+
+// "Today's Challenge" on the results of a scored daily (backlog #34): where you
+// landed among everyone home's daily card shows. Your row comes from the game
+// (right while saving or offline); the others from the last loaded player list,
+// refreshed once in the background. No list (offline cold start): no block.
+function renderResultsPlacement() {
+  const box = document.getElementById('results-placement');
+  const gs = gameState, me = currentUser;
+  const scored = gs.isDaily && !gs.isPractice && !gs.lateDaily && !gs.resetInvalid && me;
+  if (!scored || !_lastUsers.length) { box.classList.add('hidden'); return; }
+  const date = gs.dateKey || todayKey(), isToday = date === todayKey();
+  const mine = {score: gs.score, points: gs.pointsEarned};
+  const users = _lastUsers.filter(u => u.id !== me.id).concat([{...me, id: me.id, name: me.name}]);
+  const resultFor = u => u.id === me.id ? mine
+    : u.lastDailyDate === date ? {score: u.lastDailyScore, points: u.lastDailyPoints}
+    : u.prevDailyDate === date ? {score: u.prevDailyScore, points: u.prevDailyPoints} : null;
+  const standings = dailyStandings(users, resultFor);
+  const place = dailyPlacement(standings, me.id);
+  if (!place) { box.classList.add('hidden'); return; }
+  document.getElementById('results-placement-title').textContent = isToday ? "Today's Challenge" : 'Challenge · ' + friendlyDate(date);
+  document.getElementById('results-placement-headline').textContent = placementHeadline(place, isToday);
+  document.getElementById('results-placement-body').innerHTML = standings.filter(s => s.result).map(({user, result}) => {
+    const you = user.id === me.id;
+    return `<div class="daily-cmp-row${you ? ' standings-me' : ''}">
+      <span class="dcmp-name">${disneyAvatar(user.name)} ${esc(user.name)}${you ? ' (you)' : ''}</span>
+      <span class="dcmp-score">${Number(result.score) || 0}/10 · <strong>${(Number(result.points) || 0).toLocaleString()} pts</strong></span>
+    </div>`;
+  }).join('');
+  document.getElementById('results-placement-waiting').textContent = place.waiting.length ? 'Still to play: ' + place.waiting.join(', ') : '';
+  box.classList.remove('hidden');
+  // One bounded background refresh per game, so others who finished meanwhile count.
+  if (!gs.placementRefreshed) {
+    gs.placementRefreshed = true;
+    Promise.race([storage.getUsers(), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000))])
+      .then(list => {
+        if (!Array.isArray(list) || !list.length) return;
+        _lastUsers = list;
+        if (gameState === gs && _currentScreen === 'screen-results') renderResults({refresh: true});
+      }).catch(() => {});
   }
 }
 

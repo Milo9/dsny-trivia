@@ -1926,3 +1926,17 @@ body { background: radial-gradient(ellipse at 50% 0%, #343451, transparent 55%),
 .btn-logout:hover { color: var(--primary); text-decoration: underline; }
 .standings-stat { color: var(--text); font-size: 13px; white-space: nowrap; }
 .standings-me .dcmp-name, .standings-me .standings-stat strong { color: var(--gold); font-weight: 800; }
+
+/* ===== ONE-TAP DAILY (logged-in home, backlog #33) ===== */
+.home-daily { display: flex; flex-direction: column; gap: 6px; margin-bottom: -8px; }
+.home-daily .btn-daily { width: 100%; font-size: 17px; padding: 15px 18px; }
+.home-daily-streak { text-align: center; color: var(--muted); font-size: 13px; font-weight: 700; margin: 0; min-height: 18px; }
+.home-daily-streak .streak-stars { display: inline; margin-left: 6px; }
+
+/* ===== RESULTS: note under the % and where you landed (backlog #34, #35) ===== */
+.results-note { color: var(--muted); font-size: 14px; font-weight: 700; margin: 2px 0 0; }
+.results-note:empty { display: none; }
+.results-placement { margin: 4px 0 12px; text-align: left; }
+.placement-headline { margin: 0 0 6px; font-size: 16px; font-weight: 800; color: var(--text); }
+.results-placement .hint-text { margin: 8px 0 0; }
+.results-placement .hint-text:empty { display: none; }

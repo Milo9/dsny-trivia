@@ -405,3 +405,45 @@ the same answer objects (`answerPoints` / `scoreBreakdown`), so they can't diffe
 no live streak, so no 🔥, and after it "🔥 1". Done: question count on Custom setup uses a thousands
 separator. Left as is: the header scrolls away after an answer when the explanation needs room (each
 question starts at the top; Next stays pinned), "tap to exclude" label, brief celebration overlap.
+
+## F. User-impact review of 2026-12-17 (v1.86)
+
+Whole-app review asking what the common player wants most. Finding: of the family's last
+120 logged games, 118 were the Daily Challenge, all on installed iPhone apps; lifetime
+accuracy is Kristen 69%, Cara 52%, Milo 48%, The Oldies 40%. The owner chose eight items.
+**Full build spec, order and acceptance checks: [docs/plans/daily-ritual-2026-12.md](docs/plans/daily-ritual-2026-12.md).**
+
+Chosen (build in the plan's release order A-F):
+
+**33. One-tap daily from home.** "Play today's challenge" button on logged-in home
+(play / resume / played-review states). Release A. *Small.*
+
+**34. Where you landed, on the results screen.** Rank, gap to the player ahead, and who
+has still to play, after a scored daily. Release A. *Small.*
+
+**35. Kinder results titles.** Judge a game against the player's own usual accuracy;
+drop "Keep Practicing!" / "Keep Trying!". Release A. *Tiny.*
+
+**36. Family reveal after each daily answer.** Chips showing who got it and what the
+others picked, once your answer is locked. Release C. *Medium.*
+
+**37. Finish-the-lyric questions.** 40 new music questions, about 25 easy / 15 medium.
+Content only, full QUESTION_AUDIT.md procedure. Release F. *Medium.*
+
+**38. "Your report was fixed."** Home card telling a player their flag was resolved.
+No rules change. Release D. *Small-medium.*
+
+**39. Text size.** Normal / Large / Larger, per device. Release E. *Small.*
+
+**40. Christmas theme.** 1-31 December, built as a reusable season switch. The owner
+wants this one high quality (his wife loves Christmas). Release B, ahead of #36-#39
+only because it is dated. *Medium-large.*
+
+Not chosen yet (ideas only; ask the owner before building any):
+evening reminder by web push from a scheduled GitHub Action (largest; needs a rules
+deploy); streak forgiveness (one free missed day a week) and a best-streak record; more
+fun facts (#11, ongoing); bonus round / redo today's misses after a daily; a calendar to
+catch up on missed dailies as practice; monthly champion and hall of fame; themed
+dailies (holidays, a weekly Pixar day); emoji-puzzle questions; milestones; an easy
+question first in each daily; emoji reactions on the daily card (rules deploy); a year
+in review card; fix or shrink Weekly Homework (nothing marked watched since 2026-10-29).

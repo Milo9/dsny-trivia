@@ -442,6 +442,79 @@ function dailyResumeCount(progress, today, resetRevision = 0) {
   return reconcileDailyProgress(progress.questions, progress, today).answers.length;
 }
 
+// Which of its three states the Daily Challenge button shows (home and the setup
+// screen share this, backlog #33): 'played' (saved today, any device), 'resume'
+// (started on this device; resumeCount answers kept) or 'play'.
+function dailyButtonState(user, progress, today) {
+  if (user?.lastDailyDate === today) return { state: 'played', resumeCount: 0 };
+  const resumeCount = dailyResumeCount(progress, today, user?.resetRevision);
+  return { state: resumeCount > 0 ? 'resume' : 'play', resumeCount };
+}
+
+// --- Results screen ------------------------------------------------------------
+
+// Where a player landed in a day's challenge (backlog #34). `standings` is
+// dailyStandings() output; ranked by points only, ties share a rank. Returns null
+// when meId has no result. aheadName/gap: the nearest player above (null when 1st).
+function dailyPlacement(standings, meId) {
+  const played = (standings || []).filter(s => s.result);
+  const pts = s => Number(s.result.points) || 0;
+  const me = played.find(s => s.user.id === meId);
+  if (!me) return null;
+  const mine = pts(me);
+  const others = played.filter(s => s !== me);
+  const above = others.filter(s => pts(s) > mine);
+  const nearest = above.reduce((best, s) => (!best || pts(s) < pts(best) ? s : best), null);
+  return {
+    rank: above.length + 1, of: played.length,
+    tiedWith: others.filter(s => pts(s) === mine).map(s => s.user.name),
+    aheadName: nearest ? nearest.user.name : null, gap: nearest ? pts(nearest) - mine : 0,
+    waiting: (standings || []).filter(s => !s.result).map(s => s.user.name)
+  };
+}
+
+function ordinal(n) {
+  const s = n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th');
+  return n + s;
+}
+
+// The headline in words: "🥇 1st so far today", "2nd so far · 150 pts behind Kristen",
+// "Tied for 1st with Cara", "First to play today!". "so far" only while someone
+// has still to play. isToday=false (a day finished after the reset) drops "today".
+function placementHeadline(p, isToday = true) {
+  if (!p) return '';
+  const day = isToday ? ' today' : '';
+  if (p.of === 1) return `First to play${day}!`;
+  const medal = ['🥇 ', '🥈 ', '🥉 '][p.rank - 1] || '';
+  const names = list => list.length < 2 ? list.join('') : list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1];
+  const head = p.tiedWith.length
+    ? `${medal}Tied for ${ordinal(p.rank)} with ${names(p.tiedWith)}`
+    : `${medal}${ordinal(p.rank)}${p.waiting.length ? ' so far' : ''}${day}`;
+  return p.aheadName ? `${head} · ${Number(p.gap).toLocaleString('en-US')} pts behind ${p.aheadName}` : head;
+}
+
+// Lifetime accuracy (whole %) before a game, or null under 30 answers (backlog #35).
+const USUAL_MIN_ANSWERS = 30;
+function usualAccuracy(user) {
+  const answered = Number(user?.totalAnswered) || 0;
+  if (answered < USUAL_MIN_ANSWERS) return null;
+  return Math.round(Math.min(1, Math.max(0, (Number(user.totalCorrect) || 0) / answered)) * 100);
+}
+
+// Results title judged against the player's own usual, never a fixed bar
+// (backlog #35). usualPct null = unknown (new player, offline practice).
+function resultsHeadline(pct, usualPct) {
+  const known = usualPct !== null && usualPct !== undefined && Number.isFinite(Number(usualPct));
+  const usual = Number(usualPct);
+  if (pct >= 100) return { emoji: '🏰', title: 'Perfect Score!', note: '' };
+  if (pct >= 80) return { emoji: '✨', title: 'Enchanting!', note: '' };
+  if (known && pct >= usual + 10) return { emoji: '🌟', title: 'Your best kind of day!', note: `Well above your usual ${usual}%` };
+  if (known && pct >= usual - 5) return { emoji: '🐭', title: 'Right on track!', note: `Your usual is ${usual}%` };
+  if (known) return { emoji: '🧚', title: 'A little pixie dust tomorrow!', note: 'Tough set today' };
+  if (pct >= 60) return { emoji: '🐭', title: 'Well Done!', note: '' };
+  return { emoji: '🧚', title: 'A little pixie dust tomorrow!', note: '' };
+}
+
 // Rebuilds a regular gameState from a checkpoint ({questionIds, answers}).
 // Questions deleted from the shards since the checkpoint are dropped — an
 // answered one along with its answer, an unanswered one just shrinks the game.
@@ -547,6 +620,7 @@ if (typeof module !== 'undefined' && module.exports) {
     MIX_SHARES, CATEGORY_CAP_SHARE, MIN_ROUND_CATEGORIES, difficultyTargets, roundMix, pickBalanced,
     dayKey, todayKey, monthKey, prevMonthKey, computeDaysDiff, nextDailyStreak, homeworkWeekKey,
     liveDailyStreak, dailyStandings, completedDailySet, unfinishedDailies, isLateDaily, dailyResumeCount,
+    dailyButtonState, dailyPlacement, ordinal, placementHeadline, USUAL_MIN_ANSWERS, usualAccuracy, resultsHeadline,
     seededShuffle, dateToSeed, NEW_QUESTION_MIN_ID, NEW_QUESTION_MAX_ID, MAX_NEW_PER_DAILY, withReplacements, pickDailyQuestions, pickMovie,
     DAILY_HISTORY_DAYS, addDays, mergeDailyHistory, missingHistoryDates, unplayedDays, dailyHistoryIds,
     SCORING, scoreBreakdown, answerPoints, buildCatStats, validQuestion,
