@@ -379,7 +379,7 @@ most about once a second. All times are Unix seconds.
 | `since`, `updated` | Run start; last write. A quiet check can leave `updated` still for many seconds. |
 | `step` | `name` (`quick`, `visual`, `visual-webkit`, `emulator`), `index`, `count`, `since`, `done`, `total` (checks in the last pass). `null` outside a step. |
 | `pct`, `eta` | Estimated percent, and finish time. From each step's median time over its last 5 passes; `null` until every step has passed once. `eta` is `null` while waiting. It can fall in the past: show "finishing". |
-| `last` | Last real run: `version`, `outcome` (`released`, `failed`, `queue-busy`), `end`, `secs`, `waited_secs`, `step` (where it stopped; `null` = while committing or pushing). |
+| `last` | Last real run: `version`, `outcome` (`released`, `failed`, `queue-busy`), `end`, `secs`, `waited_secs`, `step` (where it stopped: a step name, `commit` or `push`; `null` = not named, e.g. a failure before the first step). |
 | `released` | Last successful release: `version`, `end`. |
 
 **Read by buildq** (since 2026-12-17; served as `releases` in `C:\buildq\STATUS.md`, for

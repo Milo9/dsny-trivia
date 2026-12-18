@@ -111,13 +111,14 @@ function Complete-ReleaseStep {
 }
 
 # outcome: released | failed | queue-busy. A dry run releases nothing, so it leaves `last` alone.
-function Stop-ReleaseStatus([string]$outcome) {
+# -Where names a failure outside the counted steps (commit, push); otherwise the current step.
+function Stop-ReleaseStatus([string]$outcome, [string]$where) {
     try {
         $r = $script:ReleaseRun; if (-not $r) { return }
         $now = Get-ReleaseUnix
         if ($r.State -eq 'waiting') { $r.Waited += $now - $r.StepSince }
         if (-not $r.DryRun) { $r.Last = [ordered]@{ version = $r.Version; outcome = $outcome; end = $now; secs = $now - $r.Since; waited_secs = $r.Waited
-                              step = $(if ($outcome -in 'failed', 'queue-busy') { $r.Step } else { $null }) } }
+                              step = $(if ($outcome -in 'failed', 'queue-busy') { if ($where) { $where } else { $r.Step } } else { $null }) } }
         if ($outcome -eq 'released') { $r.Released = [ordered]@{ version = $r.Version; end = $now } }
         $r.State = 'idle'; $r.Step = $null
         Write-ReleaseStatus 20   # this one must land: dropped, a finished run would look killed

@@ -27,7 +27,7 @@ $indexHtml = Join-Path $PSScriptRoot 'index.html'
 # Status file for a dashboard tile (DEVELOPMENT.md, "Release status file"). Display only.
 . (Join-Path $PSScriptRoot 'scripts\release_status.ps1')
 
-function Fail($msg) { Stop-ReleaseStatus 'failed'; Write-Host $msg -ForegroundColor Red; exit 1 }
+function Fail($msg, $where) { Stop-ReleaseStatus 'failed' $where; Write-Host $msg -ForegroundColor Red; exit 1 }
 
 $status = git status --porcelain
 if (-not $status) {
@@ -158,21 +158,21 @@ if ($DryRun) {
 # --- Commit + push ----------------------------------------------------------------
 Write-Host "Staging changes..." -ForegroundColor Cyan
 git add -A
-if ($LASTEXITCODE -ne 0) { Fail "git add failed." }
+if ($LASTEXITCODE -ne 0) { Fail "git add failed." commit }
 
 if ($MessageFile) {
-    if (-not (Test-Path $MessageFile)) { Fail "Message file not found: $MessageFile" }
+    if (-not (Test-Path $MessageFile)) { Fail "Message file not found: $MessageFile" commit }
     Write-Host "Committing (message from $MessageFile)" -ForegroundColor Cyan
     git commit -F $MessageFile
 } else {
     Write-Host "Committing: $Message" -ForegroundColor Cyan
     git commit -m $Message
 }
-if ($LASTEXITCODE -ne 0) { Fail "git commit failed." }
+if ($LASTEXITCODE -ne 0) { Fail "git commit failed." commit }
 
 Write-Host "Pushing to main..." -ForegroundColor Cyan
 git push
-if ($LASTEXITCODE -ne 0) { Fail "git push failed." }
+if ($LASTEXITCODE -ne 0) { Fail "git push failed." push }
 
 Stop-ReleaseStatus 'released'
 Write-Host "Deployed v$version. GitHub Pages will update in ~1 minute." -ForegroundColor Green
