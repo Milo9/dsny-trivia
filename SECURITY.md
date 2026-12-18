@@ -51,8 +51,8 @@ Full backups include resolution events. Reviewer names remain self-reported.
 
 ## GitHub repository settings
 
-The repo is public. Whether secret scanning and push protection are on is
-**unknown** (checked 2026-12-18): the anonymous REST record of the repo carries no
-`security_and_analysis` block and the secret-scanning endpoints answer 401, so only
-the owner can see it, at repo Settings → Code security. Turning either on is the
-owner's call.
+The repo is public. Secret scanning ("Secret Protection") and push protection are
+**on**, as the owner saw them on the repo's Settings → Code security page on
+2026-12-18. His account-level "Push protection for yourself" is on too. That rests on
+his look: an agent cannot read it, because the anonymous REST record carries no
+`security_and_analysis` block and the secret-scanning endpoints answer 401.
