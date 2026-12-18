@@ -1,7 +1,7 @@
 // Offline practice only. Firestore and all cross-origin requests stay network-only.
-const CACHE = 'disney-practice-1.89';
-const CORE = ['./', 'index.html', 'style.css?v=1.89', 'bootstrap.js?v=1.89',
-  'game-logic.js?v=1.89', 'data-logic.js?v=1.89', 'storage.js?v=1.89', 'app.js?v=1.89',
+const CACHE = 'disney-practice-1.90';
+const CORE = ['./', 'index.html', 'style.css?v=1.90', 'bootstrap.js?v=1.90',
+  'game-logic.js?v=1.90', 'data-logic.js?v=1.90', 'storage.js?v=1.90', 'app.js?v=1.90',
   'questions/manifest.json', 'movies.json', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(CACHE);

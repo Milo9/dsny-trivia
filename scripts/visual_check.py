@@ -264,6 +264,56 @@ def main():
             c.ok("More games" in page.inner_text(".user-card"), "the card is relabelled 'More games & practice'")
             page.mouse.move(0, 0)  # no :hover border on a card in the screenshot
             c.shot("home-logged-in")
+            # Backlog #38: Kristen's newly resolved reports show once on home. First
+            # run (no seen key): the 30-day-old one counts as seen; reopened and
+            # Cara's never show.
+            page.evaluate("""() => { const d = JSON.parse(localStorage.getItem('disney_trivia_v1'));
+              const base = {questionId: 1, correctAnswer: 'A', allAnswers: ['A', 'B', 'C', 'D'],
+                difficulty: 'easy', category: 'movies', comment: null, timestamp: 't'};
+              const ev = (outcome, reason, daysAgo) => ({at: new Date(Date.now() - daysAgo * 864e5).toISOString(),
+                reviewer: 'Milo', outcome, reason, reference: ''});
+              const flag = (id, who, q, resolved, event) => ({...base, _id: id, reportedBy: who, questionText: q,
+                _resolved: resolved, _resolutionId: 'e-' + id, resolutions: {['e-' + id]: event}});
+              d.flags = [
+                flag('fix', 'Kristen', 'In which year did <b>Fantasia</b> premiere?', true,
+                     ev('fixed', 'The year was wrong in the answer; corrected to 1940.', 1)),
+                flag('ok', 'Kristen', 'Who voices the Genie in Aladdin (1992)?', true,
+                     ev('accepted', 'Robin Williams is right; the sequel recast does not change it.', 2)),
+                flag('old', 'Kristen', 'An old report?', true, ev('fixed', 'Old fix.', 30)),
+                flag('re', 'Kristen', 'A reopened report?', false, ev('reopened', 'Again.', 1)),
+                flag('cara', 'Cara', "Cara's report?", true, ev('fixed', 'Fixed.', 1))];
+              localStorage.setItem('disney_trivia_v1', JSON.stringify(d));
+              localStorage.removeItem('disney_flag_seen_kristen'); }""")
+            notices = lambda: page.locator("#flag-notices .flag-notice").all_inner_texts()
+            page.reload()
+            boot()
+            page.wait_for_selector("#flag-notices .flag-notice")
+            n = notices()
+            c.ok(len(n) == 2 and "Thanks, Kristen! We fixed the question you reported" in n[0]
+                 and "<b>Fantasia</b>" in n[0] and "corrected to 1940" in n[0]
+                 and "checked the question you reported and it stands" in n[1] and "Robin Williams" in n[1],
+                 f"home shows Kristen's two new decisions, newest first, fixed then 'it stands' ({len(n)} cards)")
+            c.ok(page.locator("#flag-notices b").count() == 0, "reported question text is escaped, not markup")
+            c.ok(page.evaluate("JSON.parse(localStorage.getItem('disney_flag_seen_kristen'))") == ["e-old"],
+                 "first run marks only the 30-day-old decision as seen")
+            dbottom = page.evaluate("document.querySelector('#btn-home-daily').getBoundingClientRect().bottom")
+            cbottom = page.evaluate("document.querySelector('.user-card').getBoundingClientRect().bottom")
+            c.ok(dbottom <= 667 and cbottom <= 667, f"notices sit below; daily button and card stay above the fold ({cbottom:.0f}px)")
+            page.locator("#flag-notices").scroll_into_view_if_needed()
+            page.mouse.move(0, 0)
+            c.shot("home-flag-notices")
+            page.click("#flag-notices .flag-notice-ok >> nth=0")
+            c.ok(len(notices()) == 1 and "it stands" in notices()[0], "'Got it' removes that card only")
+            page.reload()
+            boot()
+            page.wait_for_selector("#flag-notices .flag-notice")
+            c.ok(len(notices()) == 1 and "it stands" in notices()[0], "the dismissed card stays gone after reload")
+            page.click("#flag-notices .flag-notice-ok")
+            c.ok(not c.visible("#flag-notices"), "dismissing the last card hides the notice area")
+            page.reload()
+            boot()
+            page.wait_for_timeout(400)
+            c.ok(len(notices()) == 0 and not c.visible("#flag-notices"), "no notices after both are dismissed and reloaded")
             page.evaluate("() => { storage._realUsers = storage.getUsers; storage.getUsers = () => new Promise(() => {}); }")
             page.evaluate("() => { renderHome(); }")
             page.wait_for_timeout(200)

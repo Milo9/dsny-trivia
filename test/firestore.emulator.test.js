@@ -158,6 +158,34 @@ test('flag resolutions retain immutable reasons and require an atomic parent dec
   assert.equal((await flag.collection('resolutions').get()).size,2);
   await assertSucceeds(save('accept',{...fixed,outcome:'accepted',reason:'Distinct facts after review.',reference:'https://example.org'}));
 });
+test('getResolvedFlags reads fixed and accepted reports under the deployed rules, skipping reopened and legacy',async()=>{
+  const report=(name)=>({questionId:1,questionText:`Q from ${name}?`,correctAnswer:'A',allAnswers:['A','B','C','D'],
+    category:'movies',difficulty:'easy',reportedBy:name,comment:null,timestamp:'2026-12-01T12:00:00Z'});
+  const ev=(outcome,reason)=>({at:'2026-12-10T13:00:00Z',reviewer:'Milo',outcome,reason,
+    reference:outcome==='fixed'?'https://github.com/Milo9/dsny-trivia/commit/abc':''});
+  const decide=(flag,id,event,resolved)=>{
+    const batch=db.batch();batch.set(flag.collection('resolutions').doc(id),event);
+    batch.update(flag,{_resolved:resolved,_resolutionId:id});return batch.commit();
+  };
+  const ids={};
+  for(const k of ['fixed','accepted','reopened','legacy','other']) {
+    const ref=db.collection('flags').doc(k);ids[k]=ref;
+    await ref.set(report(k==='other'?'Cara':'Kristen'));
+  }
+  await decide(ids.fixed,'fix1',ev('fixed','Corrected the year.'),true);
+  await decide(ids.accepted,'acc1',ev('accepted','The answer is right.'),true);
+  await decide(ids.reopened,'fix2',ev('fixed','First pass.'),true);
+  await decide(ids.reopened,'re1',ev('reopened','Needs another look.'),false);
+  await decide(ids.other,'fix3',ev('fixed','Cara report.'),true);
+  // Legacy: resolved before resolution events existed (written outside the rules).
+  await env.withSecurityRulesDisabled(c=>c.firestore().collection('flags').doc('legacy').update({_resolved:true}));
+  const rows=(await adapter.getResolvedFlags('Kristen')).sort((a,b)=>a.id.localeCompare(b.id));
+  assert.deepEqual(rows.map(r=>[r.id,r.resolutionId,r.resolution.outcome,r.resolution.reason]),
+    [['accepted','acc1','accepted','The answer is right.'],['fixed','fix1','fixed','Corrected the year.']]);
+  assert.equal(rows[0].questionText,'Q from Kristen?');
+  assert.deepEqual(await adapter.getResolvedFlags('Nobody'),[]);
+});
+
 test('practice clears a missed question under the deployed rules without touching scores',async()=>{
   const answers=[{question,correct:false,selectedText:'B'}];
   await adapter.updateStats('kristen',1,0,0,null,L.buildCatStats(answers),[1],'2026-10',{mode:'regular',status:'complete',points:0},

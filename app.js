@@ -1,4 +1,4 @@
-const APP_VERSION = '1.89';
+const APP_VERSION = '1.90';
 
 const _localMemory = new Map();
 let _localDurable = true;
@@ -936,6 +936,46 @@ async function renderHome({known, note}={}) {
 
   renderHomeworkCard();
   renderSyncStatus(_syncTimer ? 1 : 0);
+  renderFlagNotices(remembered);   // last and not awaited: never delays the list
+}
+
+// "Your report was fixed" (backlog #38): one card per newly resolved report of the
+// logged-in player, newest first, at most three (flagNotices). Seen resolution ids
+// are kept per device; a failed or slow fetch just shows nothing.
+const FLAG_SEEN_PREFIX = 'disney_flag_seen_';
+let _flagNoticeToken = 0;
+function flagSeenList(userId) {
+  try { const v = JSON.parse(safeLocal.getItem(FLAG_SEEN_PREFIX + userId)); return Array.isArray(v) ? v : null; }
+  catch { return null; }
+}
+async function renderFlagNotices(user) {
+  const box = document.getElementById('flag-notices');
+  const token = ++_flagNoticeToken;
+  const clear = () => { box.innerHTML = ''; box.classList.add('hidden'); };
+  if (!user) { clear(); return; }
+  let flags;
+  try { flags = await storage.getResolvedFlags(user.name); } catch { flags = null; }
+  if (token !== _flagNoticeToken || _currentScreen !== 'screen-home') return;
+  if (!flags) { clear(); return; }
+  const {show, seen} = flagNotices(flags, flagSeenList(user.id));
+  if (seen) safeLocal.setItem(FLAG_SEEN_PREFIX + user.id, JSON.stringify(seen));
+  box.innerHTML = show.map(n => `
+    <div class="flag-notice" data-resolution="${esc(n.resolutionId)}">
+      <p class="flag-notice-title">${n.outcome === 'fixed'
+        ? `✓ Thanks, ${esc(user.name)}! We fixed the question you reported:`
+        : `🔍 Thanks, ${esc(user.name)}! We checked the question you reported and it stands:`}</p>
+      <p class="flag-notice-q">“${esc(n.questionText)}”</p>
+      ${n.reason ? `<p class="flag-notice-reason"><span>Why:</span> ${esc(n.reason)}</p>` : ''}
+      <button type="button" class="flag-notice-ok">Got it</button>
+    </div>`).join('');
+  box.classList.toggle('hidden', !show.length);
+  box.querySelectorAll('.flag-notice-ok').forEach(btn => btn.addEventListener('click', () => {
+    const card = btn.closest('.flag-notice'), id = card.dataset.resolution;
+    const list = (flagSeenList(user.id) || []).filter(x => x !== id).concat(id).slice(-200);
+    safeLocal.setItem(FLAG_SEEN_PREFIX + user.id, JSON.stringify(list));
+    card.remove();
+    if (!box.querySelector('.flag-notice')) box.classList.add('hidden');
+  }));
 }
 
 // Remembered player (owner request 2026-11-28): the first pick on a device asks

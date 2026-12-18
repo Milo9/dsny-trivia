@@ -167,3 +167,16 @@ test('a receipt that is not the start of the game, or is malformed, is never add
   assert.equal((await play(s,[true,true,true],true,{id:'loop',first:50})).alreadySaved,true);
   assert.equal((await s.getUsers()).find(u=>u.id==='kristen').totalAnswered,2);
 });
+test('local getResolvedFlags returns this player\'s resolved reports with their decision',async()=>{
+  const s=adapter();
+  const base={questionId:1,questionText:'Q?',correctAnswer:'A',allAnswers:['A','B','C','D'],difficulty:'easy',category:'movies',comment:null,timestamp:'t'};
+  const ev={at:'2026-12-17T00:00:00Z',reviewer:'Milo',outcome:'fixed',reason:'Reworded.',reference:'https://x'};
+  await s.flagReport({...base,_id:'a',reportedBy:'Kristen',_resolved:true,_resolutionId:'e1',resolutions:{e1:ev}});
+  await s.flagReport({...base,_id:'b',reportedBy:'Kristen',_resolved:false,_resolutionId:'e2',resolutions:{e2:{...ev,outcome:'reopened'}}});
+  await s.flagReport({...base,_id:'c',reportedBy:'Kristen',_resolved:true});                       // legacy
+  await s.flagReport({...base,_id:'d',reportedBy:'Cara',_resolved:true,_resolutionId:'e3',resolutions:{e3:ev}});
+  const rows=await s.getResolvedFlags('Kristen');
+  assert.equal(rows.length,1);
+  assert.equal(rows[0].id,'a');assert.equal(rows[0].resolutionId,'e1');
+  assert.equal(rows[0].resolution.outcome,'fixed');assert.equal(rows[0].resolution.reason,'Reworded.');
+});

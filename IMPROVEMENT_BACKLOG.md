@@ -430,8 +430,10 @@ others picked, once your answer is locked. Release C. *Medium.*
 **37. Finish-the-lyric questions.** 40 new music questions, about 25 easy / 15 medium.
 Content only, full QUESTION_AUDIT.md procedure. Release F. *Medium.*
 
-**38. "Your report was fixed."** Home card telling a player their flag was resolved.
-No rules change. Release D. *Small-medium.*
+**38. "Your report was fixed."** ✅ DONE 2026-12-18 (v1.90). Home card telling a player their flag was
+resolved ("fixed" or "it stands", with the reviewer's reason), up to three, "Got it" per
+card, seen ids per device; first run skips decisions over 14 days old. No rules change.
+Release D. How it works: DEVELOPMENT.md → "Practice and content".
 
 **39. Text size.** Normal / Large / Larger, per device. Release E. *Small.*
 

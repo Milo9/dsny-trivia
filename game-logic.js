@@ -578,6 +578,39 @@ function christmasCountdown(date = new Date(), name = '') {
   return null;
 }
 
+// "Your report was fixed" (backlog #38). `flags` is getResolvedFlags(name)'s
+// output: [{id, questionText, resolutionId, resolution: {outcome, reason, at}}].
+// `seen` is the device's list of resolution ids already shown, or null on the
+// first run, when everything resolved more than FLAG_NOTICE_FRESH_DAYS ago counts
+// as seen so nobody gets a pile of old notices. Returns the notices to show
+// (newest first, at most FLAG_NOTICE_MAX) and the seen list to store (null when
+// unchanged).
+const FLAG_NOTICE_MAX = 3, FLAG_NOTICE_FRESH_DAYS = 14, FLAG_REASON_MAX = 300;
+function flagNotices(flags, seen, nowMs = Date.now()) {
+  const valid = (Array.isArray(flags) ? flags : []).filter(f => f && typeof f.resolutionId === 'string'
+    && f.resolutionId && ['fixed', 'accepted'].includes(f.resolution?.outcome));
+  let seenList = Array.isArray(seen) ? seen.filter(id => typeof id === 'string') : null, store = null;
+  if (!seenList) {
+    const cutoff = nowMs - FLAG_NOTICE_FRESH_DAYS * 86400000;
+    // An unreadable date counts as old: never a surprise notice.
+    seenList = store = valid.filter(f => !(Date.parse(f.resolution.at) > cutoff)).map(f => f.resolutionId);
+  }
+  const done = new Set(seenList);
+  const show = valid.filter(f => !done.has(f.resolutionId))
+    .sort((a, b) => String(b.resolution.at || '').localeCompare(String(a.resolution.at || '')))
+    .slice(0, FLAG_NOTICE_MAX)
+    .map(f => {
+      const reason = String(f.resolution.reason || '').trim();
+      return {
+        resolutionId: f.resolutionId,
+        outcome: f.resolution.outcome,
+        questionText: String(f.questionText || ''),
+        reason: reason.length > FLAG_REASON_MAX ? reason.slice(0, FLAG_REASON_MAX - 1).trimEnd() + '…' : reason
+      };
+    });
+  return {show, seen: store};
+}
+
 // Rebuilds a regular gameState from a checkpoint ({questionIds, answers}).
 // Questions deleted from the shards since the checkpoint are dropped — an
 // answered one along with its answer, an unanswered one just shrinks the game.
@@ -685,6 +718,7 @@ if (typeof module !== 'undefined' && module.exports) {
     liveDailyStreak, dailyStandings, dailyAnswersFor, REVEAL_PICK_MAX, shortAnswer, familyReveal, completedDailySet, unfinishedDailies, isLateDaily, dailyResumeCount,
     dailyButtonState, dailyPlacement, ordinal, placementHeadline, USUAL_MIN_ANSWERS, usualAccuracy, resultsHeadline,
     SEASONS, seasonFor, activeSeason, christmasCountdown,
+    FLAG_NOTICE_MAX, FLAG_NOTICE_FRESH_DAYS, FLAG_REASON_MAX, flagNotices,
     seededShuffle, dateToSeed, NEW_QUESTION_MIN_ID, NEW_QUESTION_MAX_ID, MAX_NEW_PER_DAILY, withReplacements, pickDailyQuestions, pickMovie,
     DAILY_HISTORY_DAYS, addDays, mergeDailyHistory, missingHistoryDates, unplayedDays, dailyHistoryIds,
     SCORING, scoreBreakdown, answerPoints, buildCatStats, validQuestion,

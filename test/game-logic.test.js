@@ -672,3 +672,36 @@ test('familyReveal lists others who played that day, sorted, with their pick', (
   assert.deepEqual(L.familyReveal(users, 'me', day, 99), []);
   assert.deepEqual(L.familyReveal(undefined, 'me', day, 5), []);
 });
+
+// Backlog #38: "your report was fixed" notices on home.
+test('flagNotices: first run marks reports resolved over 14 days ago as seen', () => {
+  const now = Date.parse('2026-12-18T12:00:00Z');
+  const f = (id, outcome, at, extra = {}) => ({ id, questionText: `Q ${id}?`, resolutionId: 'r' + id,
+    resolution: { outcome, reason: `Reason ${id}`, at }, ...extra });
+  const flags = [f(1, 'fixed', '2026-11-01T00:00:00Z'), f(2, 'fixed', '2026-12-10T00:00:00Z'),
+    f(3, 'accepted', '2026-12-15T00:00:00Z'), f(4, 'reopened', '2026-12-16T00:00:00Z'),
+    f(5, 'fixed', 'not a date')];
+  const first = L.flagNotices(flags, null, now);
+  assert.deepEqual(first.show.map(n => n.resolutionId), ['r3', 'r2']);   // newest first, reopened never
+  assert.deepEqual(first.seen, ['r1', 'r5']);                             // old and undated count as seen
+  assert.equal(first.show[0].outcome, 'accepted');
+  assert.equal(first.show[1].questionText, 'Q 2?');
+  // Later runs: the stored list decides, and nothing new is stored.
+  const later = L.flagNotices(flags, ['r1', 'r5', 'r3'], now);
+  assert.deepEqual(later.show.map(n => n.resolutionId), ['r2']);
+  assert.equal(later.seen, null);
+});
+
+test('flagNotices: at most three, reasons trimmed and capped, bad rows skipped', () => {
+  const now = Date.parse('2026-12-18T12:00:00Z');
+  const flags = [1, 2, 3, 4].map(i => ({ id: i, questionText: 'Q?', resolutionId: 'r' + i,
+    resolution: { outcome: 'fixed', reason: i === 4 ? 'x'.repeat(400) : '  ', at: `2026-12-1${i}T00:00:00Z` } }));
+  const { show } = L.flagNotices([...flags, null, { resolutionId: '', resolution: { outcome: 'fixed' } },
+    { resolutionId: 'x', resolution: null }], [], now);
+  assert.equal(show.length, L.FLAG_NOTICE_MAX);
+  assert.deepEqual(show.map(n => n.resolutionId), ['r4', 'r3', 'r2']);
+  assert.equal(show[0].reason.length, L.FLAG_REASON_MAX);
+  assert.ok(show[0].reason.endsWith('…'));
+  assert.equal(show[1].reason, '');
+  assert.deepEqual(L.flagNotices(undefined, null, now), { show: [], seen: [] });
+});

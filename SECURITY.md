@@ -48,6 +48,9 @@ be deleted, and resolving/reopening requires an atomic event plus pointer update
 Legacy resolutions remain readable. Deploy review.html and these rules together;
 the old resolve/delete buttons are incompatible with the new retention policy.
 Full backups include resolution events. Reviewer names remain self-reported.
+The player app's home also reads flags and their resolution events (a player's own
+resolved reports, by name, backlog #38) under the same public-read rules; reasons are
+shown to players, so write them for the family to read.
 
 ## GitHub repository settings
 

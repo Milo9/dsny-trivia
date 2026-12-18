@@ -249,6 +249,18 @@ For conversational sequential audits, "Audit the next shard" means perform the
 next 50-question batch via `question_audit.py next`, resuming unfinished work.
 AGENTS.md defines the shortcut; `question_audit.py status` is read-only.
 
+Reported questions get an answer (backlog #38): after home draws for a logged-in player,
+`renderFlagNotices` calls `storage.getResolvedFlags(name)` (flags where `reportedBy` is
+the player's name and `_resolved` is true, each with its `resolutions/{_resolutionId}`
+event; legacy flags with no event are skipped, reopened ones are not resolved) and
+`flagNotices` (game-logic.js) picks what to show: `fixed` and `accepted` decisions not
+yet seen, newest first, at most three, reason capped at 300 characters. Seen resolution
+ids live per device in `disney_flag_seen_<userId>`; the first run with no key marks
+everything decided more than 14 days ago as seen. "Got it" adds the id. A failed or
+slow fetch shows nothing and never delays the player list. Matching is by name, so a
+renamed player stops matching old reports (accepted). The cards sit below the player
+card so they never push the daily button down.
+
 Missed-question and weakest-category practice are available from player settings
 after there is relevant history. Practice does not award competitive points or
 update competitive accuracy. Its one write: a correct practice answer takes that
