@@ -450,9 +450,8 @@ Bells fanfare, Christmas Chip, boot quotes and snowball hidden Mickeys. How it w
 DEVELOPMENT.md → "Seasonal theme".
 *Found while building it:* the two shooting stars (`body::before/::after` in style.css)
 sit still and fully visible in the top-left during their 5 s / 11 s animation delay
-after every load, because the animation has no `backwards` fill. The theme hides them;
-outside December they still show. One-line fix, but it changes the everyday look, so
-it is the owner's call.
+after every load, because the animation had no `backwards` fill. ✅ FIXED 2026-12-18
+(v1.93, owner's OK): `backwards` added, so they stay invisible until they fly.
 
 Not chosen yet (ideas only; ask the owner before building any):
 evening reminder by web push from a scheduled GitHub Action (largest; needs a rules

@@ -136,7 +136,7 @@ body::after {
   background: linear-gradient(90deg, transparent, rgba(255,215,0,0.4), rgba(255,255,255,0.95), rgba(255,215,0,0.95), rgba(255,215,0,0.5), transparent);
   border-radius: 3px;
   transform: rotate(-25deg);
-  animation: shootStar 18s ease-in 5s infinite;
+  animation: shootStar 18s ease-in 5s infinite backwards;  /* backwards: invisible during the delay, not frozen on screen */
   pointer-events: none;
   z-index: 0;
   box-shadow:
@@ -166,7 +166,7 @@ body::before {
   background: linear-gradient(90deg, transparent, rgba(255,255,255,0.9), rgba(255,215,0,0.5), transparent);
   border-radius: 2px;
   transform: rotate(18deg);
-  animation: tinkerTrail 24s ease-in 11s infinite;
+  animation: tinkerTrail 24s ease-in 11s infinite backwards;
   pointer-events: none;
   z-index: 0;
   box-shadow:
