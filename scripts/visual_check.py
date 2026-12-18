@@ -13,7 +13,7 @@ sheet; "Start new" committing a leftover checkpoint; kill and resume a daily,
 finish it, and open the daily review; the remembered player ("Play as"
 confirm, logged-in home, monthly standings, log out); the update-available toast;
 the Christmas theme on every screen (browser_season_checks.py; the other passes
-run with ?season=none).
+run with ?season=none); Large and Larger text sizes (browser_text_size_checks.py).
 
 Screenshots land in --out (default: a fresh temp dir, printed at the end).
 LOOK at them (Read tool) — a clean exit code doesn't prove the layout is right.
@@ -37,6 +37,7 @@ from playwright.sync_api import sync_playwright
 from browser_regressions import run_regressions, pick_player as pick_player_on, log_out
 from browser_admin_checks import run_admin_checks
 from browser_season_checks import run_season_checks
+from browser_text_size_checks import run_text_size_checks
 
 sys.stdout.reconfigure(encoding="utf-8")  # labels can include ✓ etc.; Windows' cp1252 console can't encode them
 ROOT = Path(__file__).resolve().parent.parent
@@ -106,6 +107,7 @@ def main():
     ap.add_argument("--browser", choices=["chromium","webkit"], default="chromium")
     ap.add_argument("--regressions-only", action="store_true")
     ap.add_argument("--season-only", action="store_true", help="Run only the Christmas theme pass")
+    ap.add_argument("--text-size-only", action="store_true", help="Run only the text size pass")
     args = ap.parse_args()
 
     site = Path(tempfile.mkdtemp(prefix="disney-visual-site-"))
@@ -138,9 +140,12 @@ def main():
         time.sleep(1.0)
         with sync_playwright() as p:
             browser = getattr(p,args.browser).launch(headless=not args.headed)
-            if args.season_only:
+            if args.season_only or args.text_size_only:
                 c = Check(None, out)
-                run_season_checks(browser, root, c)
+                if args.season_only:
+                    run_season_checks(browser, root, c)
+                else:
+                    run_text_size_checks(browser, base, c)
                 browser.close()
                 print(f"Screenshots: {out}")
                 return 1 if c.failures else 0
@@ -612,6 +617,7 @@ def main():
 
             run_admin_checks(browser, base, c)
             run_season_checks(browser, root, c)
+            run_text_size_checks(browser, base, c)
             run_regressions(browser, base, c, lambda: (server.terminate(), server.wait(timeout=5)), set_stall)
             browser.close()
     finally:

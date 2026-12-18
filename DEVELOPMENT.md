@@ -15,6 +15,21 @@ changes only that copy, and blocks Firestore requests.
 by both adapters. Keep rule changes there and in `game-logic.js`, with regression
 tests. Both the local adapter and actual Firebase transactions are exercised.
 
+Text size (backlog #39): "Text size A A A" at the bottom of home (Normal / Large /
+Larger, `aria-pressed` on the active one) saves `disney_text_size` (`1`, `1.15`,
+`1.3`; `TEXT_SIZES`/`textSizeValue` in game-logic.js) per device. `bootstrap.js`
+sets `--text-zoom` on `<html>` before the app loads (only for Large/Larger), and
+`style.css` applies `zoom: var(--text-zoom, 1)` to `#app`, `.confirm-sheet` and
+`.update-toast`; `#app`'s `min-height` is divided by the zoom so it still fills one
+screen. The background layers (`#stars`, `#snow`, `body::before/after`) and the
+body-level sparkles are outside `#app` and do not zoom. Normal sets nothing, so it
+renders exactly as before. Zoom needs Safari, Chrome or Firefox 126+; older Firefox
+just ignores it. `browser_text_size_checks.py` (`visual_check.py --text-size-only`,
+also with `--browser webkit`) checks Large and Larger at 375x667: question, answers
+and Next reachable and uncovered, no sideways scroll, no new clipping on home,
+results and the daily review, the confirm sheet on screen, and the setting surviving
+a reload. Its checks wait for the screen wipe: its `clip-path` also blocks hit-testing.
+
 ## Saved games
 
 - Regular games receive a random persistent `gameId`. Checkpoints preserve the

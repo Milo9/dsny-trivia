@@ -578,6 +578,12 @@ function christmasCountdown(date = new Date(), name = '') {
   return null;
 }
 
+// Text size (backlog #39): per-device zoom of #app, stored as one of these
+// strings in localStorage `disney_text_size`. bootstrap.js repeats the list
+// (it runs before this file) to apply the size before first paint.
+const TEXT_SIZES = ['1', '1.15', '1.3'];
+function textSizeValue(v) { return TEXT_SIZES.includes(String(v)) ? String(v) : '1'; }
+
 // "Your report was fixed" (backlog #38). `flags` is getResolvedFlags(name)'s
 // output: [{id, questionText, resolutionId, resolution: {outcome, reason, at}}].
 // `seen` is the device's list of resolution ids already shown, or null on the
@@ -718,7 +724,7 @@ if (typeof module !== 'undefined' && module.exports) {
     liveDailyStreak, dailyStandings, dailyAnswersFor, REVEAL_PICK_MAX, shortAnswer, familyReveal, completedDailySet, unfinishedDailies, isLateDaily, dailyResumeCount,
     dailyButtonState, dailyPlacement, ordinal, placementHeadline, USUAL_MIN_ANSWERS, usualAccuracy, resultsHeadline,
     SEASONS, seasonFor, activeSeason, christmasCountdown,
-    FLAG_NOTICE_MAX, FLAG_NOTICE_FRESH_DAYS, FLAG_REASON_MAX, flagNotices,
+    FLAG_NOTICE_MAX, FLAG_NOTICE_FRESH_DAYS, FLAG_REASON_MAX, flagNotices, TEXT_SIZES, textSizeValue,
     seededShuffle, dateToSeed, NEW_QUESTION_MIN_ID, NEW_QUESTION_MAX_ID, MAX_NEW_PER_DAILY, withReplacements, pickDailyQuestions, pickMovie,
     DAILY_HISTORY_DAYS, addDays, mergeDailyHistory, missingHistoryDates, unplayedDays, dailyHistoryIds,
     SCORING, scoreBreakdown, answerPoints, buildCatStats, validQuestion,

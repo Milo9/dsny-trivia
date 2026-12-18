@@ -435,7 +435,9 @@ resolved ("fixed" or "it stands", with the reviewer's reason), up to three, "Got
 card, seen ids per device; first run skips decisions over 14 days old. No rules change.
 Release D. How it works: DEVELOPMENT.md → "Practice and content".
 
-**39. Text size.** Normal / Large / Larger, per device. Release E. *Small.*
+**39. Text size.** ✅ DONE 2026-12-18 (v1.91). Normal / Large / Larger at the bottom of home, per device,
+applied before first paint; CSS `zoom` on `#app` (the cheap route worked, no `--ts`
+fallback needed). Release E. How it works: DEVELOPMENT.md → "Runtime".
 
 **40. Christmas theme.** ✅ DONE 2026-12-18 (v1.88). 1-31 December by local date
 (`seasonFor`/`activeSeason`, `?season=christmas|none` override), body class set in

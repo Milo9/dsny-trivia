@@ -1,4 +1,4 @@
-const APP_VERSION = '1.90';
+const APP_VERSION = '1.91';
 
 const _localMemory = new Map();
 let _localDurable = true;
@@ -488,6 +488,23 @@ function spawnSparkles(originEl) {
     document.body.appendChild(spark);
   }
 }
+
+// Text size (backlog #39): CSS `zoom` on #app (and the confirm sheet and update
+// toast, which live outside it) from --text-zoom; the background layers stay put.
+// bootstrap.js applies the saved size before first paint; this keeps the
+// buttons in step. DEVELOPMENT.md -> "Runtime".
+const TEXT_SIZE_KEY = 'disney_text_size';
+function applyTextSize(v) {
+  const size = textSizeValue(v);
+  if (size === '1') document.documentElement.style.removeProperty('--text-zoom');
+  else document.documentElement.style.setProperty('--text-zoom', size);
+  document.querySelectorAll('.ts-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.size === size)));
+}
+applyTextSize(safeLocal.getItem(TEXT_SIZE_KEY));
+document.querySelectorAll('.ts-btn').forEach(b => b.addEventListener('click', () => {
+  safeLocal.setItem(TEXT_SIZE_KEY, textSizeValue(b.dataset.size));
+  applyTextSize(b.dataset.size);
+}));
 
 // =============================================================================
 // Seasonal theme (backlog #40). The look is CSS under body.season-<name>;

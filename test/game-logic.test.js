@@ -705,3 +705,10 @@ test('flagNotices: at most three, reasons trimmed and capped, bad rows skipped',
   assert.equal(show[1].reason, '');
   assert.deepEqual(L.flagNotices(undefined, null, now), { show: [], seen: [] });
 });
+
+test('textSizeValue: only the three sizes, anything else is Normal', () => {
+  assert.deepEqual(L.TEXT_SIZES, ['1', '1.15', '1.3']);
+  assert.equal(L.textSizeValue('1.15'), '1.15');
+  assert.equal(L.textSizeValue(1.3), '1.3');
+  for (const bad of [null, undefined, '', '2', '1.1', 'large', '0']) assert.equal(L.textSizeValue(bad), '1');
+});

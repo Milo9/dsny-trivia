@@ -182,13 +182,19 @@ body::before {
 }
 
 /* ===== APP SHELL ===== */
+/* --text-zoom (backlog #39) is set on <html> only for Large/Larger; unset it is
+   1, so Normal renders exactly as before. Zoom reflows #app as if the screen
+   were narrower; min-height is divided back so it still fills one screen. The
+   background layers (#stars, #snow, body::before/after) are outside #app. */
 #app {
   max-width: 480px;
   margin: 0 auto;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--text-zoom, 1));
   position: relative;
   z-index: 1;
+  zoom: var(--text-zoom, 1);
 }
+.confirm-sheet, .update-toast { zoom: var(--text-zoom, 1); }
 
 .screen {
   padding: 28px 20px 40px;
@@ -1224,6 +1230,38 @@ input[type="text"]::placeholder { color: var(--muted); }
 .lb-pct  { font-size: 11px; color: var(--muted); font-weight: 700; }
 
 .empty-state { text-align: center; color: var(--muted); font-size: 16px; padding: 40px 20px; }
+
+/* Text size (backlog #39): quiet, at the bottom of home. The active size is a
+   filled, gold-ringed button (shape and fill, not colour alone) + aria-pressed. */
+.text-size {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+.text-size-label { color: var(--muted); font-size: 13px; font-weight: 700; margin-right: 4px; }
+.ts-btn {
+  width: 40px; height: 40px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+.ts-normal { font-size: 14px; }
+.ts-large  { font-size: 17px; }
+.ts-larger { font-size: 21px; }
+.ts-btn[aria-pressed="true"] {
+  background: rgba(255,215,0,0.16);
+  border: 2px solid var(--gold);
+  color: var(--gold);
+}
+.ts-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
 .app-version {
   text-align: center;
