@@ -242,8 +242,32 @@ def main():
                  "being remembered does not unlock Kristen's shuffle before she taps in")
             bottom = page.evaluate("document.querySelector('.user-card').getBoundingClientRect().bottom")
             c.ok(bottom <= 667, f"logged-in card visible above the fold at 375x667 (bottom {bottom:.0f}px)")
+            # Backlog #33: one-tap daily under the greeting, above the card.
+            dtop, dbottom = page.evaluate("(() => { const r = document.querySelector('#btn-home-daily').getBoundingClientRect(); return [r.top, r.bottom]; })()")
+            ctop = page.evaluate("document.querySelector('.user-card').getBoundingClientRect().top")
+            c.ok(c.visible("#btn-home-daily") and "Play today's challenge" in page.inner_text("#btn-home-daily")
+                 and dbottom <= ctop and dbottom <= 667,
+                 f"logged-in home: 'Play today's challenge' above the card and the fold (bottom {dbottom:.0f}px)")
+            c.ok("More games" in page.inner_text(".user-card"), "the card is relabelled 'More games & practice'")
             page.mouse.move(0, 0)  # no :hover border on a card in the screenshot
             c.shot("home-logged-in")
+            page.evaluate("() => { storage._realUsers = storage.getUsers; storage.getUsers = () => new Promise(() => {}); }")
+            page.evaluate("() => { renderHome(); }")
+            page.wait_for_timeout(200)
+            c.ok(c.visible("#btn-home-daily") and page.is_disabled("#btn-home-daily")
+                 and "Loading" in page.inner_text("#btn-home-daily"),
+                 "while the list loads the daily button shows, disabled, 'Loading…'")
+            page.evaluate("() => { storage.getUsers = storage._realUsers; }")
+            page.evaluate("() => { renderHome(); }")
+            page.wait_for_selector("#btn-home-daily:not([disabled])")
+            page.click("#btn-home-daily")
+            page.wait_for_selector("#screen-game:not(.hidden)")
+            c.ok(progress_text().startswith("Q 1 of 10") and c.visible("#practice-indicator") is False,
+                 "one tap on home starts today's daily at Q1")
+            page.click("#btn-exit-game")
+            page.wait_for_selector("#confirm-overlay:not(.hidden)")
+            page.click("#confirm-ok")
+            page.wait_for_selector("#screen-home:not(.hidden) .user-card")
             page.locator("#standings-card").scroll_into_view_if_needed()
             c.shot("home-standings")
             page.click("#btn-standings-leaderboard")
@@ -412,8 +436,16 @@ def main():
             page.wait_for_selector("#screen-game:not(.hidden)")
             c.ok(progress_text().startswith("Q 3 of 10"), "daily resumed at Q3 after Exit")
             answer(1)
+            # Backlog #34: Kristen has already played today (seeded); Cara's results
+            # rank her against that, from the list loaded on home.
+            page.evaluate("""() => { const d = JSON.parse(localStorage.getItem('disney_trivia_v1'));
+              Object.assign(d.users.kristen, {lastDailyDate: todayKey(), lastDailyScore: 9, lastDailyPoints: 5000});
+              localStorage.setItem('disney_trivia_v1', JSON.stringify(d)); }""")
             page.reload()
             boot()
+            c.ok("Resume today's challenge (3/10)" in page.inner_text("#btn-home-daily"),
+                 "home's daily button shows Resume (3/10)")
+            c.shot("home-daily-resume")
             pick_player("Cara")
             c.ok("3/10" in page.inner_text("#btn-daily-challenge"), "settings shows Resume Daily (3/10)")
             c.shot("daily-resume-button")
@@ -429,6 +461,19 @@ def main():
             c.ok(not c.visible("#save-warning"), "refresh timeout after a landed save shows no warning")
             c.ok(answered("cara") == 10, "daily committed exactly 10")
             c.shot("daily-results")
+            pts = page.evaluate("gameState.pointsEarned")
+            others = page.evaluate("_lastUsers.filter(u => u.id !== 'cara' && u.id !== 'kristen').length")
+            head = page.inner_text("#results-placement-headline")
+            want = f"🥈 2nd {'so far ' if others else ''}today · {5000 - pts:,} pts behind Kristen"
+            c.ok(c.visible("#results-placement") and head == want, f"results headline '{head}' (want '{want}')")
+            rows = page.locator("#results-placement-body .daily-cmp-row").all_inner_texts()
+            c.ok(len(rows) == 2 and "Kristen" in rows[0] and "(you)" not in rows[0] and "Cara (you)" in rows[1]
+                 and page.locator("#results-placement-body .standings-me").count() == 1,
+                 f"Kristen first, Cara second marked '(you)' ({rows})")
+            title = page.inner_text("#results-title")
+            c.ok(title not in ("Keep Practicing!", "Keep Trying!") and title, f"kinder results title ({title})")
+            page.locator("#results-placement").scroll_into_view_if_needed()
+            c.shot("daily-results-placement")
             page.click("#btn-play-again")
             page.wait_for_selector("#screen-settings:not(.hidden)")
             c.ok("Review" in page.inner_text("#btn-daily-challenge"), "finished daily is replay-blocked despite the refresh timeout")
@@ -462,6 +507,15 @@ def main():
             print("Update toast")
             page.click("#btn-settings-back")
             page.wait_for_selector("#screen-home:not(.hidden)")
+            page.wait_for_selector("#btn-home-daily:not([disabled])")
+            c.ok("Played today" in page.inner_text("#btn-home-daily"),
+                 "after finishing, home shows 'Played today · Review answers' without a reload")
+            c.shot("home-daily-played")
+            page.click("#btn-home-daily")
+            page.wait_for_selector("#screen-daily-review:not(.hidden)")
+            page.click("#btn-daily-review-back")
+            page.wait_for_selector("#screen-home:not(.hidden) .user-card")
+            c.ok(True, "home's 'Review answers' opens the review and Back returns home")
             idx = site / "index.html"
             orig = idx.read_text(encoding="utf-8")
             try:

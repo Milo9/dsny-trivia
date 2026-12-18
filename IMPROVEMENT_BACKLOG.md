@@ -415,13 +415,13 @@ accuracy is Kristen 69%, Cara 52%, Milo 48%, The Oldies 40%. The owner chose eig
 
 Chosen (build in the plan's release order A-F):
 
-**33. One-tap daily from home.** "Play today's challenge" button on logged-in home
+**33. One-tap daily from home.** ✅ DONE 2026-12-17 (v1.87). "Play today's challenge" button on logged-in home
 (play / resume / played-review states). Release A. *Small.*
 
-**34. Where you landed, on the results screen.** Rank, gap to the player ahead, and who
+**34. Where you landed, on the results screen.** ✅ DONE 2026-12-17 (v1.87). Rank, gap to the player ahead, and who
 has still to play, after a scored daily. Release A. *Small.*
 
-**35. Kinder results titles.** Judge a game against the player's own usual accuracy;
+**35. Kinder results titles.** ✅ DONE 2026-12-17 (v1.87). Judge a game against the player's own usual accuracy;
 drop "Keep Practicing!" / "Keep Trying!". Release A. *Tiny.*
 
 **36. Family reveal after each daily answer.** Chips showing who got it and what the

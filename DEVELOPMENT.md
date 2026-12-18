@@ -85,7 +85,8 @@ Home has two states (app.js `setHomeMode`, `renderHome`):
 - **Logged out** (no `disney_device_user` in localStorage, or an id that is no longer
   a player): "Who's playing?" with name-only cards and Add Player. Tapping a name asks
   "Play as X?"; Yes stores the id (`pickPlayer`), Cancel or dismissing stores nothing.
-- **Logged in:** "Hi, X 👋", only X's own card ("Let's play!", streak), and a
+- **Logged in:** "Hi, X 👋", then the one-tap daily button (backlog #33), the streak
+  line, X's own card ("More games & practice", opens the setup screen), and a
   "Not X? Log out" link below it. No other players and no Add Player: switching
   players means logging out. Log out asks first ("Stay" / "Log out"), then clears the
   key and `currentUser` and shows the picker. Scores, streaks and unfinished games are
@@ -98,6 +99,15 @@ Home has two states (app.js `setHomeMode`, `renderHome`):
   `effectivePeriodPoints` (same as the leaderboard's This Month view), with streaks;
   the logged-in player is highlighted. "Full leaderboard" opens the month view. It
   sits below Today's and Yesterday's Challenge, which players check while they play.
+- **One-tap daily** (`renderHomeDaily`, backlog #33): ⭐ Play today's challenge /
+  ▶️ Resume today's challenge (n/10) / ✓ Played today · Review answers. The state
+  comes from `dailyButtonState` (game-logic.js), which the setup screen's daily button
+  also uses, so the two never disagree. A tap sets `currentUser`, asks about an
+  unfinished earlier daily first (`offerUnfinishedDaily(user, 'screen-home')`), then
+  `startDaily(today, null, {button, back:'home'})`, which still asks about a saved
+  regular game (`offerGameResume('start')`); a played day opens the review with Back
+  to home. While the list loads the button shows disabled ("Loading…") so the layout
+  does not jump. Logged-out home and offline practice have no such button.
 - The old unconfirmed `disney_last_user` is removed at load. Clearing site data, or
   Safari evicting storage of a non-installed tab, just logs the device out.
 - It prevents mis-taps only; it is not access control (SECURITY.md). Session-gated
@@ -168,6 +178,23 @@ wins over a later one, so freshness beats mix.
 
 Shared recent history is merged inside transactions, deduplicated, and capped at
 300 IDs.
+
+## Results screen
+
+- **Title** (`resultsHeadline`, backlog #35): 100% and ≥80% keep "Perfect Score!" /
+  "Enchanting!"; below that a game is judged against the player's own usual
+  (`usualAccuracy`: lifetime `totalCorrect/totalAnswered` *before* the game, captured in
+  `endGame` as `gameState.usualPct`, null under 30 answers or in offline practice):
+  ≥ usual+10 "Your best kind of day!", ≥ usual−5 "Right on track!", else "A little pixie
+  dust tomorrow!", with a note under the %. Unknown usual: "Well Done!" from 60%.
+  "Keep Practicing!" / "Keep Trying!" are gone for good.
+- **Today's Challenge block** (`renderResultsPlacement`, backlog #34), scored dailies
+  only: a headline in words (`dailyPlacement` + `placementHeadline`: rank by points,
+  ties share a rank, gap to the nearest player above), the same rows as home's daily
+  card with "(you)" in bold, and "Still to play: …". Your row comes from `gameState`
+  (right while saving and after an offline finish); others from `_lastUsers`, then one
+  bounded background `getUsers()` re-renders through `renderResults({refresh:true})`.
+  No loaded list: no block. A day finished after the reset drops the word "today".
 
 ## Practice and content
 
@@ -322,6 +349,12 @@ stay published; add new runtime files outside those excluded paths.
 `deploy.ps1` bumps APP_VERSION only when a code file changed. For a question-only
 release, raise APP_VERSION in app.js by hand first so installed clients refresh the
 offline bank; the script then syncs `?v=` strings and the service-worker cache.
+The bump compares against HEAD, so code that reached HEAD without a bump also needs
+a hand bump.
+
+It records the exact tree it is about to check and refuses to commit (exit 1, nothing
+staged) if anything in the folder changed while the gates ran: only checked files are
+released. Don't edit the repo while a deploy runs; if one aborts this way, rerun it.
 
 Release v1.55 tiers scheduled rechecks (QUESTION_AUDIT.md rule 7, backlog #5): the
 220 rechecks due 2027-01/02 became 48 historical (no recheck), 11 changeable (due

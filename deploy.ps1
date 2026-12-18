@@ -94,6 +94,20 @@ foreach ($name in @('bootstrap.js','sw.js','review.html')) {
     [System.IO.File]::WriteAllText($path, $text, $utf8NoBom)
 }
 
+# --- Tree fingerprint ------------------------------------------------------------
+# The exact tree 'git add -A' would commit, built in a throwaway index. Compared
+# again before staging: an edit made while the gates ran (another session working
+# in this folder) was never checked and must not ride along (2026-12-17: a docs
+# release pushed half-built code that way).
+function Get-TreeFingerprint {
+    $tmpIndex = [System.IO.Path]::GetTempFileName()
+    Copy-Item (git rev-parse --git-path index) $tmpIndex -Force
+    $env:GIT_INDEX_FILE = $tmpIndex
+    try { git add -A 2>$null | Out-Null; return (git write-tree) }
+    finally { Remove-Item Env:GIT_INDEX_FILE; Remove-Item $tmpIndex -Force -ErrorAction SilentlyContinue }
+}
+$treeAtStart = Get-TreeFingerprint
+
 # --- Gates -----------------------------------------------------------------------
 Start-ReleaseStatus $version $DryRun.IsPresent
 if (-not $SkipChecks) {
@@ -156,6 +170,9 @@ if ($DryRun) {
 }
 
 # --- Commit + push ----------------------------------------------------------------
+if ((Get-TreeFingerprint) -ne $treeAtStart) {
+    Fail "Files changed while the checks ran, so the tree is not the one that was checked. Nothing was committed; rerun once the other work is finished." commit
+}
 Write-Host "Staging changes..." -ForegroundColor Cyan
 git add -A
 if ($LASTEXITCODE -ne 0) { Fail "git add failed." commit }
