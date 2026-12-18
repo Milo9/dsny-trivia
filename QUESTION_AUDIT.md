@@ -111,24 +111,45 @@ For every new or edited question, and every question selected for a factual audi
    incidental in-universe TV references require a scope decision. Prefer main-canon
    theatrical coverage; sequels/shorts/made-for-TV remain secondary, soft-capped at
    roughly 8–10 questions/title. Coverage counts are approximate signals, not quotas.
+   No new cast questions ("Who voices/plays X in Y?"; owner, 2026-12-18): ask about
+   the film instead. Approved ones stay. `validate_batch.py` rejects the stem.
 7. Avoid unbounded current-status claims. State the historical date where useful.
-   Explicitly mark whether the fact can change, and set the recheck by tier (counted
-   from the evidence date, i.e. when the sources were inspected):
+   Explicitly mark whether the fact can change, and set the recheck by tier. **Tier
+   by whether the answer (or a distractor) can change, not by whether the venue is
+   changing**: a refurbishment or temporary closure does not change a name.
    - **historical**: wording anchored to a date ("In November 2026, …") or a past
      event (built in, opened in, debuted on, replaced in YEAR). `timeSensitive: false`,
-     no recheck. Prefer anchoring a dated stem over a short recheck cycle when it
-     reads naturally.
+     no recheck date, but the annual sweep still reads them. Prefer anchoring a dated
+     stem over a short recheck cycle when it reads naturally.
    - **stable**: long-standing names, locations, designs and ride systems that
-     change only with announced projects. Recheck within **12 months**.
-   - **changeable**: offerings, menus/meal periods, show or ship assignments, age
-     and other policies, seasonal listings, anything with an announced closure,
-     refurbishment or opening. Recheck within **~90 days**, sooner around
-     announced dates.
-   When unsure, use the shorter tier. Stagger dates so rechecks arrive in
-   session-sized groups (about 50 a month), grouping related topics together
-   because they often share sources. The validator rejects any `nextReviewAt` more than 12
-   months after the review. Questions whose upkeep outweighs their value (e.g.
-   about a single listing) can be retired without a replacement instead.
+     change only with announced projects. Covered by the **annual announcement
+     sweep**: all stable rechecks share one date (next: 2027-09-15, after D23).
+   - **changeable**: the answer itself can change within months: menus/meal periods,
+     show/film or ship assignments, age and other policies, seasonal listings.
+     Recheck within **~90 days** with a light recheck.
+   When unsure, use the shorter tier. The validator rejects any `nextReviewAt` more
+   than 12 months after the review or its latest recheck. Questions whose upkeep
+   outweighs their value (e.g. about a single listing) can be retired without a
+   replacement instead.
+
+   **Annual sweep** (one session, when the stable date approaches): run
+   `sweep-candidates` (every time-sensitive and date-anchored question), read the
+   official Disney Parks Blog / Disney Cruise Line news published since the last
+   sweep (D23 and other announcements: closures, re-themes, renames, ship changes),
+   and list every question an announcement touches as `flagged`. `sweep` then gives
+   each flagged question a recheck within 92 days (changeable tier) and records the
+   rest as covered until the next sweep. A dated stem whose fact changed is retired
+   or reworded when its flag comes due, since players who know the new answer would be
+   marked wrong.
+
+   **Light recheck** (`recheck`): re-open a current official source, confirm the
+   correct answer still holds and no wrong answer has become right, record source,
+   locator and notes. The full review's evidence is kept. If anything changed, edit
+   or retire the question and record a full review instead.
+
+   **Overdue rechecks block only releases that change questions** (deploy and CI pass
+   `check --allow-overdue` otherwise). `check` warns 30 days before a recheck falls
+   due; the monthly workflow stays strict so an overdue recheck still fails visibly.
 8. Run the structural check and audit report again **after every content fix**.
    Review fresh warnings and renew the review on the final wording. Do not resolve
    a player flag until its fix is present in the published version.
@@ -163,7 +184,8 @@ evidence in history. Sources already present in shards are imported as
 boundary, **not approval of those questions**. Do not regenerate or extend it to
 pass a release. Unchanged baseline questions may remain in the explicitly reported
 backlog. New/changed questions need current manual review, all-option verification
-and decisions on every applicable warning. Rechecks that become due block release.
+and decisions on every applicable warning. Rechecks that become due block content
+releases (rule 7).
 Once a baseline question is edited, its new content is subject to those requirements.
 
 Removed questions must be moved intact to `questions/retired.json`, optionally with
@@ -248,6 +270,26 @@ earliest recorded `checkedAt`, and a due recheck is refused: perform it instead
 the gate, without a volatility reason, is not allowed.
 `status` prints the upcoming rechecks per month so a wave is visible early.
 First use: audit/runs/2026-11-12-recheck-tiers-notes.md.
+
+```text
+python scripts/question_audit.py recheck audit/runs/YYYY-MM-DD-recheck.json
+python scripts/question_audit.py sweep-candidates > artifacts/sweep-candidates.jsonl
+python scripts/question_audit.py sweep audit/runs/YYYY-MM-DD-sweep.json
+```
+
+`recheck` file: `{"schema": 1, "reviewer": "...", "items": [{"questionId": 1, "tier":
+"stable|changeable|historical", "nextReviewAt": "YYYY-MM-DD" or null, "sources":
+[{"url": "https://...", "locator": "..."}], "answerCurrent": true,
+"distractorsStillWrong": true, "notes": "..."}]}`. Dates are capped at the tier
+interval from today. It appends a `rechecks` record (kind `light`, sources stamped
+`checkedAt` today) and keeps the prior review in history; both attestations must be
+true. `sweep` file: `{"schema": 1, "reviewer": "...", "since": "YYYY-MM-DD",
+"nextReviewAt": "YYYY-MM-DD", "notes": "...", "sources": [announcement pages read],
+"flagged": [{"questionId": 1, "reason": "announcement it matches", "nextReviewAt":
+"within 92 days"}]}`. `since` must reach back to the oldest check among covered
+questions, so no announcement window is skipped. The record is kept in the
+ledger's `sweeps`. Neither command applies to a question with an unresolved manual
+concern. First alignment: audit/runs/2026-12-18-recheck-sweep-notes.md.
 
 Classify each edited retained question before closing the plan. Supported types
 are `factual`, `clarification`, `distractors`, `explanation`, `difficulty`, `category`,

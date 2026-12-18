@@ -1,6 +1,7 @@
 """Explicit editorial mutations, with preserved evidence and retirement recovery."""
 import copy
 import json
+import re
 from pathlib import Path
 
 
@@ -226,4 +227,181 @@ def reschedule_reviews(corpus, ledger, request, as_of):
             raise ValueError(f'#{qid}: ' + '; '.join(errors))
         entry['history'].append({'hash': entry['hash'], 'review': entry['review']})
         entry['review'] = new
+    return updated
+
+
+ANCHORED_STEM = re.compile(r'\b(?:As of|In) (?:January|February|March|April|May|June|July|August|September|'
+                           r'October|November|December) \d{4}\b')
+
+
+def _recheck_context(corpus, ledger, qid, as_of):
+    """Shared guard for light rechecks and sweeps: current review, no open manual concern."""
+    from question_audit import current_review
+    by_id = {q['id']: q for q in corpus}
+    if type(qid) is not int or qid not in by_id:
+        raise ValueError(f'#{qid}: not an active question')
+    entry = ledger['questions'].get(str(qid), {})
+    review = current_review(entry, by_id[qid], as_of)
+    if not review or not review.get('verification'):
+        raise ValueError(f'#{qid}: needs a current source-verified review; do a full review instead')
+    if any(qid in issue.get('questionIds', []) and ledger['decisions'].get(key, {}).get('status') == 'unresolved'
+           for key, issue in ledger.get('issues', {}).items()):
+        raise ValueError(f'#{qid}: has an unresolved manual concern; settle it with a full review')
+    return entry, review
+
+
+def _apply(entry, review, as_of, tier, due, record):
+    new = copy.deepcopy(review)
+    record['previous'] = {k: review['verification'].get(k) for k in ('timeSensitive', 'nextReviewAt')}
+    new['verification'].update(timeSensitive=tier != 'historical', nextReviewAt=due)
+    new.setdefault('rechecks', []).append(record)
+    entry['history'].append({'hash': entry['hash'], 'review': entry['review']})
+    entry['review'] = new
+    return new
+
+
+def _tier_date(qid, tier, due, as_of):
+    from datetime import date, timedelta
+    from question_audit import RECHECK_TIERS, valid_date
+    if tier not in SCHEDULE_TIERS:
+        raise ValueError(f'#{qid}: tier must be one of {", ".join(SCHEDULE_TIERS)}')
+    if tier == 'historical':
+        if due is not None:
+            raise ValueError(f'#{qid}: historical facts take no recheck date')
+        return
+    if not valid_date(due) or due <= as_of:
+        raise ValueError(f'#{qid}: {tier} needs a future nextReviewAt')
+    limit = date.fromisoformat(as_of) + timedelta(days=RECHECK_TIERS[tier])
+    if date.fromisoformat(due) > limit:
+        raise ValueError(f'#{qid}: {tier} recheck must fall by {limit.isoformat()}')
+
+
+def recheck_reviews(corpus, ledger, request, as_of):
+    """Light recheck (rule 7): re-inspect a current source, confirm nothing changed.
+
+    Keeps the full review's evidence and adds a dated recheck record. If the answer
+    is no longer current or a distractor may now be right, this refuses: edit or
+    retire the question and record a full review. All items validate before any write.
+    """
+    from question_audit import nonblank, valid_sources, validate_review
+    if not isinstance(request, dict) or request.get('schema') != 1 or not nonblank(request.get('reviewer')) \
+            or not isinstance(request.get('items'), list) or not request['items']:
+        raise ValueError('recheck file needs schema 1, a reviewer and a nonempty items array')
+    updated, seen = copy.deepcopy(ledger), set()
+    for item in request['items']:
+        qid = item.get('questionId') if isinstance(item, dict) else None
+        if qid in seen:
+            raise ValueError(f'#{qid}: listed twice')
+        seen.add(qid)
+        entry, review = _recheck_context(corpus, updated, qid, as_of)
+        _tier_date(qid, item.get('tier'), item.get('nextReviewAt'), as_of)
+        if item.get('answerCurrent') is not True or item.get('distractorsStillWrong') is not True:
+            raise ValueError(f'#{qid}: something changed; edit or retire it and record a full review')
+        if not valid_sources(item.get('sources')) or not nonblank(item.get('notes')):
+            raise ValueError(f'#{qid}: needs re-inspected HTTPS sources with locators, and notes')
+        sources = [dict(s, checkedAt=as_of) for s in item['sources']]
+        new = _apply(entry, review, as_of, item['tier'], item.get('nextReviewAt'),
+                     {'kind': 'light', 'at': as_of, 'reviewer': request['reviewer'].strip(), 'tier': item['tier'],
+                      'sources': sources, 'notes': item['notes'].strip(),
+                      'answerCurrent': True, 'distractorsStillWrong': True})
+        errors = validate_review(new, as_of)
+        if errors:
+            raise ValueError(f'#{qid}: ' + '; '.join(errors))
+    return updated
+
+
+def sweep_candidates(corpus, ledger, as_of):
+    """Questions an announcement sweep must read: every time-sensitive fact plus
+    date-anchored stems (their fact can change even though the wording stays true)."""
+    from question_audit import current_review, effective_tier
+    rows = []
+    for q in corpus:
+        review = current_review(ledger['questions'].get(str(q['id']), {}), q, as_of)
+        verified = (review or {}).get('verification') or {}
+        anchored = bool(ANCHORED_STEM.search(q['question']))
+        if verified.get('timeSensitive') or anchored:
+            rows.append({'id': q['id'], 'category': q['category'],
+                         'tier': effective_tier(review) if review else None,
+                         'nextReviewAt': verified.get('nextReviewAt'), 'anchored': anchored,
+                         'question': q['question'], 'answer': q['answers'][0]})
+    return rows
+
+
+def sweep_reviews(corpus, ledger, request, as_of):
+    """Annual announcement sweep (rule 7).
+
+    The reviewer reads official park/cruise announcements published since `since`
+    and lists every question they affect under `flagged`. Each flagged question
+    moves to the changeable tier with a recheck within 92 days (even a date-anchored
+    one). Every other stable question gets a 'sweep' recheck record and the sweep's
+    nextReviewAt. `since` must reach back to the oldest covered check, so no
+    announcement window is skipped. Validates everything before returning a copy.
+    """
+    from datetime import date, timedelta
+    from question_audit import (RECHECK_TIERS, current_review, effective_tier, last_activity,
+                                nonblank, valid_date, valid_sources, validate_review)
+    if not isinstance(request, dict) or request.get('schema') != 1 or not nonblank(request.get('reviewer')) \
+            or not nonblank(request.get('notes')) or not valid_sources(request.get('sources')) \
+            or not isinstance(request.get('flagged', []), list):
+        raise ValueError('sweep file needs schema 1, reviewer, notes, announcement sources and a flagged list')
+    if as_of in ledger.get('sweeps', {}):
+        raise ValueError(f'a sweep is already recorded for {as_of}')
+    since, due = request.get('since'), request.get('nextReviewAt')
+    if not valid_date(since) or since > as_of:
+        raise ValueError('since must be a past date: the start of the announcement window read')
+    if not valid_date(due) or due <= as_of or \
+            date.fromisoformat(due) > date.fromisoformat(as_of) + timedelta(days=RECHECK_TIERS['stable']):
+        raise ValueError('nextReviewAt (next sweep) must fall within 12 months')
+    reviewer = request['reviewer'].strip()
+    updated = copy.deepcopy(ledger)
+    by_id = {q['id']: q for q in corpus}
+    flagged = {}
+    for item in request.get('flagged', []):
+        qid = item.get('questionId') if isinstance(item, dict) else None
+        if qid in flagged:
+            raise ValueError(f'#{qid}: flagged twice')
+        if type(qid) is not int or qid not in by_id or not nonblank(item.get('reason')):
+            raise ValueError(f'#{qid}: flagged items need an active questionId and the announcement it matches')
+        _tier_date(qid, 'changeable', item.get('nextReviewAt'), as_of)
+        flagged[qid] = item
+    covered = []
+    for q in corpus:
+        review = current_review(updated['questions'].get(str(q['id']), {}), q, as_of)
+        if q['id'] in flagged or not review or not (review.get('verification') or {}).get('timeSensitive') \
+                or effective_tier(review) != 'stable':
+            continue
+        covered.append(q['id'])
+    oldest = min((last_activity(current_review(updated['questions'][str(i)], by_id[i], as_of)) for i in covered),
+                 default=as_of)
+    if since > oldest:
+        raise ValueError(f'since must reach back to {oldest}, the oldest check among covered questions')
+    for qid in covered:
+        entry, review = _recheck_context(corpus, updated, qid, as_of)
+        new = _apply(entry, review, as_of, 'stable', due,
+                     {'kind': 'sweep', 'at': as_of, 'reviewer': reviewer, 'tier': 'stable', 'sweep': as_of,
+                      'notes': 'No announcement since ' + since + ' affects this fact.'})
+        errors = validate_review(new, as_of)
+        if errors:
+            raise ValueError(f'#{qid}: ' + '; '.join(errors))
+    for qid, item in flagged.items():
+        entry, review = _recheck_context(corpus, updated, qid, as_of)
+        new = copy.deepcopy(review)
+        new['verification'].update(timeSensitive=True, nextReviewAt=item['nextReviewAt'])
+        new['schedule'] = {'tier': 'changeable', 'reason': f"Sweep {as_of}: {item['reason'].strip()}",
+                           'reviewer': reviewer, 'at': as_of, 'evidenceDate': review['at'],
+                           'sourcesReinspected': False,
+                           'previous': {k: review['verification'].get(k) for k in ('timeSensitive', 'nextReviewAt')}}
+        new.setdefault('rechecks', []).append({'kind': 'sweep', 'at': as_of, 'reviewer': reviewer,
+                                               'tier': 'changeable', 'sweep': as_of,
+                                               'notes': 'Flagged: ' + item['reason'].strip()})
+        errors = validate_review(new, as_of)
+        if errors:
+            raise ValueError(f'#{qid}: ' + '; '.join(errors))
+        entry['history'].append({'hash': entry['hash'], 'review': entry['review']})
+        entry['review'] = new
+    updated.setdefault('sweeps', {})[as_of] = {
+        'reviewer': reviewer, 'since': since, 'nextReviewAt': due, 'notes': request['notes'].strip(),
+        'sources': request['sources'], 'covered': covered,
+        'flagged': [{'questionId': q, 'reason': i['reason'].strip(), 'nextReviewAt': i['nextReviewAt']}
+                    for q, i in flagged.items()]}
     return updated

@@ -426,6 +426,12 @@ It records the exact tree it is about to check and refuses to commit (exit 1, no
 staged) if anything in the folder changed while the gates ran: only checked files are
 released. Don't edit the repo while a deploy runs; if one aborts this way, rerun it.
 
+Backlog #41 (2026-12-18) replaces calendar rechecks of stable facts with one annual
+announcement sweep (all 178 stable rechecks now due 2027-09-15), adds light rechecks
+(`recheck`) for the 6 changeable facts (due 2027-02), tiers by whether the answer can
+change, and lets code-only releases pass an overdue recheck with a warning
+(`check --allow-overdue`). See audit/runs/2026-12-18-recheck-sweep-notes.md.
+
 Release v1.55 tiers scheduled rechecks (QUESTION_AUDIT.md rule 7, backlog #5): the
 220 rechecks due 2027-01/02 became 48 historical (no recheck), 11 changeable (due
 2027-01/02) and 158 stable (staggered 2027-07..10, ~50/month), and #2560, #2561

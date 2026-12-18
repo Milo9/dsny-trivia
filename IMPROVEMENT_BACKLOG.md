@@ -117,7 +117,8 @@ Update 2026-11-24 (#17): new easy labels re-reviewed, 26 moved to medium/hard. E
 now 396 and is the daily's tightest resource, so a generation round aimed at genuinely
 easy questions is the most useful next content.
 
-**10. Formulaic cast questions.** ~31 "Who voices X in the original English-language
+**10. ✅ DONE 2026-12-18 — owner: no new ones.** Rule in QUESTION_AUDIT.md item 6;
+`validate_batch.py` rejects the stem. Approved ones stay. Original item: Formulaic cast questions. ~31 "Who voices X in the original English-language
 Y (year)?" + ~35 "Who plays X in Y (year)?", many on obscure 1960s–70s live-action
 films. Decide if that's the desired flavor; if not, stop generating more rather than
 retiring approved ones.
@@ -461,3 +462,12 @@ catch up on missed dailies as practice; monthly champion and hall of fame; theme
 dailies (holidays, a weekly Pixar day); emoji-puzzle questions; milestones; an easy
 question first in each daily; emoji reactions on the daily card (rules deploy); a year
 in review card; fix or shrink Weekly Homework (nothing marked watched since 2026-10-29).
+
+## G. Recheck framework review of 2026-12-18
+
+**41. ✅ DONE 2026-12-18. Recheck framework: annual sweep, light rechecks, softer gate.**
+Owner approved A-D: stable facts covered by one annual announcement sweep (`sweep`,
+first 2027-09-15) instead of yearly per-question reviews; `recheck` for light rechecks;
+tier by whether the answer can change (5 moved to stable, 6 changeable left, due
+2027-02); overdue rechecks block only releases that change questions. See
+audit/runs/2026-12-18-recheck-sweep-notes.md and QUESTION_AUDIT.md rule 7.

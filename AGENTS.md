@@ -32,7 +32,8 @@ audit" as instructions to **perform** the next queued content audit:
    existing source link or a prior partial review proves all four options.
 4. Use `record-many` for validated bulk imports, `retire` for preserved duplicate
    removals (`--no-replacement` for upkeep-only removals), `reschedule` to re-tier
-   recheck dates under QUESTION_AUDIT.md rule 7, and `classify` to distinguish factual fixes from editorial changes.
+   recheck dates under QUESTION_AUDIT.md rule 7, `recheck`/`sweep` for light rechecks
+   and the annual announcement sweep, and `classify` to distinguish factual fixes from editorial changes.
    Run sync/report/check as appropriate after fixes. Close the plan to its printed
    result path with the actual reviewer. Use --partial when evidence or review is
    unfinished; record unresolved concerns. Do not silently advance past them. If

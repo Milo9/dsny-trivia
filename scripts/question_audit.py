@@ -28,6 +28,9 @@ EVIDENCE_BASES = ('direct', 'contradiction', 'exclusive-inference', 'exhaustive-
 # QUESTION_AUDIT.md rule 7: longest recheck interval, in days from the evidence date.
 # 'historical' (date-anchored or past-event) facts take no recheck at all.
 RECHECK_TIERS = {'changeable': 92, 'stable': 366}
+RECHECK_KINDS = ('light', 'sweep')
+# deploy/check warn this many days before a scheduled recheck falls due.
+RECHECK_WARN_DAYS = 30
 CHANGE_TYPES = ('factual', 'clarification', 'distractors', 'explanation',
                 'difficulty', 'category', 'scope', 'metadata')
 RISK_PATTERNS = {
@@ -110,9 +113,10 @@ def validate_review(review, as_of):
             errors.append('nextReviewAt must be a real date after the review date')
         if verified.get('timeSensitive') and due is None:
             errors.append('changing facts require nextReviewAt')
+        errors.extend(recheck_record_errors(review, as_of))
         if valid_date(due) and valid_date(review.get('at')) and \
-                (date.fromisoformat(due)-date.fromisoformat(review['at'])).days > RECHECK_TIERS['stable']:
-            errors.append('nextReviewAt must fall within 12 months of the review (rule 7)')
+                (date.fromisoformat(due)-date.fromisoformat(last_activity(review))).days > RECHECK_TIERS['stable']:
+            errors.append('nextReviewAt must fall within 12 months of the review or its latest recheck (rule 7)')
         if review.get('schema') == 2:
             premise = verified.get('premise', {})
             if not isinstance(premise, dict) or not nonblank(premise.get('reason')) \
@@ -147,6 +151,46 @@ def validate_review(review, as_of):
                          or not nonblank(s.get('locator')) for s in sources):
                     errors.append(f'option {i} sources need HTTPS URLs and specific evidence locators')
     return errors
+
+
+def recheck_record_errors(review, as_of):
+    """Light rechecks and sweep coverage appended to a review (QUESTION_AUDIT.md rule 7)."""
+    rechecks = review.get('rechecks')
+    if rechecks is None:
+        return []
+    if not isinstance(rechecks, list):
+        return ['rechecks must be a list']
+    errors = []
+    for i, record in enumerate(rechecks):
+        if not isinstance(record, dict) or record.get('kind') not in RECHECK_KINDS \
+                or not nonblank(record.get('reviewer')) or not nonblank(record.get('notes')) \
+                or not valid_date(record.get('at')) or record['at'] > as_of \
+                or not valid_date(review.get('at')) or record['at'] < review['at']:
+            errors.append(f'recheck {i} needs kind, reviewer, notes and a date on/after the review')
+        elif record['kind'] == 'light' and not valid_sources(record.get('sources')):
+            errors.append(f'light recheck {i} needs re-inspected HTTPS sources with locators')
+        elif record['kind'] == 'sweep' and not valid_date(record.get('sweep')):
+            errors.append(f'sweep recheck {i} must name its sweep date')
+    return errors
+
+
+def last_activity(review):
+    """Latest date anything about this review's facts or schedule was checked."""
+    dates = [review.get('at')] + [r.get('at') for r in review.get('rechecks') or [] if isinstance(r, dict)]
+    schedule = review.get('schedule')
+    if isinstance(schedule, dict):
+        dates.append(schedule.get('at'))
+    return max(d for d in dates if valid_date(d)) if any(valid_date(d) for d in dates) else review.get('at')
+
+
+def effective_tier(review):
+    """Rule 7 tier: latest recheck, then reschedule record, else inferred from timeSensitive."""
+    for record in reversed(review.get('rechecks') or []):
+        if isinstance(record, dict) and record.get('tier'):
+            return record['tier']
+    if isinstance(review.get('schedule'), dict) and review['schedule'].get('tier'):
+        return review['schedule']['tier']
+    return 'stable' if (review.get('verification') or {}).get('timeSensitive') else 'historical'
 
 
 def valid_sources(sources):
@@ -189,12 +233,14 @@ def record_reviews(corpus, ledger, reviews, as_of):
 
 
 def evidence_date(review):
-    """Earliest recorded source inspection behind a review, else the review date."""
+    """Earliest recorded source inspection behind a review, else the review date;
+    a later light recheck or sweep moves it forward to that recheck."""
     verified = review.get('verification') or {}
     parts = [verified.get('premise') or {}] + [o for o in verified.get('options') or [] if isinstance(o, dict)]
     dates = [s['checkedAt'] for part in parts if isinstance(part, dict) for s in part.get('sources') or []
              if isinstance(s, dict) and valid_date(s.get('checkedAt'))]
-    return min(dates + [review['at']])
+    rechecked = [r['at'] for r in review.get('rechecks') or [] if isinstance(r, dict) and valid_date(r.get('at'))]
+    return max([min(dates + [review['at']])] + rechecked)
 
 
 def recheck_calendar(report, as_of, months=12):
@@ -388,7 +434,22 @@ def audit_report(corpus, ledger, baseline, as_of, findings=None):
             'openFindings': outstanding, 'fixedFindings': fixed, 'findings': findings, 'questions': questions}
 
 
-def gate_errors(corpus, ledger, baseline, as_of, findings=None):
+def overdue_rechecks(corpus, ledger, as_of, within_days=0):
+    """(id, nextReviewAt) for current reviews due on/before as_of + within_days."""
+    horizon = (date.fromisoformat(as_of)+timedelta(days=within_days)).isoformat()
+    due = []
+    for q in corpus:
+        review = current_review(ledger['questions'].get(str(q['id']), {}), q, as_of)
+        when = review and review.get('verification') and review['verification'].get('nextReviewAt')
+        if when and when <= horizon:
+            due.append((q['id'], when))
+    return sorted(due, key=lambda item: (item[1], item[0]))
+
+
+def gate_errors(corpus, ledger, baseline, as_of, findings=None, block_overdue=True):
+    """Release gate. block_overdue=False (code-only releases, rule 7) leaves overdue
+    rechecks to `check`'s warnings: blocking a bug fix does not stop a stale question
+    being served."""
     errors = []
     findings = findings if findings is not None else audit_findings(corpus, ledger)
     outstanding = open_findings(findings, ledger, as_of)
@@ -415,7 +476,7 @@ def gate_errors(corpus, ledger, baseline, as_of, findings=None):
         review = current_review(entry, q, as_of)
         if entry.get('review') and review is None:
             errors.append(f'#{key}: invalid or stale review evidence; re-review the current question')
-        if review and review.get('verification') and review['verification'].get('nextReviewAt') \
+        if block_overdue and review and review.get('verification') and review['verification'].get('nextReviewAt') \
                 and review['verification']['nextReviewAt'] <= as_of:
             errors.append(f"#{key}: scheduled factual recheck is due")
     for finding in outstanding:
@@ -547,7 +608,9 @@ def main(argv=None):
     ap.add_argument('--baseline', type=Path, default=ROOT/'audit/baseline.json')
     sub = ap.add_subparsers(dest='command', required=True)
     sub.add_parser('sync', help='Refresh structural coverage and invalidate changed-question reviews')
-    sub.add_parser('check', help='Release gate; does not write files')
+    check = sub.add_parser('check', help='Release gate; does not write files')
+    check.add_argument('--allow-overdue', action='store_true',
+                       help='Code-only release: overdue rechecks warn instead of failing (rule 7)')
     sub.add_parser('status', help='Show sequential audit progress without writing files')
     next_batch = sub.add_parser('next', help='Prepare or resume the next sequential question audit batch')
     next_batch.add_argument('--size', type=int, help='Questions per new batch; the default is in audit/queue.json')
@@ -589,6 +652,11 @@ def main(argv=None):
         retirement.add_argument('--reference', required=True)
     reschedule = sub.add_parser('reschedule', help='Re-tier recheck dates of current reviews (rule 7); evidence unchanged')
     reschedule.add_argument('file', type=Path)
+    recheck = sub.add_parser('recheck', help='Light recheck: re-inspected source confirms nothing changed (rule 7)')
+    recheck.add_argument('file', type=Path)
+    sweep = sub.add_parser('sweep', help='Record the annual announcement sweep over stable rechecks (rule 7)')
+    sweep.add_argument('file', type=Path)
+    sub.add_parser('sweep-candidates', help='List time-sensitive and date-anchored questions for a sweep')
     sub.add_parser('recover-retirement', help='Roll back a process-interrupted retirement transaction')
     classify = sub.add_parser('classify', help='Classify an edit without implying source approval')
     classify.add_argument('id', type=int)
@@ -686,6 +754,22 @@ def main(argv=None):
             tiers = Counter(item['tier'] for item in request['items'])
             print(f"Rescheduled {len(request['items'])} recheck(s): "+', '.join(f'{k} {v}' for k, v in sorted(tiers.items()))
                   + '; recorded evidence unchanged, sources not re-inspected.')
+        elif args.command in ('recheck', 'sweep'):
+            from question_audit_operations import recheck_reviews, sweep_reviews
+            request = read_json(args.file)
+            if args.command == 'recheck':
+                write_json(args.ledger, recheck_reviews(corpus, ledger, request, as_of))
+                print(f"Rechecked {len(request['items'])} question(s); full review evidence kept.")
+            else:
+                updated = sweep_reviews(corpus, ledger, request, as_of)
+                write_json(args.ledger, updated)
+                record = updated['sweeps'][as_of]
+                print(f"Sweep recorded: {len(record['covered'])} stable question(s) covered to {record['nextReviewAt']}; "
+                      f"{len(record['flagged'])} flagged for a recheck within 92 days.")
+        elif args.command == 'sweep-candidates':
+            from question_audit_operations import sweep_candidates
+            for row in sweep_candidates(corpus, ledger, as_of):
+                print(json.dumps(row, ensure_ascii=False, separators=(',', ':')))
         elif args.command == 'classify':
             from question_audit_operations import classify_change
             updated = classify_change(corpus, ledger, args.id, args.types, args.reviewer,
@@ -774,9 +858,18 @@ def main(argv=None):
                 if changes is not None:
                     print('Finding changes: '+json.dumps(changes, separators=(',', ':')))
             elif args.command == 'check':
-                errors = gate_errors(corpus, ledger, baseline, as_of, report['findings'])
+                errors = gate_errors(corpus, ledger, baseline, as_of, report['findings'],
+                                     block_overdue=not args.allow_overdue)
                 for error in errors:
                     print('ERROR ' + error)
+                overdue = overdue_rechecks(corpus, ledger, as_of)
+                if overdue and args.allow_overdue:
+                    print(f"WARNING {len(overdue)} recheck(s) overdue (not blocking a code-only release): "
+                          + ', '.join(f'#{i} {d}' for i, d in overdue[:10]))
+                soon = [r for r in overdue_rechecks(corpus, ledger, as_of, RECHECK_WARN_DAYS) if r[1] > as_of]
+                if soon:
+                    print(f"WARNING {len(soon)} recheck(s) due within {RECHECK_WARN_DAYS} days, first #{soon[0][0]} on {soon[0][1]}; "
+                          "see QUESTION_AUDIT.md rule 7.")
                 print(f"Audit gate: {len(errors)} errors; {report['remainingSourceVerification']} questions remain without current source verification.")
                 return int(bool(errors))
             elif args.command == 'close':

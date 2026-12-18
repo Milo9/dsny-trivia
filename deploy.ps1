@@ -118,7 +118,14 @@ if (-not $SkipChecks) {
         if ($LASTEXITCODE -ne 0) { Fail "Corpus validation failed - fix the errors above before deploying." }
     }
     Write-Host "Checking question audit evidence and scheduled rechecks..." -ForegroundColor Cyan
-    python scripts/question_audit.py check
+    # QUESTION_AUDIT.md rule 7: an overdue recheck blocks only releases that change
+    # questions (including unpushed commits); a code-only release just warns.
+    $contentFiles = @($changed) + @(git diff --name-only origin/main HEAD 2>$null)
+    if (@($contentFiles | Where-Object { $_ -like 'questions/*' }).Count -gt 0) {
+        python scripts/question_audit.py check
+    } else {
+        python scripts/question_audit.py check --allow-overdue
+    }
     if ($LASTEXITCODE -ne 0) { Fail "Question audit gate failed - see QUESTION_AUDIT.md." }
     if (Get-Command node -ErrorAction SilentlyContinue) {
         Write-Host "Running unit tests..." -ForegroundColor Cyan

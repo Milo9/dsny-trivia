@@ -22,10 +22,15 @@ Usage:
   python scripts/validate_batch.py path/to/draft.json
 """
 import json
+import re
 import sys
 
 from _common import VALID_CATEGORIES, VALID_DIFFICULTIES, find_answer_leaks, load_corpus
 from find_category_bugs import check_category
+
+
+# Owner decision 2026-12-18 (backlog #10): no new "Who voices/plays X in Y?" questions.
+CAST_STEM = re.compile(r"^\s*Who (?:voices|voiced|plays|played|portrays|portrayed|stars as|starred as)\b", re.I)
 
 
 def main():
@@ -89,6 +94,9 @@ def main():
         if not isinstance(answers, list) or len(answers) != 4:
             errors.append(f"{loc}: answers must be a list of exactly 4 strings")
             continue
+
+        if CAST_STEM.search(q["question"]):
+            errors.append(f"{loc}: cast question ('Who voices/plays X in Y?') -- no new ones (content rule 10)")
 
         norm_q = q["question"].strip().lower()
         if norm_q in existing_questions_norm:

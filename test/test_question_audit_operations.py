@@ -457,10 +457,128 @@ class RescheduleTests(unittest.TestCase):
 
     def test_review_dates_beyond_twelve_months_are_rejected_and_calendar_counts_months(self):
         r = reviewed(self.qs[0], True, '2027-11-03')
-        self.assertIn('nextReviewAt must fall within 12 months of the review (rule 7)', audit.validate_review(r, AS_OF))
+        self.assertIn('nextReviewAt must fall within 12 months of the review or its latest recheck (rule 7)', audit.validate_review(r, AS_OF))
         report = {'questions': [{'nextReviewAt': d} for d in ('2026-11-01', '2027-01-05', '2027-01-30', '2028-06-01', None)]}
         self.assertEqual(audit.recheck_calendar(report, '2026-11-15'),
                          {'overdue': 1, 'byMonth': {'2027-01': 2}, 'later': 1})
+
+
+SRC = [{'url': 'https://example.org/park/venue', 'locator': 'Venue page, title and description'}]
+
+
+class RecheckTests(unittest.TestCase):
+    """Rule 7 light rechecks: a re-inspected source confirms nothing changed."""
+    def setUp(self):
+        self.qs = [question(1), question(2)]
+        self.ledger = ledger_for(self.qs)
+        for q in self.qs:
+            self.ledger['questions'][str(q['id'])]['review'] = reviewed(q, True, '2027-01-20')
+        self.as_of = '2027-01-25'  # both are overdue
+
+    def item(self, **values):
+        return {'questionId': 1, 'tier': 'stable', 'nextReviewAt': '2028-01-20', 'sources': SRC,
+                'answerCurrent': True, 'distractorsStillWrong': True,
+                'notes': 'Venue page still lists the answer; no option has become true.', **values}
+
+    def run_items(self, *items):
+        return operations.recheck_reviews(self.qs, self.ledger,
+                                          {'schema': 1, 'reviewer': 'Tester', 'items': list(items)}, self.as_of)
+
+    def test_recheck_clears_an_overdue_date_and_keeps_full_evidence(self):
+        baseline = {'questions': {}}
+        self.assertTrue(audit.gate_errors(self.qs, self.ledger, baseline, self.as_of, []))
+        updated = self.run_items(self.item(), self.item(questionId=2, tier='changeable', nextReviewAt='2027-04-20'))
+        entry = updated['questions']['1']
+        new, old = entry['review'], self.ledger['questions']['1']['review']
+        self.assertEqual(new['verification']['options'], old['verification']['options'])
+        self.assertEqual(new['verification']['nextReviewAt'], '2028-01-20')
+        self.assertEqual(new['rechecks'][-1]['sources'][0]['checkedAt'], self.as_of)
+        self.assertEqual(entry['history'][-1]['review'], old)
+        self.assertEqual(audit.effective_tier(new), 'stable')
+        self.assertEqual(audit.gate_errors(self.qs, updated, baseline, self.as_of, []), [])
+        self.assertEqual(audit.effective_tier(updated['questions']['2']['review']), 'changeable')
+        # The next window counts from the recheck, not the original review.
+        self.assertEqual(audit.evidence_date(new), self.as_of)
+
+    def test_a_change_or_missing_evidence_is_refused_and_nothing_is_written(self):
+        before = copy.deepcopy(self.ledger)
+        bad = [self.item(answerCurrent=False), self.item(distractorsStillWrong=None), self.item(sources=[]),
+               self.item(sources=[{'url': 'http://example.org', 'locator': 'x'}]), self.item(notes=' '),
+               self.item(tier='stable', nextReviewAt='2028-01-27'), self.item(tier='changeable', nextReviewAt='2027-04-28'),
+               self.item(tier='historical'), self.item(questionId=99)]
+        for item in bad:
+            with self.subTest(item=item), self.assertRaises(ValueError):
+                self.run_items(self.item(questionId=2), item)
+        self.assertEqual(self.ledger, before)
+
+    def test_unresolved_manual_concern_needs_a_full_review(self):
+        self.ledger['issues'] = {'manual-x': {'questionIds': [1], 'reason': 'r'}}
+        self.ledger['decisions'] = {'manual-x': {'status': 'unresolved'}}
+        with self.assertRaisesRegex(ValueError, 'unresolved manual concern'):
+            self.run_items(self.item())
+
+    def test_malformed_recheck_records_invalidate_the_review(self):
+        r = reviewed(self.qs[0], True, '2027-01-20')
+        r['rechecks'] = [{'kind': 'light', 'at': '2026-12-01', 'reviewer': 'T', 'notes': 'n', 'sources': []}]
+        self.assertTrue(audit.validate_review(r, self.as_of))
+        r['rechecks'] = [{'kind': 'sweep', 'at': '2026-12-01', 'reviewer': 'T', 'notes': 'n', 'sweep': '2026-12-01'}]
+        self.assertEqual(audit.validate_review(r, self.as_of), [])
+
+
+class SweepTests(unittest.TestCase):
+    """Rule 7 annual sweep: covers stable rechecks, flags what announcements touch."""
+    def setUp(self):
+        self.qs = [question(1), question(2), question(3), question(4, question='In November 2026, what is the venue?')]
+        self.ledger = ledger_for(self.qs)
+        for q, due in zip(self.qs, ('2027-09-15', '2027-09-15', '2027-01-20', None)):
+            self.ledger['questions'][str(q['id'])]['review'] = reviewed(q, due is not None, due)
+        self.ledger = operations.reschedule_reviews(self.qs, self.ledger, {'schema': 1, 'reviewer': 'T', 'items': [
+            {'questionId': 3, 'tier': 'changeable', 'nextReviewAt': '2027-01-20', 'reason': 'Menu.'}]}, '2026-11-02')
+        self.as_of = '2027-09-20'
+
+    def request(self, **values):
+        return {'schema': 1, 'reviewer': 'Tester', 'since': AS_OF, 'nextReviewAt': '2028-09-15',
+                'notes': 'Read the year of parks and cruise announcements.', 'sources': SRC,
+                'flagged': [{'questionId': 2, 'reason': 'Closure announced for 2028.', 'nextReviewAt': '2027-10-20'},
+                            {'questionId': 4, 'reason': 'Anchored venue being renamed.', 'nextReviewAt': '2027-10-20'}],
+                **values}
+
+    def test_sweep_covers_unflagged_stable_and_shortens_flagged(self):
+        updated = operations.sweep_reviews(self.qs, self.ledger, self.request(), self.as_of)
+        record = updated['sweeps'][self.as_of]
+        self.assertEqual(record['covered'], [1])
+        r1, r2, r3, r4 = (updated['questions'][str(i)]['review'] for i in (1, 2, 3, 4))
+        self.assertEqual((r1['verification']['nextReviewAt'], r1['rechecks'][-1]['kind']), ('2028-09-15', 'sweep'))
+        for r in (r2, r4):
+            self.assertEqual(audit.effective_tier(r), 'changeable')
+            self.assertEqual(r['verification']['nextReviewAt'], '2027-10-20')
+            self.assertTrue(r['verification']['timeSensitive'])
+        self.assertEqual(r3, self.ledger['questions']['3']['review'])  # changeable keeps its own cycle
+        self.assertEqual(audit.overdue_rechecks(self.qs, updated, self.as_of), [(3, '2027-01-20')])
+        self.assertTrue([row for row in operations.sweep_candidates(self.qs, updated, self.as_of)
+                         if row['id'] == 4 and row['anchored']])
+
+    def test_window_gaps_bad_dates_and_repeat_sweeps_are_refused(self):
+        bad = [self.request(since='2026-11-02'), self.request(nextReviewAt='2028-09-21'), self.request(sources=[]),
+               self.request(notes=''), self.request(flagged=[{'questionId': 2, 'reason': 'r', 'nextReviewAt': '2028-01-01'}]),
+               self.request(flagged=[{'questionId': 2, 'reason': '', 'nextReviewAt': '2027-10-01'}])]
+        for request in bad:
+            with self.subTest(request=request), self.assertRaises(ValueError):
+                operations.sweep_reviews(self.qs, self.ledger, request, self.as_of)
+        once = operations.sweep_reviews(self.qs, self.ledger, self.request(), self.as_of)
+        with self.assertRaisesRegex(ValueError, 'already recorded'):
+            operations.sweep_reviews(self.qs, once, self.request(), self.as_of)
+
+
+class OverdueGateTests(unittest.TestCase):
+    def test_code_only_release_is_not_blocked_by_an_overdue_recheck(self):
+        q = question(); ledger = ledger_for([q])
+        ledger['questions']['9001']['review'] = reviewed(q, True, '2026-11-02')
+        baseline = {'questions': {'9001': audit.digest(q)}}
+        self.assertTrue(audit.gate_errors([q], ledger, baseline, '2026-11-03', []))
+        self.assertEqual(audit.gate_errors([q], ledger, baseline, '2026-11-03', [], block_overdue=False), [])
+        self.assertEqual(audit.overdue_rechecks([q], ledger, '2026-11-01'), [])
+        self.assertEqual(audit.overdue_rechecks([q], ledger, '2026-11-01', 30), [(9001, '2026-11-02')])
 
 
 if __name__ == '__main__':

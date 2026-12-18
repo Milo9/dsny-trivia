@@ -81,6 +81,8 @@ deleting a line. Full procedure: QUESTION_AUDIT.md.
 8. Direct-to-video sequels/shorts are soft-capped at ~8–10 questions per title.
 9. Same fact asked with different wording is a duplicate even when lexical tools miss it —
    read the full topic digest (`scripts/recon.py`, `question_audit.py view`) before drafting.
+10. No new "Who voices/plays X in Y?" cast questions (owner, 2026-12-18; existing ones
+   stay). `validate_batch.py` rejects them.
 
 ## Verification and deploy
 
@@ -100,9 +102,9 @@ deleting a line. Full procedure: QUESTION_AUDIT.md.
   one project's test suite runs on this PC at a time. Exit 75 with "QUEUE BUSY" means
   nothing ran and nothing was pushed: wait a few minutes and rerun; don't bypass it by
   hand. Details: DEVELOPMENT.md → Verification.
-- `question_audit.py check` fails once a scheduled recheck is overdue, which blocks
-  deploy and CI. `status` shows the upcoming recheck calendar; tiers are in
-  QUESTION_AUDIT.md rule 7.
+- An overdue recheck fails `question_audit.py check`, which blocks releases that change
+  questions (code-only deploys warn). Stable facts are covered by one annual announcement
+  sweep; changeable ones get light rechecks. `status` shows the calendar; QUESTION_AUDIT.md rule 7.
 
 ## Diagnosing player reports (read-only)
 

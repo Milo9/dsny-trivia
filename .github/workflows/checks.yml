@@ -6,6 +6,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -21,7 +23,17 @@ jobs:
       - run: npm test
       - run: npm run test:emulator
       - run: python scripts/validate_corpus.py
-      - run: python scripts/question_audit.py check
+      # QUESTION_AUDIT.md rule 7: overdue rechecks fail only pushes that change
+      # questions; anything else (or an unknown range, e.g. a PR) stays strict.
+      - name: Question audit gate
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE" 2>/dev/null && git diff --quiet "$BEFORE" HEAD -- questions/; then
+            python scripts/question_audit.py check --allow-overdue
+          else
+            python scripts/question_audit.py check
+          fi
       - run: python -m unittest discover -s test -p 'test_*.py'
       - run: pip install playwright==1.60.0
       - run: python -m playwright install --with-deps chromium webkit
