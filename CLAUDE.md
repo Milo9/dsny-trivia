@@ -90,8 +90,8 @@ deleting a line. Full procedure: QUESTION_AUDIT.md.
 - **UI checks: only `scripts/visual_check.py`** (isolated copy, LocalStorageAdapter,
   Firestore blocked). Never drive the real app with Playwright — it writes to live
   player data (this happened once, 2026-08-12).
-- Deploy: `.\deploy.ps1 -Message "..."` (or `-MessageFile <path outside repo>` for
-  multi-line). It refuses untracked files unless `-IncludeUntracked`; `-DryRun` stops
+- Deploy: `.\deploy.ps1 -MessageFile <path outside repo>` (Claude: always this form, so the
+  commit carries the Co-Authored-By/Claude-Session trailers; `-Message "..."` is one line). It refuses untracked files unless `-IncludeUntracked`; `-DryRun` stops
   before commit. It bumps `APP_VERSION` (only when a code file changed), syncs every `?v=`
   and the `sw.js` cache name. **Content-only releases** (questions/) don't trigger the
   bump: set `APP_VERSION` +1 in app.js yourself so installed apps refresh their offline

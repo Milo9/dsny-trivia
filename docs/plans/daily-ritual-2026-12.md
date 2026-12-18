@@ -32,7 +32,7 @@ Every item below serves that visit. "Muse" is the owner's AI tester, not a famil
 - Every string that reaches `innerHTML` goes through `esc()`; numbers through `Number()`.
 - In the same commit: update the DEVELOPMENT.md section the change belongs to, and mark
   the backlog item ✅ DONE with date and version.
-- Finish each release with `.\deploy.ps1 -Message "..."` run in the background (about
+- Finish each release with `.\deploy.ps1 -MessageFile <scratchpad file>` (keeps the commit trailers) run in the background (about
   5.5 minutes). Exit 75 "QUEUE BUSY" means nothing ran: wait and rerun.
 - Left out on purpose (owner declined in backlog #28): timer, hints, sharing, avatars,
   onboarding, passwords. Don't add them as a side effect.
