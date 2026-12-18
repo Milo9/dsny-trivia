@@ -421,21 +421,27 @@ body::before {
   overflow: hidden;
 }
 
-/* Ticket-stub flourish: a corner "ADMIT ONE" ribbon plus a perforated divider
+/* Ticket-stub flourish: an "ADMIT ONE" stub label plus a perforated divider
    on the chevron itself (.user-arrow, below) so it reads as the tear-off stub
    — a retro-park-E-ticket feel. The divider lives on the arrow's own border,
    not an absolutely-positioned overlay, so it can't cross into the info
    column's text on cards where the stats line wraps. CSS-only, markup/behavior
    unchanged. */
+/* The label runs vertically down the stub, in the card's right padding beside
+   the chevron, so it is always shown whole (the old rotated corner version was
+   clipped to "ADMIT O" by overflow: hidden). Fixed px, so text size can't grow it. */
 .user-card::after {
   content: 'ADMIT ONE';
   position: absolute;
-  top: 7px; right: -20px;
-  font-size: 9px;
+  right: 3px; top: 50%;
+  transform: translateY(-50%) rotate(180deg);
+  writing-mode: vertical-rl;
+  font-size: 8px;
+  line-height: 1;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
   color: rgba(255,215,0,0.4);
-  transform: rotate(30deg);
   pointer-events: none;
 }
 
