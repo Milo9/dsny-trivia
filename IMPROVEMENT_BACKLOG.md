@@ -427,8 +427,8 @@ drop "Keep Practicing!" / "Keep Trying!". Release A. *Tiny.*
 **36. Family reveal after each daily answer.** ✅ DONE 2026-12-18 (v1.89). Chips showing who got it and what the
 others picked, once your answer is locked. Release C. *Medium.*
 
-**37. Finish-the-lyric questions.** 40 new music questions, about 25 easy / 15 medium.
-Content only, full QUESTION_AUDIT.md procedure. Release F. *Medium.*
+**37. Finish-the-lyric questions.** ✅ DONE 2026-12-18 (v1.92). 40 questions, IDs 3196-3235 (24 easy / 16 medium;
+36 music, 4 pixar), 28 films. Record: audit/runs/2026-12-18-lyrics-notes.md. Release F. *Medium.*
 
 **38. "Your report was fixed."** ✅ DONE 2026-12-18 (v1.90). Home card telling a player their flag was
 resolved ("fixed" or "it stands", with the reviewer's reason), up to three, "Got it" per
