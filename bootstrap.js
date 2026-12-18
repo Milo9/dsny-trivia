@@ -15,7 +15,7 @@
     const size = localStorage.getItem('disney_text_size');
     if (size === '1.15' || size === '1.3') document.documentElement.style.setProperty('--text-zoom', size);
   } catch (e) {}
-  const version = new URL(document.currentScript.src).searchParams.get('v') || '1.93';
+  const version = new URL(document.currentScript.src).searchParams.get('v') || '1.94';
   const load = (src, timeout = 10000) => new Promise((resolve, reject) => {
     const script = document.createElement('script');
     const timer = setTimeout(() => { script.remove(); reject(new Error('Connection timed out.')); }, timeout);
