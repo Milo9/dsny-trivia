@@ -471,3 +471,12 @@ first 2027-09-15) instead of yearly per-question reviews; `recheck` for light re
 tier by whether the answer can change (5 moved to stable, 6 changeable left, due
 2027-02); overdue rechecks block only releases that change questions. See
 audit/runs/2026-12-18-recheck-sweep-notes.md and QUESTION_AUDIT.md rule 7.
+
+**42. ✅ CHECKED 2026-12-19, no change needed. Muse play-test of v1.95.** Both findings checked and wrong.
+(1) "Results don't show the +210 daily bonus": Muse's saved game has `firstDaily: true`, 1,785 points =
+1,400 base + 175 streak + 210 daily (200 + 10 x streak 1), and `renderResults` prints any daily bonus as
+"📅 Daily: +210" inside a "+1,785 pts" total. The wording Muse quoted ("Great job, Muse!", "Base 1,400 +
+streak 175", "🎯 +500 perfect bonus") isn't text the results screen has. (2) "'What the family picked' heading
+hidden": there is no visible heading; it is the `aria-label` on the chips (screen readers only), since v1.89.
+Its open custom-game doubt: 2 Easy, 5 Medium, 3 Hard = base 1,550 + streak 200 + perfect 500 = 2,250,
+so its row sums were right and its quoted "1,500 + 250" wasn't.
