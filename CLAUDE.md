@@ -11,9 +11,9 @@ favor cruise content). No build step, no framework; npm is used **only** for ver
 
 ## Read these first — they are authoritative
 
-This file is a thin pointer. The docs below are shared with the other agent that works
-on this repo (Codex, via AGENTS.md); **update those, not this file**, when behavior
-changes, so the two never drift apart again.
+This file is a thin pointer. Claude does all the work on this repo, including the
+question audits; Codex does not work here until the owner says otherwise (2026-12-19).
+**Update the docs below, not this file**, when behavior changes, so they never drift apart.
 
 | Topic | Authority |
 |---|---|
