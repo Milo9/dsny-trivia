@@ -1,5 +1,10 @@
 # Project instructions
 
+**Who works here:** Claude does the question audits. Codex does not work in this folder
+until the owner says otherwise (owner, 2026-12-19: a free-tier AI agent only gets text
+that is already public). If you are Codex, stop here and tell the owner. Past "Codex"
+reviewer names in the audit records are history; leave them.
+
 Read QUESTION_AUDIT.md for the current question audit requirements. For runtime,
 storage, scoring, offline behavior or releases, also read DEVELOPMENT.md and
 SECURITY.md. Preserve the owner's password-free/account-free design.

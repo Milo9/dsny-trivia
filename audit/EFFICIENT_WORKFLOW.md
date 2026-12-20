@@ -82,7 +82,7 @@ existing reviews: expansion embeds a copy, so later library edits cannot change 
 ## Write concise notes, expand mechanically
 
 ```text
-python scripts/question_audit.py notes-template audit/runs/next-shard-NNNN-plan.json --reviewer Codex --out audit/runs/next-shard-NNNN-evidence-notes.json
+python scripts/question_audit.py notes-template audit/runs/next-shard-NNNN-plan.json --reviewer Claude --out audit/runs/next-shard-NNNN-evidence-notes.json
 python scripts/question_audit.py build-reviews audit/runs/next-shard-NNNN-evidence-notes.json --sources audit/source-notes.json --out audit/runs/next-shard-NNNN-reviews.json
 python scripts/question_audit.py record-many audit/runs/next-shard-NNNN-reviews.json
 ```
