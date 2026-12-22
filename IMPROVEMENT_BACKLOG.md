@@ -170,7 +170,7 @@ before the cruise. *Small.*
 Hero tightens under 760/700/600 px tall; both players fit at 375x667 and at ~548 px
 (Safari with toolbars); browser check asserts the 667 case. Not yet seen on a real phone.
 Original item: Belle hero card fills the
-first viewport; "Who's playing?" sits at the bottom edge, Cara is off-screen. Confirm
+first viewport; "Who's playing?" sits at the bottom edge, the second player is off-screen. Confirm
 on a real phone; shrink hero on small heights. Only 2 of 19 screenshots were viewed —
 a fuller visual pass may find more. *Small.*
 
@@ -375,7 +375,7 @@ an unexplained "—" under each player's points (accuracy % is lifetime-only). L
 on home after the leaderboard (it corrects itself), results buttons below the fold on short
 screens (the score is above the fold; scrolling is fine), and small text-link tap targets.
 
-**30. ✅ DONE 2026-12-15 (v1.79). Questions that hint at a film without naming it.** Kristen
+**30. ✅ DONE 2026-12-15 (v1.79). Questions that hint at a film without naming it.** A player
 flagged #2898 ("Who and what are thy talking about ??"), fixed in v1.78 by naming National
 Treasure. A pattern search for "the/Disney's YEAR film" stems found #249, #520, #2114, #2297 and
 #2921, whose titles gave away the answer; each now names its film and asks a different fact.
@@ -386,7 +386,7 @@ its film. Left as is, because the stem already makes the film clear: #459, #724,
 gives away the answer.
 
 **31. ✅ DONE 2026-12-16 (v1.81). Play-test of v1.80 by "Claude (tester)".** Done: right/wrong is blue/orange
-with ✓/✗ on answer buttons and Mickey dots (the owner is colorblind; `--right`/`--wrong` in
+with ✓/✗ on answer buttons and Mickey dots (colour is never the only signal; `--right`/`--wrong` in
 style.css); Today's and Yesterday's Challenge sort by points with unplayed last (`dailyStandings`);
 A-D and Enter work in a game; "Select all" for categories; "Review N Missed Questions" looks like a
 button; the sound button has a label; the streak stars say how many days are left to five. Questions:
@@ -411,7 +411,7 @@ question starts at the top; Next stays pinned), "tap to exclude" label, brief ce
 
 Whole-app review asking what the common player wants most. Finding: of the family's last
 120 logged games, 118 were the Daily Challenge, all on installed iPhone apps; lifetime
-accuracy is Kristen 69%, Cara 52%, Milo 48%, The Oldies 40%. The owner chose eight items.
+accuracy ranges from about 40% to 70% across the four players. The owner chose eight items.
 All eight were built in releases A-F (2026-12-17/18). The build spec was deleted once done;
 it is in git history (commit f7b9f99). How each works is in DEVELOPMENT.md.
 

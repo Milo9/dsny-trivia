@@ -302,7 +302,7 @@ and remaining verification. A concern discovered by reading or sampling can also
 be tracked, even when no detector flags it:
 
 ```text
-python scripts/question_audit.py issue 123 --reviewer Milo --reason "Two plot interpretations may support different options; inspect the original scene."
+python scripts/question_audit.py issue 123 --reviewer Owner --reason "Two plot interpretations may support different options; inspect the original scene."
 ```
 
 Manual concerns remain open across wording changes until explicitly decided.
@@ -321,9 +321,9 @@ Warnings and manual concerns are findings; reviewers must decide:
   worded question may produce a fresh finding that still needs a decision.
 
 ```text
-python scripts/question_audit.py decide FINDING_ID accepted --reviewer Milo --reason "Different facts: this asks the opening year, the other asks the film release year."
-python scripts/question_audit.py decide FINDING_ID unresolved --reviewer Milo --reason "Two options may be true; check the original credits."
-python scripts/question_audit.py decide FINDING_ID fixed --reviewer Milo --reason "Corrected attribution and rechecked all four options." --reference "commit or review-file reference"
+python scripts/question_audit.py decide FINDING_ID accepted --reviewer Owner --reason "Different facts: this asks the opening year, the other asks the film release year."
+python scripts/question_audit.py decide FINDING_ID unresolved --reviewer Owner --reason "Two options may be true; check the original credits."
+python scripts/question_audit.py decide FINDING_ID fixed --reviewer Owner --reason "Corrected attribution and rechecked all four options." --reference "commit or review-file reference"
 python scripts/question_audit.py check
 ```
 
@@ -352,7 +352,7 @@ fresh seeded review plan, then checks the gate. This prepares work and exposes d
 reviews; it does not perform factual verification or update the ledger automatically.
 
 ```text
-python scripts/question_audit.py close audit/runs/2026-11-plan.json --reviewer Milo --out audit/runs/2026-11-result.json
+python scripts/question_audit.py close audit/runs/2026-11-plan.json --reviewer Owner --out audit/runs/2026-11-result.json
 ```
 
 `close` succeeds only when every active question in the planned scope has current

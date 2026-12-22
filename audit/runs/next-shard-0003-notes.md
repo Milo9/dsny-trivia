@@ -2,7 +2,7 @@
 
 Reviewer: Codex. Fixed scope: next-shard-0003-plan.json (50 IDs, 101–155 with gaps). Research started 2026-11-06 UTC. Work is not complete until the result report says complete-for-scope.
 
-Read-only player reports were saved to artifacts/question-audit/batch-3-player-flags.json. Eleven reports returned, no pagination token. Question 138 has Kristen's report that multiple songs fit; do not resolve this production flag until a fix is published.
+Read-only player reports were saved to artifacts/question-audit/batch-3-player-flags.json. Eleven reports returned, no pagination token. Question 138 has a player's report that multiple songs fit; do not resolve this production flag until a fix is published.
 
 Confirmed concerns from initial source challenge:
 

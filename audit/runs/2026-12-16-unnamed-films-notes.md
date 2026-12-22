@@ -2,7 +2,7 @@
 
 Reviewer: Claude. Plan: 2026-12-16-unnamed-films-plan.json. Owner approved 2026-12-15.
 
-After Kristen's #2898 flag, five more stems hinted at a film without naming it, because
+After the #2898 player flag, five more stems hinted at a film without naming it, because
 the title contained the answer. Each now names its film and asks a different fact from it.
 
 | ID | Film | Old answer | New answer |

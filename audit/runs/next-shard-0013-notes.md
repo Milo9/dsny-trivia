@@ -20,7 +20,7 @@ Reviewer: Codex, 2026-11-07. Fixed scope: 50 planned questions in
 
 - #708: corrected the ambiguous unique-highest chart claim. Both Bruno and
   A Whole New World reached No. 1; the final question asks the specific 2022
-  first-since-1993 event. The current player flag from Milo says “Are you sure?”;
+  first-since-1993 event. The current player flag says “Are you sure?”;
   it remains open because this content has not been published.
 - #704: removed the claim that Ariel is physically alone during her solo.
 - #705: narrowed the household-objects song question to the elaborate dinner

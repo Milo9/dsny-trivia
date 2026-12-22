@@ -5,7 +5,7 @@
 	- Difficulty level included
 	- Number of questions
 	- Genre selection (the category designation mentioned above)
-	- What user is playing? By default create users for Kristen and Cara, which functionality for a new person to input a name and create a new user.
+	- What user is playing? By default create users for the family, which functionality for a new person to input a name and create a new user.
 - The game will be hosted online so my wife's sister can also play. I'm thinking something like Github Pages? But we can discuss what is best for this later.
 - The game should have a simple leaderboard that tracks:
 	- Number of questions answered and correct answer percentage per user. 

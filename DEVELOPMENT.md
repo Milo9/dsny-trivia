@@ -86,8 +86,7 @@ a reload. Its checks wait for the screen wipe: its `clip-path` also blocks hit-t
 
 ## Right/wrong marks and game keys
 
-- The owner is colorblind: never show right/wrong by colour alone, and never as red
-  against green. Use `--right` (blue) and `--wrong` (orange) plus ✓/✗ (`markDot`, and
+- Never show right/wrong by colour alone, and never as red against green. Use `--right` (blue) and `--wrong` (orange) plus ✓/✗ (`markDot`, and
   `::after` on `.answer-btn`). `--green`/`--red` are for other uses.
 - In a game, A-D answers and Enter goes on. Keys are ignored while typing a flag comment
   or when a confirm sheet is open; a focused button keeps its own Enter.
@@ -126,7 +125,7 @@ Home has two states (app.js `setHomeMode`, `renderHome`):
 - The old unconfirmed `disney_last_user` is removed at load. Clearing site data, or
   Safari evicting storage of a non-installed tab, just logs the device out.
 - It prevents mis-taps only; it is not access control (SECURITY.md). Session-gated
-  features such as Kristen's homework shuffle key off `currentUser` (a tap this
+  features such as a player's homework shuffle key off `currentUser` (a tap this
   session), never off the remembered id.
 - Browser checks: `visual_check.py` ("Remembered player"); every other scripted pick
   goes through `pick_player` in `browser_regressions.py`, which logs out first when
@@ -150,8 +149,8 @@ if its original record cannot be recovered.
 
 **Family reveal** (backlog #36): in a daily (scored or a late replay, never a regular
 or practice game), once an answer is locked in, a row of chips under the feedback
-message shows what everyone else who has played that day picked: "Kristen ✓" or
-"Cara ✗ Stitch" (pick cut at 24 characters with "…", `shortAnswer`). The data is the
+message shows what everyone else who has played that day picked: "Anna ✓" or
+"Elsa ✗ Stitch" (pick cut at 24 characters with "…", `shortAnswer`). The data is the
 player docs' `lastDailyAnswers`/`prevDailyAnswers` (`dailyAnswersFor`, shared with the
 daily review), so a day older than the last two slots shows nothing. `startDaily`
 seeds `gameState.family` from `_lastUsers` and refreshes it once in the background
@@ -381,15 +380,15 @@ in `artifacts/`. CI runs both browsers, unit tests, corpus checks, and emulator
 tests. `deploy.ps1` runs the same checks before commit/push and syncs version
 strings in the page, bootstrap, admin page, and offline cache.
 
-**buildq test lock (dev PC).** In `deploy.ps1`, the three heavy steps (Chromium
+**Shared test lock (dev PC).** In `deploy.ps1`, the three heavy steps (Chromium
 `visual_check.py`, WebKit `visual_check.py`, emulator tests) each take the PC's shared
-buildq test lock (`C:\buildq\WIRING.md`, project `disneytrivia`, waiting at most
-`-LockWaitSec` per step, default 360 s, long enough for Tab5's longest suite), so other projects' timing-sensitive tests never run alongside them. Only
+test lock (the lock tool's own docs on the dev PC, project `disneytrivia`, waiting at most
+`-LockWaitSec` per step, default 360 s, long enough for the longest other suite), so other projects' timing-sensitive tests never run alongside them. Only
 one project's test suite runs on this PC at a time. Exit 75 with "QUEUE BUSY" means another project's tests
 were running, that step did not run, and nothing was committed or pushed: wait a few
 minutes and run `deploy.ps1` again (or run it in the background). Don't run the heavy
 checks by hand to get around it; running `visual_check.py` or the emulator directly
-does not take the lock. If buildq is missing or switched off, the steps run unlocked
+does not take the lock. If the lock tool is missing or switched off, the steps run unlocked
 with a warning. CI on GitHub is unaffected. Three waits plus the checks can pass
 an agent's 10-minute foreground command limit, so agents run `deploy.ps1` in the
 background, or pass a smaller `-LockWaitSec` when running it in the foreground.
@@ -497,7 +496,7 @@ most about once a second. All times are Unix seconds.
 | Field | Meaning |
 |---|---|
 | `v` | Format version, 1. Fields are only added within a version. |
-| `state` | `running`, `waiting` (queued for buildq's test lock) or `idle`. |
+| `state` | `running`, `waiting` (queued for the shared test lock) or `idle`. |
 | `version`, `dry_run` | The version being checked; a dry run never releases. |
 | `pid`, `pid_start` | The script's process. If `state` isn't `idle` and that process is gone, the run was killed: show it as stopped. |
 | `since`, `updated` | Run start; last write. A quiet check can leave `updated` still for many seconds. |
@@ -506,8 +505,8 @@ most about once a second. All times are Unix seconds.
 | `last` | Last real run: `version`, `outcome` (`released`, `failed`, `queue-busy`), `end`, `secs`, `waited_secs`, `step` (where it stopped: a step name, `commit` or `push`; `null` = not named, e.g. a failure before the first step). |
 | `released` | Last successful release: `version`, `end`. |
 
-**Read by buildq** (since 2026-12-17; served as `releases` in `C:\buildq\STATUS.md`, for
-milo-home). Tell the buildq session before moving the file, changing what a field means or
+**Read by the test-lock tool** (since 2026-12-17; it serves the file to a home dashboard).
+Tell that tool's session before moving the file, changing what a field means or
 renaming a step. A step's name must equal its `Invoke-Heavy` name in `deploy.ps1`, or the
 lock's test count stops matching.
 

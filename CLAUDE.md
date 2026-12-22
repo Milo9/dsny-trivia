@@ -1,6 +1,6 @@
 # Disney Trivia App — Claude Reference
 
-Static single-page general Disney trivia app for Kristen, Cara and family (started as
+Static single-page general Disney trivia app for the owner's family (started as
 Disney Cruise trivia practice; now played for fun too, so category mix need not
 favor cruise content). No build step, no framework; npm is used **only** for verification tooling
 (tests, emulator, Firebase CLI) — production loads Firebase compat from the CDN.
@@ -25,6 +25,10 @@ question audits; Codex does not work here until the owner says otherwise (2026-1
 | Historical notes, past batches and audits (context only, often stale) | [docs/history/CLAUDE-through-v1.50.md](docs/history/CLAUDE-through-v1.50.md) |
 
 The owner explicitly declined accounts/passwords. Preserve that choice.
+
+**The repo is public** (owner, 2026-12-22): no personal details (health, family remarks,
+per-player names or stats), local paths or other projects' names in tracked files. Keep
+those in memory or the git-ignored `private/` folder.
 
 ## File map
 
@@ -98,7 +102,7 @@ deleting a line. Full procedure: QUESTION_AUDIT.md.
   and the `sw.js` cache name. **Content-only releases** (questions/) don't trigger the
   bump: set `APP_VERSION` +1 in app.js yourself so installed apps refresh their offline
   bank; the script then syncs everything else.
-- The heavy deploy steps (browser checks, emulator) take buildq's test lock, so only
+- The heavy deploy steps (browser checks, emulator) take the PC's shared test lock, so only
   one project's test suite runs on this PC at a time. Exit 75 with "QUEUE BUSY" means
   nothing ran and nothing was pushed. Claude runs deploy in the background, so always pass
   `-LockWaitSec 1800` (360 s fails whenever another project's suite is running); don't
