@@ -116,7 +116,8 @@ curl -s "https://firestore.googleapis.com/v1/projects/disneytrivia-38ac6/databas
 `gameLog` on the user doc holds the last 30 games (mode, question IDs, device, version).
 A `dailies/{date}` doc whose `updateTime` ≠ `createTime` was overwritten. Flags live in
 `flags/{id}`; resolutions in `flags/{id}/resolutions/{event}`. Never write to production
-without the owner's OK.
+without the owner's OK. Standing OK (owner, 2026-12-22): close a flag with
+`python scripts/flags.py close` once its fix is live or his decision is recorded, then tell him.
 
 ## What NOT to do
 
