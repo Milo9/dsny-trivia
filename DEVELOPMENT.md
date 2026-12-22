@@ -422,6 +422,12 @@ offline bank; the script then syncs `?v=` strings and the service-worker cache.
 The bump compares against HEAD, so code that reached HEAD without a bump also needs
 a hand bump.
 
+**Notes-only releases.** When everything going out (the change plus unpushed commits)
+is `*.md`, `audit/` or `docs/`, files the site never serves and the heavy checks never
+read, `deploy.ps1` runs the quick gates only and skips the Chromium, WebKit and emulator
+steps (about a minute instead of 5-10). Anything under `scripts/` or `test/`, or any
+runtime file, still runs everything. The status file then shows the run ending after `quick`.
+
 It records the exact tree it is about to check and refuses to commit (exit 1, nothing
 staged) if anything in the folder changed while the gates ran: only checked files are
 released. Don't edit the repo while a deploy runs; if one aborts this way, rerun it.
@@ -471,6 +477,15 @@ rule deployment command. The app and rules should be deployed together.
 
 Older historical notes (archived from CLAUDE.md) live in `docs/history/CLAUDE-through-v1.50.md`. This file
 and the current code take precedence for the behaviors changed in v1.39.
+
+## Player flags
+
+`python scripts/flags.py list` prints the open player reports, oldest first (read-only).
+`python scripts/flags.py close <flagId> accepted|fixed "<reason>" [<https link>]` closes
+one the way review.html does (a resolution event plus the flag's pointer, in one commit
+that fails if the flag changed meanwhile); "fixed" needs the link to the change. It is
+the only production write the script can make, and still needs the owner's OK
+(CLAUDE.md, "Diagnosing player reports"). Outside testers' reports: docs/tester-brief.md.
 
 ## Release status file
 

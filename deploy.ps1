@@ -45,6 +45,14 @@ if ($untracked.Count -gt 0 -and -not $IncludeUntracked) {
 
 $changed = @(git diff --name-only HEAD) + $untracked
 
+# --- Notes-only releases -----------------------------------------------------------
+# When every file going out (this change plus unpushed commits) is one the site never
+# serves and the heavy checks never read (*.md, audit/, docs/; see _config.yml), the
+# browser and emulator steps can't be affected: run the quick gates only. Anything
+# else, including scripts/ and test/, runs everything.
+$outgoing = @($changed) + @(git diff --name-only origin/main HEAD 2>$null)
+$notesOnly = @($outgoing | Where-Object { $_ -and -not ($_ -like '*.md' -or $_ -like 'audit/*' -or $_ -like 'docs/*') }).Count -eq 0
+
 # --- Version bump + cache-busting sync -------------------------------------------
 # Any code change bumps APP_VERSION (minor +1) unless it was already bumped by
 # hand in this change; then every ?v= in index.html is synced to it. The
@@ -165,9 +173,13 @@ if (-not $SkipChecks) {
         if ($code -eq 0) { Complete-ReleaseStep }
         return $code
     }
-    if ((Invoke-Heavy 'visual' { python scripts/visual_check.py }) -ne 0) { Fail "Isolated browser checks failed." }
-    if ((Invoke-Heavy 'visual-webkit' { python scripts/visual_check.py --browser webkit }) -ne 0) { Fail "WebKit browser checks failed." }
-    if ((Invoke-Heavy 'emulator' { npm.cmd run test:emulator }) -ne 0) { Fail "Firestore emulator checks failed. Run npm ci and install Java 21 first." }
+    if ($notesOnly) {
+        Write-Host "Notes-only release (*.md, audit/, docs/): browser and emulator checks skipped." -ForegroundColor Cyan
+    } else {
+        if ((Invoke-Heavy 'visual' { python scripts/visual_check.py }) -ne 0) { Fail "Isolated browser checks failed." }
+        if ((Invoke-Heavy 'visual-webkit' { python scripts/visual_check.py --browser webkit }) -ne 0) { Fail "WebKit browser checks failed." }
+        if ((Invoke-Heavy 'emulator' { npm.cmd run test:emulator }) -ne 0) { Fail "Firestore emulator checks failed. Run npm ci and install Java 21 first." }
+    }
 }
 
 if ($DryRun) {
