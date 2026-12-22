@@ -5,13 +5,15 @@ into a Claude session. History of past reports: IMPROVEMENT_BACKLOG.md #28-#32, 
 
 ## When a report is pasted (Claude)
 
-1. **Save it first**, verbatim, before any checking: `audit/runs/<YYYY-MM-DD>-tester-<app version>-report.md`
+1. **Save it first**, verbatim, before any checking: `private/testers/<YYYY-MM-DD>-<app version>-report.md`
    (name the tester at the top). A `/clear` must never lose it (2026-12-11 it did, and he had to paste it again).
+   `private/` is git-ignored: this repo is public, and a report can hold names, devices or remarks about
+   people. Only the checked findings go into tracked files (backlog, audit/runs notes), without those.
 2. Check every claim against code, the bank or live data (read-only) before acting. Scoring
    claims: decode the player's `gameLog` question IDs against the bank first.
 3. Fix what's real and deploy, as usual.
 4. **End with the reply note**, without being asked: save it as
-   `audit/runs/<YYYY-MM-DD>-tester-<app version>-reply.md` and show it to him to paste back.
+   `private/testers/<YYYY-MM-DD>-<app version>-reply.md` and show it to him to paste back.
    Say per point what was fixed, what was wrong and why, and which brief rule below
    would have prevented each wrong point. Add a rule below if a new kind of mistake shows up.
 
