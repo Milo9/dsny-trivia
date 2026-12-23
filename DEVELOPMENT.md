@@ -372,6 +372,16 @@ python scripts/visual_check.py --browser webkit --out artifacts/webkit
 (`VISUAL_CHECK_WATCHDOG_S`), printing the last completed check, so a hung browser
 step fails deploy/CI instead of freezing it.
 
+After a push, check that "App checks" went green: `deploy.ps1` passing covers this PC
+only, and GitHub's runners are slower. `gh run list`, then
+`gh run view <run> --log-failed` (gh is for reads only here; its token can't use `gh run watch`). Browser checks must wait
+for a condition, not a fixed time, or a slow runner fails them.
+
+Each failed check, crash or hang is also published as an annotation, which is readable
+without signing in: take the job `id` from
+`https://api.github.com/repos/Milo9/dsny-trivia/actions/runs/<run>/jobs`, then read
+`.../check-runs/<id>/annotations`.
+
 The emulator command explicitly uses `demo-disney-trivia`; it must never target
 production. Browser checks cover keyboard controls, persistence, lost save
 responses, rollover, delayed responses, explicit movie watches, practice, and

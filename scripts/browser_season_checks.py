@@ -9,6 +9,12 @@ from browser_regressions import pick_player
 
 SETTLE_MS = 450
 
+# Animations that would visibly move, judged by their length and not by whether
+# they are running at this instant: reduced motion cuts them to 0.01 ms, but on a
+# slow machine even those stay "running" until the next frame (CI, 2026-12-22).
+MOVING_JS = """document.getAnimations().filter(a => a.effect.getComputedTiming().activeDuration > 1)
+  .map(a => a.animationName || a.transitionProperty || 'script')"""
+
 
 def _shot(page, check, name):
     page.wait_for_timeout(SETTLE_MS)
@@ -43,6 +49,8 @@ def _season_pass(browser, root, check, width, height):
         bottoms = page.evaluate("[...document.querySelectorAll('.user-card')].map(u => u.getBoundingClientRect().bottom)")
         if height == 667:
             check.ok(len(bottoms) > 1 and bottoms[1] <= height, f"{tag}: first two players above the fold in Christmas mode ({bottoms[:2]})")
+        moving = page.evaluate(MOVING_JS)
+        check.ok(len(moving) > 5, f"{tag}: snow and lights move without reduced motion ({len(moving)} moving)")
         page.mouse.move(0, 0)
         _shot(page, check, f"home-{tag}")
         # Hero card only, larger, for judging the art.
@@ -118,8 +126,8 @@ def run_season_checks(browser, root, check):
         page.goto(root + "?season=christmas")
         page.wait_for_selector("#screen-home:not(.hidden) .user-card", timeout=20000)
         page.wait_for_timeout(800)
-        running = page.evaluate("document.getAnimations().filter(a => a.playState === 'running').length")
-        check.ok(running == 0, f"reduced motion: nothing moves in Christmas mode ({running} running)")
+        moving = page.evaluate(MOVING_JS)
+        check.ok(not moving, f"reduced motion: nothing moves in Christmas mode ({len(moving)} moving: {sorted(set(moving))[:5]})")
         check.ok(_shown(page, "#snow") and page.locator(".xmas-garland .bulb").count() >= 6
                  and _shown(page, ".jar-flake"), "reduced motion: snow, lights and jar flakes still shown")
         _shot(page, check, "home-reduced-motion")

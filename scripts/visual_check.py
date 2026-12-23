@@ -31,6 +31,7 @@ import sys
 import tempfile
 import threading
 import time
+import traceback
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -49,6 +50,14 @@ SETTLE_MS = 450  # circle-wipe screen transition is 0.35s
 # A full run takes a few minutes; this bound is generous for slow CI runners.
 WATCHDOG_S = int(os.environ.get("VISUAL_CHECK_WATCHDOG_S", "1200"))
 LAST_LABEL = ["(none yet)"]
+
+
+def ci_error(text: str) -> None:
+    """On GitHub, publish a failure as an annotation: anyone can read those, while
+    the step log needs a signed-in account. Prints nothing elsewhere."""
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        text = text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+        print(f"::error title=visual_check::{text}", flush=True)
 
 
 def copy_site(dest: Path) -> None:
@@ -89,6 +98,7 @@ class Check:
         print(("  PASS  " if cond else "  FAIL  ") + label, flush=True)
         if not cond:
             self.failures.append(label)
+            ci_error(f"FAIL {label}")
 
     def shot(self, name):
         self.page.wait_for_timeout(SETTLE_MS)
@@ -127,6 +137,7 @@ def main():
                               cwd=site, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     def watchdog():
         print(f"ABORT: browser checks hung for {WATCHDOG_S}s; last completed check: {LAST_LABEL[0]}", flush=True)
+        ci_error(f"Hung for {WATCHDOG_S}s; last completed check: {LAST_LABEL[0]}")
         try:
             server.terminate()
         except Exception:
@@ -637,4 +648,9 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        code = main()
+    except Exception:
+        ci_error(f"Crashed after check: {LAST_LABEL[0]}\n{traceback.format_exc()[-2500:]}")
+        raise
+    sys.exit(code)

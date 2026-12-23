@@ -108,6 +108,8 @@ deleting a line. Full procedure: QUESTION_AUDIT.md.
   nothing ran and nothing was pushed. Claude runs deploy in the background, so always pass
   `-LockWaitSec 1800` (360 s fails whenever another project's suite is running); don't
   bypass the lock by hand. Details: DEVELOPMENT.md → Verification.
+- A release is done when GitHub's "App checks" run is green, not when deploy.ps1 passes:
+  check `gh run list` about 10 minutes after the push (DEVELOPMENT.md → Verification).
 - An overdue recheck fails `question_audit.py check`, which blocks releases that change
   questions (code-only deploys warn). Stable facts are covered by one annual announcement
   sweep; changeable ones get light rechecks. `status` shows the calendar; QUESTION_AUDIT.md rule 7.

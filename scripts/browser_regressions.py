@@ -1,6 +1,8 @@
 """Adversarial UI checks on the same isolated LocalStorageAdapter test site."""
 import time
 
+from playwright.sync_api import TimeoutError as PlaywrightTimeout
+
 
 def confirm_player(page):
     """After a player-card tap: on the logged-out picker, the pick asks "Play as X?".
@@ -57,14 +59,16 @@ def run_play_checks(browser, base, check):
                 pts = page.evaluate("(() => { return answerPoints(gameState.answers).base; })()")
                 if height == 667:
                     check.ok(f'+{pts}' in text and '+25 streak' in text, f'a third correct answer in a row shows its points ({text})')
-            page.wait_for_timeout(600)  # smooth scroll
-            if not page.evaluate("""() => {
+            page.wait_for_timeout(600)  # smooth scroll; a slow CI machine gets up to 5 s more
+            try:
+                page.wait_for_function("""() => {
               const next = document.getElementById('btn-next').getBoundingClientRect();
               const bar = document.querySelector('.feedback-actions').getBoundingClientRect();
               const ex = document.getElementById('answer-explanation');
               const last = (ex.classList.contains('hidden') ? document.getElementById('feedback-msg') : ex).getBoundingClientRect();
               return next.bottom <= innerHeight && last.bottom <= bar.top + 14 && last.top >= 0;
-            }"""):
+            }""", timeout=5000)
+            except PlaywrightTimeout:
                 hidden.append(i + 1)
             page.click('#btn-next')
         check.ok(not hidden, f'375x{height}: Next and the feedback are on screen after every answer (missed: {hidden})')
