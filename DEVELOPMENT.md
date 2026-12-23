@@ -80,6 +80,9 @@ a reload. Its checks wait for the screen wipe: its `clip-path` also blocks hit-t
   immutable, `gamesPlayed` rises once, and points end up as if the game was never exited.
 - Reset and restore increment `resetRevision`. Older unfinished games cannot
   bring reset points back. Each admin reset/restore backs up the outgoing player.
+  A reset's backup is `backups/reset_<revision it created>`, so Undo reset works only
+  while that reset is the player's latest change; pressing it again changes nothing.
+  Resetting a player who hasn't played since their last reset does nothing.
 - Points belong to the game's captured start month (daily: challenge month).
   `monthlyTotals` preserves older buckets, so a delayed save cannot roll newer
   totals backward. Legacy current/previous monthly slots are migrated on write.

@@ -36,7 +36,7 @@ npm run test:emulator
 ```
 
 The admin page downloads a data backup, and each score reset keeps an immutable
-pre-reset snapshot. Undo reset restores the snapshot and increments the player's
+pre-reset snapshot. Undo reset restores the latest reset's snapshot, once, and increments the player's
 reset revision, invalidating unfinished games from before the restore. Downloaded
 backup restore intentionally restores player stats only; daily pins and flags stay
 unchanged. Full exports include daily snapshots, flags, homework and game receipts

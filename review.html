@@ -96,8 +96,8 @@
 <!-- Firebase compat SDK (same version as storage.js) -->
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
-<script src="game-logic.js?v=1.95"></script>
-<script src="data-logic.js?v=1.95"></script>
+<script src="game-logic.js?v=1.96"></script>
+<script src="data-logic.js?v=1.96"></script>
 <script>
 firebase.initializeApp({
   apiKey:            "AIzaSyC_keHyGc1Z46rzqB9wNKJ36wZgHscfGrQ",
@@ -285,19 +285,28 @@ async function adminAction(action) {
   catch(e) { document.getElementById('admin-status').textContent='Could not finish: '+e.message; }
   finally { adminBusy=false; }
 }
+// A reset's snapshot is named after the revision the reset created. Every reset, undo
+// and file restore raises the revision, so this finds a snapshot only while that reset
+// is the player's latest change: undo can't pick up its own snapshot and redo the reset.
+function resetSnapshot(ref,revision) { return ref.collection('backups').doc('reset_'+(revision||0)); }
+// Returns false, changing nothing, when the player was just reset and hasn't played
+// since: a second reset would leave Undo only the empty scores to go back to.
 async function resetPlayer(id) {
-  const ref=db.collection('users').doc(id),backup=ref.collection('backups').doc();
-  await db.runTransaction(async tx=>{
+  const ref=db.collection('users').doc(id);
+  return db.runTransaction(async tx=>{
     const snap=await tx.get(ref);if(!snap.exists)throw new Error('Player not found.');
     const user=snap.data();
-    tx.set(backup,{at:new Date().toISOString(),user});
-    tx.set(ref,scoreReset(user));
+    if(!user.gamesPlayed && !user.totalAnswered && (await tx.get(resetSnapshot(ref,user.resetRevision))).exists)return false;
+    const next=scoreReset(user);
+    tx.set(resetSnapshot(ref,next.resetRevision),{at:new Date().toISOString(),user});
+    tx.set(ref,next);
+    return true;
   });
 }
 async function resetUser(idx) {
   const u=cachedUsers[idx];if(!u)return;
   if(!confirm(`Reset all scores for ${u.name}? A recoverable snapshot will be kept. Existing unfinished games will be invalidated.`))return;
-  await adminAction(()=>resetPlayer(u._docId));
+  await adminAction(async()=>{if(!await resetPlayer(u._docId))throw new Error(`${u.name}'s scores are already reset.`);});
 }
 async function resetAllUsers() {
   if(!confirm('Reset all scores for every player? A recoverable snapshot will be kept for each player. Existing unfinished games will be invalidated.'))return;
@@ -305,15 +314,14 @@ async function resetAllUsers() {
 }
 async function restoreLastReset(idx) {
   const u=cachedUsers[idx];if(!u)return;
-  if(!confirm(`Restore ${u.name}'s latest pre-reset snapshot? Scores earned since that reset will be replaced.`))return;
+  if(!confirm(`Undo ${u.name}'s latest reset? Scores earned since that reset will be replaced.`))return;
   await adminAction(async()=>{
     const ref=db.collection('users').doc(u._docId);
-    const list=await ref.collection('backups').orderBy('at','desc').limit(1).get();
-    if(list.empty)throw new Error('No reset snapshot exists for this player.');
     const backup=ref.collection('backups').doc();
     await db.runTransaction(async tx=>{
-      const [live,saved]=await Promise.all([tx.get(ref),tx.get(list.docs[0].ref)]);
-      if(!saved.exists)throw new Error('Snapshot no longer exists.');
+      const live=await tx.get(ref);if(!live.exists)throw new Error('Player not found.');
+      const saved=await tx.get(resetSnapshot(ref,live.data().resetRevision));
+      if(!saved.exists)throw new Error(`Nothing to undo: ${u.name} has no reset, or it was already undone.`);
       tx.set(backup,{at:new Date().toISOString(),user:live.data()});
       tx.set(ref,{...saved.data().user,id:live.data().id,name:live.data().name,resetRevision:(live.data().resetRevision||0)+1});
     });

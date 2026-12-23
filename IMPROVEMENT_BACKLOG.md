@@ -480,3 +480,49 @@ streak 175", "🎯 +500 perfect bonus") isn't text the results screen has. (2) "
 hidden": there is no visible heading; it is the `aria-label` on the chips (screen readers only), since v1.89.
 Its open custom-game doubt: 2 Easy, 5 Medium, 3 Hard = base 1,550 + streak 200 + perfect 500 = 2,250,
 so its row sums were right and its quoted "1,500 + 250" wasn't.
+
+## H. External audit of 2026-12-23
+
+**43. ✅ DONE 2026-12-23. Undo reset, pressed twice, put the reset back.** Undo took the newest
+backup, which after one undo was its own. Reset backups are now found by revision
+(DEVELOPMENT.md → "Saved games"). No player had ever been reset, so there was no old data to handle.
+
+**44. PLAN ONLY, owner decides. Move per-question history out of the player record.** *Medium; needs
+a rules deploy.*
+
+*Checked:* true that home, daily start, daily answers, results and the daily review each fetch every player's
+whole record (`getUsers`), and that every save sends the player's whole record back (`updateStats`).
+The audit's "about 117 KB per long-time player" is not today's size. Measured read-only on 2026-12-23:
+
+| | Now | Without `questionStats` | Without `questionStats` and `gameLog` |
+|---|---|---|---|
+| All players, Firestore's JSON | 353 KB | 173 KB | 81 KB |
+| Same, gzipped (estimate of the download) | 26 KB | 15 KB | 7 KB |
+
+The largest record is about 35 KB as Firestore stores it. It grows about 38 bytes per question first
+answered, so a player who has seen the whole bank would reach about 110 KB, far under the 1 MiB limit.
+Not measured: real transfer on a phone. Saves are the larger cost there (up to about 90 KB, probably uncompressed).
+
+*Who needs the two fields:* `questionStats`: picking a regular game (own record only), the save itself, the
+admin difficulty report. `gameLog`: diagnosis only. No all-player screen uses either.
+
+*Design:* one document per player, `users/{id}/history/main`, holding `questionStats` and `gameLog`.
+`missedQuestionIds` (about 1 KB) stays, because removals can't be merged safely. No bulk migration:
+
+1. Owner downloads a full backup, then deploys rules that add `history/main` (shape-checked, no delete).
+   The player rules keep accepting the old fields, so nothing changes yet.
+2. Release the app. Reading: own history document plus whatever is still in the player record. Saving: in the
+   same transaction as the receipt, add the record's `questionStats` counts and `gameLog` entries to the
+   history document and delete them from the record. Each player moves at their first save.
+3. A phone still on an old version just starts a small new `questionStats` in the record. Those are only new
+   answers, so the next new-version save adds them in: nothing lost or counted twice.
+4. Admin page in the same release: a reset's backup holds the record and history joined in today's format;
+   reset and restore clear the history document and write the old-format record, which step 2 moves again.
+   Download backup and the difficulty report read both. Update the diagnosis notes in CLAUDE.md.
+5. Undoing it: a release that joins the two again on save. The step 1 backup is the last resort.
+
+*Tests first:* old record, moved record, old phone after the move, retry after a lost response, partial-save
+continuation, reset/undo/file restore, all in the emulator; total answers before and after must match.
+
+*Recommendation:* wait. Today's download is small and no limit is near. Do it if loading or saving feels slow
+on a phone, or when the largest stored record passes about 60 KB.

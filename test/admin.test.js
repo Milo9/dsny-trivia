@@ -38,6 +38,31 @@ test('actual admin reset clears monthly points and undo restores the pre-reset s
   assert.equal(a.data.get('users/kristen').totalPoints,a.original.totalPoints);
   assert.equal(a.data.get('users/kristen').monthlyPoints,1200);assert.equal(a.data.get('users/kristen').resetRevision,2);
 });
+test('pressing undo twice does not put the reset back',async()=>{
+  const a=admin();await a.run('loadUsers()');await a.run('resetUser(0)');
+  await a.run('restoreLastReset(0)');const restored=JSON.stringify(a.data.get('users/kristen'));
+  await a.run('restoreLastReset(0)');
+  assert.equal(JSON.stringify(a.data.get('users/kristen')),restored);
+  assert.match(a.elements.get('admin-status').textContent,/Nothing to undo/);
+  await a.run('resetUser(0)');await a.run('restoreLastReset(0)');
+  assert.equal(a.data.get('users/kristen').totalPoints,a.original.totalPoints);
+});
+test('undo with no reset, or after a file restore, changes nothing',async()=>{
+  const a=admin();await a.run('loadUsers()');await a.run('restoreLastReset(0)');
+  assert.deepEqual(a.data.get('users/kristen'),a.original);
+  await a.run('resetUser(0)');
+  const backup={schema:1,at:'2026-10-29',users:[{...a.original,totalPoints:800}]};
+  await a.listeners.get('restore-file:change')({target:{files:[{size:100,text:async()=>JSON.stringify(backup)}],value:'file'}});
+  await a.run('restoreLastReset(0)');
+  assert.equal(a.data.get('users/kristen').totalPoints,800);
+});
+test('resetting twice keeps the real scores recoverable',async()=>{
+  const a=admin();await a.run('loadUsers()');await a.run('resetUser(0)');await a.run('resetUser(0)');
+  assert.match(a.elements.get('admin-status').textContent,/already reset/);
+  await a.run('resetAllUsers()');assert.equal(a.data.get('users/kristen').resetRevision,1);
+  await a.run('restoreLastReset(0)');
+  assert.equal(a.data.get('users/kristen').totalPoints,a.original.totalPoints);
+});
 test('actual admin export includes users, daily pins, flags and receipts',async()=>{
   const a=admin();await a.run('downloadBackup()');
   const backup=a.context.downloaded.value;
