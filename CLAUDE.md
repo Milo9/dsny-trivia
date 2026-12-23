@@ -97,19 +97,17 @@ deleting a line. Full procedure: QUESTION_AUDIT.md.
 - **UI checks: only `scripts/visual_check.py`** (isolated copy, LocalStorageAdapter,
   Firestore blocked). Never drive the real app with Playwright — it writes to live
   player data (this happened once, 2026-08-12).
-- Deploy: `.\deploy.ps1 -MessageFile <path outside repo> -LockWaitSec 1800` (Claude: always this form, so the
+- Deploy: `.\deploy.ps1 -MessageFile <path outside repo>` (Claude: always this form, so the
   commit carries the Co-Authored-By/Claude-Session trailers; `-Message "..."` is one line). It refuses untracked files unless `-IncludeUntracked`; `-DryRun` stops
   before commit. It bumps `APP_VERSION` (only when a code file changed), syncs every `?v=`
   and the `sw.js` cache name. **Content-only releases** (questions/) don't trigger the
   bump: set `APP_VERSION` +1 in app.js yourself so installed apps refresh their offline
   bank; the script then syncs everything else.
-- The heavy deploy steps (browser checks, emulator) take the PC's shared test lock, so only
-  one project's test suite runs on this PC at a time. Exit 75 with "QUEUE BUSY" means
-  nothing ran and nothing was pushed. Claude runs deploy in the background, so always pass
-  `-LockWaitSec 1800` (360 s fails whenever another project's suite is running); don't
-  bypass the lock by hand. Details: DEVELOPMENT.md → Verification.
-- A release is done when GitHub's "App checks" run is green, not when deploy.ps1 passes:
-  check `gh run list` about 10 minutes after the push (DEVELOPMENT.md → Verification).
+- deploy.ps1 pushes the commit to the `release-test` branch and moves `main` only when GitHub's
+  "App checks" is green for it (about 10 min; run it in the background). On red, `main` stays:
+  fix and run it again. Never `git push` main by hand. `-LocalChecks` (GitHub down) runs the
+  browser and emulator checks here under the PC's shared test lock; don't bypass the lock.
+  Details: DEVELOPMENT.md → Verification.
 - An overdue recheck fails `question_audit.py check`, which blocks releases that change
   questions (code-only deploys warn). Stable facts are covered by one annual announcement
   sweep; changeable ones get light rechecks. `status` shows the calendar; QUESTION_AUDIT.md rule 7.

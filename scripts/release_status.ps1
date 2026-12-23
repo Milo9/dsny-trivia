@@ -3,7 +3,8 @@
 # errors, so a full disk or a locked file can never fail a release.
 # Keep this file pure ASCII (see deploy.ps1).
 
-$ReleaseSteps = @('quick', 'visual', 'visual-webkit', 'emulator')
+$ReleaseSteps = @('quick', 'github')   # this run's steps, in order; set by Start-ReleaseStatus
+$ReleaseAllSteps = @('quick', 'visual', 'visual-webkit', 'emulator', 'github')
 $ReleaseStatusDir  = Join-Path $PSScriptRoot '..\artifacts'
 $ReleaseStatusFile = Join-Path $ReleaseStatusDir 'release-status.json'
 $ReleaseTimingFile = Join-Path $ReleaseStatusDir 'release-timings.json'   # ours only: {step: {secs: [...], checks: n}}
@@ -58,8 +59,9 @@ function Write-ReleaseStatus([int]$tries = 1) {
     $r.Written = $now
 }
 
-function Start-ReleaseStatus([string]$version, [bool]$dryRun) {
+function Start-ReleaseStatus([string]$version, [bool]$dryRun, [string[]]$steps) {
     try {
+        if ($steps) { $script:ReleaseSteps = $steps }
         [void](New-Item -ItemType Directory -Force $ReleaseStatusDir)
         $last = $null; $released = $null; $timings = @{}
         try {
@@ -68,7 +70,7 @@ function Start-ReleaseStatus([string]$version, [bool]$dryRun) {
         } catch { }
         try {
             $saved = Get-Content -Raw -ErrorAction Stop $ReleaseTimingFile | ConvertFrom-Json
-            foreach ($s in $ReleaseSteps) { if ($saved.$s) { $timings[$s] = @{ secs = @($saved.$s.secs); checks = $saved.$s.checks } } }
+            foreach ($s in $ReleaseAllSteps) { if ($saved.$s) { $timings[$s] = @{ secs = @($saved.$s.secs); checks = $saved.$s.checks } } }
         } catch { }
         $start = [DateTimeOffset]::new((Get-Process -Id $PID).StartTime).ToUnixTimeSeconds()
         $script:ReleaseRun = @{ Version = $version; DryRun = $dryRun; State = 'running'; Since = (Get-ReleaseUnix); PidStart = $start
@@ -100,9 +102,11 @@ function Add-ReleaseLine([string]$line) {
 }
 
 # The current step passed: remember how long it took, for the next run's estimate.
-function Complete-ReleaseStep {
+# -NoTiming: it was partly done before this run, so its time says nothing.
+function Complete-ReleaseStep([switch]$NoTiming) {
     try {
         $r = $script:ReleaseRun; if (-not $r -or -not $r.Step) { return }
+        if ($NoTiming) { $r.Step = $null; return }
         $old = if ($r.Timings[$r.Step]) { @($r.Timings[$r.Step].secs) } else { @() }
         $r.Timings[$r.Step] = @{ secs = @(@((Get-ReleaseUnix) - $r.StepSince) + $old | Select-Object -First 5); checks = $r.Done }
         $r.Step = $null   # a failure from here to the next step is not this step's

@@ -1,7 +1,26 @@
 name: App checks
 on: [push, pull_request]
+permissions:
+  contents: read
+  actions: read
 jobs:
+  # deploy.ps1 tests a release on the release-test branch and then moves main to the
+  # same commit: don't test it twice. If the lookup fails, the checks run.
+  tested:
+    runs-on: ubuntu-24.04
+    outputs:
+      done: ${{ steps.look.outputs.done }}
+    steps:
+      - id: look
+        if: github.event_name == 'push' && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/checks.yml/runs?head_sha=$GITHUB_SHA&branch=release-test&status=success" --jq .total_count) || n=0
+          if [ "${n:-0}" -gt 0 ]; then echo "done=yes" >> "$GITHUB_OUTPUT"; fi
   checks:
+    needs: tested
+    if: ${{ !cancelled() && needs.tested.outputs.done != 'yes' }}
     # Playwright 1.60.0 supports Ubuntu 24.04; ubuntu-latest moved to 26.04.
     runs-on: ubuntu-24.04
     steps:
@@ -25,9 +44,10 @@ jobs:
       - run: python scripts/validate_corpus.py
       # QUESTION_AUDIT.md rule 7: overdue rechecks fail only pushes that change
       # questions; anything else (or an unknown range, e.g. a PR) stays strict.
+      # A test branch is compared with main: everything the release would bring.
       - name: Question audit gate
         env:
-          BEFORE: ${{ github.event.before }}
+          BEFORE: ${{ github.event_name == 'push' && (github.ref_name == 'main' && github.event.before || 'origin/main') || '' }}
         run: |
           if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE" 2>/dev/null && git diff --quiet "$BEFORE" HEAD -- questions/; then
             python scripts/question_audit.py check --allow-overdue

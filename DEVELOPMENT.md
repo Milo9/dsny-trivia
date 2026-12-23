@@ -372,10 +372,10 @@ python scripts/visual_check.py --browser webkit --out artifacts/webkit
 (`VISUAL_CHECK_WATCHDOG_S`), printing the last completed check, so a hung browser
 step fails deploy/CI instead of freezing it.
 
-After a push, check that "App checks" went green: `deploy.ps1` passing covers this PC
-only, and GitHub's runners are slower. `gh run list`, then
-`gh run view <run> --log-failed` (gh is for reads only here; its token can't use `gh run watch`). Browser checks must wait
-for a condition, not a fixed time, or a slow runner fails them.
+GitHub's runners are slower than the dev PC: browser checks must wait for a condition,
+not a fixed time, or a slow runner fails them. To read a failed run: `gh run list`, then
+`gh run view <run> --log-failed` (gh is for reads only here; its token can't use
+`gh run watch`).
 
 Each failed check, crash or hang is also published as an annotation, which is readable
 without signing in: take the job `id` from
@@ -387,21 +387,35 @@ production. Browser checks cover keyboard controls, persistence, lost save
 responses, rollover, delayed responses, explicit movie watches, practice, and
 actual offline reload in addition to the original game flows. Inspect screenshots
 in `artifacts/`. CI runs both browsers, unit tests, corpus checks, and emulator
-tests. `deploy.ps1` runs the same checks before commit/push and syncs version
-strings in the page, bootstrap, admin page, and offline cache.
+tests. `deploy.ps1` syncs version strings in the page, bootstrap, admin page, and
+offline cache, and moves `main` only to a commit those checks passed:
 
-**Shared test lock (dev PC).** In `deploy.ps1`, the three heavy steps (Chromium
-`visual_check.py`, WebKit `visual_check.py`, emulator tests) each take the PC's shared
-test lock (the lock tool's own docs on the dev PC, project `disneytrivia`, waiting at most
-`-LockWaitSec` per step, default 360 s, long enough for the longest other suite), so other projects' timing-sensitive tests never run alongside them. Only
-one project's test suite runs on this PC at a time. Exit 75 with "QUEUE BUSY" means another project's tests
-were running, that step did not run, and nothing was committed or pushed: wait a few
-minutes and run `deploy.ps1` again (or run it in the background). Don't run the heavy
-checks by hand to get around it; running `visual_check.py` or the emulator directly
-does not take the lock. If the lock tool is missing or switched off, the steps run unlocked
-with a warning. CI on GitHub is unaffected. Three waits plus the checks can pass
-an agent's 10-minute foreground command limit, so agents run `deploy.ps1` in the
-background, or pass a smaller `-LockWaitSec` when running it in the foreground.
+**Releases are tested on GitHub first** (owner, 2026-12-23). `deploy.ps1` runs the quick
+checks here, commits, pushes the commit to the `release-test` branch, waits for "App
+checks" on exactly that commit (usually 8-10 min, at most `-GitHubWaitMin`, default 30),
+then fast-forwards `main` to it. Players get only `main`.
+
+- **Red, cancelled or timed out:** `main` doesn't move and the commit stays local. Commit
+  the fix on top by running `deploy.ps1` again; the version isn't bumped twice (it is
+  compared with the live one). Run it unchanged to test the same commit again; a run still
+  going or already green is picked up. Never push `main` by hand meanwhile.
+- **GitHub down or slow:** `-LocalChecks` runs the browser and emulator checks on this PC
+  and pushes `main` directly.
+- **`-DryRun`** covers the quick checks only (all of them with `-LocalChecks`).
+- **`-SkipChecks`** skips the quick checks only and is refused with `-LocalChecks`.
+- Notes-only releases still go straight to `main` after the quick checks (see below).
+- `checks.yml` skips the push to `main` when that commit already passed on `release-test`.
+- `scripts/release_github.ps1` holds this logic; `test/test_release_github.py` tests it.
+
+**Shared test lock (dev PC).** With `deploy.ps1 -LocalChecks`, the three heavy steps
+(Chromium and WebKit `visual_check.py`, emulator tests) each take the PC's shared test
+lock (the lock tool's own docs on the dev PC, project `disneytrivia`), so other projects'
+timing-sensitive tests never run alongside them. A normal release never takes it. Each step
+waits at most `-LockWaitSec` (default 360 s). Exit 75 with "QUEUE BUSY" means that step did
+not run and nothing was committed or pushed: run it again later. Running `visual_check.py`
+or the emulator directly does not take the lock. If the lock tool is missing or switched
+off, the steps run unlocked with a warning. Either way a release can pass an agent's
+10-minute foreground limit, so agents run `deploy.ps1` in the background.
 
 The offline reload check uses full browser offline emulation in Chromium. WebKit
 1.60 uses an unavailable-origin control (the isolated HTTP server is stopped),
@@ -506,11 +520,11 @@ most about once a second. All times are Unix seconds.
 | Field | Meaning |
 |---|---|
 | `v` | Format version, 1. Fields are only added within a version. |
-| `state` | `running`, `waiting` (queued for the shared test lock) or `idle`. |
+| `state` | `running`, `waiting` (queued for the shared test lock, `-LocalChecks` only) or `idle`. |
 | `version`, `dry_run` | The version being checked; a dry run never releases. |
 | `pid`, `pid_start` | The script's process. If `state` isn't `idle` and that process is gone, the run was killed: show it as stopped. |
 | `since`, `updated` | Run start; last write. A quiet check can leave `updated` still for many seconds. |
-| `step` | `name` (`quick`, `visual`, `visual-webkit`, `emulator`), `index`, `count`, `since`, `done`, `total` (checks in the last pass). `null` outside a step. |
+| `step` | `name`, one of this run's steps: `quick`, `github` normally; `quick`, `visual`, `visual-webkit`, `emulator` with `-LocalChecks`; `quick` alone for notes-only and dry runs. `github` has no check count (`done` 0, `total` null). Also `index`, `count`, `since`, `done`, `total` (checks in the last pass). `null` outside a step. |
 | `pct`, `eta` | Estimated percent, and finish time. From each step's median time over its last 5 passes; `null` until every step has passed once. `eta` is `null` while waiting. It can fall in the past: show "finishing". |
 | `last` | Last real run: `version`, `outcome` (`released`, `failed`, `queue-busy`), `end`, `secs`, `waited_secs`, `step` (where it stopped: a step name, `commit` or `push`; `null` = not named, e.g. a failure before the first step). |
 | `released` | Last successful release: `version`, `end`. |
