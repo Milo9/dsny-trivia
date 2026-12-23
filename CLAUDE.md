@@ -65,9 +65,7 @@ Correct answer is always index 0 (display order is shuffled). Optional metadata:
 `factId`, `film`, `explanation`, `source` (HTTPS), `verifiedAt`. IDs are never reused.
 Get counts and audit progress from the scripts, not from docs:
 `python scripts/validate_corpus.py` and `python scripts/question_audit.py status`.
-The next ID is one above the highest ID across the active shards **and**
-`questions/retired.json`; the "Next available id" that `validate_batch.py` prints
-ignores retired questions.
+`python scripts/validate_batch.py <draft.json>` prints the next free ID.
 
 Every new or edited question needs a manual review and four-option source evidence in
 the ledger before release; **any field change invalidates the prior approval**.

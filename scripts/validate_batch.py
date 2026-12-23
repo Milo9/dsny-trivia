@@ -3,7 +3,7 @@ Pre-append sanity check for a batch of drafted questions, before they get
 pasted into a shard JSON file.
 
 Checks: valid JSON, required fields present, id type/uniqueness (against
-both the existing corpus and within the batch itself), difficulty/category
+the active corpus, retired questions and within the batch itself), difficulty/category
 enum membership, exactly 4 answers, exact-duplicate question text against
 the corpus, and advisory heuristics for the "Answer structure" rules in
 docs/history/CLAUDE-through-v1.50.md: answers that read like sentences rather than short noun phrases,
@@ -25,7 +25,7 @@ import json
 import re
 import sys
 
-from _common import VALID_CATEGORIES, VALID_DIFFICULTIES, find_answer_leaks, load_corpus
+from _common import VALID_CATEGORIES, VALID_DIFFICULTIES, find_answer_leaks, load_corpus, load_retired_ids
 from find_category_bugs import check_category
 
 
@@ -51,7 +51,8 @@ def main():
         return 1
 
     corpus = load_corpus()
-    existing_ids = {q["id"] for q in corpus}
+    retired_ids = load_retired_ids()
+    existing_ids = {q["id"] for q in corpus} | retired_ids
     existing_questions_norm = {q["question"].strip().lower() for q in corpus}
     next_id = max(existing_ids) + 1 if existing_ids else 1
 
@@ -79,7 +80,7 @@ def main():
             errors.append(f"{loc}: id must be an integer, got {type(qid).__name__}")
         else:
             if qid in existing_ids:
-                errors.append(f"{loc}: id {qid} already used in the corpus")
+                errors.append(f"{loc}: id {qid} already used by {'a retired' if qid in retired_ids else 'an active'} question")
             if qid in seen_batch_ids:
                 errors.append(f"{loc}: id {qid} duplicated within this batch")
             seen_batch_ids.add(qid)
@@ -129,7 +130,7 @@ def main():
                 )
 
     print(f"Checked {len(draft)} draft questions against {len(corpus)} existing.")
-    print(f"Next available id after current corpus: {next_id}\n")
+    print(f"Next available id (active and retired questions counted): {next_id}\n")
 
     if warnings:
         print(f"--- {len(warnings)} WARNING(S) (advisory, eyeball these) ---")

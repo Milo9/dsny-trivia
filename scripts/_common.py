@@ -50,6 +50,12 @@ def load_corpus():
     return questions
 
 
+def load_retired_ids():
+    """Returns the IDs of retired questions; they are never reused."""
+    with open(os.path.join(BASE, "questions", "retired.json"), encoding="utf-8-sig") as f:
+        return {q["id"] for q in json.load(f)}
+
+
 def stem(word):
     """Cheap suffix-stripping, not a full Porter stemmer -- good enough to fold
     plurals/tense variants (kitten/kittens, sings/sang... well, not irregulars,
