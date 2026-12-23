@@ -47,7 +47,8 @@ audit" as instructions to **perform** the next queued content audit:
 5. Report reviewed/evidence-recorded/approved/edited/retired/unresolved counts and
    the change-type breakdown; edited does not mean factually wrong. Give progress through the
    current physical shard and whole bank, and where the next request resumes.
-   Finish one batch per request. Publish app/content changes when requested.
+   Finish one batch per request. Once it is closed and the gates pass, publish its
+   changes with deploy.ps1 without waiting to be asked (CLAUDE.md, Verification and deploy).
 
 "Audit status" means `python scripts/question_audit.py status` (read-only). A
 request to change batch size may use `next --size N`; an existing active batch

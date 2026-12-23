@@ -63,8 +63,11 @@ those in memory or the git-ignored `private/` folder.
 
 Correct answer is always index 0 (display order is shuffled). Optional metadata:
 `factId`, `film`, `explanation`, `source` (HTTPS), `verifiedAt`. IDs are never reused.
-Get the current shard, next ID and counts from the data, not from docs:
+Get counts and audit progress from the scripts, not from docs:
 `python scripts/validate_corpus.py` and `python scripts/question_audit.py status`.
+The next ID is one above the highest ID across the active shards **and**
+`questions/retired.json`; the "Next available id" that `validate_batch.py` prints
+ignores retired questions.
 
 Every new or edited question needs a manual review and four-option source evidence in
 the ledger before release; **any field change invalidates the prior approval**.

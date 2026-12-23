@@ -63,8 +63,8 @@ python scripts/question_audit.py close audit/runs/next-shard-0001-plan.json --re
 
 Use the actual reviewer name. Add --partial for unfinished work; the next request
 will resume it. The assistant reports the batch's findings and progress through
-the current file and the whole bank. A factual audit request does not automatically
-publish content changes. `next --preview` shows selection without creating files;
+the current file and the whole bank. Once the batch is closed and the gates pass, its
+changes are published with deploy.ps1 without a separate request. `next --preview` shows selection without creating files;
 `next --size 25` requests a smaller new batch while preserving any active scope.
 
 ## Acceptance checklist
