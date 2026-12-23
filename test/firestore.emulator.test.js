@@ -210,3 +210,41 @@ test('answers after a landed exit save are added under a second immutable receip
   assert.equal(u.totalAnswered,4);assert.equal(u.gamesPlayed,1);assert.equal(u.totalPoints,950);
   assert.deepEqual((await user.collection('games').get()).docs.map(d=>d.id).sort(),['0_r','0_r_after2']);
 });
+
+// Backlog #45. The rules accept only today's date, so these use the real clock.
+test('a day can be voided once, only today, only with a set, and never undone',async()=>{
+  const at=firebase.firestore.FieldValue.serverTimestamp(),today=L.todayKey(),voids=db.collection('dailyVoids');
+  const qs=Array.from({length:10},(_,i)=>({...question,id:i+1}));
+  await assertFails(voids.doc(today).set({at,reason:'No set yet.'}));
+  for(const d of [L.dayKey(1),today,L.dayKey(-1)]) await adapter.claimDailyQuestions(d,qs,qs);
+  await assertFails(voids.doc(L.dayKey(1)).set({at,reason:'Yesterday.'}));
+  await assertFails(voids.doc(L.dayKey(-1)).set({at,reason:'Tomorrow.'}));
+  await assertFails(voids.doc('nonsense').set({at,reason:'x'}));
+  await assertFails(voids.doc(today).set({at,reason:'   '}));
+  await assertFails(voids.doc(today).set({at,reason:'x'.repeat(501)}));
+  await assertFails(voids.doc(today).set({at,reason:'x',extra:1}));
+  await assertFails(voids.doc(today).set({at:new Date(0),reason:'Backdated.'}));
+  await assertSucceeds(voids.doc(today).set({at,reason:'Two right answers.\nSorry.'}));
+  await assertFails(voids.doc(today).update({reason:'changed'}));await assertFails(voids.doc(today).delete());
+  assert.deepEqual([...(await adapter.getDailyVoids()).keys()],[today]);
+});
+test('a real save refuses a daily finished after the void and bridges the streak over it',async()=>{
+  const qs=Array.from({length:10},(_,i)=>({...question,id:i+1})),today=L.todayKey();
+  await adapter.claimDailyQuestions(today,qs,qs);await submit('y',true,0,L.dayKey(1));
+  await db.collection('dailyVoids').doc(today).set({at:firebase.firestore.FieldValue.serverTimestamp(),reason:'Bad.'});
+  const answers=[{question,correct:true,selectedText:'A'}];
+  const save=finishedAt=>adapter.updateStats('kristen',1,1,0,{dateKey:today,answers:L.serializeAnswers(answers)},L.buildCatStats(answers),[1],
+    today.slice(0,7),{mode:'daily',status:'complete',points:0},{gameId:'t',resetRevision:0,dateKey:today,answers,complete:true,finishedAt});
+  await assert.rejects(save(new Date(Date.now()+60000).toISOString()),e=>e.code==='void-day');
+  assert.equal((await submit('t',true,0,L.dayKey(-1))).user.dailyStreak,2);
+  assert.equal((await save(new Date(Date.now()-3600000).toISOString())).user.dailyStreak,3);
+});
+test('before the void rules are deployed, reading voids means none and dailies still save',async()=>{
+  const {loadFirestoreRules}=require('./rules-reload.js');
+  const rules=fs.readFileSync('firestore.rules','utf8');
+  try {
+    await loadFirestoreRules(project,rules.replace('match /dailyVoids/','match /notDeployedYet/'));
+    assert.equal((await adapter.getDailyVoids()).size,0);
+    assert.equal((await submit('d',true)).user.dailyStreak,1);
+  } finally { await loadFirestoreRules(project,rules); }
+});

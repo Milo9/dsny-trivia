@@ -35,8 +35,9 @@ class LocalStorageAdapter {
     if (daily && (u.completedDailyDates || [u.lastDailyDate, u.prevDailyDate]).includes(daily.dateKey)) {
       return {user:u, alreadySaved:true, points:0, breakdown:scoreBreakdown([],false,0), score:correct};
     }
+    const voids = this._voids(d); rejectVoided(daily, op, voids);   // no await: load to save is one step
     const args = [answered,correct,points,daily,cats,recent,period,log];
-    const result = prior ? prepareContinuation(u, args, op, prior) : prepareStatsUpdate(u, args, op);
+    const result = prior ? prepareContinuation(u, args, op, prior) : prepareStatsUpdate(u, args, op && {...op, voids});
     const receipt = {...result}; delete receipt.user;
     if (key) d.receipts[userId + '/' + target] = receipt;
     d.users[userId] = result.user; this._save(d); return result;
@@ -66,6 +67,8 @@ class LocalStorageAdapter {
     if (!d.dailies[date]) { d.dailies[date] = ids; this._save(d); }
   }
   async claimDailyPins(date, ids) { await this.saveDailyPins(date,ids); return this.getDailyPins(date); }
+  _voids(d) { return new Map(Object.entries(d.dailyVoids || {})); }
+  async getDailyVoids() { return this._voids(this._load()); }
   // Local dailies are already one small map, so they are the history.
   async getDailyHistory(since) {
     return mergeDailyHistory(since, Object.fromEntries(Object.entries(this._load().dailies || {})
@@ -185,7 +188,11 @@ class FirebaseAdapter {
     // Bounded so a stalled connection reports failure (and the app retries)
     // instead of "Saving…" forever. A timed-out transaction may still land; the
     // receipt makes the retry return it as already saved, never a second award.
-    return this._withTimeout(()=>this.db.runTransaction(async tx=>{
+    return this._withTimeout(async()=>{
+     // Only a daily needs the voided days. If they can't be read the save fails and is
+     // retried, rather than scoring a cancelled day or breaking a streak over one.
+     const voids=daily ? await this._readVoids() : new Map();
+     return this.db.runTransaction(async tx=>{
       const [snap,first]=await Promise.all([tx.get(ref),tx.get(receiptRef)]);
       if(!snap.exists) throw new Error('Player not found.');
       const u=snap.data();
@@ -201,11 +208,13 @@ class FirebaseAdapter {
       if(daily && (u.completedDailyDates || [u.lastDailyDate,u.prevDailyDate]).includes(daily.dateKey)) {
         return {user:u,alreadySaved:true,points:0,breakdown:scoreBreakdown([],false,0),score:correct};
       }
+      rejectVoided(daily,op,voids);
       const args=[answered,correct,points,daily,cats,recent,period,log];
-      const result=prior ? prepareContinuation(u,args,op,prior) : prepareStatsUpdate(u,args,op);
+      const result=prior ? prepareContinuation(u,args,op,prior) : prepareStatsUpdate(u,args,{...op,voids});
       const receipt={...result}; delete receipt.user;
       tx.set(target,receipt); tx.update(ref,result.user); return result;
-    }),{attempts:1,timeoutMs:20000});
+     });
+    },{attempts:1,timeoutMs:20000});
   }
   async saveRecentQuestionIds(userId,ids,log) {
     await this._ready(); const ref=this.db.collection('users').doc(userId);
@@ -230,6 +239,16 @@ class FirebaseAdapter {
   async getDailyQuestions(date) {
     return this._withTimeout(async()=>{const s=await this.db.collection('dailies').doc(date).get();return s.exists?s.data().questions||null:null;});
   }
+  // Days an admin voided (backlog #45), as Map {date: {at: ISO time}}. Server-only:
+  // offline, the SDK would answer "none" from an empty cache. Until the rules that
+  // allow dailyVoids are deployed the read is refused, which means no day is voided.
+  async _readVoids() {
+    try {
+      const s=await this.db.collection('dailyVoids').get({source:'server'});
+      return new Map(s.docs.map(d=>[d.id,{at:d.data().at.toDate().toISOString()}]));
+    } catch(e) { if(e?.code==='permission-denied') return new Map(); throw e; }
+  }
+  async getDailyVoids() { return this._withTimeout(()=>this._readVoids(),{attempts:1,timeoutMs:5000}); }
   // `history` ({since, days} from getDailyHistory) is optional. Recording it is
   // best effort and separate from the claim: meta/dailyHistory is only a cache
   // of dailies/*, and getDailyHistory refills any day it lacks.

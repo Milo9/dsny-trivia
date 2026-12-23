@@ -712,3 +712,32 @@ test('textSizeValue: only the three sizes, anything else is Normal', () => {
   assert.equal(L.textSizeValue(1.3), '1.3');
   for (const bad of [null, undefined, '', '2', '1.1', 'large', '0']) assert.equal(L.textSizeValue(bad), '1');
 });
+
+// Backlog #45: days an admin cancelled.
+test('a voided day neither breaks nor extends a streak, a missed day still breaks it', () => {
+  const voids = new Map([['2026-12-23', { at: 'x' }]]);
+  const u = { dailyStreak: 6, lastDailyDate: '2026-12-22' };
+  assert.equal(L.liveDailyStreak(u, '2026-12-23', voids), 6);
+  assert.equal(L.liveDailyStreak(u, '2026-12-24', voids), 6);
+  assert.equal(L.liveDailyStreak(u, '2026-12-24'), 0);
+  assert.equal(L.liveDailyStreak(u, '2026-12-25', voids), 0);
+  assert.equal(L.nextDailyStreak('2026-12-22', 6, '2026-12-24', voids), 7);
+  assert.equal(L.nextDailyStreak('2026-12-21', 6, '2026-12-24', voids), 1);
+  assert.equal(L.nextDailyStreak(undefined, 0, '2026-12-24', voids), 1);
+  assert.equal(L.dailyRun(new Set(['2026-12-21', '2026-12-22']), '2026-12-24', voids), 3);
+  assert.equal(L.dailyRun(new Set(['2026-12-22', '2026-12-23']), '2026-12-24', voids), 3);   // played before the void: counts
+  assert.equal(L.dailyRun(new Set(['2026-12-21']), '2026-12-24', voids), 1);
+});
+test('dailyButtonState shows a voided day unless it was already played', () => {
+  const voids = new Map([['2026-12-17', { at: 'x' }]]);
+  const progress = { dateKey: '2026-12-17', answers: [{ questionId: 1, correct: true }] };
+  assert.equal(L.dailyButtonState({}, progress, '2026-12-17', voids).state, 'void');
+  assert.equal(L.dailyButtonState({ lastDailyDate: '2026-12-17' }, null, '2026-12-17', voids).state, 'played');
+  assert.equal(L.dailyButtonState({}, progress, '2026-12-18', voids).state, 'play');
+});
+test('unfinishedDailies drops a half-played voided day but keeps a finished one', () => {
+  const voids = new Map([['2026-12-17', {}], ['2026-12-18', {}]]);
+  const qs = [{ id: 1 }, { id: 2 }];
+  const entries = { a: { dateKey: '2026-12-17', answers: [1], questions: qs }, b: { dateKey: '2026-12-18', answers: [1, 2], questions: qs } };
+  assert.deepEqual(L.unfinishedDailies(entries, {}, '2026-12-20', voids).map(x => x.dateKey), ['2026-12-18']);
+});

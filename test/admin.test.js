@@ -11,13 +11,13 @@ function admin() {
   const data=new Map([['users/kristen',clone(original)],['dailies/2026-10-29',{questionIds:[1]}],['flags/f',{comment:'test'}]]);
   const listeners=new Map(), elements=new Map();let serial=0;
   const doc=path=>({id:path.split('/').at(-1),collection:name=>collection(path+'/'+name),
-    get:async()=>({id:path.split('/').at(-1),ref:doc(path),exists:data.has(path),data:()=>clone(data.get(path))}),
+    get:async()=>({id:path.split('/').at(-1),ref:doc(path),exists:data.has(path),data:()=>{const v=clone(data.get(path));if(v?.at?.iso){const iso=v.at.iso;v.at={toDate:()=>new Date(iso)};}return v;}}),
     set:async value=>{data.set(path,clone(value));},update:async patch=>{data.set(path,{...data.get(path),...clone(patch)});}});
   const collection=path=>({doc:id=>doc(path+'/'+(id || 'generated-'+(++serial))),orderBy:()=>collection(path),limit:()=>collection(path),
     get:async()=>{const docs=await Promise.all([...data.keys()].filter(k=>k.startsWith(path+'/') && k.split('/').length===path.split('/').length+1).map(k=>doc(k).get()));
-      docs.sort((a,b)=>(b.data().at||'').localeCompare(a.data().at||''));return {docs,empty:!docs.length};}});
+      docs.sort((a,b)=>String(b.data().at||'').localeCompare(String(a.data().at||'')));return {docs,empty:!docs.length};}});
   const db={collection,runTransaction:async fn=>fn({get:ref=>ref.get(),set:(ref,value)=>ref.set(value),update:(ref,value)=>ref.update(value)})};
-  const firestore=()=>db;firestore.FieldValue={delete:()=>null};
+  const firestore=()=>db;firestore.FieldValue={delete:()=>null,serverTimestamp:()=>({iso:'2026-12-23T12:00:00.000Z'})};
   const context=vm.createContext({console,Date,Set,Map,Promise,setTimeout,clearTimeout,confirm:()=>true,
     firebase:{initializeApp(){},firestore},window:{addEventListener(){}},
     document:{getElementById:id=>{if(!elements.has(id))elements.set(id,{textContent:'',innerHTML:'',addEventListener:(event,fn)=>listeners.set(id+':'+event,fn)});return elements.get(id);}},
@@ -116,4 +116,25 @@ test('resolution rendering escapes notes and exposes legacy gaps without deletin
   assert.match(a.elements.get('output').innerHTML,/&lt;img/);
   assert.doesNotMatch(a.elements.get('output').innerHTML,/<img/);
   assert.doesNotMatch(a.elements.get('output').innerHTML,/deleteFlag/);
+});
+
+test('voiding a day needs a reason and an existing set, happens once, and is backed up',async()=>{
+  const a=admin();
+  await assert.rejects(a.run("voidDay('2026-10-29','  ')"),/reason/);
+  await assert.rejects(a.run("voidDay('2026-10-30','Broken')"),/no question set/);
+  assert.equal([...a.data.keys()].filter(k=>k.startsWith('dailyVoids/')).length,0);
+  await a.run("voidDay('2026-10-29',' Two answers are right. ')");
+  assert.equal(a.data.get('dailyVoids/2026-10-29').reason,'Two answers are right.');
+  await assert.rejects(a.run("voidDay('2026-10-29','Again')"),/already voided/);
+  await a.run('downloadBackup()');
+  assert.equal(JSON.stringify(a.context.downloaded.value.dailyVoids),
+    JSON.stringify([{id:'2026-10-29',at:'2026-12-23T12:00:00.000Z',reason:'Two answers are right.'}]));
+});
+test('the admin page and backup still work before the void rules are deployed',async()=>{
+  const a=admin();
+  await a.run("fetchVoids=async()=>{throw Object.assign(new Error('denied'),{code:'permission-denied'});}");
+  await a.run('loadUsers()');assert.match(a.elements.get('users-output').innerHTML,/Kristen/);
+  await a.run('downloadBackup()');assert.equal(a.context.downloaded.value.dailyVoids.length,0);
+  await a.run('loadVoidState()');assert.match(a.elements.get('void-state').textContent,/rules are deployed/);
+  assert.equal(a.elements.get('void-form').hidden,true);
 });

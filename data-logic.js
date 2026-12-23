@@ -45,14 +45,7 @@ function prepareStatsUpdate(user, args, op) {
   if (u.lastDailyDate) dates.add(u.lastDailyDate);
   if (u.prevDailyDate) dates.add(u.prevDailyDate);
   const firstDaily = !!daily && !dates.has(date);
-  let streak = 0;
-  if (daily) {
-    let cursor = date;
-    do {
-      streak++;
-      cursor = new Date(Date.parse(cursor + 'T12:00:00Z') - 86400000).toISOString().slice(0, 10);
-    } while (dates.has(cursor));
-  }
+  const streak = daily ? dailyRun(dates, date, op?.voids) : 0;
   const breakdown = op ? scoreBreakdown(op.answers, firstDaily, streak, op.complete) : null;
   const earned = op?.earned ?? (breakdown ? breakdown.total : points);
   u.totalAnswered = (u.totalAnswered || 0) + answered;
@@ -102,16 +95,20 @@ function prepareStatsUpdate(user, args, op) {
       u.prevDailyDate = prev.date; u.prevDailyScore = prev.score ?? 0; u.prevDailyPoints = prev.points ?? 0;
       u.prevDailyAnswers = prev.answers || null;
     }
-    let last = latest.date, current = 0;
-    while (dates.has(last)) {
-      current++;
-      last = new Date(Date.parse(last + 'T12:00:00Z') - 86400000).toISOString().slice(0, 10);
-    }
-    u.dailyStreak = current;
+    u.dailyStreak = dailyRun(dates, latest.date, op?.voids);
   }
   if (log) u.gameLog = appendGameLog(u.gameLog, { ...log, points: earned, ...(daily ? { firstDaily } : {}) });
   return { user: u, breakdown, firstDaily, points: earned, score: correct,
     answers: op ? serializeAnswers(op.answers) : null };
+}
+
+// A voided day (backlog #45) scores only for games finished before it was voided.
+// A game without finishedAt was finished on an app version older than voiding.
+function rejectVoided(daily, op, voids) {
+  const at = daily && voids.get(daily.dateKey)?.at;
+  if (at && op?.finishedAt && op.finishedAt >= at) {
+    throw Object.assign(new Error("This challenge was cancelled, so it doesn't count. Your streak is safe."), { code: 'void-day' });
+  }
 }
 
 // A correct practice answer takes a question off the missed list (owner decision

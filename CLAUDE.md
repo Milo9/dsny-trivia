@@ -41,7 +41,7 @@ those in memory or the git-ignored `private/` folder.
 | `storage.js` | `FirebaseAdapter` (active) and `LocalStorageAdapter`. |
 | `app.js` | DOM, screens, wiring. Never redeclare a top-level name from the files above (duplicate `const` = SyntaxError that kills the app; duplicate `function` silently shadows the tested one). |
 | `sw.js` | Service worker: offline practice cache for same-origin app files and questions; Firestore stays network-only. |
-| `review.html` | Admin page: flags (immutable resolution events), resets/restores, backups, difficulty hints. |
+| `review.html` | Admin page: flags (immutable resolution events), resets/restores, voiding today's challenge, backups, difficulty hints. |
 | `_config.yml` | Jekyll excludes for GitHub Pages: keeps `audit/`, `docs/`, `scripts/`, `test/`, `*.md` off the published site. Runtime files must stay outside those paths. |
 | `firestore.rules`, `firebase.json` | Versioned rules; deployed separately (see SECURITY.md). |
 | `questions/manifest.json` | `{shards: [...], retired: "questions/retired.json"}`. |

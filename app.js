@@ -1,4 +1,4 @@
-const APP_VERSION = '1.96';
+const APP_VERSION = '1.97';
 
 const _localMemory = new Map();
 let _localDurable = true;
@@ -19,6 +19,10 @@ function saveSettings() { safeLocal.setItem('disney_settings',JSON.stringify(gam
 let _navigationEpoch = 0;
 let _startInFlight = false;
 let _offlinePractice = false;
+let _voids = new Map();   // days an admin cancelled (backlog #45): {dateKey: {at}}
+// Best effort: when they can't be read, the last known ones stay. The save itself
+// checks again (updateStats), so a cancelled day can't score because of this.
+async function loadVoids() { try { _voids = await storage.getDailyVoids(); } catch {} }
 
 // =============================================================================
 // State
@@ -163,7 +167,7 @@ function getDailyProgress(userId,date=todayKey()) { return pendingDailies(userId
 function saveDailyProgress(userId,dateKey,answers) {
   const entries=pendingDailies(userId);
   entries[dateKey]={dateKey,answers,questions:gameState.questions,gameId:gameState.gameId,
-    resetRevision:gameState.resetRevision || 0};
+    resetRevision:gameState.resetRevision || 0,finishedAt:gameState.finishedAt || null};
   safeLocal.setItem('disney_daily_archive_'+userId,JSON.stringify(entries));
   safeLocal.setItem(dailyProgressKey(userId),JSON.stringify(entries[dateKey]));
 }
@@ -279,6 +283,7 @@ function buildDailyGameState(questions, today) {
   const gs = reconcileDailyProgress(questions, valid, today);
   gs.gameId='daily_'+today; gs.dateKey=today; gs.userId=currentUser.id; gs.resetRevision=currentUser.resetRevision||0;
   gs.resumed = gs.answers.length > 0;
+  gs.finishedAt = valid?.finishedAt || null;
   markIfLateDaily(gs);
   return gs;
 }
@@ -849,7 +854,7 @@ async function renderHome({known, note}={}) {
   let users;
   clearTimeout(_homeRetryTimer);
   try {
-    users = known || await storage.getUsers();
+    [users] = known ? [known] : await Promise.all([storage.getUsers(), loadVoids()]);
   } catch (e) {
     if(epoch!==_navigationEpoch || _currentScreen!=='screen-home') return;
     list.innerHTML = `<p class="load-error">Couldn't load players. Trying again automatically…<br><small>${esc(e.message || e)}</small><br><a href="" onclick="location.reload()">Tap to retry now</a></p>`;
@@ -1050,9 +1055,14 @@ function renderHomeDaily(user, loading = false) {
   btn.classList.remove('done');
   if (!user) { btn.disabled = true; btn.textContent = 'Loading…'; line.innerHTML = ''; return; }
   const today = todayKey();
-  const {state, resumeCount} = dailyButtonState(user, getDailyProgress(user.id), today);
-  const streak = liveDailyStreak(user, today);
-  btn.disabled = false;
+  const {state, resumeCount} = dailyButtonState(user, getDailyProgress(user.id), today, _voids);
+  const streak = liveDailyStreak(user, today, _voids);
+  btn.disabled = state === 'void';
+  if (state === 'void') {
+    btn.textContent = "Today's challenge was cancelled";
+    line.textContent = voidLine(streak);
+    return;
+  }
   btn.textContent = state === 'played' ? '✓ Played today · Review answers'
     : state === 'resume' ? `▶️ Resume today's challenge (${Number(resumeCount)}/10)`
     : "⭐ Play today's challenge";
@@ -1060,6 +1070,11 @@ function renderHomeDaily(user, loading = false) {
   line.innerHTML = streak > 0
     ? `🔥 ${Number(streak)} day streak${state === 'played' ? '' : ' · keep it going'}<span class="streak-stars" aria-hidden="true">${streakStars(streak)}</span>`
     : 'Same 10 questions for everyone today. Start your streak!';
+}
+
+function voidLine(streak) {
+  return streak > 0 ? `🔥 Your ${Number(streak)} day streak is safe. A new challenge starts at the next reset.`
+    : 'A new challenge starts at the next reset.';
 }
 
 document.getElementById('btn-home-daily').addEventListener('click', async () => {
@@ -1112,7 +1127,7 @@ function renderStandings(users, me, curMonth) {
   users.map(u => ({u, pts: Number(effectivePeriodPoints(u, curMonth)) || 0}))
     .sort((a, b) => b.pts - a.pts || a.u.name.localeCompare(b.u.name))
     .forEach(({u, pts}, i) => {
-      const streak = liveDailyStreak(u, todayKey());
+      const streak = liveDailyStreak(u, todayKey(), _voids);
       const row = document.createElement('div');
       row.className = 'daily-cmp-row' + (me && u.id === me.id ? ' standings-me' : '');
       row.innerHTML = `
@@ -1154,7 +1169,7 @@ async function offerUnfinishedDaily(user, screen='screen-settings') {
   return 'proceed';
 }
 function oldestPendingDaily(userId) {
-  return unfinishedDailies(pendingDailies(userId),currentUser,todayKey())[0] || null;
+  return unfinishedDailies(pendingDailies(userId),currentUser,todayKey(),_voids)[0] || null;
 }
 
 // Add player
@@ -1451,25 +1466,30 @@ function renderSettings() {
   document.getElementById('btn-pending-daily').textContent=!pending ? ''
     : pendingDone ? 'Save your challenge from '+friendlyDate(pending.dateKey)
     : 'Finish the challenge from '+friendlyDate(pending.dateKey)+' · practice';
-  document.getElementById('btn-daily-challenge').disabled=_offlinePractice;
   updateResetClock();
   document.getElementById('settings-user-name').textContent = currentUser.name;
   renderCatStats(currentUser);
   updateAvailableHint();
 
   const today    = todayKey();
-  const streak   = liveDailyStreak(currentUser, today);
+  const streak   = liveDailyStreak(currentUser, today, _voids);
   const statusEl = document.getElementById('daily-status');
   const btn      = document.getElementById('btn-daily-challenge');
   // Same decision as home's one-tap button (backlog #33).
-  const {state, resumeCount} = dailyButtonState(currentUser, getDailyProgress(currentUser.id), today);
+  const {state, resumeCount} = dailyButtonState(currentUser, getDailyProgress(currentUser.id), today, _voids);
   const played = state === 'played';
+  btn.disabled = _offlinePractice || state === 'void';
 
   if (played) {
     statusEl.textContent = `✓ Played today · 🔥 ${streak} day streak`;
     statusEl.className   = 'daily-status daily-done';
     btn.textContent      = '📋 Review Today\'s Questions';
     btn.classList.add('done');
+  } else if (state === 'void') {
+    statusEl.textContent = voidLine(streak);
+    statusEl.className   = 'daily-status';
+    btn.textContent      = "Today's challenge was cancelled";
+    btn.classList.remove('done');
   } else if (resumeCount > 0) {
     statusEl.textContent = `▶️ ${resumeCount} of 10 answered — pick up where you left off`;
     statusEl.className   = 'daily-status daily-active';
@@ -1509,7 +1529,12 @@ async function startDaily(date=todayKey(),pending=null,{button=null,back='settin
     if(await offerGameResume('start')!=='proceed') return;
     let questions=pending?.questions;
     if(!questions?.length) {
-      questions=await storage.getDailyQuestions(date);
+      [questions]=await Promise.all([storage.getDailyQuestions(date),loadVoids()]);
+      if(dailyButtonState(owner,null,date,_voids).state==='void') {   // cancelled since the button was drawn
+        if(epoch!==_navigationEpoch || currentUser?.id!==owner.id) return;
+        if(back==='home') renderHomeDaily(owner); else renderSettings();
+        return;
+      }
       if(!questions?.length) {
         const {ids,history}=await dailyExclusionSet(date);
         const candidates=pickDailyQuestions(QUESTIONS,date,10,ids);
@@ -1523,7 +1548,7 @@ async function startDaily(date=todayKey(),pending=null,{button=null,back='settin
     if(gameState.currentIndex>=questions.length) endGame(); else renderGameQuestion();
   } catch(e) {
     if(epoch===_navigationEpoch) await showAlert("Couldn't load the challenge",e.message || 'Check your connection and try again.');
-  } finally {_startInFlight=false;btn.disabled=false;}
+  } finally {_startInFlight=false;btn.disabled=dailyButtonState(owner,null,todayKey(),_voids).state==='void';}
 }
 document.getElementById('btn-daily-challenge').addEventListener('click',()=>startDaily());
 document.getElementById('btn-pending-daily').addEventListener('click',()=>{
@@ -1773,6 +1798,7 @@ function handleAnswer(selectedIdx) {
   // A late daily, now finished, is done with: drop its archived answers so it
   // isn't offered again (Exit on a finished practice game skips endGame).
   if (gameState.lateDaily && gameState.answers.length === gameState.questions.length) clearDailyProgress(gameState.userId || currentUser.id, gameState.dateKey);
+  if (gameState.answers.length === gameState.questions.length) gameState.finishedAt = new Date().toISOString();
   checkpointGame();
   // Save the moment the last answer is in, not on "See Results": closing the app
   // on the final answer must not lose the game.
@@ -1972,10 +1998,10 @@ async function endGame() {
     // for the updated doc, so it is captured here, once.
     if(state.usualPct===undefined) state.usualPct=_offlinePractice ? null : usualAccuracy(currentUser);
     // Provisional points while saving; the server's breakdown replaces them.
-    if(!state.saved) {
+    if(!state.saved && !state.resetInvalid) {   // a refused save (reset, voided day) earned nothing
       const owner=currentUser;
       state.scoreBreakdown=state.isPractice ? {base:0,streakBonus:0,perfectBonus:0,dailyBonus:0,total:0}
-        : scoreBreakdown(state.answers,state.isDaily && owner.lastDailyDate!==state.dateKey,nextDailyStreak(owner.lastDailyDate,owner.dailyStreak,state.dateKey));
+        : scoreBreakdown(state.answers,state.isDaily && owner.lastDailyDate!==state.dateKey,nextDailyStreak(owner.lastDailyDate,owner.dailyStreak,state.dateKey,_voids));
       state.pointsEarned=state.scoreBreakdown.total;
     }
   }
@@ -2003,7 +2029,7 @@ function saveGame(state) {
     try {
       const result=await storage.updateStats(userId,state.answers.length,score,0,daily,buildCatStats(state.answers),
         state.answers.map(a=>a.question.id),date.slice(0,7),gameLogEntry(state,'complete',0,false),
-        {gameId:state.gameId,resetRevision:state.resetRevision||0,dateKey:date,answers:state.answers,complete:true});
+        {gameId:state.gameId,resetRevision:state.resetRevision||0,dateKey:date,answers:state.answers,complete:true,finishedAt:state.finishedAt||null});
       state.saved=true;
       state.alreadySaved=!!result.alreadySaved;
       state.scoreBreakdown=result.breakdown || state.scoreBreakdown;
@@ -2019,8 +2045,9 @@ function saveGame(state) {
       if(state.isDaily) clearDailyProgress(userId,date); else clearGameCheckpoint(userId,state.gameId);
     } catch(e) {
       state.saveFailed=true; state.saveError=e.message;
-      if(e.code==='reset-game') {
+      if(e.code==='reset-game' || e.code==='void-day') {
         state.resetInvalid=true;
+        if(e.code==='void-day') { state.scoreBreakdown=scoreBreakdown([],false,0); state.pointsEarned=0; loadVoids(); }
         if(state.isDaily) clearDailyProgress(userId,date); else clearGameCheckpoint(userId,state.gameId);
       } else scheduleSync();
     } finally {
@@ -2117,7 +2144,7 @@ async function refreshVisibleData() {
   if(_currentScreen==='screen-home') renderHome();
   else if(_currentScreen==='screen-settings' && currentUser && !_offlinePractice) {
     const owner=currentUser.id,epoch=_navigationEpoch;
-    try {const users=await storage.getUsers();if(epoch!==_navigationEpoch||currentUser?.id!==owner)return;currentUser=users.find(u=>u.id===owner)||currentUser;renderSettings();}catch{}
+    try {const [users]=await Promise.all([storage.getUsers(),loadVoids()]);if(epoch!==_navigationEpoch||currentUser?.id!==owner)return;currentUser=users.find(u=>u.id===owner)||currentUser;renderSettings();}catch{}
   }
 }
 

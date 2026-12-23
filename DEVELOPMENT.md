@@ -150,6 +150,21 @@ legacy daily migration and old checkpoints, and never enter a new game's pool.
 Never randomly replace a missing historical question. Show an unavailable state
 if its original record cannot be recovered.
 
+**Voided days** (backlog #45): the admin page can void today's challenge when its set is
+broken (reason required, final). The void is a separate record, `dailyVoids/{date}`.
+
+- Home and the setup screen show "Today's challenge was cancelled" with the button off
+  (`dailyButtonState` state `void`). Opening the daily reads the voids again, so a screen
+  drawn earlier can't start it. A half-played one is dropped, not offered later as practice.
+- Streaks skip a voided day: it neither counts nor breaks the run (`dailyRun`,
+  `playableDaysDiff`; `liveDailyStreak` and `nextDailyStreak` take the voids).
+- Points already saved stay. `rejectVoided` (data-logic.js) refuses a save only when the
+  game's `finishedAt` (set at the last answer, kept in the daily archive) is later than the
+  void, so a game finished before it but saved later still counts. The player sees +0 and why.
+- `updateStats` reads the voids for every daily save; if they can't be read, the save fails
+  and is retried. Installed apps older than v1.97 don't know about voids until they update.
+- Checks: `visual_check.py --void-only` and `--admin-only`.
+
 **Family reveal** (backlog #36): in a daily (scored or a late replay, never a regular
 or practice game), once an answer is locked in, a row of chips under the feedback
 message shows what everyone else who has played that day picked: "Anna ✓" or

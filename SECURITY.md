@@ -29,6 +29,14 @@ only a cache: the app writes it best effort and rebuilds missing days from
 `dailies/*`, so the app keeps working, just more slowly, if these rules are not
 yet deployed.
 
+`dailyVoids/{date}` (`{at, reason}`, backlog #45) cancels a broken day; the set itself
+stays unchanged. The rules accept only today's date (08:00 UTC rollover), only once that
+day's set exists, stamped with the server's time, and never an edit or delete. Without
+accounts they can't tell an admin from anyone else: someone using the public app
+configuration could void today too. That can't change scores, questions or any other day.
+Until these rules are deployed, the app reads "no voided days" and the admin page says
+voiding is not available yet.
+
 Run emulator checks against a demo project, never the production project:
 
 ```

@@ -6,6 +6,8 @@ FIREBASE_STUB = r"""
     ['flags/report',{questionId:1,questionText:'Which option is correct?',correctAnswer:'A',difficulty:'easy',category:'movies',reportedBy:'Tester',timestamp:'2026-11-01T12:00:00Z',comment:'Check the options.'}],
     ['flags/legacy',{questionId:2,questionText:'Legacy report',correctAnswer:'B',difficulty:'medium',category:'movies',_resolved:true}]
   ]);
+  const day=new Date(Date.now()-8*3600000).toISOString().slice(0,10);
+  data.set('dailies/'+day,{questionIds:[1]});
   let serial=0;
   const doc=path=>({id:path.split('/').pop(),collection:name=>collection(path+'/'+name),
     get:async()=>({exists:data.has(path),data:()=>data.get(path)}),
@@ -14,7 +16,9 @@ FIREBASE_STUB = r"""
     .filter(([key])=>key.startsWith(path+'/')&&key.split('/').length===path.split('/').length+1)
     .map(([key,value])=>({id:key.split('/').pop(),data:()=>value}))})});
   const db={collection,runTransaction:async fn=>fn({get:ref=>ref.get(),set:(ref,v)=>ref.set(v),update:(ref,v)=>ref.update(v)})};
-  window.firebase={initializeApp(){},firestore:()=>db};
+  const firestore=()=>db;
+  firestore.FieldValue={serverTimestamp:()=>{const now=new Date();return {toDate:()=>now};}};
+  window.firebase={initializeApp(){},firestore};
   window.testFlagData=data;
 })();
 """
@@ -54,6 +58,20 @@ def run_admin_checks(browser, base, check):
     page.get_by_role('button', name='Export JSON', exact=False).click()
     check.ok('Corrected the attribution' in page.inner_text('#json-out'), 'flag export includes resolution history')
     page.screenshot(path=str(check.out / 'admin-flag-history.png'), full_page=True)
+    page.wait_for_selector('#void-form:not([hidden])')
+    page.once('dialog', lambda d: d.dismiss())
+    page.fill('#void-reason', 'Two answers were right.')
+    page.click('#void-save')
+    voids = "[...testFlagData.keys()].filter(k=>k.startsWith('dailyVoids/')).length"
+    check.ok(page.evaluate(voids) == 0, 'cancelling the confirmation voids nothing')
+    page.locator('#void-form').scroll_into_view_if_needed()
+    page.screenshot(path=str(check.out / 'admin-void-before.png'))
+    page.once('dialog', lambda d: d.accept())
+    page.click('#void-save')
+    page.wait_for_function("document.getElementById('void-state').textContent.includes('was voided')")
+    check.ok(page.evaluate(voids) == 1 and 'Two answers were right.' in page.inner_text('#void-state')
+             and not page.is_visible('#void-form'), 'voiding today records the reason and closes the form')
+    page.screenshot(path=str(check.out / 'admin-void-after.png'))
     page.set_viewport_size({'width': 390, 'height': 844})
     row.get_by_role('button', name='Resolve', exact=False).click()
     page.locator('#flag-resolution-form').scroll_into_view_if_needed()

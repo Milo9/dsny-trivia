@@ -47,6 +47,8 @@
     .resolved { opacity: 0.7; }
     .tag-resolved { color: #888; font-size: 11px; }
     #json-out { display: none; background: #1a1a1a; border: 1px solid #333; padding: 16px; font-size: 12px; overflow-x: auto; white-space: pre; margin-top: 16px; color: #ccc; border-radius: 4px; }
+    #void-form label { display: block; margin: 12px 0; }
+    #void-form textarea { display: block; box-sizing: border-box; width: 100%; max-width: 650px; padding: 8px; background: #111; color: #eee; border: 1px solid #666; }
     #flag-resolution-form { background: #1a1a1a; padding: 16px; margin: 16px 0; border: 1px solid #444; }
     #flag-resolution-form label { display: block; margin: 12px 0; }
     #flag-resolution-form input, #flag-resolution-form textarea, #flag-resolution-form select { display: block; box-sizing: border-box; width: 100%; max-width: 650px; padding: 8px; background: #111; color: #eee; border: 1px solid #666; }
@@ -79,6 +81,16 @@
 <pre id="json-out"></pre>
 
 <hr style="border:none;border-top:1px solid #333;margin:36px 0 24px;">
+<h2 style="color:#ffd700;margin-bottom:4px;">📅 Void today's challenge</h2>
+<p class="meta">For a broken question set. Players see "Today's challenge was cancelled" and nobody's streak breaks. Anyone who already finished keeps their points. A void is final.</p>
+<p id="void-state">Loading…</p>
+<form id="void-form" hidden>
+  <label>Reason <textarea id="void-reason" required maxlength="500" rows="2"></textarea></label>
+  <button type="submit" class="danger" id="void-save">⚠ Void this day</button>
+</form>
+<p id="void-status" role="status" aria-live="polite"></p>
+
+<hr style="border:none;border-top:1px solid #333;margin:36px 0 24px;">
 <h2 style="color:#ffd700;margin-bottom:4px;">👥 Users &amp; Score Reset</h2>
 <p class="meta">Reset stats, points, streaks, and daily history for one or all players.</p>
 <div class="controls">
@@ -96,8 +108,8 @@
 <!-- Firebase compat SDK (same version as storage.js) -->
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
-<script src="game-logic.js?v=1.96"></script>
-<script src="data-logic.js?v=1.96"></script>
+<script src="game-logic.js?v=1.97"></script>
+<script src="data-logic.js?v=1.97"></script>
 <script>
 firebase.initializeApp({
   apiKey:            "AIzaSyC_keHyGc1Z46rzqB9wNKJ36wZgHscfGrQ",
@@ -270,6 +282,54 @@ function esc(str) {
 }
 
 // =============================================================================
+// Void today's challenge (backlog #45). The rules allow only today's date, only
+// once its set exists, and no undo.
+// =============================================================================
+// Until the rules with dailyVoids are deployed, reading it is refused.
+async function fetchVoids() {
+  const docs=(await db.collection('dailyVoids').get()).docs;
+  return new Map(docs.map(d=>[d.id,{at:d.data().at.toDate().toISOString(),reason:d.data().reason}]));
+}
+function noVoidsYet(error) { if(error?.code==='permission-denied')return new Map();throw error; }
+async function loadVoidState() {
+  const state=document.getElementById('void-state'),form=document.getElementById('void-form'),date=todayKey();
+  form.hidden=true;
+  try {
+    const [voids,set]=await Promise.all([fetchVoids(),db.collection('dailies').doc(date).get()]);
+    const done=voids.get(date);
+    state.textContent=done ? `✗ Today (${date}) was voided ${formatDate(done.at)}: ${done.reason}`
+      : set.exists ? `✓ Today (${date}) has a question set and is not voided.`
+      : `Today (${date}) has no question set yet: nothing to void.`;
+    form.hidden=!!done || !set.exists;
+  } catch(e) {
+    state.textContent=e.code==='permission-denied' ? 'Not available until the new database rules are deployed (see SECURITY.md).'
+      : 'Could not check today: '+e.message;
+  }
+}
+async function voidDay(date,reason) {
+  reason=reason.trim();
+  if(!reason || reason.length>500)throw new Error('Enter a reason.');
+  const ref=db.collection('dailyVoids').doc(date),set=db.collection('dailies').doc(date);
+  await db.runTransaction(async tx=>{
+    if((await tx.get(ref)).exists)throw new Error('This day is already voided.');
+    if(!(await tx.get(set)).exists)throw new Error('This day has no question set yet.');
+    tx.set(ref,{at:firebase.firestore.FieldValue.serverTimestamp(),reason});
+  });
+}
+document.getElementById('void-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const date=todayKey(),button=document.getElementById('void-save'),status=document.getElementById('void-status');
+  if(!confirm(`Void the challenge of ${date} for every player? This can't be undone.`))return;
+  button.disabled=true;status.textContent='Saving…';
+  try {
+    await voidDay(date,document.getElementById('void-reason').value);
+    status.textContent='Voided ✓';document.getElementById('void-reason').value='';
+  } catch(error) {status.textContent='Not voided: '+error.message;}
+  finally {button.disabled=false;}
+  await loadVoidState();
+});
+
+// =============================================================================
 // Users & Score Reset
 // =============================================================================
 let cachedUsers = [];
@@ -335,9 +395,10 @@ async function downloadBackup() {
   if(adminBusy)return;
   adminBusy=true;document.getElementById('admin-status').textContent='Preparing backup…';
   try {
-    const backup={schema:1,at:new Date().toISOString(),users:await fetchUsers(),games:{},dailies:[],flags:[],homework:null};
+    const backup={schema:1,at:new Date().toISOString(),users:await fetchUsers(),games:{},dailies:[],dailyVoids:[],flags:[],homework:null};
     for(const u of backup.users)backup.games[u._docId]=(await db.collection('users').doc(u._docId).collection('games').get()).docs.map(d=>({id:d.id,...d.data()}));
     backup.dailies=(await db.collection('dailies').get()).docs.map(d=>({id:d.id,...d.data()}));
+    backup.dailyVoids=[...await fetchVoids().catch(noVoidsYet)].map(([id,v])=>({id,...v}));
     backup.flags=await fetchFlags();
     const hw=await db.collection('weeklyHomework').doc('state').get();backup.homework=hw.exists?hw.data():null;
     downloadJSON(backup,'disney-trivia-backup-'+backup.at.slice(0,10)+'.json');
@@ -391,7 +452,7 @@ async function exportDifficultyReport() {
 async function loadUsers() {
   const out = document.getElementById('users-output');
   out.innerHTML = '<p class="meta">Loading…</p>';
-  const users = await fetchUsers();
+  const [users, voids] = await Promise.all([fetchUsers(), fetchVoids().catch(noVoidsYet)]);
   cachedUsers = users;
   if (!users.length) {
     out.innerHTML = '<p class="empty">No users found.</p>';
@@ -403,7 +464,7 @@ async function loadUsers() {
   users.forEach((u, i) => {
     const pct = u.totalAnswered ? Math.round(u.totalCorrect / u.totalAnswered * 100) + '%' : '—';
     const pts = (u.totalPoints || 0).toLocaleString();
-    const streak = liveDailyStreak(u, todayKey());   // a number: dailyStreak itself is untyped in the rules
+    const streak = liveDailyStreak(u, todayKey(), voids);   // a number: dailyStreak itself is untyped in the rules
     html += `<tr>
       <td style="color:#fff;font-weight:bold">${esc(u.name)}</td>
       <td>${u.gamesPlayed || 0}</td>
@@ -423,6 +484,7 @@ window.addEventListener('unhandledrejection',event=>{
   event.preventDefault();document.getElementById('admin-status').textContent='Request failed. Check your connection and retry.';
 });
 buildShardMap().then(loadFlags).catch(()=>{document.getElementById('output').textContent='Could not load flags. Retry with Refresh.';});
+loadVoidState();
 loadUsers().catch(()=>{document.getElementById('users-output').textContent='Could not load players. Retry with Refresh Users.';});
 </script>
 </body>

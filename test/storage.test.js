@@ -12,11 +12,11 @@ function adapter() {
   return context.storage;
 }
 const question={id:10,question:'Q?',answers:['A','B','C','D'],difficulty:'easy',category:'movies'};
-function submit(s,{daily=false,date='2026-10-29',id='game-a',revision=0,correct=true}={}) {
+function submit(s,{daily=false,date='2026-10-29',id='game-a',revision=0,correct=true,finishedAt=null}={}) {
   const answers=[{question,selectedText:correct?'A':'B',correct}];
   return s.updateStats('kristen',1,Number(correct),0,daily?{dateKey:date,answers:serializeAnswers(answers)}:null,
     buildCatStats(answers),[10],date.slice(0,7),{mode:daily?'daily':'regular',status:'complete',points:0},
-    {gameId:id,resetRevision:revision,dateKey:date,answers,complete:true});
+    {gameId:id,resetRevision:revision,dateKey:date,answers,complete:true,finishedAt});
 }
 test('a retry after a lost response returns the receipt without applying stats twice',async()=>{
   const s=adapter();const first=await submit(s),retry=await submit(s);
@@ -179,4 +179,21 @@ test('local getResolvedFlags returns this player\'s resolved reports with their 
   assert.equal(rows.length,1);
   assert.equal(rows[0].id,'a');assert.equal(rows[0].resolutionId,'e1');
   assert.equal(rows[0].resolution.outcome,'fixed');assert.equal(rows[0].resolution.reason,'Reworded.');
+});
+
+// Backlog #45: a voided day.
+function voidDay(s,date,at) { const d=s._load();d.dailyVoids={...d.dailyVoids,[date]:{at,reason:'Bad set.'}};s._save(d); }
+test('a voided day in the middle keeps the streak going without counting',async()=>{
+  const s=adapter();await submit(s,{daily:true,date:'2026-10-27'});voidDay(s,'2026-10-28','2026-10-28T12:00:00.000Z');
+  assert.equal((await submit(s,{daily:true,date:'2026-10-29'})).user.dailyStreak,2);
+  assert.equal((await submit(s,{daily:true,date:'2026-10-31'})).user.dailyStreak,1);
+});
+test('a voided day scores only games finished before the void, and keeps points already saved',async()=>{
+  const at='2026-10-29T12:00:00.000Z',late='2026-10-29T12:05:00.000Z';
+  const s=adapter();voidDay(s,'2026-10-29',at);
+  await assert.rejects(submit(s,{daily:true,finishedAt:late}),e=>e.code==='void-day');
+  assert.equal((await s.getUsers()).find(u=>u.id==='kristen').totalPoints,0);
+  assert.equal((await submit(s,{finishedAt:late})).points,600);   // regular games are unaffected
+  assert.equal((await submit(s,{daily:true,finishedAt:'2026-10-29T11:59:00.000Z'})).firstDaily,true);
+  assert.equal((await submit(s,{daily:true,finishedAt:late})).alreadySaved,true);
 });

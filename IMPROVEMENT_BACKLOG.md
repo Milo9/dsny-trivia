@@ -527,9 +527,9 @@ continuation, reset/undo/file restore, all in the emulator; total answers before
 *Recommendation:* wait. Today's download is small and no limit is near. Do it if loading or saving feels slow
 on a phone, or when the largest stored record passes about 60 KB.
 
-**45. OPEN, owner decides (being asked outside this repo). A bad daily set is permanent.** The rules let anyone
-create a day's set and nobody replace it. Suggested: an admin way to void a day. Needs a rules deploy.
-Change nothing until he answers.
+**45. ✅ DONE 2026-12-23 (v1.97, owner said yes) — A bad daily set is permanent.** The admin page can void
+today's challenge: DEVELOPMENT.md, "Voided days". The button works once the owner deploys the new
+`firestore.rules` (SECURITY.md has the command); until then the app behaves as before.
 
 **46. OPEN, owner decides (being asked outside this repo). Prune old run results in `audit/`.** About 200 MB in
 979 tracked files, 162 MB of it `audit/runs/`. Pruning shrinks the folder, not the git history. Delete nothing

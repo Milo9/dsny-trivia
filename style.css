@@ -1338,8 +1338,8 @@ input[type="text"]::placeholder { color: var(--muted); }
   overflow: hidden;
 }
 .btn-daily.done::after { display: none; }
-.btn-daily:hover  { opacity: 0.88; }
-.btn-daily:active { transform: scale(0.97); }
+.btn-daily:hover:not(:disabled)  { opacity: 0.88; }
+.btn-daily:active:not(:disabled) { transform: scale(0.97); }
 .btn-daily.done {
   background: linear-gradient(135deg, #0e1a3a, #1a0e3a);
   color: var(--primary);

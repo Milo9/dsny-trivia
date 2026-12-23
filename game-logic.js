@@ -151,19 +151,38 @@ function computeDaysDiff(prev, today) {
   return Math.round((new Date(ty, tm - 1, td) - new Date(py, pm - 1, pd)) / 86400000);
 }
 
+// Voided days (backlog #45): `voids` everywhere is a Map {dateKey: {at}} of days an
+// admin cancelled (storage.getDailyVoids). A voided day nobody could play must not
+// break a streak, so it is skipped: it neither counts nor ends the run.
+
+// Days from `last` to `today`, not counting voided days in between.
+function playableDaysDiff(last, today, voids) {
+  const skipped = [...(voids?.keys() || [])].filter(d => d > last && d < today).length;
+  return computeDaysDiff(last, today) - skipped;
+}
+
+// Length of the run of completed dailies ending on `end` (which counts itself).
+function dailyRun(dates, end, voids) {
+  let n = 0;
+  for (let d = end; d === end || dates.has(d) || voids?.has(d); d = addDays(d, -1)) {
+    if (d === end || dates.has(d)) n++;
+  }
+  return n;
+}
+
 // The daily streak after finishing today's daily: +1 if the last daily was
 // yesterday, otherwise it restarts at 1.
-function nextDailyStreak(lastDailyDate, currentStreak, today) {
-  return computeDaysDiff(lastDailyDate, today) === 1 ? (currentStreak || 0) + 1 : 1;
+function nextDailyStreak(lastDailyDate, currentStreak, today, voids) {
+  return playableDaysDiff(lastDailyDate, today, voids) === 1 ? (currentStreak || 0) + 1 : 1;
 }
 
 // The streak to show today. The stored dailyStreak is only rewritten when a
 // daily is saved, so after a missed day it still holds the old run; it is alive
 // only while the last daily was today or yesterday (today's can still extend it).
-function liveDailyStreak(user, today) {
+function liveDailyStreak(user, today, voids) {
   const streak = Math.max(0, Number(user?.dailyStreak) || 0);
   const last = user?.lastDailyDate;   // untyped in the rules: never let bad data throw on home
-  const gap = typeof last === 'string' ? computeDaysDiff(last, today) : Infinity;
+  const gap = typeof last === 'string' ? playableDaysDiff(last, today, voids) : Infinity;
   return gap === 0 || gap === 1 ? streak : 0;
 }
 
@@ -227,11 +246,13 @@ function isLateDaily(state, today) {
 // oldest first. `entries` is the local archive ({dateKey: progress}). Skips
 // today's (resumed from the Daily Challenge button), entries from before a score
 // reset, and days the player already completed (e.g. finished on another device),
-// which would otherwise be offered forever for no points.
-function unfinishedDailies(entries, user, today) {
+// which would otherwise be offered forever for no points. A half-played voided day
+// is skipped too; a fully answered one stays (it may have been finished in time).
+function unfinishedDailies(entries, user, today, voids) {
   const done = completedDailySet(user);
   return Object.values(entries || {})
     .filter(p => p?.dateKey && p.dateKey !== today && p.answers?.length && !done.has(p.dateKey)
+      && !(voids?.has(p.dateKey) && !(p.answers.length >= p.questions?.length))
       && (p.resetRevision || 0) === (user?.resetRevision || 0))
     .sort((a, b) => a.dateKey.localeCompare(b.dateKey));
 }
@@ -473,11 +494,13 @@ function dailyResumeCount(progress, today, resetRevision = 0) {
   return reconcileDailyProgress(progress.questions, progress, today).answers.length;
 }
 
-// Which of its three states the Daily Challenge button shows (home and the setup
-// screen share this, backlog #33): 'played' (saved today, any device), 'resume'
-// (started on this device; resumeCount answers kept) or 'play'.
-function dailyButtonState(user, progress, today) {
+// Which of its four states the Daily Challenge button shows (home and the setup
+// screen share this, backlog #33): 'played' (saved today, any device), 'void' (an
+// admin cancelled the day), 'resume' (started on this device; resumeCount answers
+// kept) or 'play'.
+function dailyButtonState(user, progress, today, voids) {
   if (user?.lastDailyDate === today) return { state: 'played', resumeCount: 0 };
+  if (voids?.has(today)) return { state: 'void', resumeCount: 0 };
   const resumeCount = dailyResumeCount(progress, today, user?.resetRevision);
   return { state: resumeCount > 0 ? 'resume' : 'play', resumeCount };
 }
@@ -682,7 +705,7 @@ function completedUnsavedGames(dailyArchives, checkpoints, questionsById = new M
       const gs = reconcileDailyProgress(entry.questions, entry, entry.dateKey);
       if (gs.answers.length !== entry.questions.length) continue;
       games.push({ ...gs, gameId: 'daily_' + entry.dateKey, dateKey: entry.dateKey, userId,
-        resetRevision: entry.resetRevision || 0, resumed: true, recovered: true });
+        resetRevision: entry.resetRevision || 0, finishedAt: entry.finishedAt || null, resumed: true, recovered: true });
     }
   }
   for (const [userId, cp] of Object.entries(checkpoints || {})) {
@@ -720,7 +743,7 @@ if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     shuffle, SEEN_MAX, capSeenIds, pickRegularQuestions,
     MIX_SHARES, CATEGORY_CAP_SHARE, MIN_ROUND_CATEGORIES, difficultyTargets, roundMix, pickBalanced,
-    dayKey, todayKey, monthKey, prevMonthKey, computeDaysDiff, nextDailyStreak, homeworkWeekKey,
+    dayKey, todayKey, monthKey, prevMonthKey, computeDaysDiff, dailyRun, nextDailyStreak, homeworkWeekKey,
     liveDailyStreak, dailyStandings, dailyAnswersFor, REVEAL_PICK_MAX, shortAnswer, familyReveal, completedDailySet, unfinishedDailies, isLateDaily, dailyResumeCount,
     dailyButtonState, dailyPlacement, ordinal, placementHeadline, USUAL_MIN_ANSWERS, usualAccuracy, resultsHeadline,
     SEASONS, seasonFor, activeSeason, christmasCountdown,
