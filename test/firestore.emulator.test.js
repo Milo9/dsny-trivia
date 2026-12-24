@@ -184,6 +184,17 @@ test('getResolvedFlags reads fixed and accepted reports under the deployed rules
     [['accepted','acc1','accepted','The answer is right.'],['fixed','fix1','fixed','Corrected the year.']]);
   assert.equal(rows[0].questionText,'Q from Kristen?');
   assert.deepEqual(await adapter.getResolvedFlags('Nobody'),[]);
+  // "Got it" (backlog #48): only the current decision of a resolved report, nothing else.
+  await assertFails(adapter.markFlagSeen('fixed','other'));
+  await assertFails(adapter.markFlagSeen('reopened','re1'));
+  await assertFails(adapter.markFlagSeen('legacy','x'));
+  await assertFails(ids.fixed.update({_seenResolutionId:'fix1',questionText:'changed'}));
+  await assertSucceeds(adapter.markFlagSeen('fixed','fix1'));
+  assert.deepEqual((await adapter.getResolvedFlags('Kristen')).map(r=>r.id),['accepted']);
+  // Reopened and decided again: a new decision, so a new notice.
+  await decide(ids.fixed,'re2',ev('reopened','Again.'),false);
+  await decide(ids.fixed,'fix4',ev('fixed','Second fix.'),true);
+  assert.deepEqual((await adapter.getResolvedFlags('Kristen')).map(r=>r.resolutionId).sort(),['acc1','fix4']);
 });
 
 test('practice clears a missed question under the deployed rules without touching scores',async()=>{

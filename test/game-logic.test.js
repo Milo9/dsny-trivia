@@ -684,12 +684,15 @@ test('flagNotices: first run marks reports resolved over 14 days ago as seen', (
   const first = L.flagNotices(flags, null, now);
   assert.deepEqual(first.show.map(n => n.resolutionId), ['r3', 'r2']);   // newest first, reopened never
   assert.deepEqual(first.seen, ['r1', 'r5']);                             // old and undated count as seen
+  assert.deepEqual(first.unsent, [{ id: 1, resolutionId: 'r1' }, { id: 5, resolutionId: 'r5' }]);
+  assert.equal(first.show[0].id, 3);
   assert.equal(first.show[0].outcome, 'accepted');
   assert.equal(first.show[1].questionText, 'Q 2?');
   // Later runs: the stored list decides, and nothing new is stored.
   const later = L.flagNotices(flags, ['r1', 'r5', 'r3'], now);
   assert.deepEqual(later.show.map(n => n.resolutionId), ['r2']);
   assert.equal(later.seen, null);
+  assert.deepEqual(later.unsent.map(n => n.resolutionId), ['r1', 'r3', 'r5']);   // seen here, server not told yet
 });
 
 test('flagNotices: at most three, reasons trimmed and capped, bad rows skipped', () => {
@@ -703,7 +706,7 @@ test('flagNotices: at most three, reasons trimmed and capped, bad rows skipped',
   assert.equal(show[0].reason.length, L.FLAG_REASON_MAX);
   assert.ok(show[0].reason.endsWith('…'));
   assert.equal(show[1].reason, '');
-  assert.deepEqual(L.flagNotices(undefined, null, now), { show: [], seen: [] });
+  assert.deepEqual(L.flagNotices(undefined, null, now), { show: [], seen: [], unsent: [] });
 });
 
 test('textSizeValue: only the three sizes, anything else is Normal', () => {

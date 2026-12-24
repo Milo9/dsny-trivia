@@ -60,6 +60,11 @@ The player app's home also reads flags and their resolution events (a player's o
 resolved reports, by name, backlog #38) under the same public-read rules; reasons are
 shown to players, so write them for the family to read.
 
+`flags/{id}._seenResolutionId` (backlog #48) records "Got it" on a decision. The rules let
+anyone set it, but only to the flag's current decision and only while it is resolved; it
+hides that notice and nothing else. **Not yet deployed.** Until then the write is
+refused and "Got it" holds on that device only, as before.
+
 ## GitHub repository settings
 
 The repo is public. Secret scanning ("Secret Protection") and push protection are

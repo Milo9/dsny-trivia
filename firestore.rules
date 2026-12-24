@@ -126,6 +126,11 @@ service cloud.firestore {
         && (request.resource.data._resolved
           ? getAfter(/databases/$(database)/documents/flags/$(flag)/resolutions/$(request.resource.data._resolutionId)).data.outcome in ['fixed','accepted']
           : getAfter(/databases/$(database)/documents/flags/$(flag)/resolutions/$(request.resource.data._resolutionId)).data.outcome == 'reopened');
+      // The player tapped "Got it" on the current decision (backlog #48). Only that
+      // pointer may change; a reopened report's next decision has a new id.
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['_seenResolutionId'])
+        && resource.data._resolved == true
+        && request.resource.data._seenResolutionId == resource.data._resolutionId;
       allow delete: if false;
       match /resolutions/{event} {
         allow read: if true;

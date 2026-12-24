@@ -179,6 +179,8 @@ test('local getResolvedFlags returns this player\'s resolved reports with their 
   assert.equal(rows.length,1);
   assert.equal(rows[0].id,'a');assert.equal(rows[0].resolutionId,'e1');
   assert.equal(rows[0].resolution.outcome,'fixed');assert.equal(rows[0].resolution.reason,'Reworded.');
+  await s.markFlagSeen('a','stale');assert.equal((await s.getResolvedFlags('Kristen')).length,1);
+  await s.markFlagSeen('a','e1');assert.equal((await s.getResolvedFlags('Kristen')).length,0);
 });
 
 // Backlog #45: a voided day.

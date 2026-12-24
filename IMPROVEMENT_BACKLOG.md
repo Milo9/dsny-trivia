@@ -542,3 +542,9 @@ stops at batch 2 ("close this batch before advancing") although all questions ar
 were edited and re-reviewed after it closed on 2026-11-02, so its saved hashes no longer match. Later batches may
 be the same. Harmless until "Audit the next shard" is used again; then re-close them, or let the queue accept a
 closed batch whose questions are all currently approved.
+
+**48. App side DONE 2026-12-23 (v1.98); rules deploy waits on the owner. "Got it" on a report notice is
+remembered on the server.** A player reported a notice that kept coming back; "Got it" was kept only on the device.
+Now it is also marked on the flag. Also fixed: a first run with no connection could store an empty seen list, after
+which old decisions showed as new. Which of these the player hit is not known.
+How it works: DEVELOPMENT.md → "Practice and content"; rules: SECURITY.md.

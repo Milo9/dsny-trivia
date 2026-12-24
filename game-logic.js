@@ -612,8 +612,9 @@ function textSizeValue(v) { return TEXT_SIZES.includes(String(v)) ? String(v) : 
 // `seen` is the device's list of resolution ids already shown, or null on the
 // first run, when everything resolved more than FLAG_NOTICE_FRESH_DAYS ago counts
 // as seen so nobody gets a pile of old notices. Returns the notices to show
-// (newest first, at most FLAG_NOTICE_MAX) and the seen list to store (null when
-// unchanged).
+// (newest first, at most FLAG_NOTICE_MAX), the seen list to store (null when
+// unchanged), and `unsent`: seen here but not yet marked on the server, which
+// leaves marked ones out of `flags`.
 const FLAG_NOTICE_MAX = 3, FLAG_NOTICE_FRESH_DAYS = 14, FLAG_REASON_MAX = 300;
 function flagNotices(flags, seen, nowMs = Date.now()) {
   const valid = (Array.isArray(flags) ? flags : []).filter(f => f && typeof f.resolutionId === 'string'
@@ -631,13 +632,15 @@ function flagNotices(flags, seen, nowMs = Date.now()) {
     .map(f => {
       const reason = String(f.resolution.reason || '').trim();
       return {
+        id: f.id,
         resolutionId: f.resolutionId,
         outcome: f.resolution.outcome,
         questionText: String(f.questionText || ''),
         reason: reason.length > FLAG_REASON_MAX ? reason.slice(0, FLAG_REASON_MAX - 1).trimEnd() + '…' : reason
       };
     });
-  return {show, seen: store};
+  const unsent = valid.filter(f => done.has(f.resolutionId)).map(f => ({id: f.id, resolutionId: f.resolutionId}));
+  return {show, seen: store, unsent};
 }
 
 // Rebuilds a regular gameState from a checkpoint ({questionIds, answers}).

@@ -1,4 +1,4 @@
-const APP_VERSION = '1.97';
+const APP_VERSION = '1.98';
 
 const _localMemory = new Map();
 let _localDurable = true;
@@ -962,10 +962,18 @@ async function renderHome({known, note}={}) {
 }
 
 // "Your report was fixed" (backlog #38): one card per newly resolved report of the
-// logged-in player, newest first, at most three (flagNotices). Seen resolution ids
-// are kept per device; a failed or slow fetch just shows nothing.
+// logged-in player, newest first, at most three (flagNotices). "Got it" is kept on
+// this device and sent to the server (backlog #48), so it holds on every device even if
+// this one forgets. A send that fails is repeated on a later launch. A failed or slow
+// fetch just shows nothing.
 const FLAG_SEEN_PREFIX = 'disney_flag_seen_';
 let _flagNoticeToken = 0;
+const _flagSeenSent = new Set();   // one try per decision per launch
+function sendFlagSeen(flagId, resolutionId) {
+  if (!flagId || _flagSeenSent.has(resolutionId)) return;
+  _flagSeenSent.add(resolutionId);
+  storage.markFlagSeen(flagId, resolutionId).catch(() => {});
+}
 function flagSeenList(userId) {
   try { const v = JSON.parse(safeLocal.getItem(FLAG_SEEN_PREFIX + userId)); return Array.isArray(v) ? v : null; }
   catch { return null; }
@@ -979,10 +987,11 @@ async function renderFlagNotices(user) {
   try { flags = await storage.getResolvedFlags(user.name); } catch { flags = null; }
   if (token !== _flagNoticeToken || _currentScreen !== 'screen-home') return;
   if (!flags) { clear(); return; }
-  const {show, seen} = flagNotices(flags, flagSeenList(user.id));
+  const {show, seen, unsent} = flagNotices(flags, flagSeenList(user.id));
   if (seen) safeLocal.setItem(FLAG_SEEN_PREFIX + user.id, JSON.stringify(seen));
+  unsent.forEach(n => sendFlagSeen(n.id, n.resolutionId));
   box.innerHTML = show.map(n => `
-    <div class="flag-notice" data-resolution="${esc(n.resolutionId)}">
+    <div class="flag-notice" data-flag="${esc(n.id)}" data-resolution="${esc(n.resolutionId)}">
       <p class="flag-notice-title">${n.outcome === 'fixed'
         ? `✓ Thanks, ${esc(user.name)}! We fixed the question you reported:`
         : `🔍 Thanks, ${esc(user.name)}! We checked the question you reported and it stands:`}</p>
@@ -995,6 +1004,7 @@ async function renderFlagNotices(user) {
     const card = btn.closest('.flag-notice'), id = card.dataset.resolution;
     const list = (flagSeenList(user.id) || []).filter(x => x !== id).concat(id).slice(-200);
     safeLocal.setItem(FLAG_SEEN_PREFIX + user.id, JSON.stringify(list));
+    sendFlagSeen(card.dataset.flag, id);
     card.remove();
     if (!box.querySelector('.flag-notice')) box.classList.add('hidden');
   }));

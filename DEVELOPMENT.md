@@ -288,7 +288,11 @@ event; legacy flags with no event are skipped, reopened ones are not resolved) a
 `flagNotices` (game-logic.js) picks what to show: `fixed` and `accepted` decisions not
 yet seen, newest first, at most three, reason capped at 300 characters. Seen resolution
 ids live per device in `disney_flag_seen_<userId>`; the first run with no key marks
-everything decided more than 14 days ago as seen. "Got it" adds the id. A failed or
+everything decided more than 14 days ago as seen. "Got it" adds the id and, without
+waiting, sets `_seenResolutionId` on the flag (`markFlagSeen`, backlog #48);
+`getResolvedFlags` leaves out flags whose current decision is marked, so it holds on
+every device. Ids seen here but not marked there are sent again, once per launch. Both
+reads are server-only: an empty offline answer must not become the first run. A failed or
 slow fetch shows nothing and never delays the player list. Matching is by name, so a
 renamed player stops matching old reports (accepted). The cards sit below the player
 card so they never push the daily button down.

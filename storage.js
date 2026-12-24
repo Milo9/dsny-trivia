@@ -87,6 +87,10 @@ class LocalStorageAdapter {
     return (this._load().flags || []).filter(f => f.reportedBy === name && f._resolved === true)
       .map(f => resolvedFlagRecord(f._id || '', f, f.resolutions?.[f._resolutionId])).filter(Boolean);
   }
+  async markFlagSeen(flagId, resolutionId) {
+    const d = this._load(), f = (d.flags || []).find(x => x._id === flagId);
+    if (f && f._resolved === true && f._resolutionId === resolutionId) { f._seenResolutionId = resolutionId; this._save(d); }
+  }
   async getLeaderboard(period = null) { return sortLeaderboard(await this.getUsers(),period); }
   _effectivePeriodPoints(u,k) { return effectivePeriodPoints(u,k); }
 }
@@ -107,7 +111,10 @@ function sortLeaderboard(users, period) {
     || a.name.localeCompare(b.name));
 }
 
+// The player already tapped "Got it" on this report's current decision (any device).
+function flagSeen(flag) { return !!flag?._resolutionId && flag._seenResolutionId === flag._resolutionId; }
 function resolvedFlagRecord(id, flag, event) {
+  if (flagSeen(flag)) return null;
   if (!event || typeof flag?._resolutionId !== 'string' || !flag._resolutionId) return null;
   return {id, questionText: String(flag.questionText || ''), resolutionId: flag._resolutionId,
     resolution: {outcome: event.outcome, reason: String(event.reason || ''), at: String(event.at || '')}};
@@ -323,20 +330,26 @@ class FirebaseAdapter {
   // "Send Report" disabled for the rest of the session.
   async flagReport(report) { await this._withTimeout(()=>this.db.collection('flags').add(report),WRITE_WAIT); }
   async getFlags() { return this._withTimeout(async()=>(await this.db.collection('flags').get()).docs.map(d=>({_id:d.id,...d.data()}))); }
-  // This player's resolved reports, each with its current decision (backlog #38).
+  // This player's resolved reports they have not said "Got it" to (markFlagSeen), each
+  // with its current decision (backlog #38). Server-only: offline, the SDK would answer
+  // "none" from an empty cache, and a first run would then store an empty seen list.
   // Matched by name (no accounts). A legacy flag with no event, or whose event is
   // missing, is skipped; a reopened flag has _resolved false and is not returned.
   async getResolvedFlags(name) {
     return this._withTimeout(async()=>{
-      const snap=await this.db.collection('flags').where('reportedBy','==',name).where('_resolved','==',true).get();
+      const snap=await this.db.collection('flags').where('reportedBy','==',name).where('_resolved','==',true).get({source:'server'});
       const rows=await Promise.all(snap.docs.map(async d=>{
         const f=d.data();
-        if(typeof f._resolutionId!=='string' || !f._resolutionId) return null;
-        const e=await d.ref.collection('resolutions').doc(f._resolutionId).get();
+        if(typeof f._resolutionId!=='string' || !f._resolutionId || flagSeen(f)) return null;
+        const e=await d.ref.collection('resolutions').doc(f._resolutionId).get({source:'server'});
         return resolvedFlagRecord(d.id,f,e.exists?e.data():null);
       }));
       return rows.filter(Boolean);
     });
+  }
+  // "Got it" on a report's decision (backlog #48). Refused until the rules allow it.
+  async markFlagSeen(flagId,resolutionId) {
+    await this._withTimeout(()=>this.db.collection('flags').doc(flagId).update({_seenResolutionId:resolutionId}),WRITE_WAIT);
   }
   async getLeaderboard(period=null) {return sortLeaderboard(await this.getUsers(),period);}
   _effectivePeriodPoints(u,k) {return effectivePeriodPoints(u,k);}
