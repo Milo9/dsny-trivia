@@ -62,8 +62,8 @@ shown to players, so write them for the family to read.
 
 `flags/{id}._seenResolutionId` (backlog #48) records "Got it" on a decision. The rules let
 anyone set it, but only to the flag's current decision and only while it is resolved; it
-hides that notice and nothing else. **Not yet deployed.** Until then the write is
-refused and "Got it" holds on that device only, as before.
+hides that notice and nothing else. The owner deployed this rule 2026-12-23. Under older
+rules the write is refused and "Got it" holds on that device only.
 
 ## GitHub repository settings
 
