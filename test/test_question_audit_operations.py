@@ -307,6 +307,9 @@ class RetirementAndReportingTests(unittest.TestCase):
         self.assertEqual(len(history), 1)
         self.assertEqual(audit.read_json(history[0]), a)
         self.assertEqual(audit.read_json(path), b)
+        operations.save_completion(path,{**b,'report':{'questions':[1]}})   # same result: the bulky report is dropped
+        self.assertEqual(audit.read_json(path), b)
+        self.assertEqual(len(list(history[0].parent.glob('*.json'))), 1)
 
     def main(self, args):
         def load(): return audit.read_json(self.shard)

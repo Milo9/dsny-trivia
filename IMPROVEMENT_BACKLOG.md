@@ -531,6 +531,8 @@ on a phone, or when the largest stored record passes about 60 KB.
 today's challenge: DEVELOPMENT.md, "Voided days". The button works once the owner deploys the new
 `firestore.rules` (SECURITY.md has the command); until then the app behaves as before.
 
-**46. OPEN, owner decides (being asked outside this repo). Prune old run results in `audit/`.** About 200 MB in
-979 tracked files, 162 MB of it `audit/runs/`. Pruning shrinks the folder, not the git history. Delete nothing
-until he answers.
+**46. ✅ DONE 2026-12-23 (owner said yes) — Prune old run results in `audit/`.** Removed the whole-bank `report`
+copied into each of the 57 `audit/runs/*-result.json` files and the 16 superseded results in `*-result-history/`:
+`audit/runs/` went from 162 MB to 33 MB. Kept: plans, short results (the queue reads them), reviews, notes,
+sources and comparisons (the ledger cites 274 of them). New results are saved without the report. The removed
+files are in git history up to v1.97.

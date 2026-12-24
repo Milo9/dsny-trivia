@@ -153,6 +153,9 @@ def classify_change(corpus, ledger, qid, kinds, reviewer, reason, reference, as_
 def save_completion(path, result):
     from question_audit import digest, read_json, write_json
     path = Path(path)
+    # The whole-bank report is about 1.7 MB a file, nothing reads it back, and
+    # `question_audit.py report` rebuilds it (backlog #46).
+    result = {k: v for k, v in result.items() if k != 'report'}
     if path.exists():
         previous = read_json(path)
         if previous != result:
