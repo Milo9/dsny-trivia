@@ -532,6 +532,13 @@ that fails if the flag changed meanwhile); "fixed" needs the link to the change.
 the only production write the script can make, and still needs the owner's OK
 (CLAUDE.md, "Diagnosing player reports"). Outside testers' reports: docs/tester-brief.md.
 
+## Script menu
+
+`run-menu.toml` lists the scripts the owner can start himself from a script menu on his
+PC. A new script written for him to run gets its entry in the same commit. Tests,
+generators and anything that needs a review first (`deploy.ps1`, `flags.py close`) stay
+out. The file is public: generic wording, no names or addresses.
+
 ## Release status file
 
 `deploy.ps1` writes `artifacts/release-status.json` (not in git) while it runs, through

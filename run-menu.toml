@@ -1,0 +1,11 @@
+# Scripts the owner can start himself, for a local script menu. Not used by the app.
+# Rules: DEVELOPMENT.md, "Script menu". This repo is public: keep the wording generic.
+v = 1
+project = "Disney Trivia"
+
+[[script]]
+id = "open-reports"
+title = "Open question reports"
+does = "List the question reports that are still open, oldest first"
+run = ["python", "scripts/flags.py", "list"]
+mark = "looks"
