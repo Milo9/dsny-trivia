@@ -536,3 +536,9 @@ copied into each of the 57 `audit/runs/*-result.json` files and the 16 supersede
 `audit/runs/` went from 162 MB to 33 MB. Kept: plans, short results (the queue reads them), reviews, notes,
 sources and comparisons (the ledger cites 274 of them). New results are saved without the report. The removed
 files are in git history up to v1.97.
+
+**47. Low, no decision needed. The audit queue says old batches still need closing.** `question_audit.py status`
+stops at batch 2 ("close this batch before advancing") although all questions are complete: nine of its questions
+were edited and re-reviewed after it closed on 2026-11-02, so its saved hashes no longer match. Later batches may
+be the same. Harmless until "Audit the next shard" is used again; then re-close them, or let the queue accept a
+closed batch whose questions are all currently approved.
