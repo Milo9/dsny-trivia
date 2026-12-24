@@ -2125,17 +2125,23 @@ function friendlyDate(dateKey) {
   return new Date(dateKey+'T12:00:00Z').toLocaleDateString([],{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});
 }
 
-let _recoveredNote='', _lastUsers=[];
+let _recovered=[], _lastUsers=[];
 function possessive(name) { return /s$/i.test(name) ? name+"'" : name+"'s"; }   // "The Oldies'", "Cara's"
 function announceRecoveredGames(states) {
-  const names=new Map(_lastUsers.map(u=>[u.id,u.name]));
-  _recoveredNote='✓ Saved '+states.map(st=>`${possessive(names.get(st.userId) || 'a player')} ${st.isDaily ? 'challenge from '+friendlyDate(st.dateKey) : 'game'}`).join(', ')+'.';
+  _recovered=states;
   refreshVisibleData();
+}
+// Built when shown, not when saved: a save at launch can finish before the player
+// list has loaded, and home draws this again once the names are there.
+function recoveredNote() {
+  if(!_recovered.length) return '';
+  const names=new Map(_lastUsers.map(u=>[u.id,u.name]));
+  return '✓ Saved '+_recovered.map(st=>`${possessive(names.get(st.userId) || 'a player')} ${st.isDaily ? 'challenge from '+friendlyDate(st.dateKey) : 'game'}`).join(', ')+'.';
 }
 
 function renderSyncStatus(waiting) {
   const el=document.getElementById('sync-status');
-  if(el) el.textContent=waiting ? 'A finished game is waiting for a connection. It will save by itself.' : _recoveredNote;
+  if(el) el.textContent=waiting ? 'A finished game is waiting for a connection. It will save by itself.' : recoveredNote();
 }
 
 // Re-reads players for whichever screen is showing (never mid-game).
