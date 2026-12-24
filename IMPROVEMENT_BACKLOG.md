@@ -548,3 +548,9 @@ remembered on the server.** A player reported a notice that kept coming back; "G
 Now it is also marked on the flag. Also fixed: a first run with no connection could store an empty seen list, after
 which old decisions showed as new. Which of these the player hit is not known.
 How it works: DEVELOPMENT.md → "Practice and content"; rules: SECURITY.md.
+Confirmed live 2026-12-23: v1.98 marked five decisions itself. The other seven were marked by hand the same day at
+the owner's request, so no decision made before then shows again.
+
+**49. Low, no decision needed. `visual_check.py` never removes its output.** Each run leaves a
+`disney-visual-out-*` screenshot folder in the PC's temp folder (over 200 by 2026-12-23). Let it delete its own
+folders older than a few days.
