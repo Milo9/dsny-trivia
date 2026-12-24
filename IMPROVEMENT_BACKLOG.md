@@ -528,8 +528,8 @@ continuation, reset/undo/file restore, all in the emulator; total answers before
 on a phone, or when the largest stored record passes about 60 KB.
 
 **45. ✅ DONE 2026-12-23 (v1.97, owner said yes) — A bad daily set is permanent.** The admin page can void
-today's challenge: DEVELOPMENT.md, "Voided days". The button works once the owner deploys the new
-`firestore.rules` (SECURITY.md has the command); until then the app behaves as before.
+today's challenge: DEVELOPMENT.md, "Voided days". The owner deployed the new
+`firestore.rules` the same day; checked read-only on the live database. No real day has been voided yet.
 
 **46. ✅ DONE 2026-12-23 (owner said yes) — Prune old run results in `audit/`.** Removed the whole-bank `report`
 copied into each of the 57 `audit/runs/*-result.json` files and the 16 superseded results in `*-result-history/`:

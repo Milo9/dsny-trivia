@@ -34,8 +34,8 @@ stays unchanged. The rules accept only today's date (08:00 UTC rollover), only o
 day's set exists, stamped with the server's time, and never an edit or delete. Without
 accounts they can't tell an admin from anyone else: someone using the public app
 configuration could void today too. That can't change scores, questions or any other day.
-Until these rules are deployed, the app reads "no voided days" and the admin page says
-voiding is not available yet.
+Deployed 2026-12-23. Under older rules the app reads "no voided days" and the admin page
+says voiding is not available.
 
 Run emulator checks against a demo project, never the production project:
 
