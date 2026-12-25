@@ -544,7 +544,8 @@ out. The file is public: generic wording, no names or addresses.
 A separate home display (live since 2026-12-24) reads `questions/manifest.json` and its shards from the
 published site, and the daily pins (`meta/dailyHistory`, `dailies/{date}`) to avoid them.
 Read-only. Tell its session (named in Claude's project memory) before changing: those
-paths, the manifest's `shards` list, `id`/`question`/`answers`/`difficulty`/`category`/
+paths, the manifest's `shards` list and `retired` path, `id` and `replacedBy` in the
+retired file, `id`/`question`/`answers`/`difficulty`/`category`/
 `explanation`, the correct answer at index 0, plain text only, the pins' format or the
 08:00 UTC day. New optional fields need no notice.
 
