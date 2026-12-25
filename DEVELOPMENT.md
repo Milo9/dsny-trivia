@@ -541,7 +541,7 @@ out. The file is public: generic wording, no names or addresses.
 
 ## Outside readers of the question files
 
-A separate home display plans to read `questions/manifest.json` and its shards from the
+A separate home display (live since 2026-12-24) reads `questions/manifest.json` and its shards from the
 published site, and the daily pins (`meta/dailyHistory`, `dailies/{date}`) to avoid them.
 Read-only. Tell its session (named in Claude's project memory) before changing: those
 paths, the manifest's `shards` list, `id`/`question`/`answers`/`difficulty`/`category`/
