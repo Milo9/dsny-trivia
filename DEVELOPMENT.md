@@ -539,6 +539,15 @@ PC. A new script written for him to run gets its entry in the same commit. Tests
 generators and anything that needs a review first (`deploy.ps1`, `flags.py close`) stay
 out. The file is public: generic wording, no names or addresses.
 
+## Outside readers of the question files
+
+A separate home display plans to read `questions/manifest.json` and its shards from the
+published site, and the daily pins (`meta/dailyHistory`, `dailies/{date}`) to avoid them.
+Read-only. Tell its session (named in Claude's project memory) before changing: those
+paths, the manifest's `shards` list, `id`/`question`/`answers`/`difficulty`/`category`/
+`explanation`, the correct answer at index 0, plain text only, the pins' format or the
+08:00 UTC day. New optional fields need no notice.
+
 ## Release status file
 
 `deploy.ps1` writes `artifacts/release-status.json` (not in git) while it runs, through
